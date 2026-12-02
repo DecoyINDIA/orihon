@@ -2370,16 +2370,16 @@
       "filename": "120-kangaroo-paw.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "97b15ac47c900bbc32822c46db657777a1b8cffb45ac9aec08d06b1c49573802",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a1c59bb703387c739e958d7317b3715cc660bd78b1083466fb6706787213e55a",
+          "status": "verified"
         }
       }
     },
@@ -2390,16 +2390,16 @@
       "filename": "121-giraffe.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "eb9717138455478e8653e140df58065b0a7326234f6a8f1e4441b511198f5a47",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c796a0ef99a7e534a1de995bf8956a0e7f258c009b32bee82afafd740d6327d9",
+          "status": "verified"
         }
       }
     },
@@ -2410,10 +2410,10 @@
       "filename": "122-common-tailorbird.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "cf0e8d0be01b36f0f5355510cf7abed987752d90dbac22b57d423f45eae428a7",
+          "status": "verified"
         },
         "dark": {
           "width": null,
