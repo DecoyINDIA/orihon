@@ -810,16 +810,16 @@
       "filename": "041-giant-leaf-insect.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1cec39009a40a6bfb8cb130e36099a3abbecbde06c4c993e521dc0955887656a",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "644f094234ab585384b864d7296b50ae0449db5d3ee43c782bcdc425a5c824dd",
+          "status": "verified"
         }
       }
     },
@@ -830,16 +830,16 @@
       "filename": "042-snowdrop.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5c80c733e6a4df546d78d8427d03704a4588a8376d500455e68ef51500b36dba",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "f3e7ae94bbec72ade01c4aa19dad82857e492f0063270dd3d4a55e5ff75c010e",
+          "status": "verified"
         }
       }
     },
@@ -850,10 +850,10 @@
       "filename": "043-north-american-beaver.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "2e1373abad1816ec231cc44127da842c1afe7bf0af31707411fb66f55da9d17c",
+          "status": "verified"
         },
         "dark": {
           "width": null,
