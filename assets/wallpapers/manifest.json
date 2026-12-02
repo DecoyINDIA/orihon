@@ -276,10 +276,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "89d6df3cee2a30c6e4da3e587f4f6723e73c32851cc8eaa7af46ec23be155a3c",
+          "status": "verified"
         }
       }
     },
@@ -290,16 +290,16 @@
       "filename": "015-plains-zebra.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "23deb51521fcc87ed5a3e178fe0f33d9448d7332a7de84ff462865eb1fc78ef0",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "eaf6635e1f0a340b8b8dc9cead2b84fd7c8a827a5cb2c490c5880f9925e6424d",
+          "status": "verified"
         }
       }
     },
@@ -310,16 +310,16 @@
       "filename": "016-common-swallowtail.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "6739fe6ae3134748276fa11befde5e36a6b28b45cf7d979df474f43a7df5be4f",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "73dda9d65e3b5ab01dbdb009ec8584e600c0ee77b6cf31ab04ecec62c6abdffc",
+          "status": "verified"
         }
       }
     },
