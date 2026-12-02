@@ -856,10 +856,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "55656fc265abb4f388fb59488da6979de9c21d3428f5224f007cad1d5dfb6dca",
+          "status": "verified"
         }
       }
     },
@@ -870,16 +870,16 @@
       "filename": "044-humpback-whale.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d3e870ee7baf4bc6d91994bf5b87438fc10d8744fff9e96c544d687fadb4ff9e",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7d3525b28c00420e7a3ce551ea6dcc3995d5e37c314b4360f2d7960becfb2681",
+          "status": "verified"
         }
       }
     },
@@ -890,16 +890,16 @@
       "filename": "045-common-cuckoo.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "32904cd111b6df6222db8ba703188a0836319a1cf5bdafcd8bac18e8c7dfe617",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "367b0b16d6389586455960ee5137d173efce6de2fe5ad2f9b13787e1032f57f7",
+          "status": "verified"
         }
       }
     },
