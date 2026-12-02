@@ -5,8 +5,8 @@
 | Play field | File | Character count |
 | --- | --- | --- |
 | App name | [title.txt](en-IN/title.txt) | 26 / 30 |
-| Short description | [short-description.txt](en-IN/short-description.txt) | 54 / 80 |
-| Full description | [full-description.txt](en-IN/full-description.txt) | 276 / 4,000 |
+| Short description | [short-description.txt](en-IN/short-description.txt) | 80 / 80 |
+| Full description | [full-description.txt](en-IN/full-description.txt) | 1,163 / 4,000 |
 | App icon | [icon.png](en-IN/icon.png) | 512 × 512, 32-bit sRGB PNG |
 | Feature graphic | [feature-graphic.png](en-IN/feature-graphic.png) | 1,024 × 500, 24-bit sRGB PNG |
 | Phone screenshots | [Shot list and exact captions](screenshots.md) | Production captures pending |
@@ -22,6 +22,6 @@ Choose **App → Personalization**. In **Manage tags**, look for **Wallpaper** f
 3. Confirm the publisher’s verified support email, public privacy policy, Data safety, rating questionnaire and target audience. Recheck the Play target API and account testing requirements at submission. Use the [paid-download checklist and pricing worksheet](../../docs/PLAY_PAID_DOWNLOAD.md) for storefront configuration and purchase testing.
 4. Obtain approval before any Console upload or publishing action. The [two wording alternatives](alternatives.md) and [first experiment](research.md#first-experiment) are available for review.
 
-The [research and measurement plan](research.md) records search results, the intent decision and the localization order. The [earlier Edition copy](../../docs/STORE_LISTING.md) remains future copy with evidence requirements in this package.
+The [discovery plan](aso-plan.md) explains the search phrases, the copy choices and the paragraphs to add as features pass evidence. The [research and measurement plan](research.md) records search results, the intent decision and the localization order. The [earlier Edition copy](../../docs/STORE_LISTING.md) remains future copy with evidence requirements in this package.
 
 powered by solver

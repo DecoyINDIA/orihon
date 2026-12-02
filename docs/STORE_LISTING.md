@@ -11,6 +11,8 @@ source of release readiness.
 
 ## Future Edition copy
 
+Rewritten versions of these feature paragraphs, in the launch listing's voice, are in the [discovery plan](../release/google-play/aso-plan.md#paragraphs-to-add-as-evidence-lands).
+
 **Name:** Orihon: Origami Wallpapers
 
 **Short description:** A new origami wallpaper every day, with a live clock behind the paper.
