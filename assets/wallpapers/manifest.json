@@ -1790,16 +1790,16 @@
       "filename": "091-european-mantis.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8c36ae994399342c5462fac8da2e8fbe2b3eedc1d75a429d4af841071b637a76",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3256fd3822c5b391fdd07ecf66b9a3d8f2047003351cb74cbd8beb22f90ab137",
+          "status": "verified"
         }
       }
     },
@@ -1810,16 +1810,16 @@
       "filename": "092-orca.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "4b875c89a7a00ec68806cb14ec98854df4bb990e6cd1e947bfe6da5acbe0e8df",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "79bb8059a930f5389b1d75afe2ea4bab5d6cfbe24cbb18364737dc93b8e66300",
+          "status": "verified"
         }
       }
     },
@@ -1830,10 +1830,10 @@
       "filename": "093-yulan-magnolia.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "68f81f97479ec66b7b8e8ec881b47c7554a5a01d6f1b11693827a8d70f2b2254",
+          "status": "verified"
         },
         "dark": {
           "width": null,
