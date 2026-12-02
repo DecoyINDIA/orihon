@@ -330,16 +330,16 @@
       "filename": "017-common-loon.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5bfe590164b469ed6dccdb86319199bd84650553ca35f32f904b73ae42551f5a",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "bae968941b12e3e8208736538b092d5745dcc017eac9ba1b4498e0fca36a4564",
+          "status": "verified"
         }
       }
     },
@@ -350,16 +350,16 @@
       "filename": "018-indian-peafowl.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "88dd0c6234b0aa52ed03e8c059f8a86f3099cf10785bf1c00c39966e9dd92b16",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "27b3e3a061a099c9d8ba0e5fac33257687e8997edfbb7209314b10fb50cc0fa1",
+          "status": "verified"
         }
       }
     },
@@ -370,10 +370,10 @@
       "filename": "019-bottlenose-dolphin.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "20ac60885c6d0959b3af6194f242c2098b0024030d1d0634a7279ad1ca173018",
+          "status": "verified"
         },
         "dark": {
           "width": null,
