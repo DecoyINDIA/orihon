@@ -10,10 +10,10 @@
       "filename": "001-red-crowned-crane.png",
       "variants": {
         "light": {
-          "width": 841,
-          "height": 1870,
-          "sha256": "c14b37944c7acfaf51d997230d8f4601b8b8aacd073705838e0411326ea0f18e",
-          "status": "failed_natural_coloring"
+          "width": 887,
+          "height": 1774,
+          "sha256": "e22366757031880695024d0620b733e812aa85d5ed970bdf25096839e70a01df",
+          "status": "verified"
         },
         "dark": {
           "width": 841,
@@ -30,10 +30,10 @@
       "filename": "002-red-kite.png",
       "variants": {
         "light": {
-          "width": 841,
-          "height": 1870,
-          "sha256": "219e515c4bcda63a0f0ed55b99e0df68e7ebc71792b2dd91f1ce9ab46d7d7657",
-          "status": "failed_natural_coloring"
+          "width": 887,
+          "height": 1774,
+          "sha256": "b2790018c4a8d3f52a4bde0a11d9414db3603dc12d4e620a2e941d4b763b376f",
+          "status": "verified"
         },
         "dark": {
           "width": 841,
@@ -110,10 +110,10 @@
       "filename": "006-magnificent-frigatebird.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 887,
+          "height": 1774,
+          "sha256": "e66c0ee7639d5695c0c94ce0c3d57ec03e3c2654bc0a49523a099d451be0e9ae",
+          "status": "verified"
         },
         "dark": {
           "width": null,
@@ -130,10 +130,10 @@
       "filename": "007-shiba-inu.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 887,
+          "height": 1774,
+          "sha256": "658619f221637a5c7ea3870e44e7b84896aff391e5db69d7e58f4344145b5b20",
+          "status": "verified"
         },
         "dark": {
           "width": null,
@@ -150,10 +150,10 @@
       "filename": "008-greater-roadrunner.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 887,
+          "height": 1774,
+          "sha256": "9bc0dce785ec09d8c22b2b64dddf86bd2fdf0ac79f7c1bc96e5918f14ba52123",
+          "status": "verified"
         },
         "dark": {
           "width": null,
