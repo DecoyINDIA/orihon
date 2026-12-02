@@ -2570,16 +2570,16 @@
       "filename": "130-mountain-goat.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "9ebbaee25cff195391f5609208cdefb79abe74b810920f68562ace4c34216bab",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7c8293d2cd3b02890f4cb7e4da31c4ef8082b49b5928bce741e4d5a4c69a166a",
+          "status": "verified"
         }
       }
     },
@@ -2590,16 +2590,16 @@
       "filename": "131-bleeding-heart.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ba6493fc79af844dd7ca591686e790a0c066960847048e3dc20751e13ea2acb0",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b3b35144d436dc87c23b3f61c4c81fd17dd3837f486982f08713d40c783ca880",
+          "status": "verified"
         }
       }
     },
@@ -2610,10 +2610,10 @@
       "filename": "132-snowshoe-hare.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "493d57e82f3c0adf91b246e1ff2d388d69954953237e92b19ae0485ea088f9cc",
+          "status": "verified"
         },
         "dark": {
           "width": null,
