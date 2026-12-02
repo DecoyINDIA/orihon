@@ -956,10 +956,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8c1d94748a00a4f5160697e0c06a6db76f813572821fa148bd647a4153cd7a0e",
+          "status": "verified"
         }
       }
     },
@@ -970,16 +970,16 @@
       "filename": "049-indian-grey-mongoose.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "012c308d0de4787b47a6e45cfe1914c955c963f6ef67160b98d1e506c63b2183",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a6f79a2c435c934c74d64a673b92638fd167a95d086a0d6e1f26bf0765496261",
+          "status": "verified"
         }
       }
     },
@@ -990,16 +990,16 @@
       "filename": "050-camellia.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d1f78fc472b61fe7671e0b28d15f1959c2d4ef417efdbfb677acabb4dfb5d72e",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3054906ea4e9966cfd8502786a8c205bb9ec4e3741ed4a81092918e2ab520473",
+          "status": "verified"
         }
       }
     },
