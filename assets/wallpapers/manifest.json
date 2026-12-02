@@ -756,10 +756,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "90e1bfd90aa505aaf858e8cc03a0c0530ca99c4a1089af21197abef8ccf0302a",
+          "status": "verified"
         }
       }
     },
@@ -770,16 +770,16 @@
       "filename": "039-great-cormorant.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "f26159368c8f59514cc8af0e051cd050b92abd1a6962c209f01d36f5083b8f99",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "aee054bebc1b105a1b3269ba77980370b1615040916e356db5cf8520552fc784",
+          "status": "verified"
         }
       }
     },
@@ -790,16 +790,16 @@
       "filename": "040-desert-locust.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "72799ec80aa303ce4e8c0a3b5adecaf079bdfe5a4d0fd420afa7b5147ad10c90",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "dd704cd6c08d99cf5f3c9e1ce528852b7821928c0e61fc1db8e640d6710858c1",
+          "status": "verified"
         }
       }
     },
