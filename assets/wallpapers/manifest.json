@@ -1136,10 +1136,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ec5a8fde015c6c761d4c998d30bf4fb091135be8158a7ebd00581d94c4a9cbe2",
+          "status": "verified"
         }
       }
     },
@@ -1150,16 +1150,16 @@
       "filename": "058-moth-orchid.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "31e080275a3d9e60fc8c0a0174c38b36030f2ffeb0374d290b396db26ddc5546",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "93ceeb67712c9440e5421ac9138c6b402538d99414fb923bda1ec1b9df917f0d",
+          "status": "verified"
         }
       }
     },
@@ -1170,16 +1170,16 @@
       "filename": "059-barn-swallow.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3f2f2d7beb530b99e75b32b643b6f8aa997dbe8d5d61116f2357b8f0073dc6c5",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "0dbca507e21b7065ef195141ea85f4467b932e278f2ffddef6c043fe4d368f5d",
+          "status": "verified"
         }
       }
     },
