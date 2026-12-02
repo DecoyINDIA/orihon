@@ -1490,16 +1490,16 @@
       "filename": "076-common-raven.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "9ccdbc739aef4246889c74d187b5551055aeeb8d4ed2c4c71edfee4c1fe06128",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5005411636fdb9df81eb09b9d37216aa96ce13e3f1258c76b20a255ca3e07200",
+          "status": "verified"
         }
       }
     },
@@ -1510,16 +1510,16 @@
       "filename": "077-musk-ox.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "94e04a9d34f7528dade510a067925a8daf0382be74700a640bab9029a0617fb7",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "946f17f60c9d36b15afbd2b0010e82537dc790ab264020734abbda8b47966c66",
+          "status": "verified"
         }
       }
     },
@@ -1530,10 +1530,10 @@
       "filename": "078-spring-crocus.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "6246891dc0a6339710f35524d279145808f5373b6035a32c2a066c5f30e1eeb6",
+          "status": "verified"
         },
         "dark": {
           "width": null,
