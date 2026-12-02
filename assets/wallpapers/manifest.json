@@ -116,10 +116,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 887,
+          "height": 1774,
+          "sha256": "83db1932315cf2ceb0434bdc8bf3e02a2d19ccaed2bcafb6e0c6aaee1132b078",
+          "status": "verified"
         }
       }
     },
@@ -136,10 +136,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 887,
+          "height": 1774,
+          "sha256": "a99c3e3b2ed59ffdf654cb1f1bdd67ca7c27226c366a5df7742d7b81866d5729",
+          "status": "verified"
         }
       }
     },
@@ -156,10 +156,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 887,
+          "height": 1774,
+          "sha256": "26d944dc42b61023d6abfd30c82d227c7e0b058af6b9af2e41551a707f98de85",
+          "status": "verified"
         }
       }
     },
@@ -170,16 +170,16 @@
       "filename": "009-eurasian-bullfinch.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 887,
+          "height": 1774,
+          "sha256": "3647404de7b220a88f3985c5005d93a58108213d862548d767e2bb2d41736850",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 887,
+          "height": 1774,
+          "sha256": "b43ac600daab9de76d2bc602ba49ce683280b132734f8a5a2785fb792d238f3c",
+          "status": "verified"
         }
       }
     },
