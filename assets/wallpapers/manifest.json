@@ -2696,10 +2696,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d88d5471fb5658bafd3abdfc387d62b728575b0099bd002aff6b3fd1bfca5c14",
+          "status": "verified"
         }
       }
     },
@@ -2710,16 +2710,16 @@
       "filename": "137-lady-s-slipper-orchid.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "747c50802a4a721fdbd193fcc7194099ce039ddbc1268eda919d7d9ca9ef7e5d",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e7d4fb2bc82bf97fff32cae0a0d53bcc9615bc0e5f7293279c24c3e1a2c41242",
+          "status": "verified"
         }
       }
     },
@@ -2730,16 +2730,16 @@
       "filename": "138-koi.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ec6d9bf30b128a911a8e2cd38698c864258aa4d5c0de06b405f656932e105389",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "53916c3a6f0dbae3985917596209ee376412530b5acda98528d0ffbd5722bcb6",
+          "status": "verified"
         }
       }
     },
