@@ -2616,10 +2616,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "6eaa10b9ce7bdcb2137b22702acad7611687e3c673c57f1d4f35a79ec4bbad28",
+          "status": "verified"
         }
       }
     },
@@ -2630,16 +2630,16 @@
       "filename": "133-white-stork.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "6a61ee7871c454056a96710dfe74f6410a9399f14f331837761c1daabc992ec4",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "dc951fd5875f69169cb2d0a55d099e58f4f3a3a9150aa535f02905bac59f4cda",
+          "status": "verified"
         }
       }
     },
