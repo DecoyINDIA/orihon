@@ -2516,10 +2516,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "27147833654d9f6d5841f24b18b3e821efb63c9c6f26f093dfde463d2ebaef5c",
+          "status": "verified"
         }
       }
     },
@@ -2530,16 +2530,16 @@
       "filename": "128-shoebill.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8c63da55aee5ef057973700d4afa35ae88221c816b6fbb0a6d22fc0961e244b0",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7ea4f02ba56d36580c5237024a65fb363a3f3e2134924c0fc437766c8a2919c8",
+          "status": "verified"
         }
       }
     },
@@ -2550,16 +2550,16 @@
       "filename": "129-apple-blossom.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "139d72d5abe1f559ad2d9ed0b9e194911ae9f1f64efeb203da54482913973408",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7de91eabee3e3ba9731deca00051649e6a88c49f67a7256d8dab40c3deb19b8f",
+          "status": "verified"
         }
       }
     },
