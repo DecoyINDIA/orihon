@@ -2750,16 +2750,16 @@
       "filename": "139-emperor-penguin.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "bd002d6f570b3e308af8a83f78b4a10d0b0606f2e32d5f4abd0002f07723cbcf",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d77a9073d9720d5a2a423957b3ce1dd99e121a2e978a3dae50a85e4035c009aa",
+          "status": "verified"
         }
       }
     },
@@ -2770,16 +2770,16 @@
       "filename": "140-tree-peony.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "4e7394f9cd308896c3adcec860d92b8da27dd22ae44369a1808c428e319c39d1",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d28d004c206677aaf9233db950d8ba921aa0e110367fbdcc6038fe95ff1aabe7",
+          "status": "verified"
         }
       }
     },
@@ -2790,10 +2790,10 @@
       "filename": "141-sugar-glider.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8c6258830901c8d08425186610b492387748134c8980791d03cbe750ff5167b9",
+          "status": "verified"
         },
         "dark": {
           "width": null,
