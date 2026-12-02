@@ -2270,16 +2270,16 @@
       "filename": "115-sulphur-crested-cockatoo.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7c9250e46d734927ca1b6f327efa1a004276f8c6bb9fdaf445d09f68e5a5036a",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "25afbd60224cb89d967393aa73b904d5f586822b9fe15483d56eeac6360fdb2a",
+          "status": "verified"
         }
       }
     },
@@ -2290,16 +2290,16 @@
       "filename": "116-calla-lily.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "01580cc0d076ba648126080d1269bd4dd4049bc30ebf4d0ac4a7582c07709ed1",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a2be4a03aac7460b4a7acc523bdf092c3575ef52fd452882e2cecabb443c2b95",
+          "status": "verified"
         }
       }
     },
@@ -2310,10 +2310,10 @@
       "filename": "117-rosy-maple-moth.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "dbb0a7362dc7114b11b7bc9e5c61b6236ae1524bae6fe4c001552d4edf2f5769",
+          "status": "verified"
         },
         "dark": {
           "width": null,
