@@ -190,16 +190,16 @@
       "filename": "010-walrus.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 887,
+          "height": 1774,
+          "sha256": "4714eaf0017bce4853ed299073a69518c4df66dd2157017449d37ebfdeb5d8da",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 887,
+          "height": 1774,
+          "sha256": "0b31b1943b71fcafb5c6f6170401e82bcd08816b0e2c804a0e9597b4268e62cd",
+          "status": "verified"
         }
       }
     },
@@ -216,10 +216,10 @@
           "status": "planned"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 887,
+          "height": 1774,
+          "sha256": "5f1ceacf70eb42685a7807108239d868c4875f5256a518e7ee8507b7e3bba418",
+          "status": "verified"
         }
       }
     },
@@ -230,10 +230,10 @@
       "filename": "012-hummingbird-hawk-moth.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 887,
+          "height": 1774,
+          "sha256": "e1bb5ee11fb64500d825f97990ab4e8114ef108e5ee8fe9db58af55a6e402a8d",
+          "status": "verified"
         },
         "dark": {
           "width": null,
