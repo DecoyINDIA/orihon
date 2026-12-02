@@ -1070,16 +1070,16 @@
       "filename": "054-almond-blossom.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3c0a44a1978c5728e5cb0aeefe0f89cc3a48b4761b629829991ddd00a95048cc",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "723477e5df50cb9234a736088b2bc5f2d40c395de8bf3c3d6745a5e813838cb3",
+          "status": "verified"
         }
       }
     },
@@ -1110,16 +1110,16 @@
       "filename": "056-giant-panda.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ffabebd555cb9fbd444d28fc9220f5dcfae6e5ae2fa0d261e0148c26f0583212",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d05b86e546d85c66f7a55df3a61cb3360be33236daf8ff9dde0723839609d772",
+          "status": "verified"
         }
       }
     },
@@ -1130,10 +1130,10 @@
       "filename": "057-common-starling.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "acdcd886dff3ce7df7704b3cdc036391d890edbfcfc5653aa6a8a1729e547ee4",
+          "status": "verified"
         },
         "dark": {
           "width": null,
