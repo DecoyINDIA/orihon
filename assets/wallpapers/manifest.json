@@ -2650,16 +2650,16 @@
       "filename": "134-saguaro-blossom.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "9daa737bdb6fbaa8b382a4dc48bef80c688712e3ab917ac58d03c89e593e9838",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "4fcc92632a21588e77d28f791d74f8e903ec2463c30cb418537ada81f86cfe2a",
+          "status": "verified"
         }
       }
     },
@@ -2670,16 +2670,16 @@
       "filename": "135-domestic-cat.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "951e92ec06f60cee992b0d34523e5af8222e8fea11cb2e917df2f6c2096782d0",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "9bf519b11a10bf4cf93f3e9ac60811eccb1c75f1a6b56b3a2afab84f13f6d7e4",
+          "status": "verified"
         }
       }
     },
@@ -2690,10 +2690,10 @@
       "filename": "136-eastern-chipmunk.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "dce9181dd556144085bb213734f6a5caf490881acea961ca631aea3be7cf82fc",
+          "status": "verified"
         },
         "dark": {
           "width": null,
