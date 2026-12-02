@@ -1636,10 +1636,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d080881af8e937a28f60ccece373169a1b370c0e7c8da87e26e7531c5f245c3b",
+          "status": "verified"
         }
       }
     },
@@ -1650,16 +1650,16 @@
       "filename": "084-west-indian-manatee.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5a07894bf2b0da24ad6d7e8c6867458c3adbd3969323d7a961e3f1b1c943730a",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d9797e53fe9d304d41856bfc69a9bcce19294199d5fd852d01558bc2e53757ed",
+          "status": "verified"
         }
       }
     },
@@ -1670,16 +1670,16 @@
       "filename": "085-elephant-hawk-moth.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "0c9773d0907cdf9238b19e3b321e842731c8a26467a1986f395252dd8d05021d",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1385088f462aa805975465ff7f37f277c4ac6b2b5526ff8c1d687cd16c6d9890",
+          "status": "verified"
         }
       }
     },
