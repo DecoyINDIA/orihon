@@ -2316,10 +2316,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c97f347831658f35f6af6b8a089b3e5c765fad37a7aff8778749104c8a908fe0",
+          "status": "verified"
         }
       }
     },
@@ -2330,16 +2330,16 @@
       "filename": "118-tree-rhododendron.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3e9cc1480d3ebdce68f97167b5e146626da4e76411afd42979c65c5730dea758",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e448311a4aad4df609fb5c28e67f4a47f19191f73ca3320d979b0c004d264bcc",
+          "status": "verified"
         }
       }
     },
@@ -2350,16 +2350,16 @@
       "filename": "119-golden-pheasant.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "20484b54c40dd62ae23fc929e9eb2a1a41cfa9ce6ee4f00ff82df45b46cdf001",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "56be7a192428384c362ed9a89dd98f2286b591d147c93a25e16420b1860975f4",
+          "status": "verified"
         }
       }
     },
