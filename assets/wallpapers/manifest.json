@@ -1936,10 +1936,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "39a7242ef878b887be8f6de593292dbbbc9cf91c21b1eea383be2305832e097b",
+          "status": "verified"
         }
       }
     },
@@ -1950,16 +1950,16 @@
       "filename": "099-sun-bear.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "440e04b8e7cb177e1eed72b39f2b012d9ff09394613159914afb81c6701033d1",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "341d2ab1d52960c72dd709277a47f0bca708de918f66b334ca764213180b8a81",
+          "status": "verified"
         }
       }
     },
@@ -1970,16 +1970,16 @@
       "filename": "100-hyacinth.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3ecb17976c5676e9ad5667fc822155fdd7b987326ea4ce976d314ae226dd2924",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "525d43187da936be0107c61ebbf7ebfc1d1daa62a5fed232da10d78d164edd66",
+          "status": "verified"
         }
       }
     },
