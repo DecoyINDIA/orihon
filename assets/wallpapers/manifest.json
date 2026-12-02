@@ -1990,16 +1990,16 @@
       "filename": "101-ruby-throated-hummingbird.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "fe1536400b3ca5f927361e4cbcb9d00668552a1a24534d014eca05f43c24ec37",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "594036d22a4af5b1e8aa6fffcf894f584d5afd88baaaf848a6ebc9c3063f3f81",
+          "status": "verified"
         }
       }
     },
@@ -2010,16 +2010,16 @@
       "filename": "102-flowering-dogwood.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "f5f7e59ea5f245ed77b638a703bfe3e37f42d0092bef670a1ddfb5cb0faa5a07",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7dc1a1813991969411e7314a6f6e85f53c35d62266699cb9ea9ff37cafbdfdb3",
+          "status": "verified"
         }
       }
     },
@@ -2030,10 +2030,10 @@
       "filename": "103-common-seahorse.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a46a612bd7317ad42a09a1ea507f58583518677f024cd478792ccc3a769ffdd3",
+          "status": "verified"
         },
         "dark": {
           "width": null,
