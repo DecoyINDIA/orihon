@@ -1,0 +1,133 @@
+# Store listing and launch handoff
+
+Prepared 2 December 2026. **Draft for a future approved production build.**
+Do not submit the composition-study preview or its design mockups as a finished
+Edition. The build's content, translation, device and billing gates remain the
+source of release readiness.
+
+## English listing
+
+**Name:** Orihon: Origami Wallpapers
+
+**Short description:** A new origami wallpaper every day, with a live clock behind the paper.
+
+**Full description draft:**
+
+One folded-paper creature for every day of the year. Orihon turns your phone into
+a page-a-day almanac: a crane on New Year's Day, a fox in November, a lotus in
+July. Each morning there's a new page.
+
+Behind the paper sits a live clock. The fold overlaps the numbers and casts a
+soft shadow across them.
+
+Free to use every day. Pay once to let the page turn itself. No ads. No
+subscription. No Orihon account.
+
+THE ALMANAC
+
+An Edition brings together 366 creatures and flowers. Everyone in the same
+hemisphere meets the same fold on the same date. The flowers follow your season.
+In a non-leap year, the Leap Fold waits for 29 February.
+
+THE DEPTH CLOCK
+
+On the home screen, the time sits behind folded paper. On the lock screen,
+paper-only mode leaves room for your phone's own clock. Available wallpaper
+placements depend on your device and its system picker.
+
+LIGHT AND DARK
+
+Soft paper by day, ink-dark surroundings by night. Keep the appearance you prefer
+or follow your system theme.
+
+YOUR YEAR BOOK
+
+Keep the pages you opened. Share one fold, a week of pages or the year you lived
+with. Future Almanac pages stay folded.
+
+THE YEAR
+
+Today's paper and the default live depth clock are free. A one-time purchase for
+an Edition adds automatic daily page turns, clock controls, past-date archive
+access and Shuffle. Shuffle remembers the pages shown on this phone so they do
+not repeat in the same calendar year. Each new year starts a fresh order.
+
+Downloaded pages work offline. Later pages arrive through app updates, so keep
+Orihon up to date. Purchases and restoring purchases use Google Play.
+
+BATTERY AND PRIVACY
+
+The wallpaper draws when visible, updates the clock once per minute and pauses
+drawing while hidden. It has no continuous animation loop. Battery measurements
+for supported devices will be published after testing.
+
+Your settings and page history stay on your phone. No advertising or analytics
+SDK is included. Read the privacy policy for Google Play purchase handling and
+sharing.
+
+Orihon. A year, folded.
+
+---
+
+The text above must be reconciled with the actual signed release artifact. It
+does not claim all 366 assets are already installed, that a third-party wallpaper
+can hide an OEM lock clock, or that battery equivalence has been measured.
+
+## Store assets to capture from the real app
+
+| Slot | Capture | Claim to verify |
+| --- | --- | --- |
+| Feature graphic | Approved fold and wordmark, 1024×500 | Use an approved design; no fake system clock |
+| Screenshot 1 | Today with an approved fold | The available daily experience |
+| Screenshot 2 | Home-screen live wallpaper | Visible, readable clock depth on that tested device |
+| Screenshot 3 | Year Book | Real history, honest missed pages, no future previews |
+| Screenshot 4 | Light/dark views of the same approved geometry | Both variants ship |
+| Screenshot 5 | Clock controls and purchase state | Paid controls match the description |
+
+The supplied artwork compositions and Gate 0 contact sheet are not real app
+screenshots. Capture the release build on tested devices. Record device, Android
+version, build SHA and selected fold alongside every source capture. Google's
+[preview-asset guidance](https://support.google.com/googleplay/android-developer/answer/9866151)
+governs the final uploads. The current listing limits are 30 characters for the
+name, 80 for the short description and 4,000 for the full description; see
+[app setup guidance](https://support.google.com/googleplay/android-developer/answer/9859152).
+
+## Play Console tasks
+
+1. Confirm the publisher identity, support email, package name and signing setup.
+   The support email is a required listing field and is not supplied in the brief.
+2. Create the one-time Edition product and load the real Play billing public key
+   through build configuration. Use store-localized prices; ₹349 and US$7.99 in
+   the brief are hypotheses, not configured prices or verified demand.
+3. Verify purchase, cancellation, pending payment, acknowledgement, restore,
+   refund/revocation, offline rights and the 1 October inclusion rule using real
+   Play test accounts. Record the transaction-date basis in customer-facing copy.
+4. Complete the privacy policy URL, Data safety form, content-rating questionnaire
+   and target-audience declaration from the actual artifact. Do not select an
+   assumed rating as if Google had already assigned it.
+5. Run the required testing track for this developer account. For personal
+   accounts created after 13 November 2023, Google's current production-access
+   process requires at least 12 testers continuously opted in for 14 days, then
+   an application for access. Confirm the account's actual status in Console.
+   [Official testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465).
+6. Recheck target-API and Billing Library policy immediately before submission.
+   As checked on 2 December 2026, new phone apps and updates require target API 36
+   or higher. The project targets 36. A planned 2027 launch must recheck the later
+   requirement. [Target API policy](https://support.google.com/googleplay/android-developer/answer/11926878)
+   and [Billing deprecation schedule](https://developer.android.com/google/play/billing/deprecation-faq).
+
+## Positioning and measurable experiments
+
+The primary promise is a shared daily paper ritual. The live clock makes that
+ritual visible; the Year Book makes it worth keeping. Use the original line
+"A year, folded." Avoid "first", "best", ranking promises and invented reviews.
+
+Start with the brief's experiments after baseline data exists: almanac versus
+depth-clock first screenshot, daily-paper versus 366-fold short copy, and regional
+one-time price tests. Change one variable per experiment. Use actual Console
+conversion and search-term reports before asserting keyword volume or predicting
+store placement. No keyword-research volume or ranking outcome has been measured.
+
+Public marketing waits for approved art and supported-device proof. The product
+should show the publisher credit in About, help and installer/release material
+without intruding on daily wallpaper use.

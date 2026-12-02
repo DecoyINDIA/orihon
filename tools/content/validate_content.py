@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 from PIL import Image
+from validate_references import validate_references
 
 ROOT = Path(__file__).resolve().parents[2]
 TOKENS = {"kozo", "washi", "kuro", "ai", "jade", "kraft", "gold", "sakura", "beni"}
@@ -253,6 +254,13 @@ def main():
             errors.extend(validate_fold(args.content / "reference" / "folds" / "2028" / f"{num:03}", by_id[num], False))
         report = {"reference_valid": not errors, "release_ready": False, "errors": errors,
                   "note": "Passing reference validation does not authorize production release."}
+    reference_errors = validate_references(ROOT)
+    report["errors"].extend(reference_errors)
+    report["identity_references_valid"] = not reference_errors
+    if args.release:
+        report["release_ready"] = not report["errors"]
+    else:
+        report["reference_valid"] = not report["errors"]
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(json.dumps(report, indent=2) + "\n")
