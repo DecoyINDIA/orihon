@@ -2416,10 +2416,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "22d83131fda075f66cd10539220930887338956166b576ff2803bc7828bb8816",
+          "status": "verified"
         }
       }
     },
@@ -2430,16 +2430,16 @@
       "filename": "123-japanese-wisteria.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "df642fd0dceaf6e2984303b78ff206add30118e6e23d839b986daa6c635d4139",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b9383a32709053d3f6a1118522b8c9fd72536022eb1db79986dd9531f7cfdc35",
+          "status": "verified"
         }
       }
     },
@@ -2450,16 +2450,16 @@
       "filename": "124-mute-swan.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e9945767970a028e2c4e2adba4b7e19993c2af84eb2edc4701c815fc48b5ea82",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "9b1b3eb6a035b7428afca553787d1734237ac8ba25d40687cc5b8f4bcd7a65d2",
+          "status": "verified"
         }
       }
     },
