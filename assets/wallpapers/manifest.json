@@ -3050,16 +3050,16 @@
       "filename": "154-lupin.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e3b7133e75564890137b1af29e4515e67fadacd6cf6337dabab2dee5a52364b7",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7040a36fe5e79b0b4d3b5e9840e86eb61f16c49933f13a55a5e52a9d88bc9abe",
+          "status": "verified"
         }
       }
     },
@@ -3070,16 +3070,16 @@
       "filename": "155-great-hornbill.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8aa2765679fb593b9f95d78ae8a75069a60f5e803002a1da3a67e7e3c1ddcc14",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "035e72823244592514a49ef0bcf28dac5fc846ad31ee3b19cf73a3cd6673a141",
+          "status": "verified"
         }
       }
     },
@@ -3090,10 +3090,10 @@
       "filename": "156-corn-poppy.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3725b2ad8f3bfa4599936202545ff37cd41416268c187b6426d8adb90f5b68fa",
+          "status": "verified"
         },
         "dark": {
           "width": null,
