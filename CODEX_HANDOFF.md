@@ -1,6 +1,6 @@
 # CODEX_HANDOFF.md — Orihon
 
-Version 1.3 · 2 Dec 2026 (revised after three adversarial reviews; see REVIEW_LOG.md) · Canonical. If any other file disagrees with this one, this one wins.
+Version 1.4 · 2 Dec 2026 (paid-download decision; original reviews in REVIEW_LOG.md) · Canonical. If any other file disagrees with this one, this one wins.
 
 **Key:** **[MUST]** = mandatory brand or commercial requirement. Do not change it without sign-off from the brand owner. **[REC]** = implementation recommendation. Codex may improve it if the MUST rules still hold. **[BLOCKER]** = unresolved; see §15.
 
@@ -20,10 +20,10 @@ The analog reference is the Workman *Origami Page-A-Day* calendar. That calendar
 |---|---|---|
 | Spine | **Almanac.** Fixed date → fold mapping, shared per hemisphere. | Turns rotation into a ritual and a talking point ("today's fold"). Mobbin references with this daily-ritual structure: Co–Star, Open, How We Feel. |
 | Retention layer | **Year Book.** The collection of folds you have lived with, plus a weekly 7-fold spread. | Reviewer finding: people share collections and outcomes, not wallpapers. |
-| Private alternative | **Shuffle mode** (paid): randomized, no repeat within the Edition. | Preserves the original brief for users who don't want the shared calendar. |
+| Private alternative | **Shuffle mode**: randomized, no repeat within the Edition. | Preserves the original brief for users who don't want the shared calendar. |
 | Rejected territories | **Hush** (calm-phone): no search intent, generic. **Kawaii/gift**: conflicts with sophistication. **Maker** (folding diagrams): deferred to v2 because 366 verified crease patterns is unaffordable content and an IP risk. | §13 |
 | Hero screen | **Hero = whichever screen the device can render honestly.** Lock screen depth on devices that allow hiding/minimizing the system clock; home screen otherwise. | A third-party wallpaper cannot hide the system lock clock. Android 14+ added lock-screen live wallpapers, but OEM behaviour varies. [BLOCKER B1] |
-| Monetization | Free: today's fold with the live depth clock (you turn the page). Paid one-time **"The Year"**: the page turns itself, plus archive, faces, Shuffle. Annual Editions. No ads, no subscription. | Wallpaper-app 1–3★ reviews are led by ads (31%) and subscriptions/paywalls (18%). Reviewers resent recurring fees for static images (Unstar, Jun 2026; sample size undisclosed). |
+| Monetization | One upfront paid Google Play download. The install includes automatic page turns, archive, clock faces and Shuffle. | A single checkout in the store leaves the installed features available offline. |
 | Art | Original or traditional public-domain bases only. One light rig, one paper library, one camera grammar. | IP: origami designers enforce copyright on designs and crease patterns (Lang et al. v. Morris, settled). |
 
 ---
@@ -75,7 +75,7 @@ Catalogue assignments are defaults from a documented rule set (`source/build_cat
 - **Fraunces** (SIL OFL): clock numerals, display, fold names (italic, light). Clock default weight 300, opsz max, tracking −3%.
 - **Instrument Sans** (SIL OFL): UI, labels. Labels use caps with +20% tracking at 11–13sp.
 - Bundle both fonts in the APK (offline-first). Variable versions preferred **[REC]**.
-- User-selectable clock faces (paid): Fraunces Light, Fraunces Soft (SOFT axis 100), Instrument Sans Medium, Fraunces Italic. Fewer, better.
+- User-selectable clock faces: Fraunces Light, Fraunces Soft (SOFT axis 100), Instrument Sans Medium, Fraunces Italic. Fewer, better.
 
 ### 2.5 Marks **[MUST]**
 - **App icon**: a sheet of kami set as a diamond (origami's starting position) on sumi, its bottom corner folded up to show the coloured beni side. It reads as "paper, folded once": the first page turned. Files: `assets/icon_512.png` and `.svg`. Build the adaptive icon from the SVG (foreground = folded square, background = sumi). Provide a monochrome layer for themed icons.
@@ -89,7 +89,7 @@ Catalogue assignments are defaults from a documented rule set (`source/build_cat
 2. **One fold, one day.** Never show tomorrow's fold in Almanac mode. Anticipation is the product.
 3. **Honest depth.** Never fake a system feature the device doesn't allow. If a double clock would appear, say so and offer the fix.
 4. **No dark patterns.** No ads, no countdown timers, no pre-checked purchases, no guilt copy, no notification spam (max one per day, opt-in).
-5. **Offline is the default.** Every purchased fold is on-device. No account. No network calls are needed for the core loop.
+5. **Offline is the default.** Every installed fold is on-device. No account. No network calls are needed for the core loop.
 
 ---
 
@@ -180,7 +180,7 @@ folds/<edition>/<NNN>/
 - Never render the app clock on a lock screen where the system clock will also be visible, unless the user explicitly overrides in Advanced.
 
 ### 5.3 Controls
-Free tier: the full live depth clock on today's fold with the default face, Auto layout, and both light and dark variants of today's fold. Paid tier adds every control below:
+The live depth clock includes the default face, Auto layout and light and dark variants. These controls are available after installation:
 
 | Control | Range | Default |
 |---|---|---|
@@ -205,48 +205,40 @@ Free tier: the full live depth clock on today's fold with the default face, Auto
 
 ### 6.1 Screens **[MUST]**
 1. **Today**: full-bleed fold with clock preview. Name, No., date, field note. Actions: Set as wallpaper · Share card · Year Book.
-2. **Year Book**: grid of folds lived so far (this Edition). Past days that were missed are shown as "creased" placeholders (paid users can open them). Future dates are blank pages with dates only.
+2. **Year Book**: grid of folds lived so far (this Edition). Past days that were missed are shown as "creased" placeholders (available art can be opened). Future dates are blank pages with dates only.
 3. **Clock**: live preview on a device frame, with the §5.3 controls.
-4. **Settings**: Almanac / Shuffle, hemisphere, light/dark/auto (follow system / sunset by timezone), notification (one daily "Today's fold" at a chosen time, off by default), restore purchases, about/credits (designer credits per fold).
+4. **Settings**: Almanac / Shuffle, hemisphere, light/dark/auto (follow system / sunset by timezone), notification (one daily "Today's fold" at a chosen time, off by default), about/credits (designer credits per fold).
 
-### 6.2 Onboarding (≤4 screens, skippable) **[MUST]**
-1. "A year, folded." The fold of the day animates its last crease (≤1.2s). CTA: **Begin**.
-2. Hemisphere: "Which half of the world are you in?" North / South (pre-selected from timezone). One line: "So the flowers bloom in your season."
-3. Where the clock lives: the capability check result in plain words, with the preview. For example: "On this phone, the clock can sit behind the paper on your home screen." CTA: **Set today's fold**.
-4. System wallpaper picker → return to Today. No paywall during onboarding.
+### 6.2 Welcome and optional setup **[MUST]**
 
-### 6.3 Paywall **[MUST]**
-Shown only when the user taps a paid feature, or on day 8 as one dismissible sheet, shown once.
-- Headline: **Let the page turn itself.**
-- Body: "Every morning, today's fold becomes your wallpaper on its own. Pay once for this Edition. No ads. No subscription."
-- List:
-  - The page turns automatically at midnight
-  - Every clock face, size, position and depth setting
-  - The archive: any fold from this Edition's past dates
-  - Shuffle mode
-  - Yours to keep: Edition {year}. Buy from 1 October and Edition {year+1} is included.
-- Button: **Unlock the year — {localized price}**
-- Secondary: **Not now** (always visible, same size row).
-- Footer: "One-time purchase through Google Play. Restore anytime."
+1. First run opens a welcome sheet with **“A year, folded.”**, an introduction
+   to the home-screen depth wallpaper and **Get started**. A bundled fold can
+   animate its final crease. **Skip setup** goes directly to Today.
+2. Suggest the hemisphere from the device timezone and allow the user to change
+   it. **Continue** opens the wallpaper setup. The user can skip either step.
+3. Describe the wallpaper destinations supported by the device. The user can
+   open the system picker or continue exploring. Save onboarding completion
+   locally so normal relaunches open Today.
 
 ---
 
 ## 7. Monetization **[MUST]**
-- **Free**: today's fold as a live depth-clock wallpaper (light and dark auto, default clock), share card, Year Book of days you opened.
-  - In free, the wallpaper stays on the fold you set until you tap **Turn the page** in the app (one tap; optional daily reminder).
-  - Free users experience the hero feature. What they pay for is the ritual running by itself.
-- **The Year** (one-time, non-consumable, one per Edition): automatic page turn, all clock controls, archive of past dates, Shuffle.
-  - Buying owns Edition N permanently.
-  - **Late-year rule**: a purchase on or after 1 October of year N also includes Edition N+1. This removes the mid-year penalty without giving the next Edition away to everyone.
-- **Editions**: each Edition is a new non-consumable.
-  - Owners of any earlier Edition get a loyalty price **[REC]** of about 50%, available 1 Oct – 31 Jan.
-  - Previously bought Editions keep working for Shuffle and archive permanently.
-  - If you don't buy the new Edition, the old one's automatic page-turn keeps running in Shuffle mode. Nothing you paid for stops working.
-- **Price** [BLOCKER B6, validate]. Starting hypothesis: US $7.99 tier. India uses Play regional pricing (hypothesis ₹349). Set other markets from Play's suggested local prices.
-  - Before launch: landing-page fake-door test (3 prices, email capture, disclosed as a waitlist).
-  - After launch: Play Console price experiments for in-app products.
-- **Prohibited**: ads, subscriptions, consumables, loot mechanics, fake discounts, countdowns. User-facing copy never says "ever" or "forever" about pricing. It states what is true of the current product.
-- **Launch offer [REC]**: 31-fold **Prelude** (1–31 Dec 2027), free for everyone, as a December gift-season onramp. Edition 2028 (a leap year, so all 366 appear) starts 1 Jan 2028.
+
+- **One paid Google Play download.** Google handles payment before installation
+  and eligible reinstalls for the purchase account. All shipped features work
+  after installation, including automatic rotation, clock customization, the
+  available archive and Shuffle. There is no Orihon account or online activation.
+- Later pages arrive in normal app updates as editorial production allows.
+  The 31 global Prelude pages are part of the paid download when available.
+  Edition 2028 starts on 1 January 2028. The installed Edition remains usable
+  in Shuffle after its calendar year.
+- **Price** [BLOCKER B6]. The proposals are ₹49 in India, US$0.99 in the US,
+  €0.99 in euro markets and £0.39 in the UK. Use the
+  [buyer-price worksheet and publisher checklist](docs/PLAY_PAID_DOWNLOAD.md).
+  Confirm regional prices, taxes and availability in a future publisher session.
+  Keep prices out of the app and screenshots.
+- **Prohibited:** ads, subscriptions, second checkouts, consumables, loot
+  mechanics, fake discounts and countdowns.
 
 ---
 
@@ -255,7 +247,7 @@ Shown only when the user taps a paid feature, or on day 8 as one dismissible she
 **Notifications** (opt-in, max 1/day):
 - "No. 346 · Common Kingfisher. Today's page is turned." (11 Dec)
 - "Today's fold is a Snow Leopard." (No. 067, 7 Mar)
-- Free tier: "Today's page is ready. Tap to turn it."
+- "Today's page is ready. Open Orihon to see it."
 
 **Share card** (1080×1350): fold + name + No. + date + field note + `orihon` wordmark. No time, no download link in the image; the link goes in the share text.
 - Share text: "Today's fold: Red Fox (No. 309). Orihon, a year folded. {play_link}" (template; fill fold name and No. from the CSV)
@@ -286,7 +278,7 @@ No keyword-volume tool was available. Keywords below are chosen by intent and ne
   >
   > Behind the paper sits a live clock. The fold overlaps the numbers and casts a soft shadow across them.
   >
-  > Free to use every day. Pay once to let the page turn itself. No ads. No subscription. No account. Works offline.
+  > Buy once on Google Play. Your wallpaper works offline. No ads, subscription or Orihon account.
 - Then sections: The almanac · The depth clock · Light and dark · Year Book · Battery ("Redraws once a minute, never animates in the background") · Privacy (no data collected; matches the Data safety form).
 - **Keyword themes** (natural use only, no stuffing): origami wallpaper, daily wallpaper, auto wallpaper changer, depth clock, live clock wallpaper, minimal wallpaper, paper art, animal wallpaper, flower wallpaper.
 - **Category**: Personalization. **Content rating**: Everyone. **Data safety**: no data collected or shared (keep it true: no analytics SDK that collects identifiers; see §12).
@@ -297,7 +289,7 @@ No keyword-volume tool was available. Keywords below are chosen by intent and ne
 - **Screenshot rule**: screenshots must show real in-app renders. Don't show a lock-screen depth effect that the listing's devices can't produce (Play policy on misleading claims + brand honesty).
 - **Pre-registration**: open ~90 days before launch.
   - Sources: the landing page, weekly-spread posts, origami-community partners, and a press preview of the Leap Fold story.
-  - The price test runs on the landing page (§7), not on Play pre-registration.
+  - Confirm pricing and account eligibility before selecting a pre-registration schedule.
 
 ---
 
@@ -306,12 +298,12 @@ No keyword-volume tool was available. Keywords below are chosen by intent and ne
 | When | What | Success signal |
 |---|---|---|
 | Now → Gate 0 | 10 test folds, device matrix test (B1), name test (B3), trademark (B4) | All three pass |
-| T−90d | Play pre-registration; landing page with today's fold and the price fake-door; social account posting the weekly spread | Hypothesis: 5,000 pre-regs. Founder sets the final target after 2 weeks of baseline data |
+| T−90d | Play pre-registration; landing page with today's fold; social account posting the weekly spread | Hypothesis: 5,000 pre-regs. Founder sets the final target after 2 weeks of baseline data |
 | T−30d | Closed testing (Play requires testers for new personal developer accounts; check current rule) | Crash-free ≥ 99.5% |
-| 1 Dec 2027 | Launch with the free December Prelude | D1 set-as-wallpaper ≥ 60% |
-| 1 Jan 2028 | Edition 2028 starts. Press angle: "a page-a-day calendar for your phone" | Hypothesis: 2–4% of 30-day actives buy within 30 days. This is not a benchmark; replace it with measured data at day 30 |
+| 1 Dec 2027 | Launch with the December Prelude included | D1 set-as-wallpaper ≥ 60% |
+| 1 Jan 2028 | Edition 2028 starts. Press angle: "a page-a-day calendar for your phone" | Measure listing-to-purchase conversion once the paid listing is available |
 | 29 Feb 2028 | **Leap Fold tentpole**: the frog appears for one day. Share card + PR | Spike in shares/installs on the day |
-| Oct 2028 – Jan 2029 | Year Book "2028, folded" share cards; Edition 2029 on sale with loyalty price (late-year buyers already own it) | Track the upgrade rate; no target until there is year-one data |
+| Oct 2028 – Jan 2029 | Year Book "2028, folded" share cards | Measure sharing after the first Edition |
 
 **Channels**:
 - Origami community collaborations: credited guest designers per Edition; a "designer's fold" each month.
@@ -323,9 +315,7 @@ No keyword-volume tool was available. Keywords below are chosen by intent and ne
 1. Icon: first-fold square vs crane silhouette.
 2. Screenshot 1: almanac headline vs depth-clock headline.
 3. Short description: "every day" vs "366 folds".
-4. Paywall trigger: day 8 vs first tap on a paid feature only.
-5. Price: $5.99 vs $7.99 vs $9.99 tiers (regional), measured by conversion × price.
-6. Notification opt-in copy.
+4. Notification opt-in copy.
 
 **North-star**: days per month on which today's fold was the active wallpaper.
 **Guardrails**: rating ≥ 4.5, refund rate < 3%, battery complaints < 2% of reviews.
@@ -343,7 +333,7 @@ No keyword-volume tool was available. Keywords below are chosen by intent and ne
 - Native Android, Kotlin, Jetpack Compose for app UI. Min SDK 26 [REC]; target the latest API required by Play.
 - Live wallpaper via `WallpaperService` with the canvas or OpenGL path chosen by Codex for battery [REC]. Static "set today's fold" via `WallpaperManager.setBitmap` with `FLAG_SYSTEM`/`FLAG_LOCK` as the user picks.
 - Daily page turn: compute "today" from the local date, the hemisphere and the Edition. No server. Handle timezone changes, manual date changes (don't unlock future folds by clock tampering in Almanac mode beyond what's stored; acceptable leakage) and DST.
-- Billing: Google Play Billing Library (current version), non-consumables, acknowledge purchases, restore. Server-side validation optional [REC].
+- Use Google Play's paid-app listing for the one-time purchase. Shipped features require no billing SDK, receipt checks or license activation.
 - No account, no ads SDK. Crash reporting is allowed only if declared in Data safety. A privacy-first option is preferred [REC].
 - Accessibility: TalkBack labels for every fold (name + field note), dynamic type in UI, reduce-motion respected, contrast AA.
 - Performance: cold start ≤ 1.5s on a mid-range device; Today screen at 60fps.
@@ -354,7 +344,7 @@ No keyword-volume tool was available. Keywords below are chosen by intent and ne
 
 | Territory | Philosophy | Verdict | Why |
 |---|---|---|---|
-| **Almanac** | Time made tangible: one shared page a day | **Selected (spine)** | Ritual, anticipation, leap-day story, yearly Editions as a business model |
+| **Almanac** | Time made tangible: one shared page a day | **Selected (spine)** | Ritual, anticipation, leap-day story, yearly Editions structure the archive |
 | Menagerie / Field guide | A collection, natural history | **Merged** as the Year Book | Strong retention and share object, weak as a standalone hook |
 | Hush | The phone as a quiet object | Rejected | Generic positioning, no search intent, hard to monetize |
 | Maker | Phone → real paper | Deferred to v2 (52 weekly diagrams, licensed designers) | Content cost and IP risk |
@@ -367,13 +357,12 @@ No keyword-volume tool was available. Keywords below are chosen by intent and ne
    - Leap Fold logic passes for 2027, 2028, 2029, 2100 (not a leap year) and 2400.
    - **CI check**: every fold number, date and name in assets, strings and listing text resolves against the CSV.
 2. Almanac: for every date in 2027–2030 in both hemispheres, the fold matches `north_date` / `south_date`, and the anchors are pinned. Shuffle never repeats within an Edition.
-   - Entitlement tests: a purchase on 30 Sep owns N only; a purchase on 1 Oct owns N and N+1; an earlier Edition keeps working after an Edition rollover.
 3. Clock legibility: headless render of every fold × 1440 minutes × default settings. No digit is occluded beyond budget. Auto-depth fallback is verified.
-4. Device matrix (Pixel stock, Samsung One UI, OnePlus/OPPO, vivo, Xiaomi; Android 12–latest): wallpaper sets, survives reboot, page turns at local midnight (±1 min) for paid users; for free users, "Turn the page" sets today's fold and the reminder fires at the chosen time, and no double clock appears in default flows.
+4. Device matrix (Pixel stock, Samsung One UI, OnePlus/OPPO, vivo, Xiaomi; Android 12–latest): wallpaper sets, survives reboot, the visible wallpaper turns at local midnight (±1 min), reminders fire at the chosen time subject to Android scheduling, and the default flows avoid a double clock.
 5. Battery: 24h screen-on/off mixed test shows no more drain than a static wallpaper within measurement noise. CPU wake ≤ 1/min.
 6. Offline: airplane mode from install-complete onward, with the full core loop working.
-7. Billing: purchase, restore, refund revocation, regional price display, and the 1 October late-year Edition rule all verified.
-8. Paywall copy matches §6.3 exactly. "Not now" is always visible.
+7. A future Play release verifies regional price display, checkout before installation, same-account reinstall and the storefront refund flow.
+8. First run shows the welcome sheet. Complete or skip optional setup and verify a normal relaunch opens Today.
 9. Data safety form matches the actual SDKs.
 10. Screenshots and listing contain no claims a supported device can't reproduce.
 
@@ -388,7 +377,7 @@ No keyword-volume tool was available. Keywords below are chosen by intent and ne
 | B3 | Name recall/pronunciation test (IN, US, EU) | Founder | 5-second test with ~30 people per market; switch to "Paper Almanac" if recall is weak |
 | B4 | Trademark clearance for "Orihon" (IN, US, EU, JP; classes 9/42) | Founder + counsel | Search + filing |
 | B5 | 366 field notes + provenance, fact-checked | Content editor | Primary-source check per note |
-| B6 | Price points | Founder | Pre-registration fake-door test across 3 tiers |
+| B6 | Regional buyer prices and availability | Publisher | Future app price preview and storefront acceptance described in the paid-download checklist |
 | B7 | Keyword volumes | Founder | Play Console search-term data after launch; third-party ASO tool if budget allows |
 
 ---

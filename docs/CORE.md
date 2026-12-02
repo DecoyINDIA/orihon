@@ -2,8 +2,8 @@
 
 The `core` module is pure Kotlin/JVM. It contains no Android UI, network calls,
 account state, purchases made on behalf of a user, or artwork approval claims.
-The Android adapters provide verified receipts, local preferences, alpha masks,
-and the actual list of installed content.
+The Android adapters provide local preferences, alpha masks and the actual list
+of installed content.
 
 ## Calendar and Year Book
 
@@ -17,9 +17,9 @@ pin 1 January, 29 February, and 31 December.
 `MonthDay.atYear` would otherwise silently turn it into 28 February. Tests cover
 2027–2030, 2100, and 2400 in both hemispheres.
 
-`YearBook.pages` never supplies a Fold for a future date, including to an owner
-or when a corrupt/future history entry exists. Free users can revisit opened
-pages; missed past pages remain placeholders. Owners may open missed past dates.
+`YearBook.pages` never supplies a Fold for a future date, including when a future
+entry is present in history. Past dates are available to revisit. The app only
+renders wallpaper from installed artwork.
 A non-leap year retains one `AWAITING_LEAP_DAY` placeholder without borrowing
 28 February's artwork. Catalogue draft field notes remain explicitly named
 `draftFieldNote`; that field alone does not establish factual approval.
@@ -39,39 +39,16 @@ not depend on the Kotlin runtime's Random implementation.
   `WAITING_FOR_CONTENT`; never repeat a subject to hide the content gap.
 - A fully exhausted 366-subject deck reports `EXHAUSTED`.
 - A later calendar year creates a new cycle. Repetition in a later year is
-  allowed by the user's instruction and keeps purchased Editions useful.
+  allowed and keeps installed Editions useful.
 - Switching Editions must restore that Edition's saved state rather than create
   another deck. Persist the installation seed and never regenerate it at startup.
 
-The `DailyPageSelector` keeps a free wallpaper pinned until a manual page turn,
-automates owned Editions, and rolls an old owned Edition into Shuffle after its
-calendar year. A future Edition is not available as an Almanac before its year.
+The `DailyPageSelector` advances with the date and rolls the installed Edition
+into Shuffle after its calendar year. A future Edition is not available as an Almanac before its year.
 A missing expected fold is reported separately from the actual retained active
 fold, preventing a crane from being mislabeled as today's different species.
 Commit the active page and shuffle state atomically after the adapter successfully
 applies the new wallpaper. A failed apply must not burn a Shuffle page.
-
-## Ownership
-
-`EditionPurchase` contains the explicit product Edition, original purchase
-instant, receipt state, and a recorded purchase-date timezone. An actual completed
-purchase of Edition N during year N on or after 1 October grants N and N+1.
-Buying an older Edition in a later year grants only the product purchased. Pending
-and revoked purchases grant nothing.
-
-UTC is the default date basis when no original timezone is available. The adapter
-must use a consistent disclosed cutoff for store purchases and restores; it must
-not repeatedly convert the same timestamp using a mutable current timezone.
-If the app records an initial purchase timezone, retain it alongside the receipt.
-A server-issued entitlement could settle cross-device local-date ambiguity, but
-no server is assumed by this module.
-
-`OwnershipSync.reconcile` replaces entitlement state only on a successful complete
-purchase query. A successful empty snapshot revokes removed/refunded receipts and
-their bonus Edition. An offline or failed query preserves cached ownership.
-Purchase signature validation, acknowledgement, and authentic store restore are
-responsibilities of the Play Billing adapter. A locally constructed domain object
-is not proof of purchase.
 
 ## Depth and clock
 
@@ -109,8 +86,8 @@ visibility change rather than depending on a midnight wake while hidden.
 
 Run `./gradlew :core:test`. The suite covers the entire catalogue across both
 hemispheres and leap/century years, future-art exclusion, persistent Shuffle,
-October ownership boundaries, refunds/offline restore semantics, free/paid page
-turns, missing content, per-glyph occlusion fallbacks, localized digits, and DST.
+automatic page turns, missing content, per-glyph occlusion, localized digits
+and DST.
 It does not replace the release gate of every approved fold × 1440 minute values
 using actual bundled fonts and artwork, nor the physical device matrix.
 
@@ -128,7 +105,7 @@ The first Shuffle deck imports all lived Almanac subjects for the current calend
 year. If a page was opened today, switching modes keeps that day's page stable.
 Actual history stores date → actual fold number for both modes. Calendar Year Book
 access remains separate: a Shuffle draw does not pretend the calendar's different
-subject was opened. A manually chosen, owned, past archive fold stays pinned through
+subject was opened. A manually chosen past archive fold stays pinned through
 the current local date; automatic rotation resumes on the next date.
 
 
@@ -140,7 +117,7 @@ commit the selected page. Static images always omit the app clock.
 
 `RepositoryTransactionTest` uses Android assets and isolated preferences to check
 staging, cancellation, process recreation, presentation tokens, missing-art
-rejection, write-failure rollback, free archive denial, and lock-only preservation.
+rejection, write-failure rollback, local-date rotation and lock-only preservation.
 These adapter tests simulate the apply confirmation; they do not claim a physical
 OEM wallpaper picker was verified.
 
@@ -159,12 +136,10 @@ Prelude artwork under `prelude-2027/NNN/`, with metadata edition 2027. It never
 substitutes the Edition 2028 asset path. The present manifest is explicitly
 unapproved, so absent content is reported as waiting for an update.
 
-Prelude uses the free manual page turn and default depth clock. On 1 January a
-free live wallpaper retains its last explicitly set Prelude fold, including its
-Prelude asset path, until the user turns the page. Today's app view can offer
-Edition 2028's crane separately. An owner of the current Edition can automatically
-transition. Tests cover first/last dates, incomplete manifests, missing art,
-future-page exclusion, and the free/paid year boundary.
+Prelude uses automatic daily rotation, the shared Almanac order and the user's
+clock settings. The live wallpaper transitions to Edition 2028 on 1 January
+when its artwork is available. Tests cover first and last dates, incomplete
+manifests, missing art, future-page exclusion and the automatic rollover.
 
 The no-repeat promise applies to new Shuffle choices, including imported lived
 Almanac subjects in the same calendar year. Choosing a past archive page or

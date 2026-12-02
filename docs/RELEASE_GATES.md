@@ -7,16 +7,16 @@ artifact hashes and their limits are recorded in [Verification](VERIFICATION.md)
 
 | Gate | Evidence now | Required to close |
 |---|---|---|
-| Native engineering | Installable debug APK; calendar, repository, billing, sharing, renderer and UI checks; CI on `main` | Retain a passing final build; configure publisher-owned signing for the production AAB |
+| Native engineering | Installable debug APK; calendar, repository, sharing, renderer and UI checks; CI on `main` | Retain a passing final build and configure publisher-owned signing for the production AAB |
 | Gate 0 art | Ten original Blender candidates, transparent light/dark exports, provenance and a review contact sheet | Artist review and recorded approval of all ten: paper construction, recognizable anatomy, consistent light/paper/camera, rights and foldability claims |
 | Launch content | Canonical 366-subject Edition; explicit shared 31-day Prelude schedule; production validator and install-time pack | Approved Prelude artwork plus the next 90 days for both hemispheres. The January 2028 window requires **178** distinct Edition subjects, not just Northern 001–090 |
 | Editorial | Eleven source-checked English notes; source ledger and identity checks | Complete and review every shipped note under 120 Unicode code points. The full Edition still has **355** missing notes |
 | Clock | All 1,440 minutes × two themes × three reference masks pass the native sweep; fit/occlusion/fallback checks are implemented | Repeat with every actual production Edition and Prelude mask and retain a current asset/font/source-hashed production report; finish configuration and device checks |
-| Localization | Seven complete **238**-entry app-copy draft ledgers; reviewed-only catalogue loader; 397-row source templates per language; actual-package release checks | Native review of English and the seven required translations; translated catalogue coverage for all shipped folds; package matching reviewed resources and test their actual screens/RTL behavior |
+| Localization | Each of seven app-copy ledgers has **185 drafts and six entries awaiting translation**. Reviewed-only catalogue loader, 397-row source templates per language and actual-package release checks | Complete and review English and seven required translations, including the shipped catalogue. Package the reviewed resources and test their screens and RTL behavior |
 | Android devices | Automated Android runtime tests; Compose/Layoutlib screen inspection; real Canvas output | Pixel, Samsung, OnePlus/OPPO, vivo and Xiaomi acceptance for home/lock destinations, reboot, time/zone changes, accessibility and manufacturer restrictions |
 | Battery and performance | Visible-only minute rendering, no continuous hidden loop; no physical measurement claimed | Identified mid-range device: repeated 24-hour static-wallpaper comparison, startup and frame measurements against the brief |
-| Billing | Signed-receipt, ownership and boundary tests; acknowledgement/restore/offline/revocation handling | Publisher Play Console product and public key, internal-track licence testers, real purchase/pending/cancel/restore/refund/account-change tests and regional prices |
-| Name and commercial | [Preliminary primary-source research](COMMERCIAL_RESEARCH.md), including an India price observation and a software-name collision lead; original hypotheses preserved | Founder/counsel naming and trademark decisions, name recall, price experiments and keyword baseline; no clearance or market-validation result is invented |
+| Paid Play download | [Publisher checklist and regional pricing](PLAY_PAID_DOWNLOAD.md). The app opens all installed features offline and has no in-app checkout | Future paid listing and merchant setup. Check regional buyer price and tax previews, Play payment before install, same-account reinstall, updates and refund handling on a chargeable release |
+| Name and commercial | [Preliminary primary-source research](COMMERCIAL_RESEARCH.md) records an Indian comparator price and a software-name collision lead | Founder and counsel naming and trademark decisions, name recall, keyword baseline and measurement of actual buyer response |
 | Store and publisher | [Google Play launch package](../release/google-play/README.md) is the first launch priority. English (India) copy and brand exports are prepared, and debug captures are retained as evidence | Approved artwork in the signed build and production phone captures, verified support contact/public policy, final Data safety/SDK review, developer-account requirements and approval before Console submission |
 
 ## Content production starts with review
@@ -59,8 +59,8 @@ flag cannot satisfy the asset, provenance, source, review and coverage checks.
 
 ## External evidence
 
-Use [Device acceptance](DEVICE_TESTS.md) to record observed results. Automated test
-devices do not establish OEM lock-screen support or battery equivalence. Purchase
-fixtures do not establish real Play billing behavior. Draft translation text does
-not establish native language quality. The current preview is suitable for
-engineering and design review; it is not a completed store release.
+Use [Device acceptance](DEVICE_TESTS.md) to record observed results. OEM
+lock-screen support and battery equivalence require physical devices. Checkout,
+redownload and refunds require a future Play release. Draft translations require
+native language review. The current preview is suitable for engineering and
+design review.

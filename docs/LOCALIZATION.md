@@ -1,10 +1,10 @@
 # Localization handoff
 
 The build currently presents English UI and catalogue text. All user-visible app,
-runtime, billing, reminder and share-card strings use Android resources. Each of the
-seven additional launch languages has a complete 238-entry draft ledger, with
-zero missing entries and zero native-reviewed entries. No additional language is
-packaged: `locales_config.xml` currently declares English only.
+runtime, reminder and share-card strings use Android resources. Each of the
+seven additional launch languages has a 191-entry ledger. Each has 185 drafts,
+six strings awaiting translation and zero native-reviewed entries. The APK
+currently includes English: `locales_config.xml` currently declares English only.
 
 The mandated launch languages are English, Hindi, Spanish, Brazilian Portuguese,
 German, French, Japanese and Indonesian. Resource migration and draft completion
@@ -18,17 +18,17 @@ exercises remain incomplete.
   Static labels and interpolated sentences have been migrated to resource
   lookups; dynamic text uses positional arguments or plurals.
 - `tools/i18n/dynamic_resources.json` owns the manually authored UI strings and
-  plurals for Edition years, prices, slider values, onboarding progress, family
+  plurals for Edition years, slider values, welcome, setup and family
   labels and opened-page counts.
 - The English resources under `app/src/main/res/values/` cover screens,
-  notifications, wallpaper capabilities, purchase states and all share-card
+  notifications, wallpaper capabilities and all share-card
   labels and captions. Brand and font identifiers are marked non-translatable
   where appropriate. Internal exception messages, paths and format identifiers
   are not product translations.
 - `tools/i18n/drafts/{locale}.json` contains a translation ledger for each of the
-  seven additional locales. Each has 238 translation entries, including individual
-  plural forms. All 238 are machine-authored drafts, with no missing translations.
-  Reviewer and review-date fields remain null; `publishable` remains false.
+  seven additional locales. Each has 191 entries including individual plural
+  forms. Updated copy awaits translation where the English source changed.
+  Reviewer and review-date fields remain null and `publishable` remains false.
 - `tools/i18n/seed_drafts.json` stores the small draft glossary. It is a starting
   point for an editor, not a language-quality endorsement.
 - `tools/i18n/english_review.json` records the required English UI and catalogue
@@ -135,13 +135,13 @@ The release gate checks the actual package inputs and review evidence:
   ledger flag cannot substitute for those rows.
 
 The gate currently fails because native reviews, reviewed catalogue text and
-additional packaged languages are still absent. The 238-entry draft ledgers are
+additional packaged languages are still absent. The draft ledgers are
 complete preparation material. Passing the non-release validator confirms
 structural consistency, not native quality, visual acceptance or release approval.
 
 ## Device review
 
-Check all four main screens, onboarding, paywall, permissions, errors and sharing.
+Check all four main screens, welcome, setup, permissions, errors and sharing.
 Test at 200% font size, narrow portrait, landscape, and RTL pseudo-locales. Names
 must wrap without hiding actions. Clock numerals should follow the selected locale
 unless Latin numerals are requested. Check 12-hour period labels and date lengths.

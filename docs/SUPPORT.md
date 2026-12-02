@@ -12,8 +12,8 @@ the live home wallpaper when you want the working clock.
 
 ## Why the page stayed the same
 
-Free users turn today's page explicitly. Owning The Year enables automatic page
-turns for that Edition. If the next artwork has not been downloaded through an
+The live wallpaper advances with your phone's local date. If the next artwork
+has not been downloaded through an
 app update, Orihon keeps the last available page and tells you an update is
 needed. Core wallpaper use stays offline once the required content is installed.
 
@@ -22,33 +22,29 @@ labelled. They do not mean the full Edition has shipped or been approved. The
 2028 Edition begins on 1 January 2028; changing the preview study does not add
 genuine opened days to your Year Book.
 
-The planned free Prelude runs from 1–31 December 2027 with the same 31 gift pages
+The planned Prelude runs from 1–31 December 2027 with the same 31 introductory pages
 for both hemispheres. Seasonal hemisphere mapping starts on 1 January 2028.
 The current build contains its unapproved schedule only; it does not claim to
 include the Prelude artwork.
 
-## Restore an Edition
+## Reinstall Orihon
 
-Use **Settings → Restore purchases** while Google Play is online and using the
-account that made the purchase. Orihon does not have a separate account login.
-A pending purchase unlocks after Google Play confirms payment. Saved verified
-ownership continues to work offline. Prices come from Google Play in the store's
-local currency; the app does not invent a price when it cannot retrieve one.
-
-Purchase and refund problems should be handled through the Play purchase flow
-and support route. Do not paste an order receipt or purchase token into a public
-issue. Google explains its [refund process](https://support.google.com/googleplay/answer/2479637).
+Use the same Google account that bought Orihon to download it again from Google
+Play on a compatible device. The store handles payment, purchase history and
+refunds. On a fresh install, you can complete or skip the welcome setup and use
+your bundled wallpaper features offline. [Google Play reinstall help](https://support.google.com/googleplay/answer/113410?hl=en),
+[Google Play refund help](https://support.google.com/googleplay/answer/15574908?hl=en)
 
 ## Year Book, Shuffle and deletion
 
-Future Almanac pages remain hidden. Free users retain the days they opened; The
-Year includes the past-date archive. Shuffle remembers lived folds locally so a
+Future Almanac pages remain hidden. The Year Book includes pages you opened
+and the available past-date archive. Shuffle remembers lived folds locally so a
 page does not repeat in the same calendar year. At the next calendar year it can
 begin a new order.
 
 Clearing app data or uninstalling deletes local settings, Year Book history and
-Shuffle progress. Restoring a Play purchase restores ownership, not that private
-history. Android cloud backup is disabled in this build. See the
+Shuffle progress. Reinstalling through Google Play starts with fresh local data.
+Android cloud backup is disabled in this build. See the
 [privacy policy](PRIVACY.md) for details.
 
 ## Reminders and battery

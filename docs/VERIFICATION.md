@@ -1,10 +1,36 @@
 # Verification and delivery
 
-Checked **2 December 2026**. The native Android engineering preview builds and
-the automated results below are observed. Production release remains blocked by
-the [content, review and external acceptance requirements](RELEASE_GATES.md).
+Production release remains blocked by the
+[content, review and external acceptance requirements](RELEASE_GATES.md).
 
-## Delivered build
+## Paid-download preview
+
+Checked **2 December 2026** on the debug reference build from
+[`348a30a`](https://github.com/DecoyINDIA/orihon/commit/348a30a).
+The app APK SHA-256 is
+`dc9d37ad6bc8cd5699531510269b3bd40e0fe14ed310443d2468261af4115b9f`.
+The instrumentation APK SHA-256 is
+`8ecc611c86c9c4057c6ee6636151c945c693de6dc1abb9d73e68f3f879aef12c`.
+
+| Check | Observed result |
+| --- | --- |
+| Build and lint | The debug APK and instrumentation APK assembled with JDK 17. Lint reported 0 errors and 44 warnings. |
+| Automated tests | 56 core JVM, 12 app JVM, 21 content Python and 8 localization Python tests passed. The renderer passed 8,640 frames across the three reference subjects and two themes. |
+| Android instrumentation | 15 passed on a fresh API 36 Google APIs emulator in airplane mode with Wi-Fi disabled. Coverage includes the welcome, Get started, Continue, ending optional setup, activity recreation, large-text skip, local preferences, sharing, date-based wallpaper selection and Shuffle. |
+| Offline process relaunch | A fresh launch showed the welcome. Skip setup opened Today. A force-stop and cold relaunch with radios still disabled opened Today directly. |
+| System wallpaper selection and rotation | Selected Home screen in Android's live wallpaper picker. With the launcher visible and the emulator offline, moving its local date from 1 January to 4 February 2028 changed the active fold from Crane to Morpho. Advancing to 5 February retained Morpho because that date's art was absent. |
+| Checkout audit | The APK manifest declares neither the Play Billing permission nor internet access. The DEX and app source audits found no Billing Client, in-app checkout or restore flow. |
+
+These results cover a locally installed reference APK. A signed production AAB,
+physical-device acceptance, buyer checkout, Play-delivered install and updates,
+same-account reinstall, refunds and live regional price previews remain release
+work. [Paid-download verification checklist](PLAY_PAID_DOWNLOAD.md)
+
+## Original engineering preview archive
+
+The sections below record the earlier debug build and its verification.
+
+### Delivered build
 
 | Item | Value |
 |---|---|
@@ -24,7 +50,7 @@ review. Publisher signing, Play distribution and a production AAB are separate
 release work. The manifest's supported API range is not a claim that every version
 or manufacturer has been tested.
 
-## Observed checks
+### Observed checks
 
 | Check | Result | Scope |
 |---|---|---|

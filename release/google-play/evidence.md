@@ -2,7 +2,7 @@
 
 Checked **2 December 2026**. This package describes the product category and the minimum core experience for the first approved production build. Each launch claim is mapped to a check on that build. A listing with fewer claims still requires the existing product release gates.
 
-## What exists today
+## Evidence from the earlier listing review
 
 | Status | Observed evidence |
 | --- | --- |
@@ -28,13 +28,13 @@ The [original Edition copy](../../docs/STORE_LISTING.md#future-edition-copy) bel
 
 | Claim or line to consider | Evidence required |
 | --- | --- |
-| “A new origami wallpaper every day” or “a page-a-day almanac” | Approved Prelude and Edition assets, calendar continuity and correct shared/hemisphere mapping over the advertised period plus supported-phone tests. Show manual progression and automatic rotation as separate flows. The release content check requires the Prelude and a forward 90-day buffer covering both hemispheres. |
-| “The page turns automatically at midnight” | A real Play test entitlement and successful overnight, reboot, time-zone and DST tests on supported devices. Verify free manual page turns separately. State applicable access conditions accurately. |
+| “A new origami wallpaper every day” or “a page-a-day almanac” | Approved Prelude and Edition assets, calendar continuity and correct shared/hemisphere mapping over the advertised period plus supported-phone tests. Verify automatic rotation with installed content. The release content check requires the Prelude and a forward 90-day buffer covering both hemispheres. |
+| “The page turns automatically at midnight” | Successful overnight, reboot, time-zone and DST tests on supported devices with the installed app. |
 | “365 pairs,” “366 folds” or complete-year availability | An approved manifest and actual artifact/delivery audit for the exact count, both variants, the Leap Fold and availability at install versus later delivery. Resolve 365 study entries versus the 366-subject canon before counting. |
 | “A live clock behind the paper” | Matching production clock report for the actual asset/font/source hashes and observed apply, visibility and legibility across supported devices. Any lock-screen claim also requires manufacturer-specific support and duplicate-clock checks. |
-| “Light and dark,” Year Book, sharing, Shuffle and archive | Approved paired assets and both modes observed on the signed build. Exercise the applicable history, share and archive flows, populate genuine test history, verify Shuffle and its entitlement and confirm precise access terms. |
-| “Works offline” | Airplane-mode acceptance from installation complete, including application, date changes, reboot, entitlements already granted and missing-content behavior. Scope the wording to installed content and verified operations. |
-| “Free,” payment model, local prices or purchase/restore | Authorized publisher product and pricing, matching regional Play displays and actual licensed-track purchase, pending, cancel, restore and revocation evidence. |
+| “Light and dark,” Year Book, sharing, Shuffle and archive | Approved paired assets and both modes observed on the signed build. Exercise the applicable history, share and archive flows, populate genuine test history, verify Shuffle and access to available past pages. |
+| “Works offline” | Airplane-mode acceptance from installation complete, including application, date changes, reboot and missing-content behavior. Scope the wording to installed content and verified operations. |
+| Paid download, local prices and reinstall | Publisher paid-app setup with matching regional Play displays, real storefront purchase before install, same-account reinstall and refund evidence. [Paid-download acceptance](../../docs/PLAY_PAID_DOWNLOAD.md) |
 | “No ads,” “no account,” “no subscription” or a privacy promise | Final package, dependency and permission audit, runtime flow and corresponding publisher product and Data safety declarations. |
 | Battery or redraw claims | Run the repeated 24-hour comparison on identified physical devices. Retain the exact build, conditions, results, uncertainty and supporting traces. |
 

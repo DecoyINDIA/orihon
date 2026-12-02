@@ -1,5 +1,9 @@
 # Preliminary commercial evidence
 
+The earlier price hypotheses below are historical. The current paid-download
+decision, price proposals and verification plan are in
+[Google Play paid download](PLAY_PAID_DOWNLOAD.md).
+
 Checked **2 December 2026**. Scope: a small public-source comparison for handoff
 §§2.1, 7, 9–10 and blockers B3/B4/B6/B7. This is preparation for decisions, not
 trademark clearance, price validation or measured keyword demand. No paid service,

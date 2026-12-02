@@ -18,11 +18,9 @@ The following information is stored in the app's private Android storage:
 | Information | Why it is used |
 | --- | --- |
 | Hemisphere, theme, clock choices and onboarding state | Display the selected almanac and appearance |
-| First-open date and whether the optional purchase sheet was shown | Limit the day-eight prompt to one appearance |
 | Opened dates, presented folds and Shuffle order | Build your Year Book and avoid repeats |
 | Last selected wallpaper and date | Preserve your page between sessions and restarts |
 | Reminder choice, time and last reminder date | Deliver an optional reminder without duplicates |
-| Google Play purchase receipt, signature and acknowledgement record | Check the Editions you own, including while offline |
 | Temporary share-card images | Let you share a card through the app you choose |
 
 The hemisphere suggestion comes from the phone's timezone. You can change it.
@@ -30,13 +28,10 @@ There is no GPS-based season calculation. Dates use the device clock and timezon
 
 ## Google Play purchases
 
-Google Play handles payment, purchase history and restoration under its own
-[privacy policy](https://policies.google.com/privacy). Orihon receives the store's
-purchase result and signed receipt; it does not receive your payment-card number.
-The app verifies receipts locally and keeps the records needed to recognize your
-Editions. Purchases and restore checks require Google Play connectivity; saved,
-verified ownership can be used offline. A successful later restore check may
-remove an entitlement that Google Play reports as no longer owned.
+Google Play handles the upfront payment, purchase history and eligible
+reinstalls under its own [privacy policy](https://policies.google.com/privacy).
+Orihon receives no payment details or receipts. Installed features open offline
+without creating an account or connecting to Google Play.
 
 Before production release, the publisher must inspect the exact packaged SDKs and
 merged manifest and complete the Play Data safety form accordingly. Do not infer
@@ -58,11 +53,10 @@ external website in your browser.
 
 ## Retention and deletion
 
-Settings, history and saved receipt records remain on the device until you clear
-Orihon's Android app data or uninstall the app. Android app backup is disabled in
-this build. Clearing data or uninstalling removes local history and Shuffle
-progress. A later installation can restore eligible purchases through the same
-Google Play account, but it does not reconstruct your private history.
+Settings, history and Shuffle progress remain on the device until you clear
+Orihon's Android app data or uninstall the app. Android app backup is disabled.
+A later install through the Google account used to buy Orihon starts with fresh
+local state.
 
 Share images are cache files. Orihon removes files older than seven days when a
 new card is created; Android may clear cache sooner. You can also clear the app's

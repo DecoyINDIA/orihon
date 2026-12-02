@@ -53,7 +53,7 @@ study. **Use today's real date** switches the app view back to the actual calend
 Study views use their catalogue dates and do not add opened days to the Year Book.
 All three subjects remain unapproved composition studies.
 
-Edition 2028 starts on 1 January 2028. The free Prelude is scheduled for
+Edition 2028 starts on 1 January 2028. The Prelude is scheduled for
 1–31 December 2027, with the same 31 pages in both hemispheres; its mapping is
 present, but its separately approved artwork is still missing. The real-date
 view shows the corresponding upcoming-content or update state while pages are
@@ -63,26 +63,25 @@ The home-screen live wallpaper renders a working clock behind the subject and
 pauses when hidden. Static wallpaper is paper only. Lock-screen controls and
 support vary by phone; real OEM acceptance remains open.
 
-## Calendar and ownership
+## Calendar and the paid download
 
 Edition 2028 has 366 canonical identities, with separate hemisphere calendars.
 Crane stays on 1 January and Arctic Tern on 31 December; Leap Fold is reserved for
-29 February. The free wallpaper keeps its selected page until an explicit turn.
-The Year is a one-time Edition purchase for automatic turns, clock customization,
-the past-date archive and Shuffle. Verified rights are cached offline.
+29 February. Buy Orihon once through Google Play and use automatic rotation,
+clock customization, the available past-date archive and Shuffle after install.
+The first run offers optional setup. Installed wallpaper features work offline.
 
 Shuffle persists an order per Edition and calendar year and excludes previously
 lived subjects. An explicit archive revisit or return to the shared Almanac can
-intentionally revisit a subject. Purchase inclusion uses the product Edition and
-UTC receipt date; the detailed boundary behavior is covered by the core tests.
-No fake purchase unlock is included in the reference app.
+intentionally revisit a subject. See the
+[paid-download checklist and regional prices](docs/PLAY_PAID_DOWNLOAD.md).
 
 ## Repository map
 
 | Path | Purpose |
 |---|---|
-| `core/` | Deterministic calendar, entitlement, Shuffle and clock rules |
-| `app/` | Compose UI, wallpaper renderer/service, local state, billing, reminders and sharing |
+| `core/` | Deterministic calendar, Shuffle and clock rules |
+| `app/` | Compose UI, wallpaper renderer/service, local state, reminders and sharing |
 | `catalogue/` | Original 366-entry canonical catalogue |
 | `content/` | Runtime catalogue, sourced notes, art studies, provenance and review records |
 | `assetpacks/` | Install-time production content pack |

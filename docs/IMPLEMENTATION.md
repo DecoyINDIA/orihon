@@ -2,7 +2,19 @@
 
 Repository: https://github.com/DecoyINDIA/orihon · branch: `main`.
 Each completed task is validated, committed, and pushed separately. All work is
-traceable to CODEX_HANDOFF.md v1.3. Unverified external requirements remain open.
+traceable to [the canonical handoff](../CODEX_HANDOFF.md). Unverified external
+requirements remain open.
+
+## Paid-download update
+
+The upfront Google Play purchase replaces the Edition purchase and restore flow
+from tasks 03, 06 and 08. The first-run welcome reuses the old bottom sheet and
+leads to optional hemisphere and wallpaper setup. The existing local onboarding
+flag survives an app update and normal relaunch. All installed content and
+features open offline. The [pricing worksheet and publisher checklist](PLAY_PAID_DOWNLOAD.md)
+cover the future store configuration.
+
+## Original preview ledger
 
 | Task | Scope | Status |
 |---|---|---|
@@ -19,7 +31,7 @@ traceable to CODEX_HANDOFF.md v1.3. Unverified external requirements remain open
 | 11 | Build, automated checks, independent code review and fixes | Complete for the engineering preview: 128 tests and 8,640 reference-clock frames pass |
 | 12 | Release readiness report and device-test handoff | Complete; external production gates remain open |
 
-## Current verification snapshot
+## Original preview verification snapshot
 
 | Check | Result |
 |---|---|
@@ -48,9 +60,8 @@ artifacts and test scope are recorded in [Verification](VERIFICATION.md).
 
 The preview's Settings section is **Composition studies**, with **Crane**,
 **Morpho** and **Lotus** choices. **Use today's real date** returns the app view
-to the calendar. Reference selections enable clock controls for evaluation, use
-the selected subject's catalogue date and do not create opened Year Book history.
-Purchases remain disabled in the reference build.
+to the calendar. Reference selections use the selected subject's catalogue date
+and leave genuine opened Year Book history untouched.
 
 ## Prelude runtime decision
 
@@ -59,16 +70,15 @@ pages, shared by both hemispheres on each local date in December 2027. The
 seasonal hemisphere split begins with Edition 2028 on 1 January. The proposed
 mapping resolves canonical Northern December IDs 336–366. All Prelude assets,
 notes, provenance, and manifest approvals are separate release gates; the mapping
-is not content approval. The free manual-turn rule also applies at year rollover:
-an already applied Prelude wallpaper stays until the user explicitly turns it.
+is not content approval. The paid-download build rotates the shared Prelude
+automatically and transitions to Edition 2028 when its artwork is available.
 
 ## Integration decisions and corrections
 
 - Prelude is a 31-page **global** introduction on 1–31 December 2027. It uses
   the Northern December catalogue mapping as its editorial proposal, with separately
   approved assets. Seasonal hemisphere mappings begin with Edition 2028 on 1 January.
-- A free user’s last applied Prelude page remains until an explicit page turn in
-  January. No staged picker preview consumes a Shuffle draw.
+- A staged picker preview leaves the Shuffle draw unconsumed.
 - A wallpaper change commits active page, Shuffle state, and lived history together
   after successful application/presentation. Setting lock-only static paper preserves
   an existing home live wallpaper.
@@ -79,21 +89,16 @@ an already applied Prelude wallpaper stays until the user explicitly turns it.
 - The current preview is English. Hindi, Spanish, Brazilian Portuguese, German, French,
   Japanese and Indonesian translation files remain review drafts, excluded from the APK.
   Release preflight requires reviewed locale material before the specified global launch.
-- Purchases use signed Play receipts and UTC transaction dates for a reproducible
-  1 October inclusion rule across reinstall/restore and timezone changes.
 
 ## Final audit corrections
 
-- Purchase and dismissal actions stay outside the paywall's scrolling body. The
-  one-time day-eight prompt requires completed onboarding, unowned content and
-  configured production billing; an earlier explicit paywall visit suppresses it.
+- Welcome and skip actions stay outside the welcome sheet's scrolling body.
 - Onboarding has a one-second closing-paper animation and respects disabled system
   animations. Final art and crease fidelity remain part of art-direction review.
 - Fold names and sourced notes have one merged accessibility announcement. The
   reviewed catalogue loader preserves canonical identity and the source URL.
-- App text, platform/billing/reminder messages and share captions are externalized.
-  Each of seven additional languages has 238 complete, unreviewed drafts. The
-  release validator checks actual packaged translations and review/source parity.
+- App text, platform and reminder messages, and share captions use resources.
+  The release validator checks packaged translations and review/source parity.
 - Malformed JSON identity types, stale source text, missing native review and notes
   of 120 or more Unicode code points cannot become accepted catalogue translations.
 - Rendered-screen inspection and final font-instance corrections are recorded in

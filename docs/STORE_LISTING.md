@@ -6,7 +6,7 @@ later review against the [claim evidence](../release/google-play/evidence.md).
 
 Prepared 2 December 2026. **Draft for a future approved production build.**
 Do not submit the composition-study preview or its design mockups as a finished
-Edition. The build's content, translation, device and billing gates remain the
+Edition. The build's content, translation, device and paid-download gates remain the
 source of release readiness.
 
 ## Future Edition copy
@@ -24,8 +24,8 @@ July. Each morning there's a new page.
 Behind the paper sits a live clock. The fold overlaps the numbers and casts a
 soft shadow across them.
 
-Free to use every day. Pay once to let the page turn itself. No ads. No
-subscription. No Orihon account.
+Buy Orihon once through Google Play. Your wallpaper works offline. No ads,
+subscription or Orihon account.
 
 THE ALMANAC
 
@@ -49,15 +49,15 @@ YOUR YEAR BOOK
 Keep the pages you opened. Share one fold, a week of pages or the year you lived
 with. Future Almanac pages stay folded.
 
-THE YEAR
+DAILY ROTATION AND SHUFFLE
 
-Today's paper and the default live depth clock are free. A one-time purchase for
-an Edition adds automatic daily page turns, clock controls, past-date archive
-access and Shuffle. Shuffle remembers the pages shown on this phone so they do
-not repeat in the same calendar year. Each new year starts a fresh order.
+The live wallpaper turns with the date. Choose the clock face, adjust its
+position, revisit available past pages or switch to Shuffle. Shuffle remembers
+the pages shown on this phone so they do not repeat in the same calendar year.
+Each new year starts a fresh order.
 
 Downloaded pages work offline. Later pages arrive through app updates, so keep
-Orihon up to date. Purchases and restoring purchases use Google Play.
+Orihon up to date. Google Play manages the purchase and eligible reinstalls.
 
 BATTERY AND PRIVACY
 
@@ -86,7 +86,7 @@ can hide an OEM lock clock, or that battery equivalence has been measured.
 | Screenshot 2 | Home-screen live wallpaper | Visible, readable clock depth on that tested device |
 | Screenshot 3 | Year Book | Real history, honest missed pages, no future previews |
 | Screenshot 4 | Light/dark views of the same approved geometry | Both variants ship |
-| Screenshot 5 | Clock controls and purchase state | Paid controls match the description |
+| Screenshot 5 | Clock controls | The shown controls work on the tested device |
 
 The supplied artwork compositions and Gate 0 contact sheet are not real app
 screenshots. Capture the release build on tested devices. Record device, Android
@@ -98,27 +98,17 @@ name, 80 for the short description and 4,000 for the full description; see
 
 ## Play Console tasks
 
-1. Confirm the publisher identity, support email, package name and signing setup.
-   The support email is a required listing field and is not supplied in the brief.
-2. Create the one-time Edition product and load the real Play billing public key
-   through build configuration. Use store-localized prices; ₹349 and US$7.99 in
-   the brief are hypotheses, not configured prices or verified demand.
-3. Verify purchase, cancellation, pending payment, acknowledgement, restore,
-   refund/revocation, offline rights and the 1 October inclusion rule using real
-   Play test accounts. Record the transaction-date basis in customer-facing copy.
-4. Complete the privacy policy URL, Data safety form, content-rating questionnaire
-   and target-audience declaration from the actual artifact. Do not select an
-   assumed rating as if Google had already assigned it.
-5. Run the required testing track for this developer account. For personal
+Use the [paid-download checklist](PLAY_PAID_DOWNLOAD.md) for future publisher
+setup, regional prices and storefront acceptance. Keep prices out of store
+screenshots and app copy.
+
+- Run the required testing track for this developer account. For personal
    accounts created after 13 November 2023, Google's current production-access
    process requires at least 12 testers continuously opted in for 14 days, then
    an application for access. Confirm the account's actual status in Console.
    [Official testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465).
-6. Recheck target-API and Billing Library policy immediately before submission.
-   As checked on 2 December 2026, new phone apps and updates require target API 36
-   or higher. The project targets 36. A planned 2027 launch must recheck the later
-   requirement. [Target API policy](https://support.google.com/googleplay/android-developer/answer/11926878)
-   and [Billing deprecation schedule](https://developer.android.com/google/play/billing/deprecation-faq).
+- Recheck the target API policy shortly before submission. The project targets
+  API 36. [Target API policy](https://support.google.com/googleplay/android-developer/answer/11926878)
 
 ## Positioning and measurable experiments
 

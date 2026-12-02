@@ -19,7 +19,7 @@ These ATD limitations are documented in the
 
 ## Matrix
 
-| Device family | Versions | Home live depth | Lock paper-only | Reboot/timezone | Billing/offline | Battery | Evidence |
+| Device family | Versions | Home live depth | Lock paper-only | Reboot/timezone | Offline | Battery | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Pixel, stock Android | Android 12 through current | Pending | Pending | Pending | Pending | Pending | None |
 | Samsung, One UI | Oldest supported + current | Pending | Pending | Pending | Pending | Pending | None |
@@ -34,17 +34,17 @@ personal information from evidence before sharing it.
 
 ## Wallpaper and local date
 
-1. Fresh install: complete or skip the three onboarding screens. No paywall should
-   interrupt onboarding. Choose each hemisphere and verify its pinned dates.
+1. Fresh install: verify **Get started**, **Continue** and **Skip setup** from
+   the welcome and optional steps. Relaunch and check Today opens immediately.
+   Choose each hemisphere and verify its pinned dates.
 2. Set a home live wallpaper through the system picker. Cancel the picker once;
    returning to Orihon must not falsely claim that wallpaper was applied.
 3. Set lock paper-only. Check with always-on display, screen-off/on, a secure
    keyguard and unlock transitions. No Orihon clock should compete with the
    system lock clock in default flows. Lock-depth capability remains unverified
    and is not offered as a proven OEM feature.
-4. Free tier: let the local date advance. The selected wallpaper stays until an
-   explicit page turn. Opening a preview must not silently advance it.
-5. Paid tier: with the wallpaper visible, cross local midnight and verify the
+4. Check that opening a wallpaper preview does not consume a Shuffle draw.
+5. With the wallpaper visible, cross local midnight and verify the
    correct hemisphere page appears within one minute. With the screen hidden,
    verify the correct page appears on next visibility; the implementation pauses
    rendering while hidden. Record any OEM delay rather than marking a pass.
@@ -79,29 +79,28 @@ repeatable difference. Verify no draw loop, sensor, wake lock or hidden renderin
 Do not publish "same as static" or "zero battery" based on an implementation
 inspection alone. The required measured acceptance result is still pending.
 
-## Offline, reminders, purchases and shares
+## Offline use, reminders, Play distribution and sharing
 
-Install all required content, then use airplane mode. Today, live/static paper,
-clock controls for cached verified owners, Year Book and local share generation
-must work. Try a missed update. A failed purchase query must preserve saved rights.
+Install all required content, then launch in airplane mode. Check Today,
+live and static paper, clock controls, the past-date archive, Shuffle and local
+share generation. Try a missed content update.
 
 Reminders start off. Test denial, opt-in, chosen time, Doze delay, disabling,
 reboot, timezone and duplicate delivery. They may be inexact; there must never be
 more than one notification for the same local date.
 
-Use Play licence testers for purchase, pending payment, cancellation, restore,
-acknowledgement, refund and switching Play accounts. Test 30 September versus
-1 October under the documented transaction-date basis and older-owned-Edition
-rollover. See Google's [billing test guide](https://developer.android.com/google/play/billing/test).
+Run the future [paid-download acceptance checks](PLAY_PAID_DOWNLOAD.md) on the
+actual Google Play storefront. Record purchase, same-account reinstall, refund
+and regional buyer price separately from offline device testing.
 
 Generate all three share cards. Read their URIs in another receiving app, inspect
 1080×1350 output, long text, both themes, the absence of a clock, real history
-counts, missed/free placeholders and a week spanning 1 January. Debug references
+counts, missing artwork and future placeholders and a week spanning 1 January. Debug references
 must remain visibly labelled and must not carry a real-product download link.
 
 ## Release evidence
 
 Attach the filled matrix, raw measurements, screenshots, instrumented-test XML,
-content report, billing results and exact signed artifact hash to the release.
+content report, Play storefront results and exact signed artifact hash to the release.
 If any gate is pending, record its owner and next action. Do not replace missing
 measurements with a subjective score or a claim that an emulator proves every OEM.
