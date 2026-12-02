@@ -1056,10 +1056,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "64f47212481fcc37f271fd3747df8b01655c6677305d250a35ac884736741395",
+          "status": "verified"
         }
       }
     },
@@ -1090,16 +1090,16 @@
       "filename": "055-european-hedgehog.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "f7f52cf2f5ad350b700f3145048d5f35c5eb4d42c6b5fc46623a99fde3f32310",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "71b4498e640ecd85ba5c7115f0a76915c2e31e2f83dbd99af138b9dc6534ddc3",
+          "status": "verified"
         }
       }
     },
