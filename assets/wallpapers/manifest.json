@@ -376,10 +376,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "78a170ec58b7e669abf6e38029366b8106a271308af778b8efaae0dd2eca8d39",
+          "status": "verified"
         }
       }
     },
@@ -390,16 +390,16 @@
       "filename": "020-winter-jasmine.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "668797dd897523c88b6e6906c5e2f2a8bef26f424c769cb7a4088b3d2d8f3b21",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b453464676687a00255e9cad491d7795d5ba5f7e3ad2e3116cd80157549bb20a",
+          "status": "verified"
         }
       }
     },
@@ -410,16 +410,16 @@
       "filename": "021-dalmatian-pelican.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b1adbc29438265960bb624c169d299df36e4edbcc4cfd2f011cd969ace099840",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "182509f8e78a8b05f5b8146511b8155443645b5593f4f1ebaf315508446c3916",
+          "status": "verified"
         }
       }
     },
