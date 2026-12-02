@@ -72,9 +72,12 @@ def validate_fold(folder: Path, row: dict, production: bool) -> list[str]:
     if not (folder / "meta.json").is_file():
         return [f"{label}: missing metadata ({folder})"]
     meta = load(folder / "meta.json")
-    for field, expected in (("id", row["fold_no"]), ("name", row["name"]), ("family", row["family"])):
+    for field, expected in (("id", row["fold_no"]), ("fold_id", row["fold_id"]),
+                            ("name", row["name"]), ("family", row["family"])):
         if meta.get(field) != expected:
             errors.append(f"{label}: metadata {field} disagrees with catalogue")
+    if "edition" in row and meta.get("edition") != row["edition"]:
+        errors.append(f"{label}: metadata edition disagrees with content scope")
     if not meta.get("field_note") or not meta.get("field_note_source", "").startswith("https://"):
         errors.append(f"{label}: missing sourced field note")
     if len(meta.get("field_note", "")) >= 120:
@@ -94,16 +97,26 @@ def validate_fold(folder: Path, row: dict, production: bool) -> list[str]:
             errors.append(f"{label}: {placement} anchor is outside its safe range")
         if placement == "quiet" and anchor["y"] < .3:
             errors.append(f"{label}: quiet anchor must preserve the top 30%")
-    if not meta.get("provenance") or not meta.get("designer"):
+    provenance = meta.get("provenance") or {}
+    if not isinstance(provenance, dict):
+        provenance = {}
+    if not provenance or not meta.get("designer"):
         errors.append(f"{label}: missing provenance/designer")
     if production:
         if meta.get("art_status") != "approved" or meta.get("release_approved") is not True:
             errors.append(f"{label}: artwork has no production approval")
-        approval = meta.get("approval", {})
+        approval = meta.get("approval") or {}
         if not approval.get("reviewer") or not approval.get("reviewed_on"):
             errors.append(f"{label}: missing named/date-stamped art approval")
-        if meta.get("provenance", {}).get("rights_status") != "cleared":
+        else:
+            try:
+                date.fromisoformat(approval["reviewed_on"])
+            except (ValueError, TypeError):
+                errors.append(f"{label}: art approval date must be an ISO calendar date")
+        if provenance.get("rights_status") != "cleared":
             errors.append(f"{label}: rights have not been cleared")
+        if not provenance.get("kind") or not provenance.get("source"):
+            errors.append(f"{label}: provenance must identify the artwork origin and source")
         if meta.get("editorial_status") != "source_checked":
             errors.append(f"{label}: field note has not been source checked")
     alpha_shapes = []
@@ -122,6 +135,8 @@ def validate_fold(folder: Path, row: dict, production: bool) -> list[str]:
                     errors.append(f"{label}: {variant} must contain subject and transparent background")
                 alpha_shapes.append((image.size, alpha.tobytes()))
             declared = meta.get("variants", {}).get(variant, {}).get("sha256")
+            if production and (not isinstance(declared, str) or len(declared) != 64):
+                errors.append(f"{label}: missing {variant} asset checksum")
             if declared and declared != hashlib.sha256(path.read_bytes()).hexdigest():
                 errors.append(f"{label}: {variant} asset checksum mismatch")
         except (OSError, ValueError) as exc:
@@ -156,6 +171,24 @@ def validate_release(content: Path, start: date, days: int = 90, require_prelude
     by_id = {r["fold_no"]: r for r in rows}
     for num in both:
         errors.extend(validate_fold(content / "production" / "folds" / str(edition) / f"{num:03}", by_id[num], True))
+    # Install-time packs contain the whole production tree, including dates
+    # outside the minimum buffer. Nothing unapproved may hide in those extras.
+    for folder in sorted((content / "production" / "folds").glob("*/*")):
+        if not folder.is_dir():
+            errors.append(f"Unexpected file in production fold tree: {folder}")
+            continue
+        if folder.parent.name != str(edition):
+            errors.append(f"Shipped Edition {folder.parent.name} has no registered canonical catalogue in this release")
+            continue
+        try:
+            num = int(folder.name)
+        except ValueError:
+            errors.append(f"Invalid production fold directory: {folder}")
+            continue
+        if num not in by_id or folder.name != f"{num:03}":
+            errors.append(f"Unknown/noncanonical production fold directory: {folder}")
+        elif num not in both:
+            errors.extend(validate_fold(folder, by_id[num], True))
     gate0 = load(content / "gate0" / "manifest.json") if (content / "gate0" / "manifest.json").exists() else {}
     approvals = gate0.get("approved", [])
     if len(set(approvals)) < 10:
@@ -171,6 +204,10 @@ def validate_release(content: Path, start: date, days: int = 90, require_prelude
             errors.append("December Prelude: no approved 31-day manifest")
         else:
             data = load(prelude)
+            if data.get("id") != "prelude-2027" or data.get("year") != 2027 or data.get("hemisphere_policy") != "shared":
+                errors.append("December Prelude: expected the explicit global 2027 gift schedule")
+            if data.get("release_approved") is not True:
+                errors.append("December Prelude: schedule has no release approval")
             records = data.get("folds", [])
             if sorted(r.get("date", "") for r in records) != [f"2027-12-{n:02}" for n in range(1, 32)]:
                 errors.append("December Prelude: all 31 date approvals are required")
@@ -180,7 +217,19 @@ def validate_release(content: Path, start: date, days: int = 90, require_prelude
                 if not all(k in row for k in ("fold_no", "fold_id", "name", "family")):
                     errors.append("December Prelude: malformed fold entry")
                     continue
-                errors.extend(validate_fold(prelude.parent / f"{row['fold_no']:03}", row, True))
+                canonical = by_id.get(row["fold_no"])
+                if canonical is None or row.get("date") != "2027-" + canonical["north_month_day"] or not canonical["north_month_day"].startswith("12-"):
+                    errors.append("December Prelude: date must use its canonical northern December fold")
+                    continue
+                for key in ("fold_id", "name", "family", "field_note", "field_note_source"):
+                    if row.get(key, "") != canonical.get(key, ""):
+                        errors.append(f"December Prelude: {key} disagrees with canonical ledger for {row['fold_no']}")
+                expected = dict(canonical, edition=2027)
+                errors.extend(validate_fold(prelude.parent / f"{row['fold_no']:03}", expected, True))
+            expected_dirs = {f"{r['fold_no']:03}" for r in records if isinstance(r.get("fold_no"), int)}
+            for folder in prelude.parent.iterdir():
+                if folder.is_dir() and folder.name not in expected_dirs:
+                    errors.append(f"Unmanifested Prelude folder would be shipped: {folder.name}")
     return {"release_ready": not errors, "edition": edition, "from": start.isoformat(), "days": days,
             "required_north": sorted(required["north"]), "required_south": sorted(required["south"]),
             "required_unique_folds": len(both), "errors": errors}

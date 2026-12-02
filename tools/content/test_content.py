@@ -5,9 +5,11 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_content import compile_content, write_json
+from build_prelude import manifest as prelude_manifest
 from validate_content import load, required_folds, validate_catalogue, validate_fold, validate_release
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -88,6 +90,48 @@ class ContentTests(unittest.TestCase):
     def test_rollover_cannot_borrow_same_dates_from_old_edition(self):
         report = validate_release(ROOT / "content", date(2028, 12, 1))
         self.assertTrue(any("crosses/mismatches" in e for e in report["errors"]))
+
+    def test_every_shipped_fold_is_checked_beyond_minimum_buffer(self):
+        needed = required_folds(self.rows, date(2028, 1, 1), 90)
+        outside = next(r for r in self.rows if r["fold_no"] not in needed["north"] | needed["south"])
+        with tempfile.TemporaryDirectory() as tmp:
+            content = Path(tmp)
+            write_json(content / "catalogue.json", self.rows)
+            extra = content / "production/folds/2028" / f"{outside['fold_no']:03}"
+            extra.mkdir(parents=True)
+            with patch("validate_content.validate_fold", return_value=[]) as check:
+                validate_release(content, date(2028, 1, 1), require_prelude=False)
+            check.assert_any_call(extra, outside, True)
+
+    def test_shipped_unknown_edition_and_noncanonical_folder_are_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            content = Path(tmp)
+            write_json(content / "catalogue.json", self.rows)
+            (content / "production/folds/2029/001").mkdir(parents=True)
+            (content / "production/folds/2028/1").mkdir(parents=True)
+            (content / "production/folds/2028/extra.webp").touch()
+            report = validate_release(content, date(2028, 1, 1), require_prelude=False)
+            self.assertTrue(any("Shipped Edition 2029" in e for e in report["errors"]))
+            self.assertTrue(any("noncanonical" in e for e in report["errors"]))
+            self.assertTrue(any("Unexpected file" in e for e in report["errors"]))
+
+    def test_prelude_is_explicit_global_schedule_and_never_an_approval(self):
+        data = prelude_manifest(self.rows)
+        self.assertEqual("shared", data["hemisphere_policy"])
+        self.assertFalse(data["release_approved"])
+        self.assertEqual(list(range(336, 367)), [r["fold_no"] for r in data["folds"]])
+        self.assertEqual([f"2027-12-{day:02}" for day in range(1, 32)], [r["date"] for r in data["folds"]])
+        with tempfile.TemporaryDirectory() as tmp:
+            content = Path(tmp)
+            write_json(content / "catalogue.json", self.rows)
+            data["folds"][0]["name"] = "An unrelated subject"
+            data["folds"][1]["date"] = "2027-12-01"
+            write_json(content / "production/prelude-2027/manifest.json", data)
+            report = validate_release(content, date(2028, 1, 1))
+            self.assertTrue(any("schedule has no release approval" in e for e in report["errors"]))
+            self.assertTrue(any("name disagrees" in e for e in report["errors"]))
+            self.assertTrue(any("all 31 date approvals" in e for e in report["errors"]))
+            self.assertTrue(any("canonical northern December" in e for e in report["errors"]))
 
     def test_all_published_notes_are_sourced_and_short(self):
         self.assertTrue(all("field_note_draft" not in r for r in self.rows))

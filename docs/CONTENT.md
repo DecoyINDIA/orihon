@@ -37,7 +37,7 @@ metadata record, source, provenance and approval.
 | `content/gate0/renders/NNN/` | Regenerated local PNG, inspectable Blender scene and construction record; omitted from Git |
 | `content/gate0/contact-sheet.jpg` | Labelled candidate review sheet; never a store screenshot |
 | `content/production/folds/2028/NNN/` | Future approved runtime pack; intentionally empty today |
-| `content/production/prelude-2027/` | Future approved December Prelude; intentionally absent today |
+| `content/production/prelude-2027/` | Explicit unapproved global December schedule; no artwork supplied |
 
 Each runtime fold directory contains `subject_light.webp`, `subject_dark.webp`
 and `meta.json`. Both subjects have a 1440-pixel-high transparent canvas, identical
@@ -126,15 +126,36 @@ from the opposite part of the Northern calendar. It is not enough to approve
 only Northern folds 001–090. The Prelude adds another 31 dated entries. Production
 planning and the app size budget must account for that union.
 
+Every folder shipped in `content/production/folds/` is validated, including folds
+outside the 90-day window. Extra unapproved subjects, unregistered Editions and
+noncanonical directory names fail the release gate; they cannot be included in
+the asset pack merely because the minimum future window is complete.
+
 An Edition's buffer cannot silently cross into a later Edition. Validate and
 package the next Edition independently at rollover. The validator rejects use of
 Edition 2028 metadata to satisfy 2029 dates.
 
-The Prelude manifest contains a `folds` array with exactly one row per date from
-`2027-12-01` through `2027-12-31`. Each row has `date`, `fold_no`, `fold_id`, `name`
-and `family`, with a matching numbered asset directory. Every folder must meet
-the same art, source and provenance checks. No Prelude contents have been
-invented or marked complete.
+The Prelude is a **global 31-page gift**: both hemispheres use the same dated
+pages from 1–31 December 2027. Seasonal hemisphere mapping begins with Edition
+2028 on 1 January. This is an explicit exception to the Edition calendar, not a
+fallback to its 2028 runtime assets. The chosen Prelude sequence uses canonical
+northern December IDs 336–366; it preserves their names and labels.
+
+`content/production/prelude-2027/manifest.json` has `id: prelude-2027`, `year: 2027`,
+`hemisphere_policy: shared`, and a `folds` array with exactly one row per date.
+Each row contains `date`, `fold_no`, `fold_id`, `name`, `family`, `field_note` and
+`field_note_source`. Its schedule currently has `release_approved: false`.
+Missing field notes remain empty. No Prelude art folder or approval is supplied.
+
+Actual runtime assets belong in `prelude-2027/NNN/`, with the same subject/meta
+filenames and requirements as Edition assets. Their metadata uses `edition:
+2027`; all other catalogue identity and editorial fields match the canonical
+ledger. Every mapped folder must pass approval, rights, provenance, source,
+variant and checksum validation, and every extra shipped folder is rejected.
+The release runtime must not enable a Prelude whose manifest is unapproved.
+
+Run `python tools/content/build_prelude.py` to refresh an unapproved schedule after
+editorial changes. The generator refuses to overwrite an approved manifest.
 
 ## Field-note corrections and sources
 
