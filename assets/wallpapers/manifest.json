@@ -2090,16 +2090,16 @@
       "filename": "106-cherry-blossom.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b2e8ac4667811fbb181af52d7b159b4081b7dc95bf6ed87ff3e3db4024db7981",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "52f6932f90b83b5a98d23ca05aa7af461f7988fdabbc4d94cf3b474d5dd43cdb",
+          "status": "verified"
         }
       }
     },
@@ -2136,10 +2136,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a939b9c6116b1aef30bdbca5ada115ee68012fbcf396a4a4c224e318563ab369",
+          "status": "verified"
         }
       }
     },
@@ -2150,16 +2150,16 @@
       "filename": "109-bluebell.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1f5ff85335df1cc78dfa08d568b2a03ed55a2df3097425b7a3b4f70baa78ccd2",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "bbee0e0bd0fcdd0212703ccbb3625ee125f9225fc3f6960b1767c67c1323a150",
+          "status": "verified"
         }
       }
     },
