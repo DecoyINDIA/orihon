@@ -1363,6 +1363,550 @@
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
+    },
+    {
+      "key": "wallpaper_description",
+      "source": "One folded-paper page, with a clock behind the paper.",
+      "translation": "Eine Seite aus gefaltetem Papier, mit einer Uhr dahinter.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "notification_channel_name",
+      "source": "Today’s fold",
+      "translation": "Das heutige Faltmotiv",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "notification_channel_description",
+      "source": "One optional reminder at your chosen time.",
+      "translation": "Eine optionale Erinnerung zu deiner gewählten Zeit.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "notification_title",
+      "source": "Today’s page is ready.",
+      "translation": "Die heutige Seite ist bereit.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "notification_body",
+      "source": "Tap to turn it.",
+      "translation": "Tippe, um sie umzublättern.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_unavailable_build",
+      "source": "Purchases are not available in this build.",
+      "translation": "Käufe sind in dieser Version nicht verfügbar.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_connection_failed",
+      "source": "Google Play could not connect. Try again when you are online.",
+      "translation": "Google Play konnte keine Verbindung herstellen. Versuche es erneut, sobald du online bist.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_saved_editions_offline_error",
+      "source": "Your saved Editions still work offline. %1$s",
+      "translation": "Deine gespeicherten Editionen funktionieren weiterhin offline. %1$s",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_edition_unavailable_play",
+      "source": "This Edition is not available from Google Play yet.",
+      "translation": "Diese Edition ist noch nicht bei Google Play verfügbar.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_check_timeout",
+      "source": "Google Play took too long to respond. Your saved Editions still work offline.",
+      "translation": "Google Play hat nicht rechtzeitig geantwortet. Deine gespeicherten Editionen funktionieren weiterhin offline.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_check_failed",
+      "source": "Could not check purchases. Your saved Editions still work offline.",
+      "translation": "Die Käufe konnten nicht geprüft werden. Deine gespeicherten Editionen funktionieren weiterhin offline.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_edition_not_on_sale",
+      "source": "This Edition is not available to purchase yet.",
+      "translation": "Diese Edition kann noch nicht gekauft werden.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_already_owned",
+      "source": "This Edition is already yours.",
+      "translation": "Diese Edition gehört dir bereits.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_open_app_to_finish",
+      "source": "Open Orihon again to finish your purchase.",
+      "translation": "Öffne Orihon erneut, um deinen Kauf abzuschließen.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_purchase_timeout",
+      "source": "Google Play took too long to respond. Try again.",
+      "translation": "Google Play hat nicht rechtzeitig geantwortet. Versuche es noch einmal.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_open_play_failed",
+      "source": "Could not open Google Play. Try again.",
+      "translation": "Google Play konnte nicht geöffnet werden. Versuche es noch einmal.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_purchase_checking",
+      "source": "Google Play is still checking the purchase. Tap Restore purchases to check again.",
+      "translation": "Google Play prüft den Kauf noch. Tippe auf Käufe wiederherstellen, um erneut zu prüfen.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_cancelled",
+      "source": "Purchase cancelled. No changes were made.",
+      "translation": "Kauf abgebrochen. Es wurde nichts geändert.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_confirmation_pending",
+      "source": "The purchase is still being confirmed. Tap Restore purchases when you are online.",
+      "translation": "Der Kauf wird noch bestätigt. Tippe auf Käufe wiederherstellen, sobald du online bist.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_confirmation_failed",
+      "source": "The purchase could not be confirmed yet. Tap Restore purchases to try again.",
+      "translation": "Der Kauf konnte noch nicht bestätigt werden. Tippe auf Käufe wiederherstellen, um es erneut zu versuchen.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_verification_failed",
+      "source": "This purchase could not be verified. Your saved Editions have not changed.",
+      "translation": "Dieser Kauf konnte nicht überprüft werden. Deine gespeicherten Editionen sind unverändert.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_save_failed",
+      "source": "Could not save your purchase on this phone. Tap Restore purchases to try again.",
+      "translation": "Dein Kauf konnte auf diesem Handy nicht gespeichert werden. Tippe auf Käufe wiederherstellen, um es erneut zu versuchen.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_payment_pending",
+      "source": "Purchase pending. The Year unlocks when Google Play confirms payment.",
+      "translation": "Der Kauf steht noch aus. Das Jahr wird freigeschaltet, sobald Google Play die Zahlung bestätigt.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_purchase_ready",
+      "source": "Your Edition is ready. The page can now turn itself.",
+      "translation": "Deine Edition ist bereit. Die Seite kann sich jetzt selbst umblättern.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_none_found",
+      "source": "No purchased Editions were found for this Google Play account.",
+      "translation": "Für dieses Google-Play-Konto wurden keine gekauften Editionen gefunden.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_restored",
+      "source": "Your purchased Editions are restored.",
+      "translation": "Deine gekauften Editionen sind wiederhergestellt.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_disconnected",
+      "source": "Google Play is disconnected. Your saved Editions still work offline.",
+      "translation": "Die Verbindung zu Google Play wurde getrennt. Deine gespeicherten Editionen funktionieren weiterhin offline.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_payment_declined",
+      "source": "Google Play could not complete the payment. Check your payment method in Google Play.",
+      "translation": "Google Play konnte die Zahlung nicht abschließen. Prüfe deine Zahlungsmethode in Google Play.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_offer_ineligible",
+      "source": "This Google Play offer is not available for your account. Restore purchases or try again.",
+      "translation": "Dieses Google-Play-Angebot ist für dein Konto nicht verfügbar. Stelle Käufe wieder her oder versuche es erneut.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_already_owned_restore",
+      "source": "This Edition is already yours. Restore purchases to use it here.",
+      "translation": "Diese Edition gehört dir bereits. Stelle Käufe wieder her, um sie hier zu nutzen.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_phone_unavailable",
+      "source": "Google Play purchases are unavailable on this phone.",
+      "translation": "Google-Play-Käufe sind auf diesem Handy nicht verfügbar.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "billing_purchase_failed",
+      "source": "Google Play could not complete the purchase. Please try again.",
+      "translation": "Google Play konnte den Kauf nicht abschließen. Bitte versuche es noch einmal.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "wallpaper_unsupported",
+      "source": "This device does not support changing its wallpaper.",
+      "translation": "Auf diesem Gerät lässt sich der Hintergrund nicht ändern.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "wallpaper_restricted",
+      "source": "Wallpaper changes are restricted by this phone’s administrator.",
+      "translation": "Die Verwaltung dieses Handys schränkt Hintergrundänderungen ein.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "wallpaper_capability_home_depth",
+      "source": "The clock can sit behind the paper on your home screen. For the lock screen, use paper only.",
+      "translation": "Auf dem Startbildschirm kann die Uhr hinter dem Papier stehen. Verwende auf dem Sperrbildschirm nur Papier.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "wallpaper_fold_number",
+      "source": "No. %1$s",
+      "translation": "No. %1$s",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_fold_heading",
+      "source": "%1$s  ·  %2$s",
+      "translation": "%1$s  ·  %2$s",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_fold_identity",
+      "source": "%1$s · %2$s",
+      "translation": "%1$s · %2$s",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_prelude_footer",
+      "source": "Prelude %1$d · a December gift",
+      "translation": "Dezember-Auftakt %1$d · ein Geschenk im Dezember",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_year_footer",
+      "source": "A year, folded.",
+      "translation": "Ein Jahr, gefaltet.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_reference_fold_footer",
+      "source": "Composition study · preview artwork",
+      "translation": "Gestaltungsstudie · Motivvorschau",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_reference_fold_caption",
+      "source": "Orihon composition study: %1$s (%2$s), %3$s. Preview artwork; not an approved Edition.",
+      "translation": "Orihon-Gestaltungsstudie: %1$s (%2$s), %3$s. Vorschau des Motivs; keine freigegebene Edition.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_today_introduction",
+      "source": "Today's fold",
+      "translation": "Das heutige Faltmotiv",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_archive_introduction",
+      "source": "A page from my Year Book",
+      "translation": "Eine Seite aus meinem Jahrbuch",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_fold_caption",
+      "source": "%1$s: %2$s (%3$s). Orihon, a year folded. %4$s",
+      "translation": "%1$s: %2$s (%3$s). Orihon, ein Jahr gefaltet. %4$s",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_source_caption",
+      "source": "%1$s\nField note source: %2$s",
+      "translation": "%1$s\nQuelle der Begleitnotiz: %2$s",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_week_heading",
+      "source": "Week %1$d · %2$s",
+      "translation": "Woche %1$d · %2$s",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_awaiting_update",
+      "source": "Awaiting an update",
+      "translation": "Wartet auf ein Update",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_another_edition",
+      "source": "Another Edition",
+      "translation": "Eine andere Edition",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_page_not_opened",
+      "source": "Page not opened",
+      "translation": "Seite nicht geöffnet",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_awaiting_leap_day",
+      "source": "Awaiting 29 February",
+      "translation": "Wartet auf den 29. Februar",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_reference_week_footer",
+      "source": "Composition study · unavailable pages stay blank",
+      "translation": "Gestaltungsstudie · nicht verfügbare Seiten bleiben leer",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_week_footer",
+      "source": "Seven days, folded.",
+      "translation": "Sieben Tage, gefaltet.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_reference_week_caption",
+      "source": "Orihon composition study, %1$s. Preview artwork; not an approved Edition.",
+      "translation": "Orihon-Gestaltungsstudie, %1$s. Vorschau der Motive; keine freigegebene Edition.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_week_caption",
+      "source": "My week in Orihon: %1$s. A year, folded. %2$s",
+      "translation": "Meine Woche mit Orihon: %1$s. Ein Jahr, gefaltet. %2$s",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_prelude_title",
+      "source": "Prelude %1$d",
+      "translation": "Dezember-Auftakt %1$d",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_year_title",
+      "source": "%1$d, folded.",
+      "translation": "%1$d, gefaltet.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_year_count",
+      "source": "%1$d pages. You opened %2$d.",
+      "translation": "%1$d Seiten. Du hast %2$d geöffnet.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_year_legend",
+      "source": "Each filled page is a day you opened.",
+      "translation": "Jede gefüllte Seite steht für einen Tag, den du geöffnet hast.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_reference_year_footer",
+      "source": "Composition study · counts use local history",
+      "translation": "Gestaltungsstudie · gezählt wird der lokale Verlauf",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_prelude_year_footer",
+      "source": "31 days, folded.",
+      "translation": "31 Tage, gefaltet.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_reference_year_caption",
+      "source": "Orihon Year Book composition study. %1$d has %2$d pages; local history records %3$d opened.",
+      "translation": "Orihon-Jahrbuch als Gestaltungsstudie. %1$d hat %2$d Seiten; im lokalen Verlauf sind %3$d als geöffnet erfasst.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_prelude_year_caption",
+      "source": "Prelude %1$d. %2$d pages. I opened %3$d. Orihon. %4$s",
+      "translation": "Dezember-Auftakt %1$d. %2$d Seiten. Ich habe %3$d geöffnet. Orihon. %4$s",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_year_caption",
+      "source": "%1$d, folded. %2$d pages. I opened %3$d. Orihon. %4$s",
+      "translation": "%1$d, gefaltet. %2$d Seiten. Ich habe %3$d geöffnet. Orihon. %4$s",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_subject",
+      "source": "Orihon · A year, folded.",
+      "translation": "Orihon · Ein Jahr, gefaltet.",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_clip_label",
+      "source": "Orihon share card",
+      "translation": "Orihon-Karte zum Teilen",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_date_range_same_year",
+      "source": "%1$s – %2$s %3$d",
+      "translation": "%1$s – %2$s %3$d",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "sharing_date_range_other_years",
+      "source": "%1$s – %2$s",
+      "translation": "%1$s – %2$s",
+      "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
     }
   ],
   "catalogue_translation_status": "missing",

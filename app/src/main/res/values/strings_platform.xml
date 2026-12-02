@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Runtime messages shared by billing, wallpaper setup, and the canvas label. -->
+    <string name="billing_unavailable_build">Purchases are not available in this build.</string>
+    <string name="billing_connection_failed">Google Play could not connect. Try again when you are online.</string>
+    <string name="billing_saved_editions_offline_error">Your saved Editions still work offline. %1$s</string>
+    <string name="billing_edition_unavailable_play">This Edition is not available from Google Play yet.</string>
+    <string name="billing_check_timeout">Google Play took too long to respond. Your saved Editions still work offline.</string>
+    <string name="billing_check_failed">Could not check purchases. Your saved Editions still work offline.</string>
+    <string name="billing_edition_not_on_sale">This Edition is not available to purchase yet.</string>
+    <string name="billing_already_owned">This Edition is already yours.</string>
+    <string name="billing_open_app_to_finish">Open Orihon again to finish your purchase.</string>
+    <string name="billing_purchase_timeout">Google Play took too long to respond. Try again.</string>
+    <string name="billing_open_play_failed">Could not open Google Play. Try again.</string>
+    <string name="billing_purchase_checking">Google Play is still checking the purchase. Tap Restore purchases to check again.</string>
+    <string name="billing_cancelled">Purchase cancelled. No changes were made.</string>
+    <string name="billing_confirmation_pending">The purchase is still being confirmed. Tap Restore purchases when you are online.</string>
+    <string name="billing_confirmation_failed">The purchase could not be confirmed yet. Tap Restore purchases to try again.</string>
+    <string name="billing_verification_failed">This purchase could not be verified. Your saved Editions have not changed.</string>
+    <string name="billing_save_failed">Could not save your purchase on this phone. Tap Restore purchases to try again.</string>
+    <string name="billing_payment_pending">Purchase pending. The Year unlocks when Google Play confirms payment.</string>
+    <string name="billing_purchase_ready">Your Edition is ready. The page can now turn itself.</string>
+    <string name="billing_none_found">No purchased Editions were found for this Google Play account.</string>
+    <string name="billing_restored">Your purchased Editions are restored.</string>
+    <string name="billing_disconnected">Google Play is disconnected. Your saved Editions still work offline.</string>
+    <string name="billing_payment_declined">Google Play could not complete the payment. Check your payment method in Google Play.</string>
+    <string name="billing_offer_ineligible">This Google Play offer is not available for your account. Restore purchases or try again.</string>
+    <string name="billing_already_owned_restore">This Edition is already yours. Restore purchases to use it here.</string>
+    <string name="billing_phone_unavailable">Google Play purchases are unavailable on this phone.</string>
+    <string name="billing_purchase_failed">Google Play could not complete the purchase. Please try again.</string>
+    <string name="wallpaper_unsupported">This device does not support changing its wallpaper.</string>
+    <string name="wallpaper_restricted">Wallpaper changes are restricted by this phone’s administrator.</string>
+    <string name="wallpaper_capability_home_depth">The clock can sit behind the paper on your home screen. For the lock screen, use paper only.</string>
+    <string name="wallpaper_fold_number">No. %1$s</string>
+</resources>

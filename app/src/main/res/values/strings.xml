@@ -1,5 +1,5 @@
 <resources>
-  <string name="app_name">Orihon</string>
+  <string name="app_name" translatable="false">Orihon</string>
   <string name="wallpaper_description">One folded-paper page, with a clock behind the paper.</string>
   <string name="notification_channel_name">Today’s fold</string>
   <string name="notification_channel_description">One optional reminder at your chosen time.</string>

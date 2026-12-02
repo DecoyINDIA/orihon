@@ -14,6 +14,7 @@ import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
 import com.orihon.app.BuildConfig
+import com.orihon.app.R
 import java.time.LocalDate
 import java.time.ZoneOffset
 import kotlin.coroutines.resume
@@ -68,7 +69,7 @@ class BillingController(
     fun connect() {
         if (closed) return
         if (!configured) {
-            mutableState.update { it.copy(ready = false, busy = false, price = null, message = "Purchases are not available in this build.") }
+            mutableState.update { it.copy(ready = false, busy = false, price = null, message = appContext.getString(R.string.billing_unavailable_build)) }
             return
         }
         if (client.isReady) { refresh(); return }
@@ -84,10 +85,10 @@ class BillingController(
                     mutableState.update { it.copy(ready = false, busy = false, message = messageFor(result)) }
                 }
             } catch (cancelled: CancellationException) {
-                if (!closed) mutableState.update { it.copy(ready = false, busy = false, message = "Google Play could not connect. Try again when you are online.") }
+                if (!closed) mutableState.update { it.copy(ready = false, busy = false, message = appContext.getString(R.string.billing_connection_failed)) }
                 throw cancelled
             } catch (_: Exception) {
-                mutableState.update { it.copy(ready = false, busy = false, message = "Google Play could not connect. Try again when you are online.") }
+                mutableState.update { it.copy(ready = false, busy = false, message = appContext.getString(R.string.billing_connection_failed)) }
             }
         }
     }
@@ -107,19 +108,19 @@ class BillingController(
                     // Let that update merge first; a later resume/restore gets a fresh full snapshot.
                     if (generation != purchaseGeneration) return@withLock
                     if (result.responseCode != BillingClient.BillingResponseCode.OK) {
-                        mutableState.update { it.copy(message = "Your saved Editions still work offline. ${messageFor(result)}") }
+                        mutableState.update { it.copy(message = appContext.getString(R.string.billing_saved_editions_offline_error, messageFor(result))) }
                         return@withLock
                     }
                     process(purchases, authoritative = true)
                     if (canSell(CURRENT_EDITION)) {
                         val offer = withTimeout(20_000) { queryOffer(CURRENT_EDITION) }
-                        mutableState.update { it.copy(price = offer?.offer?.formattedPrice, message = it.message ?: if (offer == null) "This Edition is not available from Google Play yet." else null) }
+                        mutableState.update { it.copy(price = offer?.offer?.formattedPrice, message = it.message ?: if (offer == null) appContext.getString(R.string.billing_edition_unavailable_play) else null) }
                     } else mutableState.update { it.copy(price = null) }
                 } catch (cancelled: CancellationException) {
-                    if (!closed) mutableState.update { it.copy(message = "Google Play took too long to respond. Your saved Editions still work offline.") }
+                    if (!closed) mutableState.update { it.copy(message = appContext.getString(R.string.billing_check_timeout)) }
                     throw cancelled
                 } catch (_: Exception) {
-                    mutableState.update { it.copy(message = "Could not check purchases. Your saved Editions still work offline.") }
+                    mutableState.update { it.copy(message = appContext.getString(R.string.billing_check_failed)) }
                 } finally {
                     if (!closed) mutableState.update { it.copy(busy = false, ready = client.isReady) }
                 }
@@ -131,11 +132,11 @@ class BillingController(
     fun purchase(activity: Activity, editionYear: Int) {
         if (closed || mutableState.value.busy) return
         if (!configured || !canSell(editionYear)) {
-            mutableState.update { it.copy(message = "This Edition is not available to purchase yet.") }
+            mutableState.update { it.copy(message = appContext.getString(R.string.billing_edition_not_on_sale)) }
             return
         }
         if (store.entitlements().owns(editionYear)) {
-            mutableState.update { it.copy(message = "This Edition is already yours.") }
+            mutableState.update { it.copy(message = appContext.getString(R.string.billing_already_owned)) }
             return
         }
         if (!client.isReady) { connect(); return }
@@ -146,12 +147,12 @@ class BillingController(
                     // Do not launch with an old ProductDetails or offer token cached from an earlier session.
                     val fresh = withTimeout(20_000) { queryOffer(editionYear) }
                     if (fresh == null) {
-                        mutableState.update { it.copy(busy = false, price = null, message = "This Edition is not available from Google Play yet.") }
+                        mutableState.update { it.copy(busy = false, price = null, message = appContext.getString(R.string.billing_edition_unavailable_play)) }
                         return@withLock
                     }
                     mutableState.update { it.copy(price = fresh.offer.formattedPrice) }
                     if (activity.isFinishing || activity.isDestroyed) {
-                        mutableState.update { it.copy(busy = false, message = "Open Orihon again to finish your purchase.") }
+                        mutableState.update { it.copy(busy = false, message = appContext.getString(R.string.billing_open_app_to_finish)) }
                         return@withLock
                     }
                     val product = BillingFlowParams.ProductDetailsParams.newBuilder()
@@ -165,10 +166,10 @@ class BillingController(
                     }
                     // On success busy stays true until the store callback (including cancellation).
                 } catch (cancelled: CancellationException) {
-                    if (!closed) mutableState.update { it.copy(busy = false, message = "Google Play took too long to respond. Try again.") }
+                    if (!closed) mutableState.update { it.copy(busy = false, message = appContext.getString(R.string.billing_purchase_timeout)) }
                     throw cancelled
                 } catch (_: Exception) {
-                    mutableState.update { it.copy(busy = false, message = "Could not open Google Play. Try again.") }
+                    mutableState.update { it.copy(busy = false, message = appContext.getString(R.string.billing_open_play_failed)) }
                 }
             }
         }
@@ -183,17 +184,17 @@ class BillingController(
                 try {
                     when (result.responseCode) {
                         BillingClient.BillingResponseCode.OK -> {
-                            if (purchases.isNullOrEmpty()) mutableState.update { it.copy(message = "Google Play is still checking the purchase. Tap Restore purchases to check again.") }
+                            if (purchases.isNullOrEmpty()) mutableState.update { it.copy(message = appContext.getString(R.string.billing_purchase_checking)) }
                             else process(purchases, authoritative = false)
                         }
-                        BillingClient.BillingResponseCode.USER_CANCELED -> mutableState.update { it.copy(message = "Purchase cancelled. No changes were made.") }
+                        BillingClient.BillingResponseCode.USER_CANCELED -> mutableState.update { it.copy(message = appContext.getString(R.string.billing_cancelled)) }
                         else -> mutableState.update { it.copy(message = messageFor(result)) }
                     }
                 } catch (cancelled: CancellationException) {
-                    if (!closed) mutableState.update { it.copy(message = "The purchase is still being confirmed. Tap Restore purchases when you are online.") }
+                    if (!closed) mutableState.update { it.copy(message = appContext.getString(R.string.billing_confirmation_pending)) }
                     throw cancelled
                 } catch (_: Exception) {
-                    mutableState.update { it.copy(message = "The purchase could not be confirmed yet. Tap Restore purchases to try again.") }
+                    mutableState.update { it.copy(message = appContext.getString(R.string.billing_confirmation_failed)) }
                 } finally {
                     if (!closed) mutableState.update { it.copy(busy = false) }
                 }
@@ -205,7 +206,7 @@ class BillingController(
         val matching = purchases.filter { purchase -> purchase.products.any { EditionProduct.year(it) != null } }
         val completed = matching.filter { it.purchaseState == Purchase.PurchaseState.PURCHASED }
         if (completed.any { !store.isAuthenticCompleted(it) }) {
-            mutableState.update { it.copy(message = "This purchase could not be verified. Your saved Editions have not changed.") }
+            mutableState.update { it.copy(message = appContext.getString(R.string.billing_verification_failed)) }
             return
         }
         val alreadyConfirmed = withContext(Dispatchers.IO) { store.confirmedTokens() }
@@ -213,7 +214,7 @@ class BillingController(
             if (!purchase.isAcknowledged && purchase.purchaseToken !in alreadyConfirmed) {
                 val result = withTimeout(20_000) { acknowledge(purchase.purchaseToken) }
                 if (result.responseCode != BillingClient.BillingResponseCode.OK) {
-                    mutableState.update { it.copy(message = "The purchase is still being confirmed. Tap Restore purchases when you are online.") }
+                    mutableState.update { it.copy(message = appContext.getString(R.string.billing_confirmation_pending)) }
                     return
                 }
             }
@@ -222,7 +223,7 @@ class BillingController(
             if (authoritative) store.replaceConfirmed(completed) else store.mergeConfirmed(completed)
         }
         if (!saved) {
-            mutableState.update { it.copy(message = "Could not save your purchase on this phone. Tap Restore purchases to try again.") }
+            mutableState.update { it.copy(message = appContext.getString(R.string.billing_save_failed)) }
             return
         }
         val owned = withContext(Dispatchers.IO) { store.entitlements().ownedYears }
@@ -231,10 +232,10 @@ class BillingController(
         mutableState.update { it.copy(
             ownedEditionYears = owned,
             message = when {
-                pending -> "Purchase pending. The Year unlocks when Google Play confirms payment."
-                !authoritative && completed.isNotEmpty() -> "Your Edition is ready. The page can now turn itself."
-                authoritative && owned.isEmpty() -> "No purchased Editions were found for this Google Play account."
-                authoritative -> "Your purchased Editions are restored."
+                pending -> appContext.getString(R.string.billing_payment_pending)
+                !authoritative && completed.isNotEmpty() -> appContext.getString(R.string.billing_purchase_ready)
+                authoritative && owned.isEmpty() -> appContext.getString(R.string.billing_none_found)
+                authoritative -> appContext.getString(R.string.billing_restored)
                 else -> it.message
             },
         ) }
@@ -247,7 +248,7 @@ class BillingController(
                 if (continuation.isActive) continuation.resume(result)
             }
             override fun onBillingServiceDisconnected() {
-                if (!closed) mutableState.update { it.copy(ready = false, busy = false, message = "Google Play is disconnected. Your saved Editions still work offline.") }
+                if (!closed) mutableState.update { it.copy(ready = false, busy = false, message = appContext.getString(R.string.billing_disconnected)) }
             }
         })
     }
@@ -289,19 +290,19 @@ class BillingController(
 
     private fun messageFor(result: BillingResult): String {
         if (result.onPurchasesUpdatedSubResponseCode == BillingClient.OnPurchasesUpdatedSubResponseCode.PAYMENT_DECLINED_DUE_TO_INSUFFICIENT_FUNDS) {
-            return "Google Play could not complete the payment. Check your payment method in Google Play."
+            return appContext.getString(R.string.billing_payment_declined)
         }
         if (result.onPurchasesUpdatedSubResponseCode == BillingClient.OnPurchasesUpdatedSubResponseCode.USER_INELIGIBLE) {
-            return "This Google Play offer is not available for your account. Restore purchases or try again."
+            return appContext.getString(R.string.billing_offer_ineligible)
         }
         return when (result.responseCode) {
-        BillingClient.BillingResponseCode.USER_CANCELED -> "Purchase cancelled. No changes were made."
-        BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED -> "This Edition is already yours. Restore purchases to use it here."
-        BillingClient.BillingResponseCode.BILLING_UNAVAILABLE -> "Google Play purchases are unavailable on this phone."
-        BillingClient.BillingResponseCode.ITEM_UNAVAILABLE -> "This Edition is not available from Google Play yet."
+        BillingClient.BillingResponseCode.USER_CANCELED -> appContext.getString(R.string.billing_cancelled)
+        BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED -> appContext.getString(R.string.billing_already_owned_restore)
+        BillingClient.BillingResponseCode.BILLING_UNAVAILABLE -> appContext.getString(R.string.billing_phone_unavailable)
+        BillingClient.BillingResponseCode.ITEM_UNAVAILABLE -> appContext.getString(R.string.billing_edition_unavailable_play)
         BillingClient.BillingResponseCode.NETWORK_ERROR, BillingClient.BillingResponseCode.SERVICE_UNAVAILABLE,
-        BillingClient.BillingResponseCode.SERVICE_DISCONNECTED -> "Google Play could not connect. Try again when you are online."
-        else -> "Google Play could not complete the purchase. Please try again."
+        BillingClient.BillingResponseCode.SERVICE_DISCONNECTED -> appContext.getString(R.string.billing_connection_failed)
+        else -> appContext.getString(R.string.billing_purchase_failed)
         }
     }
 

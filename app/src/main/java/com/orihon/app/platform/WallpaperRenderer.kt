@@ -288,7 +288,7 @@ class WallpaperRenderer(private val context: Context) : AutoCloseable {
         labelPaint.textAlign = Paint.Align.CENTER
         labelPaint.typeface = context.resources.getFont(R.font.instrument_sans)
         labelPaint.textSize = w * .022f
-        canvas.drawText("No. ${scene.foldNo.toString().padStart(3, '0')}", w * .5f, y, labelPaint)
+        canvas.drawText(context.getString(R.string.wallpaper_fold_number, scene.foldNo.toString().padStart(3, '0')), w * .5f, y, labelPaint)
         labelPaint.typeface = context.resources.getFont(R.font.fraunces_light_italic)
         labelPaint.textSize = w * .050f
         // Ellipsize catalogue names rather than let a translated label run off screen.

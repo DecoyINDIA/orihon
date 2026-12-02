@@ -10,6 +10,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -140,7 +141,7 @@ def write_base(proposal, path):
 
 def translation_items(proposal):
     items = [r for r in proposal["entries"] if r["translatable"]]
-    for resource in proposal.get("manual_resources", []):
+    for resource in proposal.get("manual_resources", []) + proposal.get("external_resources", []):
         if resource.get("translatable") is False: continue
         if resource["type"] == "plurals":
             for quantity, source in resource["items"].items():
@@ -148,6 +149,33 @@ def translation_items(proposal):
         else:
             items.append({"key": resource["name"], "source": resource["text"], "translatable": True})
     return items
+
+
+def resource_text(text):
+    """Read the Android escapes used by this project's plain-text resources."""
+    text = text or ""
+    if text.startswith('"') and text.endswith('"'):
+        text = text[1:-1]
+    else:
+        text = re.sub(r"\s+", " ", text).strip()
+    return re.sub(r"\\(?:u([0-9a-fA-F]{4})|(.))",
+        lambda m: chr(int(m[1], 16)) if m[1] else {"n":"\n", "r":"\r", "t":"\t"}.get(m[2], m[2]), text)
+
+
+def read_resources(folder, exclude=()):
+    resources = []
+    for path in sorted(folder.glob("*.xml")):
+        if path.name in exclude: continue
+        for element in ET.parse(path).getroot():
+            if element.tag not in ("string", "plurals"): continue
+            item = {"type": element.tag, "name": element.get("name"),
+                "translatable": element.get("translatable") != "false"}
+            if element.tag == "plurals":
+                item["items"] = {child.get("quantity"): resource_text("".join(child.itertext())) for child in element}
+            else:
+                item["text"] = resource_text("".join(element.itertext()))
+            resources.append(item)
+    return resources
 
 
 def update_drafts(proposal, folder):
@@ -167,7 +195,8 @@ def update_drafts(proposal, folder):
                 "status": "draft" if translation else "missing", "native_reviewer": None, "reviewed_on": None})
         write_json(path, {"schema_version": 1, "locale": locale, "publishable": False,
             "notice": "Machine-authored drafts are not native-reviewed and must not be packaged as release translations.",
-            "entries": entries, "catalogue_translation_status": "missing", "native_reviewer": None})
+            "entries": entries, "catalogue_translation_status": previous.get("catalogue_translation_status", "missing"),
+            "native_reviewer": previous.get("native_reviewer")})
 
 
 def main():
@@ -191,6 +220,7 @@ def main():
     # extraction proposal and included in the same generated resource file.
     manual = ROOT / "tools/i18n/dynamic_resources.json"
     proposal["manual_resources"] = json.loads(manual.read_text()) if manual.exists() else []
+    proposal["external_resources"] = read_resources(ROOT / "app/src/main/res/values", exclude=("strings_ui.xml",))
     write_json(proposal_path, proposal)
     update_drafts(proposal, ROOT / "tools/i18n/drafts")
     if args.write_base: write_base(proposal, ROOT / "app/src/main/res/values/strings_ui.xml")

@@ -1,35 +1,47 @@
 # Localization handoff
 
-The build currently presents English UI. It supports RTL layout and locale-aware
-clock/date formatting in the core, but that is not a claim of a fully translated
-app. The mandated launch languages are English, Hindi, Spanish, Brazilian
-Portuguese, German, French, Japanese and Indonesian. Native review remains a
-release requirement, especially for species names and field notes.
+The build currently presents English UI and catalogue text. All user-visible app,
+runtime, billing, reminder and share-card strings use Android resources. Each of the
+seven additional launch languages has a complete 238-entry draft ledger, with
+zero missing entries and zero native-reviewed entries. No additional language is
+packaged: `locales_config.xml` currently declares English only.
+
+The mandated launch languages are English, Hindi, Spanish, Brazilian Portuguese,
+German, French, Japanese and Indonesian. Resource migration and draft completion
+do not establish language quality. Native review, visual review and RTL device
+exercises remain incomplete.
 
 ## Prepared materials
 
-- `tools/i18n/ui_resource_proposal.json` records 155 static resources and the
-  current source-file hashes. Translatable literals in `ui/**` have been migrated
-  to resource lookups. The 16 interpolated UI sentences have also been migrated;
-  the current proposal has zero outstanding dynamic migrations.
-- `tools/i18n/dynamic_resources.json` owns 20 manually authored strings
-  and two plural resources. These include the Edition year, price, slider values,
-  onboarding progress, family labels and opened-page count.
-- `app/src/main/res/values/strings_ui.xml` contains generated English resources.
-  Seven brand/font names are marked non-translatable.
+- `tools/i18n/ui_resource_proposal.json` records source snapshots and the English
+  resource inventory, including strings outside the Compose UI directory.
+  Static labels and interpolated sentences have been migrated to resource
+  lookups; dynamic text uses positional arguments or plurals.
+- `tools/i18n/dynamic_resources.json` owns the manually authored UI strings and
+  plurals for Edition years, prices, slider values, onboarding progress, family
+  labels and opened-page counts.
+- The English resources under `app/src/main/res/values/` cover screens,
+  notifications, wallpaper capabilities, purchase states and all share-card
+  labels and captions. Brand and font identifiers are marked non-translatable
+  where appropriate. Internal exception messages, paths and format identifiers
+  are not product translations.
 - `tools/i18n/drafts/{locale}.json` contains a translation ledger for each of the
-  seven additional locales. Each has 170 translation entries, including individual
-  plural forms: all 170 are complete machine-authored drafts, with no missing
-  translations. None is marked native-reviewed.
+  seven additional locales. Each has 238 translation entries, including individual
+  plural forms. All 238 are machine-authored drafts, with no missing translations.
+  Reviewer and review-date fields remain null; `publishable` remains false.
 - `tools/i18n/seed_drafts.json` stores the small draft glossary. It is a starting
   point for an editor, not a language-quality endorsement.
+- `tools/i18n/english_review.json` records the required English UI and catalogue
+  review evidence, including hashes of the reviewed English resources and actual
+  production-window catalogue text. English native review is also pending;
+  generated hashes do not establish approval.
 
 No draft language file is included in Android's locale resource directories.
 Do not add languages to a device language picker merely because a draft exists.
-The extractor alone does not change Kotlin. The checked migration was applied
-with `apply_static.py`, followed by manual positional/plural changes. Platform,
-billing and share-card messages need a separate resource pass before shipping
-additional languages; the UI ledger is not a claim of complete app localization.
+The extractor alone does not change Kotlin. The migration used `apply_static.py`
+and explicit positional/plural changes; runtime and sharing code now also uses
+Android resource lookups. Catalogue names and notes use the separate reviewed
+loader described below.
 
 ## Refresh the proposal
 
@@ -69,24 +81,63 @@ it. Preserve Orihon and font names; translate the surrounding UI. Review
 "Year Book", "fold", "Edition" and "The Year" as product terminology, not a series
 of unrelated dictionary substitutions.
 
-Species names and notes have a separate catalogue review. Keep the original fact
-source attached to each translated note; translation is not a new source. Check
-that the translated note stays short without adding a stronger claim. Record the
-native editor for the shipped content window in the same release evidence.
-
 After review, create Android locale resource directories (for example,
 `values-hi`, `values-es`, `values-b+pt+BR`, `values-de`, `values-fr`, `values-ja` and
 `values-b+id`). Generate an Android locale configuration only for languages that
 are actually packaged and reviewed. Always retain English as the fallback.
 
+## Catalogue names and field notes
+
+The reviewed catalogue loader is implemented. Canonical identity remains in
+`Fold`: the number, catalogue ID, English name, family and hemisphere dates do not
+change with language. Visible copy uses `FoldContent.displayName` and `note`.
+The original primary-source URL remains attached to the translated note.
+
+Preparation templates and the schema live under `content/localization/`. They
+cover all 366 Edition 2028 identities and the 31 proposed Prelude identities;
+their translation and approval fields remain empty. These files are not shipped
+as translated content. Actual reviewed files belong at
+`content/production/catalogue_locales/<locale>.json`, with runtime asset paths
+`catalogue_locales/<locale>.json` in the install-time pack.
+
+A translated name and note are accepted together only with complete native-review
+evidence and an exact match to the installed English identity, note and source
+URL. A note must contain **fewer than 120 Unicode code points**. A translation
+cannot supply a fact where the English baseline has no sourced note. Missing,
+malformed, unreviewed or stale translations retain the English display text.
+The loader refreshes its cached maps when configured locales or the local date
+change, and keeps Prelude and Edition editorial revisions separate.
+
+See [Reviewed catalogue display text](CATALOGUE_LOCALIZATION.md) for the complete
+schema, acceptance rules, locale selection and source-revision contract. Native
+editors must still review every shipped name and note against its source and
+actual screen. Template generation is not that review.
+
+## Release validation
+
 ```sh
 python tools/i18n/validate.py --release
 ```
 
-This gate currently fails because the translations and catalogue language review
-are unfinished. Passing the non-release ledger validator only means its structure
-is consistent. It does not approve language quality or certify that strings
-outside the migrated UI directory have been translated.
+The release gate checks the actual package inputs and review evidence:
+
+- Packaged locale XML must contain the required strings and plurals and match the
+  reviewed ledger text, including positional arguments and preserved newlines.
+- The manifest must reference the locale configuration, and declared languages
+  must match the required, reviewed resources that are actually packaged.
+- English UI review must match the current resource hashes recorded in
+  `tools/i18n/english_review.json`. English catalogue review must match the actual
+  production-window catalogue hashes, so changing the reviewed text invalidates
+  older evidence.
+- Each shipped Edition or Prelude fold must have the required reviewed catalogue
+  translations. Rows must satisfy strict types, canonical identity, exact English
+  note/source matching, review evidence and the under-120 note limit. A top-level
+  ledger flag cannot substitute for those rows.
+
+The gate currently fails because native reviews, reviewed catalogue text and
+additional packaged languages are still absent. The 238-entry draft ledgers are
+complete preparation material. Passing the non-release validator confirms
+structural consistency, not native quality, visual acceptance or release approval.
 
 ## Device review
 

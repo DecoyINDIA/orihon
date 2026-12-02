@@ -5,6 +5,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import com.orihon.app.R
 
 data class WallpaperCapabilities(
     val supportsWallpaper: Boolean,
@@ -23,9 +24,9 @@ object WallpaperActions {
         return WallpaperCapabilities(
             supported, allowed, false,
             when {
-                !supported -> "This device does not support changing its wallpaper."
-                !allowed -> "Wallpaper changes are restricted by this phone’s administrator."
-                else -> "The clock can sit behind the paper on your home screen. For the lock screen, use paper only."
+                !supported -> context.getString(R.string.wallpaper_unsupported)
+                !allowed -> context.getString(R.string.wallpaper_restricted)
+                else -> context.getString(R.string.wallpaper_capability_home_depth)
             },
         )
     }

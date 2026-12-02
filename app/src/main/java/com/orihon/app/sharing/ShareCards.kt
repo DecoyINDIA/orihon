@@ -88,21 +88,22 @@ class ShareCards(context: Context) {
         try {
             val canvas = Canvas(bitmap)
             header(canvas, colour)
-            block(canvas, "${entry.fold.id}  ·  ${formatDate(date)}", 72f, 158f, 936, 62, sans, 27f, 23f, colour.ink)
-            block(canvas, entry.fold.name, 72f, 960f, 936, 132, italic, 68f, 40f, colour.ink, Layout.Alignment.ALIGN_CENTER)
+            block(canvas, context.getString(R.string.sharing_fold_heading, entry.fold.id, formatDate(date)), 72f, 158f, 936, 62, sans, 27f, 23f, colour.ink)
+            block(canvas, entry.displayName, 72f, 960f, 936, 132, italic, 68f, 40f, colour.ink, Layout.Alignment.ALIGN_CENTER)
             if (entry.note.isNotBlank() && entry.noteSource.startsWith("https://")) {
                 block(canvas, entry.note, 112f, 1110f, 856, 120, sans, 31f, 24f, colour.ink, Layout.Alignment.ALIGN_CENTER)
             }
-            val period = if (prelude) "Prelude 2027 · a December gift" else "A year, folded."
-            footer(canvas, colour, if (BuildConfig.REFERENCE_CONTENT) "Composition study · preview artwork" else period)
+            val period = if (prelude) context.getString(R.string.sharing_prelude_footer, PreludeSchedule.YEAR)
+                else context.getString(R.string.sharing_year_footer)
+            footer(canvas, colour, if (BuildConfig.REFERENCE_CONTENT) context.getString(R.string.sharing_reference_fold_footer) else period)
             val text = if (BuildConfig.REFERENCE_CONTENT) {
-                "Orihon composition study: ${entry.fold.name} (${entry.fold.id}), ${formatDate(date)}. Preview artwork; not an approved Edition."
+                context.getString(R.string.sharing_reference_fold_caption, entry.displayName, entry.fold.id, formatDate(date))
             } else {
-                val introduction = if (date == today) "Today's fold" else "A page from my Year Book"
-                "$introduction: ${entry.fold.name} (${entry.fold.id}). Orihon, a year folded. $PLAY_LINK"
+                val introduction = context.getString(if (date == today) R.string.sharing_today_introduction else R.string.sharing_archive_introduction)
+                context.getString(R.string.sharing_fold_caption, introduction, entry.displayName, entry.fold.id, PLAY_LINK)
             }
             val citedText = if (entry.note.isNotBlank() && entry.noteSource.startsWith("https://")) {
-                "$text\nField note source: ${entry.noteSource}"
+                context.getString(R.string.sharing_source_caption, text, entry.noteSource)
             } else text
             return export(bitmap, "fold-${entry.fold.number}", citedText)
         } finally { bitmap.recycle() }
@@ -128,7 +129,7 @@ class ShareCards(context: Context) {
             canvas.drawColor(colour.background)
             header(canvas, colour)
             val week = end.get(WeekFields.ISO.weekOfWeekBasedYear())
-            block(canvas, "Week $week · ${rangeDate(start, end)}", 72f, 158f, 936, 66, display, 43f, 30f, colour.ink)
+            block(canvas, context.getString(R.string.sharing_week_heading, week, rangeDate(start, end)), 72f, 158f, 936, 66, display, 43f, 30f, colour.ink)
             WallpaperRenderer(context).use { renderer ->
                 repeat(7) { index ->
                     val date = start.plusDays(index.toLong())
@@ -154,27 +155,27 @@ class ShareCards(context: Context) {
                         )
                         val art = renderer.renderBitmap(cellWidth, 204, scene, now)
                         try { canvas.drawBitmap(art, x, y + 33f, null) } finally { art.recycle() }
-                        block(canvas, "${entry.fold.id} · ${entry.fold.name}", x + 6f, y + 241f, cellWidth - 12, 62,
+                        block(canvas, context.getString(R.string.sharing_fold_identity, entry.fold.id, entry.displayName), x + 6f, y + 241f, cellWidth - 12, 62,
                             sans, 23f, 18f, colour.ink, Layout.Alignment.ALIGN_CENTER)
                     } else {
                         foldedPlaceholder(canvas, x + 92f, y + 83f, colour)
-                        val label = when {
-                            date in lived -> "Awaiting an update"
-                            page == null -> "Another Edition"
-                            page.status == YearBookStatus.MISSED && page.fold == null -> "Page not opened"
-                            repository.effectiveMode(date) == RotationMode.SHUFFLE -> "Page not opened"
-                            page.status == YearBookStatus.AWAITING_LEAP_DAY -> "Awaiting 29 February"
-                            else -> "Awaiting an update"
-                        }
+                        val label = context.getString(when {
+                            date in lived -> R.string.sharing_awaiting_update
+                            page == null -> R.string.sharing_another_edition
+                            page.status == YearBookStatus.MISSED && page.fold == null -> R.string.sharing_page_not_opened
+                            repository.effectiveMode(date) == RotationMode.SHUFFLE -> R.string.sharing_page_not_opened
+                            page.status == YearBookStatus.AWAITING_LEAP_DAY -> R.string.sharing_awaiting_leap_day
+                            else -> R.string.sharing_awaiting_update
+                        })
                         block(canvas, label, x + 6f, y + 241f, cellWidth - 12, 62, sans, 23f, 18f,
                             colour.muted, Layout.Alignment.ALIGN_CENTER)
                     }
                 }
             }
-            footer(canvas, colour, if (BuildConfig.REFERENCE_CONTENT) "Composition study · unavailable pages stay blank" else "Seven days, folded.")
+            footer(canvas, colour, context.getString(if (BuildConfig.REFERENCE_CONTENT) R.string.sharing_reference_week_footer else R.string.sharing_week_footer))
             val text = if (BuildConfig.REFERENCE_CONTENT) {
-                "Orihon composition study, ${rangeDate(start, end)}. Preview artwork; not an approved Edition."
-            } else "My week in Orihon: ${rangeDate(start, end)}. A year, folded. $PLAY_LINK"
+                context.getString(R.string.sharing_reference_week_caption, rangeDate(start, end))
+            } else context.getString(R.string.sharing_week_caption, rangeDate(start, end), PLAY_LINK)
             return export(bitmap, "week-${end}", text)
         } finally { bitmap.recycle() }
     }
@@ -193,8 +194,8 @@ class ShareCards(context: Context) {
             val canvas = Canvas(bitmap)
             canvas.drawColor(colour.background)
             header(canvas, colour)
-            block(canvas, if (prelude) "Prelude $year" else "$year, folded.", 72f, 183f, 936, 124, display, 91f, 65f, colour.ink, Layout.Alignment.ALIGN_CENTER)
-            block(canvas, "$total pages. You opened ${opened.size}.", 72f, 329f, 936, 72,
+            block(canvas, context.getString(if (prelude) R.string.sharing_prelude_title else R.string.sharing_year_title, year), 72f, 183f, 936, 124, display, 91f, 65f, colour.ink, Layout.Alignment.ALIGN_CENTER)
+            block(canvas, context.getString(R.string.sharing_year_count, total, opened.size), 72f, 329f, 936, 72,
                 sans, 36f, 27f, colour.ink, Layout.Alignment.ALIGN_CENTER)
             val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = colour.ink }
             val border = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = colour.surface; style = Paint.Style.STROKE; strokeWidth = 2f }
@@ -225,14 +226,14 @@ class ShareCards(context: Context) {
                     // Future dates remain blank. The month length itself is public calendar information.
                 }
             }
-            block(canvas, "Each filled page is a day you opened.", 72f, 1165f, 936, 65,
+            block(canvas, context.getString(R.string.sharing_year_legend), 72f, 1165f, 936, 65,
                 sans, 27f, 22f, colour.muted, Layout.Alignment.ALIGN_CENTER)
-            footer(canvas, colour, if (BuildConfig.REFERENCE_CONTENT) "Composition study · counts use local history"
-                else if (prelude) "31 days, folded." else "A year, folded.")
+            footer(canvas, colour, context.getString(if (BuildConfig.REFERENCE_CONTENT) R.string.sharing_reference_year_footer
+                else if (prelude) R.string.sharing_prelude_year_footer else R.string.sharing_year_footer))
             val text = if (BuildConfig.REFERENCE_CONTENT) {
-                "Orihon Year Book composition study. $year has $total pages; local history records ${opened.size} opened."
-            } else if (prelude) "Prelude $year. $total pages. I opened ${opened.size}. Orihon. $PLAY_LINK"
-            else "$year, folded. $total pages. I opened ${opened.size}. Orihon. $PLAY_LINK"
+                context.getString(R.string.sharing_reference_year_caption, year, total, opened.size)
+            } else if (prelude) context.getString(R.string.sharing_prelude_year_caption, year, total, opened.size, PLAY_LINK)
+            else context.getString(R.string.sharing_year_caption, year, total, opened.size, PLAY_LINK)
             return export(bitmap, "year-$year", text)
         } finally { bitmap.recycle() }
     }
@@ -240,7 +241,7 @@ class ShareCards(context: Context) {
     private fun noClock() = ClockSettings(layout = ClockLayout.NONE, showDate = false, label = FoldLabel.HIDE)
 
     private fun header(canvas: Canvas, colours: Colours) {
-        block(canvas, "orihon", 72f, 55f, 500, 83, display, 66f, 52f, colours.ink)
+        block(canvas, context.getString(R.string.sharing_wordmark), 72f, 55f, 500, 83, display, 66f, 52f, colours.ink)
         val marker = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = SHU }
         canvas.drawRect(74f, 140f, 110f, 143f, marker)
     }
@@ -305,8 +306,8 @@ class ShareCards(context: Context) {
             type = "image/png"
             putExtra(Intent.EXTRA_STREAM, uri)
             putExtra(Intent.EXTRA_TEXT, text)
-            putExtra(Intent.EXTRA_SUBJECT, "Orihon · A year, folded.")
-            clipData = ClipData.newUri(context.contentResolver, "Orihon share card", uri)
+            putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.sharing_subject))
+            clipData = ClipData.newUri(context.contentResolver, context.getString(R.string.sharing_clip_label), uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
     }
@@ -314,8 +315,8 @@ class ShareCards(context: Context) {
     private fun formatDate(date: LocalDate) = date.format(DateTimeFormatter.ofPattern("d MMMM uuuu", locale))
     private fun rangeDate(first: LocalDate, last: LocalDate): String {
         val short = DateTimeFormatter.ofPattern("d MMM", locale)
-        return if (first.year == last.year) "${first.format(short)} – ${last.format(short)} ${last.year}"
-        else "${formatDate(first)} – ${formatDate(last)}"
+        return if (first.year == last.year) context.getString(R.string.sharing_date_range_same_year, first.format(short), last.format(short), last.year)
+        else context.getString(R.string.sharing_date_range_other_years, formatDate(first), formatDate(last))
     }
 
     private data class Colours(val background: Int, val ink: Int, val surface: Int, val muted: Int)

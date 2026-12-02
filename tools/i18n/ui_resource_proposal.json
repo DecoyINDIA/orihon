@@ -3,14 +3,14 @@
   "mode": "proposal_only",
   "source_sha256": {
     "app/src/main/java/com/orihon/app/ui/ClockScreen.kt": "2874e9abb5f50c0ef46f9f7a44143fb3b2b7df3dc7a47d049b2d5317ead9e454",
-    "app/src/main/java/com/orihon/app/ui/Components.kt": "d327d572b6a85f88f4916a473115a5faed86f13bd94d8a4e2806edf63d80725d",
-    "app/src/main/java/com/orihon/app/ui/Onboarding.kt": "261b35ff759bda25343ce9a2bd2b159a8a111ceba1ad135d5d11c23f6bce2377",
-    "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "89194b78a95b925634d8f0d3c8e16708365f87dc8d7c546aa8511451ab9b4a3e",
-    "app/src/main/java/com/orihon/app/ui/Paywall.kt": "859ab64732201c6e5f009936d68391d49951a8edd4d45b180d1c7c6e57ba532c",
-    "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "c00b409b1e7f6ae0cbdc01216949fc2af062cff0c784acf6c1af665720b85787",
+    "app/src/main/java/com/orihon/app/ui/Components.kt": "c6feb3e40f5f747936af0eb8ea3984f692ed00ed9478dd53667acf470760133c",
+    "app/src/main/java/com/orihon/app/ui/Onboarding.kt": "b5c91fe15fc90cd881916c39eeefe37465c9402985352fe09bfa6c03f7a46dda",
+    "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "dcd508a5abc54725cad1aefa1f6b9c55c667bb066ff69500d0408f04a81e9c8e",
+    "app/src/main/java/com/orihon/app/ui/Paywall.kt": "fa16e203d9241dfdbc007da2997441cd77b94f35ffd964b226d99717af630194",
+    "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "4fb3b10234ab2d5cff2dd7e13a06de9137fa2dc05cb62e549a9f20676f7fe5fa",
     "app/src/main/java/com/orihon/app/ui/Theme.kt": "eef6640dc29046c2e41b52865253b15b67da6561011217c3077c00f1bc79c100",
-    "app/src/main/java/com/orihon/app/ui/TodayScreen.kt": "efe58cdf27f27c0f58245479c160ada5e98b1254de359e86a43cfdd33dd53a80",
-    "app/src/main/java/com/orihon/app/ui/YearBookScreen.kt": "97fe50f2950ef397884b70d4da9bf45ad90218fdafc5618f473fdcc178fbeb41"
+    "app/src/main/java/com/orihon/app/ui/TodayScreen.kt": "e195556943d6ce1ac58fa9f0f92709c47fe55c35ddce4ce0086a5b68f8376678",
+    "app/src/main/java/com/orihon/app/ui/YearBookScreen.kt": "313843d3a2a9a408c190ff2ed271eee9dd3bb21d12b7274ce0ff71c9ab65c4e3"
   },
   "notice": "Kotlin sources have not been changed. Review each call site's Compose/context API and translation meaning.",
   "entries": [
@@ -632,9 +632,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/TodayScreen.kt",
-          "line": 37,
-          "start": 1730,
-          "end": 1738
+          "line": 39,
+          "start": 1844,
+          "end": 1852
         }
       ]
     },
@@ -1279,6 +1279,428 @@
         "one": "%1$s · %2$d page opened",
         "other": "%1$s · %2$d pages opened"
       }
+    }
+  ],
+  "external_resources": [
+    {
+      "type": "string",
+      "name": "app_name",
+      "translatable": false,
+      "text": "Orihon"
+    },
+    {
+      "type": "string",
+      "name": "wallpaper_description",
+      "translatable": true,
+      "text": "One folded-paper page, with a clock behind the paper."
+    },
+    {
+      "type": "string",
+      "name": "notification_channel_name",
+      "translatable": true,
+      "text": "Today’s fold"
+    },
+    {
+      "type": "string",
+      "name": "notification_channel_description",
+      "translatable": true,
+      "text": "One optional reminder at your chosen time."
+    },
+    {
+      "type": "string",
+      "name": "notification_title",
+      "translatable": true,
+      "text": "Today’s page is ready."
+    },
+    {
+      "type": "string",
+      "name": "notification_body",
+      "translatable": true,
+      "text": "Tap to turn it."
+    },
+    {
+      "type": "string",
+      "name": "billing_unavailable_build",
+      "translatable": true,
+      "text": "Purchases are not available in this build."
+    },
+    {
+      "type": "string",
+      "name": "billing_connection_failed",
+      "translatable": true,
+      "text": "Google Play could not connect. Try again when you are online."
+    },
+    {
+      "type": "string",
+      "name": "billing_saved_editions_offline_error",
+      "translatable": true,
+      "text": "Your saved Editions still work offline. %1$s"
+    },
+    {
+      "type": "string",
+      "name": "billing_edition_unavailable_play",
+      "translatable": true,
+      "text": "This Edition is not available from Google Play yet."
+    },
+    {
+      "type": "string",
+      "name": "billing_check_timeout",
+      "translatable": true,
+      "text": "Google Play took too long to respond. Your saved Editions still work offline."
+    },
+    {
+      "type": "string",
+      "name": "billing_check_failed",
+      "translatable": true,
+      "text": "Could not check purchases. Your saved Editions still work offline."
+    },
+    {
+      "type": "string",
+      "name": "billing_edition_not_on_sale",
+      "translatable": true,
+      "text": "This Edition is not available to purchase yet."
+    },
+    {
+      "type": "string",
+      "name": "billing_already_owned",
+      "translatable": true,
+      "text": "This Edition is already yours."
+    },
+    {
+      "type": "string",
+      "name": "billing_open_app_to_finish",
+      "translatable": true,
+      "text": "Open Orihon again to finish your purchase."
+    },
+    {
+      "type": "string",
+      "name": "billing_purchase_timeout",
+      "translatable": true,
+      "text": "Google Play took too long to respond. Try again."
+    },
+    {
+      "type": "string",
+      "name": "billing_open_play_failed",
+      "translatable": true,
+      "text": "Could not open Google Play. Try again."
+    },
+    {
+      "type": "string",
+      "name": "billing_purchase_checking",
+      "translatable": true,
+      "text": "Google Play is still checking the purchase. Tap Restore purchases to check again."
+    },
+    {
+      "type": "string",
+      "name": "billing_cancelled",
+      "translatable": true,
+      "text": "Purchase cancelled. No changes were made."
+    },
+    {
+      "type": "string",
+      "name": "billing_confirmation_pending",
+      "translatable": true,
+      "text": "The purchase is still being confirmed. Tap Restore purchases when you are online."
+    },
+    {
+      "type": "string",
+      "name": "billing_confirmation_failed",
+      "translatable": true,
+      "text": "The purchase could not be confirmed yet. Tap Restore purchases to try again."
+    },
+    {
+      "type": "string",
+      "name": "billing_verification_failed",
+      "translatable": true,
+      "text": "This purchase could not be verified. Your saved Editions have not changed."
+    },
+    {
+      "type": "string",
+      "name": "billing_save_failed",
+      "translatable": true,
+      "text": "Could not save your purchase on this phone. Tap Restore purchases to try again."
+    },
+    {
+      "type": "string",
+      "name": "billing_payment_pending",
+      "translatable": true,
+      "text": "Purchase pending. The Year unlocks when Google Play confirms payment."
+    },
+    {
+      "type": "string",
+      "name": "billing_purchase_ready",
+      "translatable": true,
+      "text": "Your Edition is ready. The page can now turn itself."
+    },
+    {
+      "type": "string",
+      "name": "billing_none_found",
+      "translatable": true,
+      "text": "No purchased Editions were found for this Google Play account."
+    },
+    {
+      "type": "string",
+      "name": "billing_restored",
+      "translatable": true,
+      "text": "Your purchased Editions are restored."
+    },
+    {
+      "type": "string",
+      "name": "billing_disconnected",
+      "translatable": true,
+      "text": "Google Play is disconnected. Your saved Editions still work offline."
+    },
+    {
+      "type": "string",
+      "name": "billing_payment_declined",
+      "translatable": true,
+      "text": "Google Play could not complete the payment. Check your payment method in Google Play."
+    },
+    {
+      "type": "string",
+      "name": "billing_offer_ineligible",
+      "translatable": true,
+      "text": "This Google Play offer is not available for your account. Restore purchases or try again."
+    },
+    {
+      "type": "string",
+      "name": "billing_already_owned_restore",
+      "translatable": true,
+      "text": "This Edition is already yours. Restore purchases to use it here."
+    },
+    {
+      "type": "string",
+      "name": "billing_phone_unavailable",
+      "translatable": true,
+      "text": "Google Play purchases are unavailable on this phone."
+    },
+    {
+      "type": "string",
+      "name": "billing_purchase_failed",
+      "translatable": true,
+      "text": "Google Play could not complete the purchase. Please try again."
+    },
+    {
+      "type": "string",
+      "name": "wallpaper_unsupported",
+      "translatable": true,
+      "text": "This device does not support changing its wallpaper."
+    },
+    {
+      "type": "string",
+      "name": "wallpaper_restricted",
+      "translatable": true,
+      "text": "Wallpaper changes are restricted by this phone’s administrator."
+    },
+    {
+      "type": "string",
+      "name": "wallpaper_capability_home_depth",
+      "translatable": true,
+      "text": "The clock can sit behind the paper on your home screen. For the lock screen, use paper only."
+    },
+    {
+      "type": "string",
+      "name": "wallpaper_fold_number",
+      "translatable": true,
+      "text": "No. %1$s"
+    },
+    {
+      "type": "string",
+      "name": "sharing_fold_heading",
+      "translatable": true,
+      "text": "%1$s  ·  %2$s"
+    },
+    {
+      "type": "string",
+      "name": "sharing_fold_identity",
+      "translatable": true,
+      "text": "%1$s · %2$s"
+    },
+    {
+      "type": "string",
+      "name": "sharing_prelude_footer",
+      "translatable": true,
+      "text": "Prelude %1$d · a December gift"
+    },
+    {
+      "type": "string",
+      "name": "sharing_year_footer",
+      "translatable": true,
+      "text": "A year, folded."
+    },
+    {
+      "type": "string",
+      "name": "sharing_reference_fold_footer",
+      "translatable": true,
+      "text": "Composition study · preview artwork"
+    },
+    {
+      "type": "string",
+      "name": "sharing_reference_fold_caption",
+      "translatable": true,
+      "text": "Orihon composition study: %1$s (%2$s), %3$s. Preview artwork; not an approved Edition."
+    },
+    {
+      "type": "string",
+      "name": "sharing_today_introduction",
+      "translatable": true,
+      "text": "Today's fold"
+    },
+    {
+      "type": "string",
+      "name": "sharing_archive_introduction",
+      "translatable": true,
+      "text": "A page from my Year Book"
+    },
+    {
+      "type": "string",
+      "name": "sharing_fold_caption",
+      "translatable": true,
+      "text": "%1$s: %2$s (%3$s). Orihon, a year folded. %4$s"
+    },
+    {
+      "type": "string",
+      "name": "sharing_source_caption",
+      "translatable": true,
+      "text": "%1$s\nField note source: %2$s"
+    },
+    {
+      "type": "string",
+      "name": "sharing_week_heading",
+      "translatable": true,
+      "text": "Week %1$d · %2$s"
+    },
+    {
+      "type": "string",
+      "name": "sharing_awaiting_update",
+      "translatable": true,
+      "text": "Awaiting an update"
+    },
+    {
+      "type": "string",
+      "name": "sharing_another_edition",
+      "translatable": true,
+      "text": "Another Edition"
+    },
+    {
+      "type": "string",
+      "name": "sharing_page_not_opened",
+      "translatable": true,
+      "text": "Page not opened"
+    },
+    {
+      "type": "string",
+      "name": "sharing_awaiting_leap_day",
+      "translatable": true,
+      "text": "Awaiting 29 February"
+    },
+    {
+      "type": "string",
+      "name": "sharing_reference_week_footer",
+      "translatable": true,
+      "text": "Composition study · unavailable pages stay blank"
+    },
+    {
+      "type": "string",
+      "name": "sharing_week_footer",
+      "translatable": true,
+      "text": "Seven days, folded."
+    },
+    {
+      "type": "string",
+      "name": "sharing_reference_week_caption",
+      "translatable": true,
+      "text": "Orihon composition study, %1$s. Preview artwork; not an approved Edition."
+    },
+    {
+      "type": "string",
+      "name": "sharing_week_caption",
+      "translatable": true,
+      "text": "My week in Orihon: %1$s. A year, folded. %2$s"
+    },
+    {
+      "type": "string",
+      "name": "sharing_prelude_title",
+      "translatable": true,
+      "text": "Prelude %1$d"
+    },
+    {
+      "type": "string",
+      "name": "sharing_year_title",
+      "translatable": true,
+      "text": "%1$d, folded."
+    },
+    {
+      "type": "string",
+      "name": "sharing_year_count",
+      "translatable": true,
+      "text": "%1$d pages. You opened %2$d."
+    },
+    {
+      "type": "string",
+      "name": "sharing_year_legend",
+      "translatable": true,
+      "text": "Each filled page is a day you opened."
+    },
+    {
+      "type": "string",
+      "name": "sharing_reference_year_footer",
+      "translatable": true,
+      "text": "Composition study · counts use local history"
+    },
+    {
+      "type": "string",
+      "name": "sharing_prelude_year_footer",
+      "translatable": true,
+      "text": "31 days, folded."
+    },
+    {
+      "type": "string",
+      "name": "sharing_reference_year_caption",
+      "translatable": true,
+      "text": "Orihon Year Book composition study. %1$d has %2$d pages; local history records %3$d opened."
+    },
+    {
+      "type": "string",
+      "name": "sharing_prelude_year_caption",
+      "translatable": true,
+      "text": "Prelude %1$d. %2$d pages. I opened %3$d. Orihon. %4$s"
+    },
+    {
+      "type": "string",
+      "name": "sharing_year_caption",
+      "translatable": true,
+      "text": "%1$d, folded. %2$d pages. I opened %3$d. Orihon. %4$s"
+    },
+    {
+      "type": "string",
+      "name": "sharing_wordmark",
+      "translatable": false,
+      "text": "orihon"
+    },
+    {
+      "type": "string",
+      "name": "sharing_subject",
+      "translatable": true,
+      "text": "Orihon · A year, folded."
+    },
+    {
+      "type": "string",
+      "name": "sharing_clip_label",
+      "translatable": true,
+      "text": "Orihon share card"
+    },
+    {
+      "type": "string",
+      "name": "sharing_date_range_same_year",
+      "translatable": true,
+      "text": "%1$s – %2$s %3$d"
+    },
+    {
+      "type": "string",
+      "name": "sharing_date_range_other_years",
+      "translatable": true,
+      "text": "%1$s – %2$s"
     }
   ]
 }
