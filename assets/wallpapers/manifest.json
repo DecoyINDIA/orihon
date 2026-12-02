@@ -2850,16 +2850,16 @@
       "filename": "144-bohemian-waxwing.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "24ab68ce57129cc875a681118e9044fbe22538ee68a3b4d60e7de4c9c91eb2d5",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "102f573538ea439d2f4aceb6628ce7041ac18b93988056669e76192800b45ac1",
+          "status": "verified"
         }
       }
     },
@@ -2870,16 +2870,16 @@
       "filename": "145-common-lilac.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "2d919822a8ee1ff9879d18eab6f0d4e388042e7d921a2c603e76c2586867d73e",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "178ee1f008c55a5c2c0dfe7e0cfd303c99eb509d09c13ce5f9a43043481213b1",
+          "status": "verified"
         }
       }
     },
@@ -2890,10 +2890,10 @@
       "filename": "146-great-spotted-woodpecker.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d3ed54131eda27bede96be2eef5e29f8f7b49629fb3c318cc474263bea995c9f",
+          "status": "verified"
         },
         "dark": {
           "width": null,
