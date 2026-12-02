@@ -2110,16 +2110,16 @@
       "filename": "107-great-egret.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d927f2f5f3b986f9ff9b018b24e9d4b362e16f7ccc4cfce6a8f9f9df30ea3f56",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "01cd20b7a8c03a6c3c86067e07bfe94134e8bf583ce0ad7dabd18cea361d3f71",
+          "status": "verified"
         }
       }
     },
@@ -2130,10 +2130,10 @@
       "filename": "108-wild-boar.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7ca802dc8e9ac1034f857fdd12da8351f17dae64122d382a09025863d0e0e4e5",
+          "status": "verified"
         },
         "dark": {
           "width": null,
