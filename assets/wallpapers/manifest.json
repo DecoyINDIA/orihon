@@ -2796,10 +2796,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1c1922bfdf5cce1fa0b8f3adaf9355adb0bc93f37bd329cef096829648f1c0e8",
+          "status": "verified"
         }
       }
     },
@@ -2810,16 +2810,16 @@
       "filename": "142-queen-alexandra-s-birdwing.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "40d73f092f89198f8d580d9fe7ad7b8ee1ec8b2eab634a9c15b93b0b7c4f2e2f",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "85d6406457140c1497b96a6233d2d35b22a20a53900166ac8c283e5a8c8d0c2f",
+          "status": "verified"
         }
       }
     },
@@ -2830,16 +2830,16 @@
       "filename": "143-forget-me-not.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b840fcd0d7872a55f88c9195b1fc81ba0747580b4e74fe1a8b2038649314a960",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "73c4f85ecf290f7a1dfcbfc5b0492dbfabbbdfaf0eae8b925bf39d99eb8b01fc",
+          "status": "verified"
         }
       }
     },
