@@ -28,11 +28,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
-import com.orihon.app.BuildConfig
-import com.orihon.app.billing.BillingController
 import com.orihon.app.data.FoldContent
 import com.orihon.app.data.OrihonRepository
-import com.orihon.app.data.PaywallPrompts
 import com.orihon.app.platform.*
 import com.orihon.app.sharing.ShareCards
 import com.orihon.core.ClockLayout
@@ -43,33 +40,21 @@ import java.time.ZonedDateTime
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun OrihonApp(repository: OrihonRepository, billing: BillingController) {
+fun OrihonApp(repository: OrihonRepository) {
     val uiResources = LocalContext.current.resources
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
     val settings by repository.settings.collectAsStateWithLifecycle()
-    val billingState by billing.state.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var now by remember { mutableStateOf(ZonedDateTime.now()) }
     var showApply by rememberSaveable { mutableStateOf(false) }
-    var showPaywall by rememberSaveable { mutableStateOf(false) }
+    var setupStarted by rememberSaveable { mutableStateOf(false) }
     var openedFold by remember { mutableStateOf<FoldContent?>(null) }
     var busy by remember { mutableStateOf(false) }
     var reminderRevision by remember { mutableIntStateOf(0) }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val reminders = remember { ReminderScheduler(context) }
-    val paywallPrompts = remember { PaywallPrompts(context) }
-    LaunchedEffect(billingState.ownedEditionYears, settings.edition) {
-        if (settings.edition in billingState.ownedEditionYears) showPaywall = false
-    }
-    LaunchedEffect(settings.onboarded, billingState.ready, billingState.price, billingState.ownedEditionYears, now.toLocalDate()) {
-        if (paywallPrompts.claimDayEight(now.toLocalDate(), repository.ownsEdition(),
-                settings.onboarded && !BuildConfig.REFERENCE_CONTENT && billingState.ready && billingState.price != null)) {
-            showPaywall = true
-        }
-    }
-    LaunchedEffect(showPaywall) { if (showPaywall) paywallPrompts.markSeen() }
 
     LaunchedEffect(owner) {
         owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -102,7 +87,7 @@ fun OrihonApp(repository: OrihonRepository, billing: BillingController) {
             busy = false
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         val applied = runCatching { WallpaperManager.getInstance(context).wallpaperInfo?.packageName == context.packageName }.getOrDefault(false)
         val saved = if (applied) repository.confirmPending() else { repository.cancelPending(); false }
         message(if (saved) uiResources.getString(R.string.ui_orihon_is_your_live_wallpaper_5ed06f) else uiResources.getString(R.string.ui_wallpaper_settings_closed_you_can_set_the_48783e))
@@ -159,9 +144,12 @@ fun OrihonApp(repository: OrihonRepository, billing: BillingController) {
         }
     }
     OrihonTheme(darkTheme) {
-        if (!settings.onboarded) {
+        if (!settings.onboarded && !setupStarted) {
+            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {}
+            Welcome(repository, now, onStart = { setupStarted = true }, onSkip = { repository.completeOnboarding() })
+        } else if (!settings.onboarded) {
             Onboarding(repository, now, onFinish = { repository.completeOnboarding() },
-                onSet = { repository.completeOnboarding(); liveWallpaper() })
+                onSet = { if (repository.completeOnboarding()) liveWallpaper() })
         } else {
             Scaffold(containerColor = MaterialTheme.colorScheme.background,
                 snackbarHost = { SnackbarHost(snackbar) },
@@ -185,11 +173,10 @@ fun OrihonApp(repository: OrihonRepository, billing: BillingController) {
                 Box(Modifier.padding(padding).fillMaxSize()) {
                     when (tab) {
                         0 -> TodayScreen(repository, now, busy, onSet = { showApply = true }, onShare = { share(0) }, onYearBook = { tab = 1 })
-                        1 -> YearBookScreen(repository, now, onFold = { openedFold = it }, onPaid = { showPaywall = true },
+                        1 -> YearBookScreen(repository, now, onFold = { openedFold = it },
                             onWeekly = { share(1) }, onYear = { share(2) })
-                        2 -> ClockScreen(repository, now, onPaid = { showPaywall = true })
-                        3 -> SettingsScreen(repository, billingState, reminders, reminderRevision,
-                            onPaid = { showPaywall = true }, onRestore = { billing.refresh() },
+                        2 -> ClockScreen(repository, now)
+                        3 -> SettingsScreen(repository, reminders, reminderRevision,
                             onReminder = { enabled ->
                                 if (enabled && Build.VERSION.SDK_INT >= 33 && !reminders.notificationsAllowed()) notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
                                 else {
@@ -214,9 +201,6 @@ fun OrihonApp(repository: OrihonRepository, billing: BillingController) {
                 Spacer(Modifier.height(20.dp))
             }
         }
-        if (showPaywall) Paywall(settings.edition, billingState.price, billingState.busy, billingState.ready,
-            billingState.message, onDismiss = { showPaywall = false },
-            onBuy = { (context as? Activity)?.let { billing.purchase(it, settings.edition) } }, onRestore = { billing.refresh() })
         openedFold?.let { entry ->
             ModalBottomSheet(onDismissRequest = { openedFold = null }, containerColor = MaterialTheme.colorScheme.background) {
                 Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -227,7 +211,7 @@ fun OrihonApp(repository: OrihonRepository, billing: BillingController) {
                         Text(entry.note.ifBlank { uiResources.getString(R.string.ui_this_page_is_waiting_for_its_field_16a7eb) })
                     }
                     if (!entry.artAvailable) Text(uiResources.getString(R.string.ui_a_new_page_is_waiting_in_an_d2e714), style = MaterialTheme.typography.bodySmall)
-                    if (repository.canCustomize()) Button(onClick = { openedFold = null; liveWallpaper(entry.fold.number) },
+                    Button(onClick = { openedFold = null; liveWallpaper(entry.fold.number) },
                         enabled = entry.artAvailable && !busy, modifier = Modifier.fillMaxWidth()) { Text(uiResources.getString(R.string.ui_set_this_fold_as_wallpaper_0023b1)) }
                     OutlinedButton(onClick = { share(0, entry, entry.fold.dateIn(repository.displayYear(now.toLocalDate()),
                         if (repository.isPrelude(now.toLocalDate())) com.orihon.core.Hemisphere.NORTH else settings.hemisphere)) }, enabled = entry.artAvailable && !busy, modifier = Modifier.fillMaxWidth()) { Text(uiResources.getString(R.string.ui_share_this_fold_cbce7c)) }

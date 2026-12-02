@@ -1,39 +1,8 @@
 package com.orihon.core
 
-import java.time.Instant
 import java.time.LocalDate
 import org.junit.Assert.*
 import org.junit.Test
-
-class OwnershipTest {
-    @Test fun `September owns one Edition October owns that and next Edition`() {
-        val september = EditionPurchase(2028, Instant.parse("2028-09-30T23:59:59Z"))
-        val october = EditionPurchase(2028, Instant.parse("2028-10-01T00:00:00Z"))
-        assertEquals(setOf(2028), Entitlements.fromPurchases(listOf(september)).ownedYears)
-        assertEquals(setOf(2028, 2029), Entitlements.fromPurchases(listOf(october)).ownedYears)
-    }
-
-    @Test fun `recorded purchase timezone controls October boundary`() {
-        val purchase = EditionPurchase(2028, Instant.parse("2028-09-30T18:30:00Z"), purchaseZoneId = "Asia/Kolkata")
-        assertEquals(setOf(2028, 2029), Entitlements.fromPurchases(listOf(purchase)).ownedYears)
-        assertEquals(setOf(2028), Entitlements.fromPurchases(listOf(purchase.copy(purchasedAt = purchase.purchasedAt.minusSeconds(1)))).ownedYears)
-    }
-
-    @Test fun `purchasing an old Edition later does not grant a bonus`() {
-        assertEquals(setOf(2028), Entitlements.fromPurchases(listOf(EditionPurchase(2028, Instant.parse("2029-12-15T12:00:00Z")))).ownedYears)
-    }
-
-    @Test fun `pending and revoked receipts never grant ownership`() {
-        val purchase = EditionPurchase(2028, Instant.parse("2028-10-01T00:00:00Z"))
-        assertTrue(Entitlements.fromPurchases(listOf(purchase.copy(state = PurchaseState.PENDING), purchase.copy(state = PurchaseState.REVOKED))).ownedYears.isEmpty())
-    }
-
-    @Test fun `offline keeps ownership successful complete sync can revoke refund and bonus`() {
-        val cached = Entitlements(setOf(2028, 2029))
-        assertEquals(cached, OwnershipSync.reconcile(cached, PurchaseSnapshot.Unavailable))
-        assertEquals(Entitlements(), OwnershipSync.reconcile(cached, PurchaseSnapshot.Verified(emptyList())))
-    }
-}
 
 class ShuffleTest {
     private val ids = (1..366).toSet()

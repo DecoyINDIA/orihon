@@ -130,7 +130,7 @@ def validate(release=False, root=ROOT):
     catalogue_digest = hashlib.sha256(json.dumps(catalogue_copy, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     for relative, digest in proposal.get("source_sha256", {}).items():
         path = root / relative
-        if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+        if not path.exists() or hashlib.sha256(path.read_text(encoding="utf-8").encode()).hexdigest() != digest:
             errors.append(f"{relative}: UI source changed; refresh the translation proposal")
     summary = {}
     for locale in LOCALES:

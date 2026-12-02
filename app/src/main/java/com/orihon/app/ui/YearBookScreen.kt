@@ -31,7 +31,7 @@ import java.util.Locale
 
 @Composable
 fun YearBookScreen(repository: OrihonRepository, now: ZonedDateTime, onFold: (FoldContent) -> Unit,
-                   onPaid: () -> Unit, onWeekly: () -> Unit, onYear: () -> Unit) {
+                   onWeekly: () -> Unit, onYear: () -> Unit) {
     val uiResources = LocalContext.current.resources
     val locale = LocalConfiguration.current.locales[0]
     var month by rememberSaveable { mutableIntStateOf((repository.referenceDate() ?: now.toLocalDate()).monthValue) }
@@ -52,9 +52,8 @@ fun YearBookScreen(repository: OrihonRepository, now: ZonedDateTime, onFold: (Fo
             horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             items(pages, key = { it.key }) { page ->
                 val entry = page.fold?.let { repository.content[it.number] }
-                val actionable = entry != null || (page.status == YearBookStatus.MISSED && !repository.isPrelude(now.toLocalDate()))
                 Column(Modifier.border(BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = .25f)), RoundedCornerShape(2.dp))
-                    .clickable(enabled = actionable) { if (entry != null) onFold(entry) else onPaid() }
+                    .clickable(enabled = entry != null) { entry?.let(onFold) }
                     .semantics(mergeDescendants = true) {}.padding(8.dp)) {
                     Eyebrow(page.monthDay.dayOfMonth.toString().padStart(2, '0'))
                     if (entry?.artAvailable == true) FoldThumbnail(entry, repository.dark(now), Modifier.fillMaxWidth().aspectRatio(1f), accessible = false)

@@ -82,7 +82,6 @@ class ClockTest {
         assertEquals(1f, settings.sizeScale, 0f)
         assertEquals(.45f, settings.verticalFraction, 0f)
         assertEquals(0f, settings.occlusionBudget, 0f)
-        assertEquals(ClockSettings(), settings.forEntitlement(false))
     }
 
     @Test fun `Arabic digits and explicit Latin override format correctly`() {

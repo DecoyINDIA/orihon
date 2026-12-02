@@ -2,15 +2,15 @@
   "schema_version": 1,
   "mode": "proposal_only",
   "source_sha256": {
-    "app/src/main/java/com/orihon/app/ui/ClockScreen.kt": "2874e9abb5f50c0ef46f9f7a44143fb3b2b7df3dc7a47d049b2d5317ead9e454",
+    "app/src/main/java/com/orihon/app/ui/ClockScreen.kt": "9c48670e07421211b6e38c44c3ae17f27910a050418ef90a205a91eeb74a3be9",
     "app/src/main/java/com/orihon/app/ui/Components.kt": "c6feb3e40f5f747936af0eb8ea3984f692ed00ed9478dd53667acf470760133c",
-    "app/src/main/java/com/orihon/app/ui/Onboarding.kt": "b5c91fe15fc90cd881916c39eeefe37465c9402985352fe09bfa6c03f7a46dda",
-    "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "dcd508a5abc54725cad1aefa1f6b9c55c667bb066ff69500d0408f04a81e9c8e",
-    "app/src/main/java/com/orihon/app/ui/Paywall.kt": "fa16e203d9241dfdbc007da2997441cd77b94f35ffd964b226d99717af630194",
-    "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "4fb3b10234ab2d5cff2dd7e13a06de9137fa2dc05cb62e549a9f20676f7fe5fa",
+    "app/src/main/java/com/orihon/app/ui/Onboarding.kt": "0ebcc79ff403b39e7352c7467deec49da5e8b09cb91031b3007cb904ede20bd0",
+    "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "be096fb58a88c67b4ffcef2d03f73f91644dff30beb12ec75f88f8b372e7ff2f",
+    "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "1f8535abcd86fadcb401773f740be17f3c476abb6fc9ece69a1e966f808f9ecc",
     "app/src/main/java/com/orihon/app/ui/Theme.kt": "dc10342b7925cf1a73d7dec50e8a7d1650d3fb2803e152375eadb07eefc739dc",
-    "app/src/main/java/com/orihon/app/ui/TodayScreen.kt": "e195556943d6ce1ac58fa9f0f92709c47fe55c35ddce4ce0086a5b68f8376678",
-    "app/src/main/java/com/orihon/app/ui/YearBookScreen.kt": "313843d3a2a9a408c190ff2ed271eee9dd3bb21d12b7274ce0ff71c9ab65c4e3"
+    "app/src/main/java/com/orihon/app/ui/TodayScreen.kt": "642b0a0fcb75e904755a9aadc3143d9bfe4428f8a691c4691d2ac0ea55e13c1f",
+    "app/src/main/java/com/orihon/app/ui/Welcome.kt": "1ca28f7c4864c6c303d367350613b714bfedcef9a1be436b88ec66574b2f6369",
+    "app/src/main/java/com/orihon/app/ui/YearBookScreen.kt": "7ffa5fde2078f2393c054d0c749258490581363f201e268829e9db4a2d56a0d2"
   },
   "notice": "Kotlin sources have not been changed. Review each call site's Compose/context API and translation meaning.",
   "entries": [
@@ -141,13 +141,6 @@
       "migrated": true
     },
     {
-      "key": "ui_begin_09b538",
-      "source": "Begin",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_behind_the_paper_aa02a5",
       "source": "Behind the paper",
       "translatable": true,
@@ -164,13 +157,6 @@
     {
       "key": "ui_clock_93ff92",
       "source": "Clock",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_clock_controls_are_open_for_this_composition_7e73ea",
-      "source": "Clock controls are open for this composition study.",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -199,13 +185,6 @@
     {
       "key": "ui_composition_study_not_final_artwork_c9a42a",
       "source": "COMPOSITION STUDY · NOT FINAL ARTWORK",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_connecting_to_google_play_75d0cd",
-      "source": "Connecting to Google Play…",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -289,7 +268,7 @@
     },
     {
       "key": "ui_edition_dates_follow_your_phone_s_timezone_240b2c",
-      "source": "Edition dates follow your phone's timezone. Purchase inclusion uses the transaction's UTC date so restored purchases stay consistent.",
+      "source": "Edition dates follow your phone’s timezone.",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -302,13 +281,6 @@
       "migrated": true
     },
     {
-      "key": "ui_every_clock_face_size_position_and_depth_ca720f",
-      "source": "Every clock face, size, position and depth setting",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_every_downloaded_fold_has_had_its_turn_b1107a",
       "source": "Every downloaded fold has had its turn. Your last fold stays.",
       "translatable": true,
@@ -316,22 +288,8 @@
       "migrated": true
     },
     {
-      "key": "ui_every_morning_today_s_fold_becomes_your_17c8ac",
-      "source": "Every morning, today's fold becomes your wallpaper on its own. Pay once for this Edition. No ads. No subscription.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_explore_orihon_first_cd4daf",
       "source": "Explore Orihon first",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_explore_the_year_5072b7",
-      "source": "Explore The Year",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -364,9 +322,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 42,
-          "start": 2567,
-          "end": 2584
+          "line": 36,
+          "start": 1899,
+          "end": 1916
         }
       ]
     },
@@ -377,9 +335,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 42,
-          "start": 2513,
-          "end": 2529
+          "line": 36,
+          "start": 1845,
+          "end": 1861
         }
       ]
     },
@@ -390,9 +348,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 42,
-          "start": 2531,
-          "end": 2546
+          "line": 36,
+          "start": 1863,
+          "end": 1878
         }
       ]
     },
@@ -459,9 +417,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 42,
-          "start": 2548,
-          "end": 2565
+          "line": 36,
+          "start": 1880,
+          "end": 1897
         }
       ]
     },
@@ -472,9 +430,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 62,
-          "start": 4831,
-          "end": 4836
+          "line": 56,
+          "start": 4087,
+          "end": 4092
         }
       ]
     },
@@ -488,13 +446,6 @@
     {
       "key": "ui_left_58eb90",
       "source": "Left",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_let_the_page_turn_itself_0788a4",
-      "source": "Let the page turn itself.",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -577,13 +528,6 @@
       "migrated": true
     },
     {
-      "key": "ui_not_now_a0e63d",
-      "source": "Not now",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_numeral_colour_0b4120",
       "source": "Numeral colour",
       "translatable": true,
@@ -598,22 +542,8 @@
       "migrated": true
     },
     {
-      "key": "ui_one_folded_paper_creature_or_flower_for_89154f",
-      "source": "One folded-paper creature or flower for each day. A small ritual, living on your phone.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_one_reminder_a_day_at_the_time_04c364",
       "source": "One reminder a day, at the time you choose.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_one_time_purchase_through_google_play_restore_a137c2",
-      "source": "One-time purchase through Google Play. Restore anytime.",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -640,7 +570,7 @@
     },
     {
       "key": "ui_orihon_has_no_account_advertising_sdk_analytics_0ff6d4",
-      "source": "Orihon has no account, advertising SDK, analytics SDK, or location permission. Your settings, opened pages and shuffle history stay on this phone. Google Play handles purchases and restore. Sharing sends only the card and text you choose to the app you select. Android app backup is disabled. Uninstalling removes local history; purchased Editions can be restored through Google Play.",
+      "source": "Orihon works offline and has no app account. Your settings, opened pages and Shuffle history stay on this phone. Sharing sends the card and text you choose to the app you select. Android app backup is disabled. Uninstalling removes Orihon’s local data.",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -687,22 +617,15 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt",
-          "line": 82,
-          "start": 6976,
-          "end": 6995
+          "line": 73,
+          "start": 5823,
+          "end": 5842
         }
       ]
     },
     {
       "key": "ui_preparing_your_page_4339de",
       "source": "Preparing your page…",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_price_unavailable_6a9e65",
-      "source": "Price unavailable",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -731,13 +654,6 @@
     {
       "key": "ui_reset_clock_settings_0aff11",
       "source": "Reset clock settings",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_restore_purchases_c63999",
-      "source": "Restore purchases",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -841,22 +757,8 @@
       "migrated": true
     },
     {
-      "key": "ui_shuffle_mode_471b77",
-      "source": "Shuffle mode",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_size_and_position_69abeb",
       "source": "Size and position",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_skip_28d035",
-      "source": "Skip",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -911,13 +813,6 @@
       "migrated": true
     },
     {
-      "key": "ui_the_archive_any_fold_from_this_edition_fdce25",
-      "source": "The archive: any fold from this Edition's past dates",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_the_artwork_credit_is_being_prepared_d8fc6b",
       "source": "The artwork credit is being prepared.",
       "translatable": true,
@@ -946,13 +841,6 @@
       "migrated": true
     },
     {
-      "key": "ui_the_page_turns_automatically_at_midnight_f92a4e",
-      "source": "The page turns automatically at midnight",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_the_pages_you_lived_with_tomorrow_stays_a0aa63",
       "source": "The pages you lived with. Tomorrow stays folded.",
       "translatable": true,
@@ -969,13 +857,6 @@
     {
       "key": "ui_the_time_behind_paper_582ada",
       "source": "The time, behind paper.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_the_year_0b6ce7",
-      "source": "The Year",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -1011,13 +892,6 @@
     {
       "key": "ui_today_2b065c",
       "source": "Today",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_today_s_fold_includes_the_live_depth_5b33f4",
-      "source": "Today's fold includes the live depth clock. The Year adds every way to make it yours.",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -1170,38 +1044,8 @@
     },
     {
       "type": "string",
-      "name": "ui_year_edition",
-      "text": "The Year · Edition %1$d",
-      "translatable": true
-    },
-    {
-      "type": "string",
-      "name": "ui_late_year_inclusion",
-      "text": "Yours to keep: Edition %1$d. Buy from 1 October and Edition %2$d is included.",
-      "translatable": true
-    },
-    {
-      "type": "string",
-      "name": "ui_unlock_year_price",
-      "text": "Unlock the year — %1$s",
-      "translatable": true
-    },
-    {
-      "type": "string",
       "name": "ui_reminder_time",
       "text": "Reminder time · %1$s",
-      "translatable": true
-    },
-    {
-      "type": "string",
-      "name": "ui_edition_owned",
-      "text": "Edition %1$d belongs to you.",
-      "translatable": true
-    },
-    {
-      "type": "string",
-      "name": "ui_owned_editions",
-      "text": "Owned Editions: %1$s",
       "translatable": true
     },
     {
@@ -1248,12 +1092,6 @@
     },
     {
       "type": "string",
-      "name": "ui_bullet_item",
-      "text": "·  %1$s",
-      "translatable": false
-    },
-    {
-      "type": "string",
       "name": "ui_app_version",
       "text": "Orihon %1$s",
       "translatable": false
@@ -1279,6 +1117,24 @@
         "one": "%1$s · %2$d page opened",
         "other": "%1$s · %2$d pages opened"
       }
+    },
+    {
+      "type": "string",
+      "name": "ui_welcome_intro",
+      "text": "Set folded paper as your wallpaper, with a live clock behind it on your home screen. Your wallpaper works offline.",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_get_started",
+      "text": "Get started",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_skip_setup",
+      "text": "Skip setup",
+      "translatable": true
     }
   ],
   "external_resources": [
@@ -1316,169 +1172,7 @@
       "type": "string",
       "name": "notification_body",
       "translatable": true,
-      "text": "Tap to turn it."
-    },
-    {
-      "type": "string",
-      "name": "billing_unavailable_build",
-      "translatable": true,
-      "text": "Purchases are not available in this build."
-    },
-    {
-      "type": "string",
-      "name": "billing_connection_failed",
-      "translatable": true,
-      "text": "Google Play could not connect. Try again when you are online."
-    },
-    {
-      "type": "string",
-      "name": "billing_saved_editions_offline_error",
-      "translatable": true,
-      "text": "Your saved Editions still work offline. %1$s"
-    },
-    {
-      "type": "string",
-      "name": "billing_edition_unavailable_play",
-      "translatable": true,
-      "text": "This Edition is not available from Google Play yet."
-    },
-    {
-      "type": "string",
-      "name": "billing_check_timeout",
-      "translatable": true,
-      "text": "Google Play took too long to respond. Your saved Editions still work offline."
-    },
-    {
-      "type": "string",
-      "name": "billing_check_failed",
-      "translatable": true,
-      "text": "Could not check purchases. Your saved Editions still work offline."
-    },
-    {
-      "type": "string",
-      "name": "billing_edition_not_on_sale",
-      "translatable": true,
-      "text": "This Edition is not available to purchase yet."
-    },
-    {
-      "type": "string",
-      "name": "billing_already_owned",
-      "translatable": true,
-      "text": "This Edition is already yours."
-    },
-    {
-      "type": "string",
-      "name": "billing_open_app_to_finish",
-      "translatable": true,
-      "text": "Open Orihon again to finish your purchase."
-    },
-    {
-      "type": "string",
-      "name": "billing_purchase_timeout",
-      "translatable": true,
-      "text": "Google Play took too long to respond. Try again."
-    },
-    {
-      "type": "string",
-      "name": "billing_open_play_failed",
-      "translatable": true,
-      "text": "Could not open Google Play. Try again."
-    },
-    {
-      "type": "string",
-      "name": "billing_purchase_checking",
-      "translatable": true,
-      "text": "Google Play is still checking the purchase. Tap Restore purchases to check again."
-    },
-    {
-      "type": "string",
-      "name": "billing_cancelled",
-      "translatable": true,
-      "text": "Purchase cancelled. No changes were made."
-    },
-    {
-      "type": "string",
-      "name": "billing_confirmation_pending",
-      "translatable": true,
-      "text": "The purchase is still being confirmed. Tap Restore purchases when you are online."
-    },
-    {
-      "type": "string",
-      "name": "billing_confirmation_failed",
-      "translatable": true,
-      "text": "The purchase could not be confirmed yet. Tap Restore purchases to try again."
-    },
-    {
-      "type": "string",
-      "name": "billing_verification_failed",
-      "translatable": true,
-      "text": "This purchase could not be verified. Your saved Editions have not changed."
-    },
-    {
-      "type": "string",
-      "name": "billing_save_failed",
-      "translatable": true,
-      "text": "Could not save your purchase on this phone. Tap Restore purchases to try again."
-    },
-    {
-      "type": "string",
-      "name": "billing_payment_pending",
-      "translatable": true,
-      "text": "Purchase pending. The Year unlocks when Google Play confirms payment."
-    },
-    {
-      "type": "string",
-      "name": "billing_purchase_ready",
-      "translatable": true,
-      "text": "Your Edition is ready. The page can now turn itself."
-    },
-    {
-      "type": "string",
-      "name": "billing_none_found",
-      "translatable": true,
-      "text": "No purchased Editions were found for this Google Play account."
-    },
-    {
-      "type": "string",
-      "name": "billing_restored",
-      "translatable": true,
-      "text": "Your purchased Editions are restored."
-    },
-    {
-      "type": "string",
-      "name": "billing_disconnected",
-      "translatable": true,
-      "text": "Google Play is disconnected. Your saved Editions still work offline."
-    },
-    {
-      "type": "string",
-      "name": "billing_payment_declined",
-      "translatable": true,
-      "text": "Google Play could not complete the payment. Check your payment method in Google Play."
-    },
-    {
-      "type": "string",
-      "name": "billing_offer_ineligible",
-      "translatable": true,
-      "text": "This Google Play offer is not available for your account. Restore purchases or try again."
-    },
-    {
-      "type": "string",
-      "name": "billing_already_owned_restore",
-      "translatable": true,
-      "text": "This Edition is already yours. Restore purchases to use it here."
-    },
-    {
-      "type": "string",
-      "name": "billing_phone_unavailable",
-      "translatable": true,
-      "text": "Google Play purchases are unavailable on this phone."
-    },
-    {
-      "type": "string",
-      "name": "billing_purchase_failed",
-      "translatable": true,
-      "text": "Google Play could not complete the purchase. Please try again."
+      "text": "Open Orihon to see it."
     },
     {
       "type": "string",

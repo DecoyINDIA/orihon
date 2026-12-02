@@ -149,14 +149,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_begin_09b538",
-      "source": "Begin",
-      "translation": "はじめる",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_behind_the_paper_aa02a5",
       "source": "Behind the paper",
       "translation": "紙の後ろに",
@@ -176,14 +168,6 @@
       "key": "ui_clock_93ff92",
       "source": "Clock",
       "translation": "時計",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_clock_controls_are_open_for_this_composition_7e73ea",
-      "source": "Clock controls are open for this composition study.",
-      "translation": "この構成検討用の作品では、時計を自由に設定できます。",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -216,14 +200,6 @@
       "key": "ui_composition_study_not_final_artwork_c9a42a",
       "source": "COMPOSITION STUDY · NOT FINAL ARTWORK",
       "translation": "構成検討用 · 完成作品ではありません",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_connecting_to_google_play_75d0cd",
-      "source": "Connecting to Google Play…",
-      "translation": "Google Playに接続中…",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -318,9 +294,9 @@
     },
     {
       "key": "ui_edition_dates_follow_your_phone_s_timezone_240b2c",
-      "source": "Edition dates follow your phone's timezone. Purchase inclusion uses the transaction's UTC date so restored purchases stay consistent.",
-      "translation": "版の日付は端末のタイムゾーンに従います。購入に含まれる版は取引のUTC日付で決まるため、購入を復元しても同じ内容になります。",
-      "status": "draft",
+      "source": "Edition dates follow your phone’s timezone.",
+      "translation": null,
+      "status": "missing",
       "native_reviewer": null,
       "reviewed_on": null
     },
@@ -328,14 +304,6 @@
       "key": "ui_evening_458c1f",
       "source": "Evening",
       "translation": "夜間",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_every_clock_face_size_position_and_depth_ca720f",
-      "source": "Every clock face, size, position and depth setting",
-      "translation": "時計のすべての書体・サイズ・位置・奥行き設定",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -349,25 +317,9 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_every_morning_today_s_fold_becomes_your_17c8ac",
-      "source": "Every morning, today's fold becomes your wallpaper on its own. Pay once for this Edition. No ads. No subscription.",
-      "translation": "毎朝、その日の折り紙が自動で壁紙になります。この版を一度購入するだけ。広告も定期購入もありません。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_explore_orihon_first_cd4daf",
       "source": "Explore Orihon first",
       "translation": "まずOrihonを見てみる",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_explore_the_year_5072b7",
-      "source": "Explore The Year",
-      "translation": "「一年」を見る",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -477,14 +429,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_let_the_page_turn_itself_0788a4",
-      "source": "Let the page turn itself.",
-      "translation": "ページは、ひとりでに。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_light_and_dark_596443",
       "source": "Light and dark",
       "translation": "ライトとダーク",
@@ -573,14 +517,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_not_now_a0e63d",
-      "source": "Not now",
-      "translation": "今はしない",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_numeral_colour_0b4120",
       "source": "Numeral colour",
       "translation": "数字の色",
@@ -597,25 +533,9 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_one_folded_paper_creature_or_flower_for_89154f",
-      "source": "One folded-paper creature or flower for each day. A small ritual, living on your phone.",
-      "translation": "毎日ひとつ、紙で折られた生き物や花を。スマートフォンに、小さな習慣を。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_one_reminder_a_day_at_the_time_04c364",
       "source": "One reminder a day, at the time you choose.",
       "translation": "お好きな時刻に、一日一度のリマインダー。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_one_time_purchase_through_google_play_restore_a137c2",
-      "source": "One-time purchase through Google Play. Restore anytime.",
-      "translation": "Google Playで一度だけ購入。購入はいつでも復元できます。",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -630,9 +550,9 @@
     },
     {
       "key": "ui_orihon_has_no_account_advertising_sdk_analytics_0ff6d4",
-      "source": "Orihon has no account, advertising SDK, analytics SDK, or location permission. Your settings, opened pages and shuffle history stay on this phone. Google Play handles purchases and restore. Sharing sends only the card and text you choose to the app you select. Android app backup is disabled. Uninstalling removes local history; purchased Editions can be restored through Google Play.",
-      "translation": "Orihonにはアカウント機能、広告SDK、解析SDK、位置情報の権限はありません。設定、開いたページ、シャッフルの履歴はこの端末に保存されます。購入とその復元はGoogle Playが処理します。共有時は、選んだカードとテキストだけが、選択したアプリに送られます。Androidのアプリバックアップは無効です。アンインストールすると端末内の履歴は削除されますが、購入した版はGoogle Playで復元できます。",
-      "status": "draft",
+      "source": "Orihon works offline and has no app account. Your settings, opened pages and Shuffle history stay on this phone. Sharing sends the card and text you choose to the app you select. Android app backup is disabled. Uninstalling removes Orihon’s local data.",
+      "translation": null,
+      "status": "missing",
       "native_reviewer": null,
       "reviewed_on": null
     },
@@ -685,14 +605,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_price_unavailable_6a9e65",
-      "source": "Price unavailable",
-      "translation": "価格を取得できません",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_privacy_and_local_data_492ba6",
       "source": "Privacy and local data",
       "translation": "プライバシーと端末内のデータ",
@@ -720,14 +632,6 @@
       "key": "ui_reset_clock_settings_0aff11",
       "source": "Reset clock settings",
       "translation": "時計の設定をリセット",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_restore_purchases_c63999",
-      "source": "Restore purchases",
-      "translation": "購入を復元",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -845,25 +749,9 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_shuffle_mode_471b77",
-      "source": "Shuffle mode",
-      "translation": "シャッフルモード",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_size_and_position_69abeb",
       "source": "Size and position",
       "translation": "サイズと位置",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_skip_28d035",
-      "source": "Skip",
-      "translation": "スキップ",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -925,14 +813,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_the_archive_any_fold_from_this_edition_fdce25",
-      "source": "The archive: any fold from this Edition's past dates",
-      "translation": "アーカイブ：この版の過去の日付の折り紙",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_the_artwork_credit_is_being_prepared_d8fc6b",
       "source": "The artwork credit is being prepared.",
       "translation": "作品のクレジットを準備中です。",
@@ -965,14 +845,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_the_page_turns_automatically_at_midnight_f92a4e",
-      "source": "The page turns automatically at midnight",
-      "translation": "午前0時に自動でページが変わります",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_the_pages_you_lived_with_tomorrow_stays_a0aa63",
       "source": "The pages you lived with. Tomorrow stays folded.",
       "translation": "ともに過ごしたページ。明日は、まだ折りたたまれたまま。",
@@ -992,14 +864,6 @@
       "key": "ui_the_time_behind_paper_582ada",
       "source": "The time, behind paper.",
       "translation": "紙の後ろに、時を。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_the_year_0b6ce7",
-      "source": "The Year",
-      "translation": "一年",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -1040,14 +904,6 @@
       "key": "ui_today_2b065c",
       "source": "Today",
       "translation": "今日",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_today_s_fold_includes_the_live_depth_5b33f4",
-      "source": "Today's fold includes the live depth clock. The Year adds every way to make it yours.",
-      "translation": "今日の折り紙には、奥行きのあるライブ時計が付いています。「一年」では、すべての設定を自分好みに変えられます。",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -1221,49 +1077,9 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_year_edition",
-      "source": "The Year · Edition %1$d",
-      "translation": "一年 · %1$d年版",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_late_year_inclusion",
-      "source": "Yours to keep: Edition %1$d. Buy from 1 October and Edition %2$d is included.",
-      "translation": "お手元に残る%1$d年版。10月1日以降の購入には%2$d年版も含まれます。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_unlock_year_price",
-      "source": "Unlock the year — %1$s",
-      "translation": "「一年」を購入 — %1$s",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_reminder_time",
       "source": "Reminder time · %1$s",
       "translation": "リマインダーの時刻 · %1$s",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_edition_owned",
-      "source": "Edition %1$d belongs to you.",
-      "translation": "%1$d年版をお持ちです。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_owned_editions",
-      "source": "Owned Editions: %1$s",
-      "translation": "お持ちの版：%1$s",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -1365,6 +1181,30 @@
       "reviewed_on": null
     },
     {
+      "key": "ui_welcome_intro",
+      "source": "Set folded paper as your wallpaper, with a live clock behind it on your home screen. Your wallpaper works offline.",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_get_started",
+      "source": "Get started",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_skip_setup",
+      "source": "Skip setup",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
       "key": "wallpaper_description",
       "source": "One folded-paper page, with a clock behind the paper.",
       "translation": "紙の後ろに時計を置いた、一枚の折り紙のページ。",
@@ -1398,225 +1238,9 @@
     },
     {
       "key": "notification_body",
-      "source": "Tap to turn it.",
-      "translation": "タップしてページをめくる。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_unavailable_build",
-      "source": "Purchases are not available in this build.",
-      "translation": "このビルドでは購入できません。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_connection_failed",
-      "source": "Google Play could not connect. Try again when you are online.",
-      "translation": "Google Playに接続できませんでした。オンラインになったら、もう一度お試しください。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_saved_editions_offline_error",
-      "source": "Your saved Editions still work offline. %1$s",
-      "translation": "保存済みの版は引き続きオフラインで使えます。%1$s",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_edition_unavailable_play",
-      "source": "This Edition is not available from Google Play yet.",
-      "translation": "この版はまだGoogle Playで利用できません。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_check_timeout",
-      "source": "Google Play took too long to respond. Your saved Editions still work offline.",
-      "translation": "Google Playからの応答が間に合いませんでした。保存済みの版は引き続きオフラインで使えます。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_check_failed",
-      "source": "Could not check purchases. Your saved Editions still work offline.",
-      "translation": "購入を確認できませんでした。保存済みの版は引き続きオフラインで使えます。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_edition_not_on_sale",
-      "source": "This Edition is not available to purchase yet.",
-      "translation": "この版はまだ購入できません。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_already_owned",
-      "source": "This Edition is already yours.",
-      "translation": "この版はすでにお持ちです。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_open_app_to_finish",
-      "source": "Open Orihon again to finish your purchase.",
-      "translation": "購入を完了するには、Orihonをもう一度開いてください。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_purchase_timeout",
-      "source": "Google Play took too long to respond. Try again.",
-      "translation": "Google Playからの応答が間に合いませんでした。もう一度お試しください。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_open_play_failed",
-      "source": "Could not open Google Play. Try again.",
-      "translation": "Google Playを開けませんでした。もう一度お試しください。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_purchase_checking",
-      "source": "Google Play is still checking the purchase. Tap Restore purchases to check again.",
-      "translation": "Google Playで購入を確認しています。再確認するには「購入を復元」をタップしてください。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_cancelled",
-      "source": "Purchase cancelled. No changes were made.",
-      "translation": "購入をキャンセルしました。変更はありません。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_confirmation_pending",
-      "source": "The purchase is still being confirmed. Tap Restore purchases when you are online.",
-      "translation": "購入の確認が続いています。オンラインになったら「購入を復元」をタップしてください。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_confirmation_failed",
-      "source": "The purchase could not be confirmed yet. Tap Restore purchases to try again.",
-      "translation": "購入をまだ確認できませんでした。「購入を復元」をタップして、もう一度お試しください。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_verification_failed",
-      "source": "This purchase could not be verified. Your saved Editions have not changed.",
-      "translation": "この購入の有効性を確認できませんでした。保存済みの版に変更はありません。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_save_failed",
-      "source": "Could not save your purchase on this phone. Tap Restore purchases to try again.",
-      "translation": "この端末に購入を保存できませんでした。「購入を復元」をタップして、もう一度お試しください。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_payment_pending",
-      "source": "Purchase pending. The Year unlocks when Google Play confirms payment.",
-      "translation": "購入は保留中です。Google Playが支払いを確認すると「一年」が使えるようになります。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_purchase_ready",
-      "source": "Your Edition is ready. The page can now turn itself.",
-      "translation": "あなたの版が使えるようになりました。ページを自動でめくれます。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_none_found",
-      "source": "No purchased Editions were found for this Google Play account.",
-      "translation": "このGoogle Playアカウントには、購入した版が見つかりませんでした。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_restored",
-      "source": "Your purchased Editions are restored.",
-      "translation": "購入した版を復元しました。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_disconnected",
-      "source": "Google Play is disconnected. Your saved Editions still work offline.",
-      "translation": "Google Playとの接続が切れました。保存済みの版は引き続きオフラインで使えます。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_payment_declined",
-      "source": "Google Play could not complete the payment. Check your payment method in Google Play.",
-      "translation": "Google Playで支払いを完了できませんでした。Google Playで支払い方法を確認してください。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_offer_ineligible",
-      "source": "This Google Play offer is not available for your account. Restore purchases or try again.",
-      "translation": "このGoogle Playのオファーは、お使いのアカウントでは利用できません。購入を復元するか、もう一度お試しください。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_already_owned_restore",
-      "source": "This Edition is already yours. Restore purchases to use it here.",
-      "translation": "この版はすでにお持ちです。この端末で使うには、購入を復元してください。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_phone_unavailable",
-      "source": "Google Play purchases are unavailable on this phone.",
-      "translation": "この端末ではGoogle Playでの購入を利用できません。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "billing_purchase_failed",
-      "source": "Google Play could not complete the purchase. Please try again.",
-      "translation": "Google Playで購入を完了できませんでした。もう一度お試しください。",
-      "status": "draft",
+      "source": "Open Orihon to see it.",
+      "translation": null,
+      "status": "missing",
       "native_reviewer": null,
       "reviewed_on": null
     },

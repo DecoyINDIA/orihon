@@ -4,7 +4,7 @@ import java.time.LocalDate
 
 enum class RotationMode { ALMANAC, SHUFFLE }
 data class ActivePage(val editionYear: Int, val foldNumber: Int, val selectedOn: LocalDate)
-enum class PageStatus { READY, FROZEN_FREE, UPDATE_REQUIRED, NO_CONTENT, EDITION_NOT_STARTED, EDITION_ENDED, SHUFFLE_EXHAUSTED, CLOCK_ROLLED_BACK }
+enum class PageStatus { READY, UPDATE_REQUIRED, NO_CONTENT, EDITION_NOT_STARTED, EDITION_ENDED, SHUFFLE_EXHAUSTED, CLOCK_ROLLED_BACK }
 data class PageSelection(
     val active: ActivePage?,
     val expectedFoldNumber: Int?,
@@ -26,26 +26,16 @@ object DailyPageSelector {
         today: LocalDate,
         hemisphere: Hemisphere,
         requestedMode: RotationMode,
-        entitlements: Entitlements,
         availableIds: Set<Int>,
         active: ActivePage?,
-        manualTurn: Boolean,
         seed: Long,
         shuffleState: ShuffleState? = null,
     ): PageSelection {
-        val owned = entitlements.owns(editionYear)
         val currentActive = active?.takeIf { it.editionYear == editionYear && it.foldNumber in availableIds }
-        if (!owned && !manualTurn && currentActive != null) {
-            return PageSelection(currentActive, null, RotationMode.ALMANAC, PageStatus.FROZEN_FREE, shuffleState)
-        }
         if (today.year < editionYear) {
             return PageSelection(currentActive, null, RotationMode.ALMANAC, PageStatus.EDITION_NOT_STARTED, shuffleState)
         }
-        val effectiveMode = when {
-            !owned -> RotationMode.ALMANAC
-            today.year > editionYear -> RotationMode.SHUFFLE
-            else -> requestedMode
-        }
+        val effectiveMode = if (today.year > editionYear) RotationMode.SHUFFLE else requestedMode
         if (effectiveMode == RotationMode.SHUFFLE) {
             val result = ShuffleEngine.advance(today, editionYear, availableIds, seed, shuffleState)
             val selection = when (result.status) {
@@ -61,9 +51,6 @@ object DailyPageSelector {
                 ShuffleStatus.DATE_ROLLED_BACK -> PageStatus.CLOCK_ROLLED_BACK
             }
             return PageSelection(selection, result.foldNumber, effectiveMode, status, result.state)
-        }
-        if (today.year > editionYear) {
-            return PageSelection(currentActive, null, effectiveMode, PageStatus.EDITION_ENDED, shuffleState)
         }
         val expected = catalogue.foldOn(today, hemisphere)
         return if (expected.number in availableIds) {

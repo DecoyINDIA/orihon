@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.content.res.Configuration
 import com.orihon.app.BuildConfig
-import com.orihon.app.billing.BillingReceiptStore
 import com.orihon.app.platform.*
 import com.orihon.core.*
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -50,7 +49,6 @@ data class AppSettings(
 /** Selection is proposed first. Only a confirmed apply/present commits the active page and deck. */
 class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>? = null) {
     private val prefs = context.getSharedPreferences("orihon_state_v1", Context.MODE_PRIVATE)
-    private val receipts = BillingReceiptStore(context)
     private val editionContent: Map<Int, FoldContent>
     private val preludeContent: Map<Int, FoldContent>
     private val editionAvailableIds: Set<Int>
@@ -117,14 +115,6 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
         if (!prefs.contains("shuffle_seed")) commitSafely(prefs.edit().putLong("shuffle_seed", installationSeed))
     }
 
-    fun ownership(): Entitlements = receipts.entitlements()
-
-    @Synchronized
-    fun refreshOwnership() {
-        frameDraft = null
-        mutableRevision.value++
-        OrihonWallpaperService.refresh(context)
-    }
     fun isPrelude(date: LocalDate = LocalDate.now()): Boolean = !isReference() && PreludeSchedule.contains(date)
     fun displayYear(date: LocalDate = LocalDate.now()): Int = if (isPrelude(date)) PreludeSchedule.YEAR else settings.value.edition
     fun displayPeriodLabel(date: LocalDate = LocalDate.now()): String = if (isPrelude(date)) "Prelude 2027" else "Edition ${settings.value.edition}"
@@ -132,15 +122,12 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
     private fun contentForEdition(year: Int): Map<Int, FoldContent> =
         localizedCatalogue.content(if (year == PreludeSchedule.YEAR) PreludeSchedule.YEAR else 2028)
     private fun availableForEdition(year: Int): Set<Int> = if (year == PreludeSchedule.YEAR) preludeAvailableIds else editionAvailableIds
-    fun ownsEdition() = !isPrelude() && ownership().owns(settings.value.edition)
-    fun canCustomize() = isReference() || ownsEdition()
     fun isReference() = BuildConfig.REFERENCE_CONTENT && settings.value.referenceNumber != null
     fun referenceDate(): LocalDate? = settings.value.referenceNumber?.takeIf { isReference() }
         ?.let { catalogue.fold(it).dateIn(2028, settings.value.hemisphere) }
 
     fun effectiveMode(today: LocalDate = LocalDate.now()): RotationMode = when {
         isPrelude(today) -> RotationMode.ALMANAC
-        !ownsEdition() -> RotationMode.ALMANAC
         today.year > settings.value.edition -> RotationMode.SHUFFLE
         else -> settings.value.rotation
     }
@@ -148,8 +135,8 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
     @Synchronized
     fun todayContent(today: LocalDate = LocalDate.now()): FoldContent? {
         if (isReference()) return content[settings.value.referenceNumber]
-        if (isArchivePinned(today)) return activePage()?.let { content[it.foldNumber] }
-        val result = selection(today, manualTurn = true)
+        if (isArchivePinned(today)) return activePage()?.let { contentFor(it.foldNumber, today) }
+        val result = selection(today)
         // Missing Almanac art keeps its truthful metadata; the applied wallpaper retains the old fold.
         val number = if (result.mode == RotationMode.ALMANAC && result.expectedFoldNumber != null) {
             result.expectedFoldNumber
@@ -159,7 +146,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
 
     @Synchronized
     fun pageStatus(today: LocalDate = LocalDate.now()): PageStatus =
-        if (isReference() || isArchivePinned(today)) PageStatus.READY else selection(today, true).status
+        if (isReference() || isArchivePinned(today)) PageStatus.READY else selection(today).status
 
     fun dark(now: ZonedDateTime = ZonedDateTime.now()): Boolean = when (settings.value.theme) {
         PaperTheme.LIGHT -> false
@@ -169,7 +156,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
     }
 
     fun previewScene(number: Int? = todayContent()?.fold?.number, now: ZonedDateTime = ZonedDateTime.now()): WallpaperScene =
-        scene(number, now, settings.value.clock.forEntitlement(canCustomize()))
+        scene(number, now, settings.value.clock)
 
     private fun scene(number: Int?, now: ZonedDateTime, clock: ClockSettings, token: String? = null,
                       editionYear: Int = displayYear(now.toLocalDate())): WallpaperScene {
@@ -184,7 +171,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
         )
     }
 
-    /** A read prepares an immutable frame. It never burns a Shuffle draw or changes a free pin. */
+    /** A read prepares an immutable frame without consuming a Shuffle draw. */
     @Synchronized
     fun wallpaperScene(now: ZonedDateTime, surface: WallpaperSurface): WallpaperScene {
         val today = now.toLocalDate()
@@ -193,14 +180,13 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
         if (pending?.liveEligible == true) return sceneForPending(pending, now)
         val referenceActive = prefs.getInt("reference_active", 0).takeIf { BuildConfig.REFERENCE_CONTENT && it in editionAvailableIds }
         if (referenceActive != null) return scene(referenceActive, now, settings.value.clock, editionYear = settings.value.edition)
-        val owned = ownership()
-        val result = selection(today, manualTurn = false, owned = owned)
-        val key = contextKey(today, owned) + ":" + prefs.getString("active", "") + ":" + prefs.getString("shuffle_${settings.value.edition}", "")
+        val result = selection(today)
+        val key = contextKey(today) + ":" + prefs.getString("active", "") + ":" + prefs.getString("shuffle_${settings.value.edition}", "")
         val draft = frameDraft?.takeIf { it.key == key } ?: FrameDraft(UUID.randomUUID().toString(), key,
-            contextKey(today, owned), today, result).also { frameDraft = it }
+            contextKey(today), today, result).also { frameDraft = it }
         val activeEdition = result.active?.editionYear ?: displayYear(today)
         return scene(result.active?.foldNumber, now,
-            settings.value.clock.forEntitlement(activeEdition != PreludeSchedule.YEAR && owned.owns(settings.value.edition)), draft.token, activeEdition)
+            settings.value.clock, draft.token, activeEdition)
     }
 
     /** Invoked only by a non-preview engine after unlockCanvasAndPost succeeds. */
@@ -215,7 +201,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
             return
         }
         if (pending?.liveEligible == true) return // A newer live request supersedes an in-flight automatic frame.
-        val draft = frameDraft?.takeIf { it.token == token && it.date == today && it.context == contextKey(today, ownership()) } ?: return
+        val draft = frameDraft?.takeIf { it.token == token && it.date == today && it.context == contextKey(today) } ?: return
         val shown = draft.result.active ?: return
         if (shown.foldNumber != scene.foldNo) return
         persistSelection(draft.result, today, archive = isArchivePinned(today), clearPending = false)
@@ -245,13 +231,15 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
             if (reference !in availableIds || (archiveNumber != null && archiveNumber != reference)) return false
             result = null
         } else if (archiveNumber != null) {
-            val fold = content[archiveNumber]?.takeIf { it.artAvailable }?.fold ?: return false
-            val date = fold.dateIn(settings.value.edition, settings.value.hemisphere) ?: return false
-            if (!ownsEdition() || date.isAfter(today)) return false
-            result = PageSelection(ActivePage(settings.value.edition, archiveNumber, today), archiveNumber,
-                effectiveMode(today), PageStatus.READY, readShuffle(today))
+            val year = displayYear(today)
+            val fold = contentFor(archiveNumber, today)?.takeIf { it.artAvailable }?.fold ?: return false
+            val date = if (year == PreludeSchedule.YEAR) preludeSchedule?.dateOf(archiveNumber)
+                else fold.dateIn(year, settings.value.hemisphere)
+            if (date == null || date.isAfter(today)) return false
+            result = PageSelection(ActivePage(year, archiveNumber, today), archiveNumber,
+                effectiveMode(today), PageStatus.READY)
         } else {
-            result = selection(today, manualTurn = true)
+            result = selection(today)
             val active = result.active
             if (active == null || active.foldNumber !in availableIds || result.needsUpdate ||
                 result.status in setOf(PageStatus.EDITION_NOT_STARTED, PageStatus.EDITION_ENDED, PageStatus.CLOCK_ROLLED_BACK)) return false
@@ -268,8 +256,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
 
     private fun sceneForPending(pending: PendingPage, now: ZonedDateTime): WallpaperScene =
         scene(pending.referenceNumber ?: pending.selection?.active?.foldNumber, now,
-            settings.value.clock.forEntitlement(pending.referenceNumber != null ||
-                (pending.selection?.active?.editionYear != PreludeSchedule.YEAR && ownsEdition())), pending.token,
+            settings.value.clock, pending.token,
             if (pending.referenceNumber != null) settings.value.edition else pending.selection?.active?.editionYear ?: displayYear(pending.date))
 
     /** Pass false only after WallpaperManager.setBitmap has successfully returned. */
@@ -321,21 +308,20 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
     }.getOrDefault(false)
 
     fun isArchivePinned(today: LocalDate = LocalDate.now()): Boolean =
-        ownsEdition() && prefs.getString("archive_pin_date", null) == today.toString() && activePage()?.editionYear == settings.value.edition
+        prefs.getString("archive_pin_date", null) == today.toString() && activePage()?.editionYear == displayYear(today)
 
-    private fun selection(today: LocalDate, manualTurn: Boolean, owned: Entitlements = ownership()): PageSelection {
+    private fun selection(today: LocalDate): PageSelection {
         val active = activePage()
+        if (isArchivePinned(today) && active != null) {
+            return PageSelection(active, active.foldNumber, effectiveMode(today), PageStatus.READY)
+        }
         if (isPrelude(today)) {
-            return preludeSchedule?.select(today, preludeAvailableIds, active, manualTurn)
+            return preludeSchedule?.select(today, preludeAvailableIds, active)
                 ?: PageSelection(active?.takeIf { it.editionYear == PreludeSchedule.YEAR && it.foldNumber in preludeAvailableIds },
                     null, RotationMode.ALMANAC, PageStatus.NO_CONTENT)
         }
-        PreludeSchedule.retainAfterPrelude(today, active, preludeAvailableIds, manualTurn, owned.owns(settings.value.edition))?.let { return it }
-        if (isArchivePinned(today) && active != null) {
-            return PageSelection(active, active.foldNumber, effectiveMode(today), PageStatus.READY, readShuffle(today))
-        }
         return DailyPageSelector.select(catalogue, settings.value.edition, today, settings.value.hemisphere,
-            settings.value.rotation, owned, availableIds, active, manualTurn, installationSeed, readShuffle(today))
+            settings.value.rotation, editionAvailableIds, active, installationSeed, readShuffle(today))
     }
 
     /** App views count as opened pages; a Shuffle view never claims the day's unrelated Almanac fold. */
@@ -359,13 +345,13 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
     fun yearBook(today: LocalDate = LocalDate.now()): List<YearBookPage> = if (isPrelude(today)) {
         preludeSchedule?.pages(catalogue, today, openedDates(PreludeSchedule.YEAR)).orEmpty()
     } else YearBook.pages(catalogue, settings.value.edition,
-        if (isReference()) referenceDate() ?: today else today, settings.value.hemisphere, openedDates(settings.value.edition), ownsEdition())
+        if (isReference()) referenceDate() ?: today else today, settings.value.hemisphere, openedDates(settings.value.edition))
 
     fun completeOnboarding() = update { copy(onboarded = true) }
     fun hemisphere(value: Hemisphere) = update { copy(hemisphere = value) }
     fun theme(value: PaperTheme) = update { copy(theme = value) }
-    fun rotation(value: RotationMode) { if (value == RotationMode.ALMANAC || canCustomize()) update { copy(rotation = value) } }
-    fun clock(value: ClockSettings) { if (canCustomize()) update { copy(clock = value.normalized()) } }
+    fun rotation(value: RotationMode) = update { copy(rotation = value) }
+    fun clock(value: ClockSettings) = update { copy(clock = value.normalized()) }
     fun reference(number: Int?) {
         if (BuildConfig.REFERENCE_CONTENT && (number == null || number in editionAvailableIds)) update { copy(referenceNumber = number) }
     }
@@ -506,12 +492,11 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
         val referenceNumber: Int?, val selection: PageSelection?, val archive: Boolean, val liveEligible: Boolean)
 
     private fun settingsKey(): String = with(settings.value) { "$edition|$hemisphere|$rotation|${referenceNumber ?: 0}" }
-    private fun contextKey(date: LocalDate, owned: Entitlements) = "${settingsKey()}|$date|${owned.ownedYears.sorted()}"
+    private fun contextKey(date: LocalDate) = "${settingsKey()}|$date"
     private fun validPending(today: LocalDate): PendingPage? = runCatching {
         val p = decodePending(JSONObject(prefs.getString("pending_page", null) ?: return null))
         p.takeIf { it.date == today && it.context == settingsKey() &&
-            (it.referenceNumber == null || (BuildConfig.REFERENCE_CONTENT && it.referenceNumber in editionAvailableIds)) &&
-            (!(it.archive || it.selection?.mode == RotationMode.SHUFFLE) || ownsEdition()) }
+            (it.referenceNumber == null || (BuildConfig.REFERENCE_CONTENT && it.referenceNumber in editionAvailableIds)) }
     }.getOrNull()
 
     private fun encodeActive(active: ActivePage) = JSONObject().put("edition", active.editionYear).put("fold", active.foldNumber).put("date", active.selectedOn.toString())

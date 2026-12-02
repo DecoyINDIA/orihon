@@ -85,7 +85,7 @@ fun TodayScreen(repository: OrihonRepository, now: ZonedDateTime, busy: Boolean,
                   }
                 }
                 Spacer(Modifier.height(16.dp))
-                Button(onClick = onSet, enabled = entry?.artAvailable == true && !busy && status in setOf(PageStatus.READY, PageStatus.FROZEN_FREE),
+                Button(onClick = onSet, enabled = entry?.artAvailable == true && !busy && status == PageStatus.READY,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)) { Text(uiResources.getString(R.string.ui_set_as_wallpaper_299fde)) }
                 OutlinedButton(onClick = onShare, enabled = entry?.artAvailable == true && !busy,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(if (busy) uiResources.getString(R.string.ui_preparing_your_page_4339de) else uiResources.getString(R.string.ui_share_this_fold_cbce7c)) }

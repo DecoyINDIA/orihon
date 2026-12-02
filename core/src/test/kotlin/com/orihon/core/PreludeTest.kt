@@ -19,37 +19,26 @@ class PreludeTest {
         assertEquals(31, schedule.entries.map { it.foldNumber }.distinct().size)
     }
 
-    @Test fun `Prelude is manual and free with honest missing content`() {
+    @Test fun `Prelude rotates automatically and retains its last page when art is missing`() {
         val first = ActivePage(2027, 336, PreludeSchedule.START)
-        assertEquals(first, schedule.select(PreludeSchedule.START.plusDays(1), available, first, false).active)
-        assertEquals(337, schedule.select(PreludeSchedule.START.plusDays(1), available, first, true).active!!.foldNumber)
-        val missing = schedule.select(PreludeSchedule.START.plusDays(1), setOf(336), first, true)
+        assertEquals(337, schedule.select(PreludeSchedule.START.plusDays(1), available, first).active!!.foldNumber)
+        val missing = schedule.select(PreludeSchedule.START.plusDays(1), setOf(336), first)
         assertEquals(first, missing.active)
         assertEquals(337, missing.expectedFoldNumber)
         assertEquals(PageStatus.UPDATE_REQUIRED, missing.status)
     }
 
-    @Test fun `January first never changes a free Prelude wallpaper automatically`() {
+    @Test fun `January switches automatically to the new Edition`() {
         val old = ActivePage(2027, 366, PreludeSchedule.END)
-        val date = LocalDate.of(2028, 1, 1)
-        val frozen = PreludeSchedule.retainAfterPrelude(date, old, available, false, false)
-        assertEquals(old, frozen!!.active)
-        assertEquals(PageStatus.FROZEN_FREE, frozen.status)
-        assertNull(PreludeSchedule.retainAfterPrelude(date, old, available, true, false))
-        val turned = DailyPageSelector.select(catalogue, 2028, date, Hemisphere.SOUTH, RotationMode.ALMANAC,
-            Entitlements(), (1..366).toSet(), old, true, 1L)
+        val turned = DailyPageSelector.select(catalogue, 2028, LocalDate.of(2028, 1, 1), Hemisphere.SOUTH,
+            RotationMode.ALMANAC, (1..366).toSet(), old, 1L)
         assertEquals(2028, turned.active!!.editionYear)
-        assertEquals(1, turned.active!!.foldNumber)
-    }
-
-    @Test fun `owner of current Edition may automatically leave Prelude`() {
-        val old = ActivePage(2027, 366, PreludeSchedule.END)
-        assertNull(PreludeSchedule.retainAfterPrelude(LocalDate.of(2028, 1, 1), old, available, false, true))
+        assertEquals(1, turned.active.foldNumber)
     }
 
     @Test fun `Prelude book never reveals future days or invents missed opens`() {
         val pages = schedule.pages(catalogue, PreludeSchedule.START.plusDays(1), emptySet())
-        assertNull(pages[0].fold)
+        assertEquals(336, pages[0].fold!!.number)
         assertEquals(YearBookStatus.MISSED, pages[0].status)
         assertEquals(337, pages[1].fold!!.number)
         assertTrue(pages.drop(2).all { it.status == YearBookStatus.FUTURE && it.fold == null })

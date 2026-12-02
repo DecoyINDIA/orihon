@@ -92,7 +92,7 @@ def extract(paths):
     snapshots = {}
     for path in sorted(paths):
         source = path.read_text(encoding="utf-8")
-        relative = str(path.relative_to(ROOT))
+        relative = path.relative_to(ROOT).as_posix()
         snapshots[relative] = hashlib.sha256(source.encode()).hexdigest()
         for start, end, value, raw in literals(source):
             if not value.strip() or value in INTERNAL or value.startswith(("https://", "http://")):

@@ -49,30 +49,28 @@ class CalendarTest {
         assertEquals(2, catalogue.foldOn(LocalDate.of(2028, 7, 3), Hemisphere.SOUTH).number)
     }
 
-    @Test fun `year book never exposes future folds even to owners with future opened records`() {
+    @Test fun `year book never exposes future folds with future opened records`() {
         val today = LocalDate.of(2028, 6, 1)
         val opened = setOf(today.minusDays(1), today.plusDays(1))
         for (hemisphere in Hemisphere.entries) {
-            val pages = YearBook.pages(catalogue, 2028, today, hemisphere, opened, true)
+            val pages = YearBook.pages(catalogue, 2028, today, hemisphere, opened)
             assertTrue(pages.filter { it.date!! > today }.all { it.status == YearBookStatus.FUTURE && it.fold == null })
             assertEquals(YearBookStatus.OPENED, pages.single { it.date == today.minusDays(1) }.status)
             assertEquals(YearBookStatus.TODAY, pages.single { it.date == today }.status)
         }
     }
 
-    @Test fun `free missed pages hide artwork but owners can revisit past dates`() {
+    @Test fun `missed pages can be revisited while future pages stay blank`() {
         val today = LocalDate.of(2028, 1, 3)
-        val free = YearBook.pages(catalogue, 2028, today, Hemisphere.NORTH, setOf(today.minusDays(2)), false)
-        assertEquals(1, free[0].fold!!.number)
-        assertNull(free[1].fold)
-        assertEquals(YearBookStatus.MISSED, free[1].status)
-        val paid = YearBook.pages(catalogue, 2028, today, Hemisphere.NORTH, emptySet(), true)
-        assertEquals(2, paid[1].fold!!.number)
-        assertNull(paid[3].fold)
+        val pages = YearBook.pages(catalogue, 2028, today, Hemisphere.NORTH, setOf(today.minusDays(2)))
+        assertEquals(1, pages[0].fold!!.number)
+        assertEquals(YearBookStatus.MISSED, pages[1].status)
+        assertEquals(2, pages[1].fold!!.number)
+        assertNull(pages[3].fold)
     }
 
     @Test fun `non-leap year book keeps a distinct awaiting placeholder`() {
-        val pages = YearBook.pages(catalogue, 2100, LocalDate.of(2100, 12, 31), Hemisphere.SOUTH, emptySet(), true)
+        val pages = YearBook.pages(catalogue, 2100, LocalDate.of(2100, 12, 31), Hemisphere.SOUTH, emptySet())
         assertEquals(366, pages.size)
         val leap = pages.single { it.status == YearBookStatus.AWAITING_LEAP_DAY }
         assertEquals(MonthDay.of(2, 29), leap.monthDay)
@@ -81,10 +79,10 @@ class CalendarTest {
         assertEquals(1, pages.count { it.date == LocalDate.of(2100, 2, 28) })
     }
 
-    @Test fun `old owned edition exposes its past pages and future edition remains blank`() {
+    @Test fun `past edition exposes its past pages and future edition remains blank`() {
         val today = LocalDate.of(2029, 1, 1)
-        assertTrue(YearBook.pages(catalogue, 2028, today, Hemisphere.NORTH, emptySet(), true).all { it.fold != null })
-        assertTrue(YearBook.pages(catalogue, 2030, today, Hemisphere.NORTH, emptySet(), true).all { it.fold == null })
+        assertTrue(YearBook.pages(catalogue, 2028, today, Hemisphere.NORTH, emptySet()).all { it.fold != null })
+        assertTrue(YearBook.pages(catalogue, 2030, today, Hemisphere.NORTH, emptySet()).all { it.fold == null })
     }
 
     @Test fun `CSV parser handles escaped quotes commas and multiline fields`() {

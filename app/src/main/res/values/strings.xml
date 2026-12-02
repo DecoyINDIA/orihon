@@ -4,5 +4,5 @@
   <string name="notification_channel_name">Today’s fold</string>
   <string name="notification_channel_description">One optional reminder at your chosen time.</string>
   <string name="notification_title">Today’s page is ready.</string>
-  <string name="notification_body">Tap to turn it.</string>
+  <string name="notification_body">Open Orihon to see it.</string>
 </resources>

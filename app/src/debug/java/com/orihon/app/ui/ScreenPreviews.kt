@@ -11,7 +11,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.orihon.app.billing.BillingUiState
 import com.orihon.app.data.OrihonRepository
 import com.orihon.app.platform.ReminderScheduler
 import java.time.ZonedDateTime
@@ -93,14 +92,14 @@ fun TodayPreview() {
 @Composable
 fun YearBookPreview() {
     val repo = previewRepository()
-    PreviewPaper { YearBookScreen(repo, previewTime, {}, {}, {}, {}) }
+    PreviewPaper { YearBookScreen(repo, previewTime, {}, {}, {}) }
 }
 
 @Preview(name = "Clock", widthDp = 390, heightDp = 844)
 @Composable
 fun ClockPreview() {
     val repo = previewRepository()
-    PreviewPaper { ClockScreen(repo, previewTime, {}) }
+    PreviewPaper { ClockScreen(repo, previewTime) }
 }
 
 @Preview(name = "Settings", widthDp = 390, heightDp = 844)
@@ -109,5 +108,5 @@ fun SettingsPreview() {
     val base = LocalContext.current
     val context = remember(base) { PreviewContext(base) }
     val repo = remember(context) { OrihonRepository(context, installedFoldIds = previewFoldIds) }
-    PreviewPaper { SettingsScreen(repo, BillingUiState(), ReminderScheduler(context), 0, {}, {}, {}, {}) }
+    PreviewPaper { SettingsScreen(repo, ReminderScheduler(context), 0, {}, {}) }
 }

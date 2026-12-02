@@ -5,6 +5,12 @@ import android.content.ContextWrapper
 import android.content.SharedPreferences
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.orihon.app.platform.WallpaperSurface
+import com.orihon.core.ClockFace
+import com.orihon.core.ClockSettings
+import com.orihon.core.Hemisphere
+import com.orihon.core.RotationMode
+import java.time.ZonedDateTime
 import java.util.UUID
 import org.junit.After
 import org.junit.Assert.*
@@ -104,10 +110,20 @@ class RepositoryTransactionTest {
         assertFalse(prefs.contains("pending_page"))
     }
 
-    @Test fun freeUserCannotStageAnArchiveByCallingTheRepository() {
+    @Test fun installedWallpaperRotatesWithLocalDatesAndStoredSettings() {
         repository.reference(null)
-        assertFalse(repository.stageArchive(1))
-        assertFalse(prefs.contains("pending_page"))
+        repository.hemisphere(Hemisphere.NORTH)
+        repository.clock(ClockSettings(face = ClockFace.FRAUNCES_ITALIC))
+        val first = ZonedDateTime.parse("2028-01-01T12:00:00Z")
+        val second = first.plusDays(34)
+        assertEquals(1, repository.wallpaperScene(first, WallpaperSurface.HOME).foldNo)
+        assertEquals(35, repository.wallpaperScene(second, WallpaperSurface.HOME).foldNo)
+        repository.rotation(RotationMode.SHUFFLE)
+        val recreated = OrihonRepository(context)
+        assertEquals(RotationMode.SHUFFLE, recreated.effectiveMode(second.toLocalDate()))
+        val scene = recreated.wallpaperScene(second, WallpaperSurface.HOME)
+        assertTrue(scene.foldNo in recreated.availableIds)
+        assertEquals(ClockFace.FRAUNCES_ITALIC, scene.clock.face)
     }
 
     private class IsolatedContext(base: Context) : ContextWrapper(base) {

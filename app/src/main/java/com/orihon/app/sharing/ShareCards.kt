@@ -51,7 +51,7 @@ class ShareCards(context: Context) {
     private val italic: Typeface = context.resources.getFont(R.font.fraunces_light_italic)
     private val sans: Typeface = context.resources.getFont(R.font.instrument_sans)
 
-    /** A daily or entitled archive fold. Reference-date previews are visibly labelled. */
+    /** A daily or past archive fold. Reference-date previews are visibly labelled. */
     fun fold(repository: OrihonRepository, entry: FoldContent, date: LocalDate): Intent {
         val prelude = entry.assetDirectory.startsWith("prelude-${PreludeSchedule.YEAR}/")
         val observedPrelude = prelude && repository.livedHistory(PreludeSchedule.YEAR)[date] == entry.fold.number &&
@@ -66,7 +66,7 @@ class ShareCards(context: Context) {
             }
         } else {
             require(!date.isAfter(today)) { "Tomorrow's page cannot be shared yet." }
-            val shuffle = repository.effectiveMode(today) == RotationMode.SHUFFLE && repository.ownsEdition()
+            val shuffle = repository.effectiveMode(today) == RotationMode.SHUFFLE
             if (!shuffle) {
                 val page = repository.yearBook(today).firstOrNull { it.date == date }
                 require(page?.fold?.number == entry.fold.number || observedPrelude ||
@@ -116,7 +116,7 @@ class ShareCards(context: Context) {
         val start = end.minusDays(6)
         val pages = (repository.yearBook(start) + repository.yearBook(end))
             .mapNotNull { p -> p.date?.let { it to p } }.toMap()
-        // History is namespaced by Edition, not by the year on the date. An owned
+        // History is namespaced by Edition, not by the year on the date. The
         // 2028 Edition can keep producing Shuffle days in 2029 and later years.
         val editionYear = repository.settings.value.edition
         val lived = repository.livedHistory(editionYear).mapValues { editionYear to it.value } +

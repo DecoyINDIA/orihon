@@ -7,12 +7,14 @@ data class PreludeEntry(val date: LocalDate, val foldNumber: Int)
 
 /** The introductory gift is 31 global pages. Hemisphere seasons begin with Edition 2028. */
 class PreludeSchedule private constructor(val entries: List<PreludeEntry>) {
+    private val byNumber = entries.associateBy { it.foldNumber }
+    fun dateOf(number: Int): LocalDate? = byNumber[number]?.date
+
     private val byDate = entries.associate { it.date to it.foldNumber }
     fun foldOn(date: LocalDate): Int? = byDate[date]
 
-    fun select(date: LocalDate, availableIds: Set<Int>, active: ActivePage?, manualTurn: Boolean): PageSelection {
+    fun select(date: LocalDate, availableIds: Set<Int>, active: ActivePage?): PageSelection {
         val retained = active?.takeIf { it.editionYear == YEAR && it.foldNumber in availableIds }
-        if (!manualTurn && retained != null) return PageSelection(retained, null, RotationMode.ALMANAC, PageStatus.FROZEN_FREE)
         val expected = foldOn(date) ?: return PageSelection(retained, null, RotationMode.ALMANAC,
             if (date < START) PageStatus.EDITION_NOT_STARTED else PageStatus.EDITION_ENDED)
         return if (expected in availableIds) PageSelection(ActivePage(YEAR, expected, date), expected, RotationMode.ALMANAC, PageStatus.READY)
@@ -27,7 +29,7 @@ class PreludeSchedule private constructor(val entries: List<PreludeEntry>) {
             else -> YearBookStatus.MISSED
         }
         YearBookPage("prelude-${entry.date}", entry.date, MonthDay.from(entry.date), status,
-            if (status == YearBookStatus.OPENED || status == YearBookStatus.TODAY) catalogue.fold(entry.foldNumber) else null)
+            if (status == YearBookStatus.FUTURE) null else catalogue.fold(entry.foldNumber))
     }
 
     companion object {
@@ -44,14 +46,6 @@ class PreludeSchedule private constructor(val entries: List<PreludeEntry>) {
                 "Prelude proposal must resolve to the canonical Northern December catalogue"
             }
             return PreludeSchedule(entries.sortedBy { it.date })
-        }
-
-        /** Free users keep the Prelude they explicitly set until they manually turn Edition 2028. */
-        fun retainAfterPrelude(date: LocalDate, active: ActivePage?, availablePreludeIds: Set<Int>,
-                               manualTurn: Boolean, ownsCurrentEdition: Boolean): PageSelection? {
-            if (date <= END || manualTurn || ownsCurrentEdition) return null
-            val retained = active?.takeIf { it.editionYear == YEAR && it.foldNumber in availablePreludeIds } ?: return null
-            return PageSelection(retained, null, RotationMode.ALMANAC, PageStatus.FROZEN_FREE)
         }
     }
 }

@@ -173,7 +173,7 @@ data class YearBookPage(
     val date: LocalDate?,
     val monthDay: MonthDay,
     val status: YearBookStatus,
-    /** Intentionally absent on future, free missed, and non-leap placeholder pages. */
+    /** Intentionally absent on future and non-leap placeholder pages. */
     val fold: Fold?,
 )
 
@@ -184,7 +184,6 @@ object YearBook {
         today: LocalDate,
         hemisphere: Hemisphere,
         openedDates: Set<LocalDate>,
-        ownsEdition: Boolean,
     ): List<YearBookPage> = catalogue.folds.map { fold ->
         val monthDay = fold.monthDay(hemisphere)
         val date = fold.dateIn(editionYear, hemisphere)
@@ -196,8 +195,7 @@ object YearBook {
             else -> YearBookStatus.MISSED
         }
         val visible = when (status) {
-            YearBookStatus.OPENED, YearBookStatus.TODAY -> fold
-            YearBookStatus.MISSED -> if (ownsEdition) fold else null
+            YearBookStatus.OPENED, YearBookStatus.TODAY, YearBookStatus.MISSED -> fold
             YearBookStatus.FUTURE, YearBookStatus.AWAITING_LEAP_DAY -> null
         }
         YearBookPage("$editionYear-$monthDay", date, monthDay, status, visible)

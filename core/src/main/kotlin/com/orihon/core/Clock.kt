@@ -39,7 +39,6 @@ data class ClockSettings(
         occlusionBudget = if (occlusionBudget.isFinite()) occlusionBudget.coerceIn(0f, .35f) else .25f,
     )
 
-    fun forEntitlement(ownsEdition: Boolean) = if (ownsEdition) normalized() else ClockSettings()
 }
 
 data class ClockText(val hours: String, val minutes: String, val period: String?, val date: String) {

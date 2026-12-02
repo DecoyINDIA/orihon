@@ -15,7 +15,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.orihon.app.BuildConfig
-import com.orihon.app.billing.BillingUiState
 import com.orihon.app.data.OrihonRepository
 import com.orihon.app.data.PaperTheme
 import com.orihon.app.platform.ReminderScheduler
@@ -25,8 +24,8 @@ import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
 @Composable
-fun SettingsScreen(repository: OrihonRepository, billing: BillingUiState, reminders: ReminderScheduler, reminderRevision: Int,
-                   onPaid: () -> Unit, onRestore: () -> Unit, onReminder: (Boolean) -> Unit, onTimeChanged: () -> Unit) {
+fun SettingsScreen(repository: OrihonRepository, reminders: ReminderScheduler, reminderRevision: Int,
+                   onReminder: (Boolean) -> Unit, onTimeChanged: () -> Unit) {
     val uiResources = LocalContext.current.resources
     val settings by repository.settings.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -42,7 +41,7 @@ fun SettingsScreen(repository: OrihonRepository, billing: BillingUiState, remind
                 Text(uiResources.getString(R.string.ui_the_same_fold_on_the_same_day_8091d4), style = MaterialTheme.typography.bodySmall)
                 Text(uiResources.getString(R.string.ui_page_order_9a3fae))
                 ChoiceRow(listOf(uiResources.getString(R.string.ui_almanac_63556c), uiResources.getString(R.string.ui_shuffle_317cb3)), settings.rotation.ordinal, {
-                    if (it == 0 || repository.canCustomize()) repository.rotation(RotationMode.entries[it]) else onPaid()
+                    repository.rotation(RotationMode.entries[it])
                 })
                 Text(uiResources.getString(R.string.ui_shuffle_keeps_a_record_on_this_phone_a93a20), style = MaterialTheme.typography.bodySmall)
             }
@@ -59,14 +58,6 @@ fun SettingsScreen(repository: OrihonRepository, billing: BillingUiState, remind
                     Text(uiResources.getString(R.string.ui_reminder_time, LocalTime.of(reminder.hour, reminder.minute).format(DateTimeFormatter.ofPattern("HH:mm"))))
                 }
                 Text(uiResources.getString(R.string.ui_battery_saving_may_delay_reminders_turning_notification_d8e16f), style = MaterialTheme.typography.bodySmall)
-            }
-            SettingSection(uiResources.getString(R.string.ui_the_year_0b6ce7)) {
-                val owned = billing.ownedEditionYears
-                Text(if (settings.edition in owned) uiResources.getString(R.string.ui_edition_owned, settings.edition) else uiResources.getString(R.string.ui_let_the_page_turn_itself_0788a4), style = MaterialTheme.typography.headlineMedium)
-                if (settings.edition !in owned) OutlinedButton(onClick = onPaid, modifier = Modifier.fillMaxWidth()) { Text(uiResources.getString(R.string.ui_explore_the_year_5072b7)) }
-                TextButton(onClick = onRestore, enabled = !billing.busy) { Text(uiResources.getString(R.string.ui_restore_purchases_c63999)) }
-                billing.message?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-                if (owned.isNotEmpty()) Text(uiResources.getString(R.string.ui_owned_editions, owned.sorted().joinToString()), style = MaterialTheme.typography.bodySmall)
             }
             if (BuildConfig.REFERENCE_CONTENT) SettingSection(uiResources.getString(R.string.ui_composition_studies_0dea44)) {
                 Text(uiResources.getString(R.string.ui_three_supplied_layout_studies_art_approval_and_4f1ab1), style = MaterialTheme.typography.bodySmall)
