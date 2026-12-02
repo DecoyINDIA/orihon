@@ -1436,10 +1436,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8441a9b8e0b41fcf65766b8fb07840eb44909f16b771206d15973dd888aaccd2",
+          "status": "verified"
         }
       }
     },
@@ -1450,16 +1450,16 @@
       "filename": "074-sweet-violet.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "9c455e693389ed270b2ca13c83cd6ba8bacb1666cc8bcc8e432d5552668a12f0",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "cae7c7edb852b334c0d31fcb290dcc2934c73058d95e7e431ca36eecf59f4a34",
+          "status": "verified"
         }
       }
     },
@@ -1470,16 +1470,16 @@
       "filename": "075-indian-flying-fox.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "f4e4864aaf70ae607e745576816b93b0557890685e003b176d597751a3098f61",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5a8c234710f7ae02742dfe9af5ceef7e52482d7e0d72707ad9cb493d1e7519a2",
+          "status": "verified"
         }
       }
     },
