@@ -2470,16 +2470,16 @@
       "filename": "125-indian-moon-moth.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "65117c34c442e702c327f45b2b841565d661b8779da62b0a690cc070b675b217",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "54406b284b8b70e680db02f8a5cdce7c9879f8f94d99f33d3df9c7224241c1e3",
+          "status": "verified"
         }
       }
     },
@@ -2490,16 +2490,16 @@
       "filename": "126-european-columbine.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c3e6d6e447f46e5f5dd5db08cc59b92bf929f544fb4a590691a83d7fea4d0a07",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7a1ca98d9d5f3efc394e9ec79cdf570dacedaed84f903db096992f312c538122",
+          "status": "verified"
         }
       }
     },
@@ -2510,10 +2510,10 @@
       "filename": "127-nicobar-pigeon.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1ecf606445e8fbd7486667f9d121131acc5a9a4659d297fc8defc815b228418c",
+          "status": "verified"
         },
         "dark": {
           "width": null,
