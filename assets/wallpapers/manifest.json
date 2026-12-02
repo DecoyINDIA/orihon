@@ -1236,10 +1236,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b0f74918d543407bb09bfc2b6ec6749f849f8a9251f335b43a968b3a0853cf23",
+          "status": "verified"
         }
       }
     },
@@ -1250,16 +1250,16 @@
       "filename": "064-common-nightingale.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b5d6037374d55ed8826dbc8ff2187e4ca0f4bbf08a2688313242db35422694dd",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a64a48dfa1745db1861c2a757318810567be59aa286ead05ae05a149801e19b6",
+          "status": "verified"
         }
       }
     },
@@ -1270,16 +1270,16 @@
       "filename": "065-common-starfish.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1e300cac03ae150bdfeeb752c96b7737364b4e0e87384316fd7a13ac04f84a04",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3dcee6328ea4b9c7430612ea6fdef6be6914383521536690226066a3f3742cd9",
+          "status": "verified"
         }
       }
     },
