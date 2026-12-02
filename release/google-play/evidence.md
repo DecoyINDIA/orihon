@@ -45,3 +45,15 @@ The [original Edition copy](../../docs/STORE_LISTING.md#future-edition-copy) bel
 - [ ] Final signed AAB, content, clock, localization and device gates pass. Confirm the production bundle offers adequate real content and usable wallpaper functionality. [Functionality policy](https://support.google.com/googleplay/android-developer/answer/9898783)
 - [ ] Every public screenshot represents its evidence-backed release flow and shows approved content. Check at least the two core shots and add optional shots only when their features are confirmed.
 - [ ] Publisher verifies support details, live privacy-policy URL, Data safety, content rating, target audience, account requirements and applicable policy. Obtain explicit approval before Play Console submission.
+
+### Verified files
+
+The brand export check decoded both PNGs, inspected their embedded sRGB profiles and compared the icon pixels with the canonical raster. The content regression suite passed 21 tests after the listing update. All three engineering captures were checked against their original ADB output and visually inspected. Retain the following hashes with the handoff.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `en-IN/icon.png` | 98,583 | `108345a61443062b85d5ca10b5bb6632c1c27bd8b81ce5269fd88a2d7eb60771` |
+| `en-IN/feature-graphic.png` | 61,201 | `d31f3c2d162277bc39009bfbf23b856653df6740e27e0087f613c5995571702b` |
+| `preview-evidence/debug-today.png` | 321,083 | `16475710af697b38eb45a8d721ca60a8a79aeb2ac783709816ac99958c1b9fed` |
+| `preview-evidence/debug-system-preview.png` | 312,194 | `bfb2b48fed70383eec8c54acd0a2727ed9b2d7eeb34a282928aa252068739740` |
+| `preview-evidence/debug-home.png` | 357,505 | `4d3eafbcb3a097ce666c30b8d48f28a86de3644e1c532f876dd70df8fc817073` |
