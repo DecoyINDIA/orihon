@@ -2170,16 +2170,16 @@
       "filename": "110-lar-gibbon.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "41b1aed1b86e6691a9c50367513c05d0896f93fd99721e4e2b4bd72cfc4fc7e0",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "15f0b7f2d1554eee62232450272d760a38f65ce566e4b2212491963275ba3c99",
+          "status": "verified"
         }
       }
     },
@@ -2190,16 +2190,16 @@
       "filename": "111-great-bougainvillea.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c52a164b1f23d63c056424454f3cc5c9892e50b512ad6dfbf15c59c738c49151",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "954f99ec26e818e3769886a4cd7d846b1001301b90f2a8e6d8c2a4418df43f8e",
+          "status": "verified"
         }
       }
     },
@@ -2210,10 +2210,10 @@
       "filename": "112-grey-wolf.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "03f1373d41c22452b36aa8f5da2f47bf79e29451295922ded87779020c888cff",
+          "status": "verified"
         },
         "dark": {
           "width": null,
