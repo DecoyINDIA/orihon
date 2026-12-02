@@ -21,9 +21,9 @@ artifact hashes and their limits are recorded in [Verification](VERIFICATION.md)
 
 ## Content production starts with review
 
-Five AI-generated wallpaper studies and a 365-subject planning manifest live in
-`assets/wallpapers/`. They await the user's pilot review and are not approved
-production art. The canonical brief excludes AI generation from final artwork;
+AI-generated wallpaper studies and a 365-subject planning manifest live in
+`assets/wallpapers/`. The user has authorized continuing the study library;
+these images are not approved production art. The canonical brief excludes AI generation from final artwork;
 these flattened images also lack the separately composited subject layers needed
 by the app. Rights, foldability and production suitability remain unverified.
 The 365-image plan omits catalogue No. 060, the leap-day fold; the full Edition
