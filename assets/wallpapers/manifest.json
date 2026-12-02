@@ -1010,16 +1010,16 @@
       "filename": "051-apollo-butterfly.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "eeacddde06c314758745eee9a5735be842f09cd0449a8cf958f94627a79d82fe",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "f2bee43a4880d29b674c93b169a0f90a0f16bf4d3f5231aa6863f994d848c80f",
+          "status": "verified"
         }
       }
     },
@@ -1030,16 +1030,16 @@
       "filename": "052-european-hornet.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "6fbb1a72869ab8899c28452639d00ed86e9b06923c96749ce44f96d884c0bc18",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c2213807a2921bdb49a1bdf1b88ce8912613e071e6d2f003fcf1b412267bb5d9",
+          "status": "verified"
         }
       }
     },
@@ -1050,10 +1050,10 @@
       "filename": "053-european-goldfinch.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "94d8a85c9b7f59bcb0e2bea640bb731407d297fb3c2b76e87a572a2889869f84",
+          "status": "verified"
         },
         "dark": {
           "width": null,
