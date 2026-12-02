@@ -476,10 +476,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ab78b92004594857dac223f2b87d637da03a65244835edfc90226ac996f97400",
+          "status": "verified"
         }
       }
     },
@@ -490,16 +490,16 @@
       "filename": "025-western-honey-bee.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "f09ff083a402c8dc25d897f5cf1f7eb8de7e7532d3b17b4ab186c0358ce1ed92",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "0cb55fa5b1fbf3ea119dd632c5b1157c3a54155baac485508bef3636314fefa0",
+          "status": "verified"
         }
       }
     },
@@ -510,16 +510,16 @@
       "filename": "026-indian-paradise-flycatcher.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ae18fabc580e906bc997d23a9231882bae645a0f63aa10c7311f4e26a7d05b91",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3862931d22ca65b66bdd34b11aff458bfe7360fdcca9a5d24a703591c6727554",
+          "status": "verified"
         }
       }
     },
