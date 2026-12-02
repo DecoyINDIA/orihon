@@ -1890,16 +1890,16 @@
       "filename": "096-bornean-orangutan.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3f7b289632d757158fdb9403e277a09b2045046b409a495186519a04e8403dca",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "4330af493a6cf9a9776d11244fd633efddcd4fd542165abb350b0dc60baed1a9",
+          "status": "verified"
         }
       }
     },
@@ -1910,16 +1910,16 @@
       "filename": "097-greig-s-tulip.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "54fa2d13f0b29a9dcb3a2e2f1b342e4e5ec6f83a806f7710dea56dc1d2380f89",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7d585ac93b5804190a4bc0348d236cfd9324611b58c1b2a5ca9bd7bc8c3cca8c",
+          "status": "verified"
         }
       }
     },
@@ -1930,10 +1930,10 @@
       "filename": "098-chital.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d897e8bc2831ff7c64499f95a67832e4f3e64c7570b224aafadca4e52abb4d82",
+          "status": "verified"
         },
         "dark": {
           "width": null,
