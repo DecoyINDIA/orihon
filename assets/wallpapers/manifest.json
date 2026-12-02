@@ -2950,16 +2950,16 @@
       "filename": "149-llama.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5423a5aff4f1d1dd854f9945309937837c41764a3c61bd0bd928d7556179e9f5",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "0daec4ddd9abee86bbb5cc883af97a66e2bd5723cce763d1a5011c80f3b3b407",
+          "status": "verified"
         }
       }
     },
@@ -2970,16 +2970,16 @@
       "filename": "150-indian-roller.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "6575f74e3e966d2782f0bb3f048361f7730e7f17456e744285ea7a5169624591",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e50a12a45f735c119807b55dc657d67dc1b170b40df913333e2c6620183644d2",
+          "status": "verified"
         }
       }
     },
@@ -2990,10 +2990,10 @@
       "filename": "151-bearded-iris.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8487a7bc41c008b1c5a191f31aa632d7c7dc79428006d42525f4e47ddfd0b5f6",
+          "status": "verified"
         },
         "dark": {
           "width": null,
