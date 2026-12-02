@@ -1590,16 +1590,16 @@
       "filename": "081-red-kangaroo.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "4a6505103ddee2b14539cfd247d2aff4fe338ae6cfa9432dec07b4130273f685",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "15be981aa2fe12e14d99ee17c130139bc423f76bc48139cffef2bf535b177bde",
+          "status": "verified"
         }
       }
     },
@@ -1610,16 +1610,16 @@
       "filename": "082-orange-blossom.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "9d4166d1ec0e707f462ef67d6552db218dd0e20ed6950003d0a87e6a877c7452",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "4fe7e51b2e1b51b133a4f89617a483f83af3ce23b41192f4f870a0b4fd75aedd",
+          "status": "verified"
         }
       }
     },
@@ -1630,10 +1630,10 @@
       "filename": "083-whale-shark.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8111e373feeafa54f8f539b20d89c4391bbeb7832b161071818f856871ebb2bd",
+          "status": "verified"
         },
         "dark": {
           "width": null,
