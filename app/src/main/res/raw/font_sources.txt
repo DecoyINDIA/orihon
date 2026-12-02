@@ -1,0 +1,19 @@
+font/fraunces.ttf
+https://raw.githubusercontent.com/google/fonts/main/ofl/fraunces/Fraunces%5BSOFT,WONK,opsz,wght%5D.ttf
+SHA-256 177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb
+
+font/fraunces_italic.ttf
+https://raw.githubusercontent.com/google/fonts/main/ofl/fraunces/Fraunces-Italic%5BSOFT,WONK,opsz,wght%5D.ttf
+SHA-256 b24448c43702fac4ee856781d461a0dfba8d8e594b6e8e190234b75fed2c0e01
+
+font/instrument_sans.ttf
+https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentsans/InstrumentSans%5Bwdth,wght%5D.ttf
+SHA-256 b24f1812584816958afcf22e22d08e44318c5e51651e25d2438efdde389b33b1
+
+raw/fraunces_ofl.txt
+https://raw.githubusercontent.com/google/fonts/main/ofl/fraunces/OFL.txt
+SHA-256 bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b
+
+raw/instrument_sans_ofl.txt
+https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentsans/OFL.txt
+SHA-256 9e27a72ed30eb49a08678f6a5d6ed98ec7ba5368f541637ee0683ec9134ef966

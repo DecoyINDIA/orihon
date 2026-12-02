@@ -7,3 +7,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "Orihon"
 include(":core", ":app")
+include(":assetpacks:edition2028")

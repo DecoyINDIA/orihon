@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Reject stale, reference-only, or incomplete clock proof before production packaging."""
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+REPORT = ROOT / "build/reports/clock/production-clock.json"
+CONTENT = ROOT / "content/production"
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify():
+    if not REPORT.is_file():
+        raise ValueError("Missing production clock proof. Run testDebugUnitTest with -Porihon.validateProductionArt=true.")
+    report = json.loads(REPORT.read_text())
+    ids = sorted(int(p.name) for p in (CONTENT / "folds/2028").iterdir() if p.is_dir() and p.name.isdigit())
+    if not ids or report.get("fold_ids") != ids:
+        raise ValueError("Clock proof does not cover every shipped Edition 2028 fold.")
+    expected = {"scope": "production", "passed": True, "minutes_per_fold": 1440,
+                "variants": ["light", "dark"], "width": 1080, "height": 2400, "frames": len(ids) * 2880}
+    for key, value in expected.items():
+        if report.get(key) != value:
+            raise ValueError(f"Invalid clock proof field: {key}")
+    assets = {f"folds/2028/{i:03d}/{name}" for i in ids
+              for name in ("meta.json", "subject_light.webp", "subject_dark.webp")}
+    sources = {"app/src/main/java/com/orihon/app/platform/WallpaperRenderer.kt",
+               "app/src/main/java/com/orihon/app/platform/WallpaperScene.kt",
+               "core/src/main/kotlin/com/orihon/core/Clock.kt",
+               "app/src/test/java/com/orihon/app/platform/WallpaperRendererTest.kt"}
+    sources |= {p.relative_to(ROOT).as_posix() for p in (ROOT / "app/src/main/res/font").iterdir() if p.is_file()}
+    for key, paths, base in (("asset_sha256", assets, CONTENT), ("source_sha256", sources, ROOT)):
+        recorded = report.get(key, {})
+        if set(recorded) != paths:
+            raise ValueError(f"Incomplete proof hashes: {key}")
+        for path in paths:
+            if not (base / path).is_file() or digest(base / path) != recorded[path]:
+                raise ValueError(f"Stale clock proof: {path}")
+    print(f"Clock proof verified: {len(ids)} production folds, {len(ids) * 2880} native frames.")
+
+
+if __name__ == "__main__":
+    try:
+        verify()
+    except (ValueError, OSError, json.JSONDecodeError) as error:
+        raise SystemExit(f"RELEASE BLOCKED: {error}")

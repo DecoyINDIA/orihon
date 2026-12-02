@@ -1,0 +1,50 @@
+# Offline content delivery
+
+`edition2028` is a real Google Play Asset Delivery module. Its delivery mode is
+`install-time`. Gradle stages only `content/production` into the pack; design
+references stay in the debug APK. The generated staging directory is ignored.
+
+The Play build is `./gradlew :app:bundleRelease`. Its content gate requires the
+Prelude and at least 90 future days in both hemispheres, including approval,
+fact sources and rights metadata. That gate currently fails deliberately: the
+supplied references and Gate 0 candidates are not approved production art.
+
+Before packaging approved art, run the native font/alpha preflight:
+
+```sh
+./gradlew :app:testDebugUnitTest -Porihon.validateProductionArt=true
+./gradlew :app:bundleRelease
+```
+
+The property replaces preview art in the test APK with production art. The test
+discovers every packaged Edition 2028 fold and renders all 1,440 minute values in
+both themes at 1080 × 2400. It writes a production coverage report with asset,
+font and renderer hashes. Release packaging rejects missing, incomplete or stale
+proof. A normal debug test writes reference-only proof for three supplied folds;
+that proof can never unlock production packaging. These host renders do not
+replace the physical-device, lock-screen or battery gates.
+
+Install-time packs are ready when installation completes. The existing renderer
+and catalogue reader access `folds/2028/NNN/...` through `Context.assets`; no
+asset-download SDK, account or runtime network request is needed. Test the final
+bundle using Play internal testing or `bundletool` installed APK sets. A release
+base APK on its own is not a complete installation when it uses asset packs.
+The debug APK is self-contained and holds the three labelled design references.
+
+## Monthly updates
+
+Keep installed packs and their file paths stable. For a monthly addition, create
+another `com.android.asset-pack` module with a unique name, configure install-time
+delivery, and stage only newly approved fold paths. Add that module to
+`settings.gradle.kts` and `app.android.assetPacks`. Never duplicate a relative asset
+path across packs. Move the release-window start using
+`-Porihon.releaseWindowStart=YYYY-MM-DD`; the 90-day requirement stays fixed.
+
+All packs installed with the update remain available offline. Users who skip
+updates retain their last available page and receive the in-app update message.
+
+AGP declares asset-pack modules at application scope, so bundle variants also see
+the modules. Normal preview development uses `assembleDebug`, with its reference
+content in the base APK. Public publishing uses only the gated release AAB.
+
+Source: [Android install-time asset-delivery integration](https://developer.android.com/guide/playcore/asset-delivery/integrate-java).

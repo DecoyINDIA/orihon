@@ -3,10 +3,14 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+val validateProductionArt = providers.gradleProperty("orihon.validateProductionArt")
+    .map { it.toBooleanStrict() }.orElse(false)
+
 android {
     namespace = "com.orihon.app"
     compileSdk { version = release(37) { minorApiLevel = 1 } }
     buildToolsVersion = "36.0.0"
+    assetPacks += listOf(":assetpacks:edition2028")
     defaultConfig {
         applicationId = "com.orihon.app"
         minSdk = 26
@@ -30,8 +34,8 @@ android {
         }
     }
     sourceSets {
-        getByName("debug").assets.directories.add(rootProject.file("content/reference").path)
-        getByName("release").assets.directories.add(rootProject.file("content/production").path)
+        getByName("debug").assets.directories.add(rootProject.file(
+            if (validateProductionArt.get()) "content/production" else "content/reference").path)
         getByName("main").assets.directories.add(layout.buildDirectory.dir("generated/catalogueAssets").get().asFile.path)
     }
     compileOptions {
@@ -44,20 +48,41 @@ android {
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
 }
 
-val prepareCatalogue by tasks.registering(Copy::class) {
+tasks.withType<Test>().configureEach {
+    systemProperty("robolectric.dependency.repo.url", "https://repo.maven.apache.org/maven2")
+    systemProperty("orihon.validateProductionArt", validateProductionArt.get())
+    systemProperty("orihon.projectRoot", rootProject.projectDir.absolutePath)
+    maxHeapSize = "1024m"
+    if (name == "testDebugUnitTest") {
+        val scope = if (validateProductionArt.get()) "production" else "reference"
+        outputs.file(rootProject.layout.buildDirectory.file("reports/clock/$scope-clock.json"))
+        inputs.files(rootProject.file("core/src/main/kotlin/com/orihon/core/Clock.kt"),
+            file("src/main/java/com/orihon/app/platform/WallpaperRenderer.kt"),
+            file("src/main/java/com/orihon/app/platform/WallpaperScene.kt"))
+    }
+}
+
+val prepareCatalogue = tasks.register<Copy>("prepareCatalogue") {
     from(rootProject.file("content/catalogue.json"))
     into(layout.buildDirectory.dir("generated/catalogueAssets"))
 }
 tasks.named("preBuild").configure { dependsOn(prepareCatalogue) }
 
 // Production packaging cannot accidentally contain the design reference or incomplete calendar.
-val verifyReleaseContent by tasks.registering(Exec::class) {
+val verifyReleaseContent = tasks.register<Exec>("verifyReleaseContent") {
     workingDir(rootProject.projectDir)
     commandLine("python3", "tools/content/validate_content.py", "--release", "--from-date",
         providers.gradleProperty("orihon.releaseWindowStart").orElse("2028-01-01").get(),
         "--days", "90", "--report", "build/reports/content-release.json")
 }
 tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn(verifyReleaseContent) }
+
+val verifyReleaseClock = tasks.register<Exec>("verifyReleaseClock") {
+    dependsOn(verifyReleaseContent)
+    workingDir(rootProject.projectDir)
+    commandLine("python3", "tools/platform/verify_clock_report.py")
+}
+tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn(verifyReleaseClock) }
 
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 
@@ -79,6 +104,7 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.18.1")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
     androidTestImplementation(platform("androidx.compose:compose-bom:2026.11.01"))
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
