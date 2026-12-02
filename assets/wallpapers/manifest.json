@@ -2896,10 +2896,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d01038c9ac43032551a9fc9955a7218ef496df7510225077dc71d178be1aaafc",
+          "status": "verified"
         }
       }
     },
@@ -2910,16 +2910,16 @@
       "filename": "147-atlas-moth.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e36796a26dc4a2673f75308b8658d10cca9506920483b2dcec1bda0bd276672e",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "eab15cbc345d73fb9a8734a88278d0b015d3176c2516452ce69ddeb636fdfd86",
+          "status": "verified"
         }
       }
     },
@@ -2930,16 +2930,16 @@
       "filename": "148-jacaranda.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "fb6dacf97e28519fabfab3557be6ec81c14316ab270473ae5edf1002eb822adc",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "99d87976332ed518d9388bb7e32f2b630b49fef25079e969dd2b092c2abf6012",
+          "status": "verified"
         }
       }
     },
