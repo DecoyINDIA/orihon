@@ -2216,10 +2216,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1041adf455a7b876ca0a5b2e12ed5dd7b53565e1bc351ba3d03d4668dd9e7424",
+          "status": "verified"
         }
       }
     },
@@ -2230,16 +2230,16 @@
       "filename": "113-pansy.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "cf76060adef2db1515188ea900122311cdf81d6b8a49195bc1c2d8d6742cd357",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a89f0ef8a15855f275f3ea5fe1b8a2dc2e5ced0b670edb288ce6795299a19063",
+          "status": "verified"
         }
       }
     },
@@ -2250,16 +2250,16 @@
       "filename": "114-orchid-mantis.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3f732e833eb717981106d53d55421a63b46263a754c3142d76d9983311cbed31",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "22f4363583a6cd1cd59fbd8d320f32baec90f8d973e40d923952d2fb2ece4e80",
+          "status": "verified"
         }
       }
     },
