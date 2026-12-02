@@ -17,15 +17,16 @@ def verify():
     if not REPORT.is_file():
         raise ValueError("Missing production clock proof. Run testDebugUnitTest with -Porihon.validateProductionArt=true.")
     report = json.loads(REPORT.read_text())
-    ids = sorted(int(p.name) for p in (CONTENT / "folds/2028").iterdir() if p.is_dir() and p.name.isdigit())
-    if not ids or report.get("fold_ids") != ids:
-        raise ValueError("Clock proof does not cover every shipped Edition 2028 fold.")
+    folders = sorted({p.parent.relative_to(CONTENT).as_posix() for p in CONTENT.rglob("subject_light.webp")})
+    if not folders or report.get("fold_paths") != folders:
+        raise ValueError("Clock proof does not cover every shipped Edition and Prelude fold.")
     expected = {"scope": "production", "passed": True, "minutes_per_fold": 1440,
-                "variants": ["light", "dark"], "width": 1080, "height": 2400, "frames": len(ids) * 2880}
+                "variants": ["light", "dark"], "width": 1080, "height": 2400,
+                "frames": len(folders) * 2880, "hour_format": "24"}
     for key, value in expected.items():
         if report.get(key) != value:
             raise ValueError(f"Invalid clock proof field: {key}")
-    assets = {f"folds/2028/{i:03d}/{name}" for i in ids
+    assets = {f"{folder}/{name}" for folder in folders
               for name in ("meta.json", "subject_light.webp", "subject_dark.webp")}
     sources = {"app/src/main/java/com/orihon/app/platform/WallpaperRenderer.kt",
                "app/src/main/java/com/orihon/app/platform/WallpaperScene.kt",
@@ -39,7 +40,7 @@ def verify():
         for path in paths:
             if not (base / path).is_file() or digest(base / path) != recorded[path]:
                 raise ValueError(f"Stale clock proof: {path}")
-    print(f"Clock proof verified: {len(ids)} production folds, {len(ids) * 2880} native frames.")
+    print(f"Clock proof verified: {len(folders)} production folds, {len(folders) * 2880} native frames.")
 
 
 if __name__ == "__main__":

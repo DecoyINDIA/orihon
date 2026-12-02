@@ -18,6 +18,9 @@ from PIL import Image, ImageColor, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 REFERENCE = {1: "crane", 35: "morpho", 189: "lotus"}
+# Subject silhouettes need individual top anchors to intersect the default clock.
+# Keep these in the generator so a metadata rebuild preserves the native-verified layout.
+REFERENCE_CLOCK_TOP = {1: .36, 35: .29, 189: .33}
 
 
 def read_json(path: Path):
@@ -137,7 +140,7 @@ def compile_content(package: Path, output: Path = ROOT / "content") -> dict:
             "editorial_status": row["editorial_status"],
             "paper": [p for p in [row["paper_primary"], row["paper_accent"]] if p],
             "pose": row["pose"],
-            "anchor": {"clock": {"x": .5, "y": .36, "scale": .88}, "quiet": {"x": .5, "y": .42, "scale": .88}},
+            "anchor": {"clock": {"x": .5, "y": REFERENCE_CLOCK_TOP[num], "scale": .88}, "quiet": {"x": .5, "y": .42, "scale": .88}},
             "anchor_semantics": "x is horizontal centre; y is subject canvas top; scale is width/screen width. All normalized.",
             "occlusion_mask_bbox": variants["light"]["occlusion_mask_bbox"],
             "provenance": {"kind": "supplied_reference", "source": f"design/reference/assets/wall_{num:03}_{subject}_light.svg", "rights_status": "not_verified", "description": "Vector layout stand-in supplied in orihon_package.zip, isolated without baked clock or shadow."},

@@ -17,12 +17,13 @@ Before packaging approved art, run the native font/alpha preflight:
 ```
 
 The property replaces preview art in the test APK with production art. The test
-discovers every packaged Edition 2028 fold and renders all 1,440 minute values in
+discovers every packaged Edition and Prelude fold and renders all 1,440 minute values in
 both themes at 1080 × 2400. It writes a production coverage report with asset,
 font and renderer hashes. Release packaging rejects missing, incomplete or stale
 proof. A normal debug test writes reference-only proof for three supplied folds;
 that proof can never unlock production packaging. These host renders do not
-replace the physical-device, lock-screen or battery gates.
+replace the physical-device, lock-screen or battery gates. Native-review and
+packaging checks for the required launch locales also block a release build.
 
 Install-time packs are ready when installation completes. The existing renderer
 and catalogue reader access `folds/2028/NNN/...` through `Context.assets`; no
