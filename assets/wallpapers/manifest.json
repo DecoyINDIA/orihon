@@ -910,16 +910,16 @@
       "filename": "046-king-protea.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "382f0a43648e81a39b3fe2f29cd391ce5f3755223ee8df5b71dda5c1a5ed9cd4",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "917d6d76924668032c21168fb0dafeca3d9c1cbeac182dd5c5b1f434d55f7d5e",
+          "status": "verified"
         }
       }
     },
@@ -930,16 +930,16 @@
       "filename": "047-malabar-banded-peacock.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "313f98740625bcdd03ce45129b0cda279cb20f3b532768aa817d5e88f06ce9b5",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8e93d75da09ccaaa0669644bc591b655edda5e8a3abb74ff00a1a4f87e032752",
+          "status": "verified"
         }
       }
     },
@@ -950,10 +950,10 @@
       "filename": "048-sacred-scarab.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "381db69b57e71859ce46522d639d52deec84ca73db79fc6af6dbaa9669a2f405",
+          "status": "verified"
         },
         "dark": {
           "width": null,

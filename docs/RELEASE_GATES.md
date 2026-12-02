@@ -17,7 +17,7 @@ artifact hashes and their limits are recorded in [Verification](VERIFICATION.md)
 | Battery and performance | Visible-only minute rendering, no continuous hidden loop; no physical measurement claimed | Identified mid-range device: repeated 24-hour static-wallpaper comparison, startup and frame measurements against the brief |
 | Billing | Signed-receipt, ownership and boundary tests; acknowledgement/restore/offline/revocation handling | Publisher Play Console product and public key, internal-track licence testers, real purchase/pending/cancel/restore/refund/account-change tests and regional prices |
 | Name and commercial | [Preliminary primary-source research](COMMERCIAL_RESEARCH.md), including an India price observation and a software-name collision lead; original hypotheses preserved | Founder/counsel naming and trademark decisions, name recall, price experiments and keyword baseline; no clearance or market-validation result is invented |
-| Store and publisher | Draft listing, privacy policy, support guide and device workbook | Approved artwork and real app screenshots, verified support contact/public policy, final Data safety/SDK review, developer-account requirements and signed store submission |
+| Store and publisher | [Google Play launch package](../release/google-play/README.md) is the first launch priority. English (India) copy and brand exports are prepared, and debug captures are retained as evidence | Approved artwork in the signed build and production phone captures, verified support contact/public policy, final Data safety/SDK review, developer-account requirements and approval before Console submission |
 
 ## Content production starts with review
 

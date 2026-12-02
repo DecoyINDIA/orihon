@@ -1,0 +1,27 @@
+# Orihon on Google Play
+
+**First launch priority.** Start with English for India. This is the conservative launch package for the first approved production build. The listing files are prepared for handoff. The [release gates](../../docs/RELEASE_GATES.md) still govern submission.
+
+| Play field | File | Character count |
+| --- | --- | --- |
+| App name | [title.txt](en-IN/title.txt) | 26 / 30 |
+| Short description | [short-description.txt](en-IN/short-description.txt) | 54 / 80 |
+| Full description | [full-description.txt](en-IN/full-description.txt) | 276 / 4,000 |
+| App icon | [icon.png](en-IN/icon.png) | 512 × 512, 32-bit sRGB PNG |
+| Feature graphic | [feature-graphic.png](en-IN/feature-graphic.png) | 1,024 × 500, 24-bit sRGB PNG |
+| Phone screenshots | [Shot list and exact captions](screenshots.md) | Production captures pending |
+
+Copy counts include spaces, punctuation and paragraph breaks, excluding the final newline. The tagline is **A year, folded.** The lowercase wordmark is used in the graphic. Suggested feature graphic alt text is “Orihon wordmark with the line ‘A year, folded.’ beside a cream concertina of paper.”
+
+Choose **App → Personalization**. In **Manage tags**, look for **Wallpaper** first. Add **Live wallpaper** if offered and the supported home live-wallpaper flow is confirmed in the signed build. Use the exact available labels and leave unused slots empty. The public guidance confirms the category fit and a five-tag limit. Console availability for the proposed tags has yet to be checked. [Google Play categories and tags](https://support.google.com/googleplay/android-developer/answer/9859673)
+
+## Use this package
+
+1. Check the [claim and release checklist](evidence.md) on the final signed build. Confirm the artwork and home application flow, then use the English text and brand graphics.
+2. Capture and review the production screenshot sequence. Keep the production version and evidence for each capture.
+3. Confirm the publisher’s verified support email, public privacy policy, Data safety, rating questionnaire and target audience. Recheck current Play target API, billing and account testing requirements at submission.
+4. Obtain approval before any Console upload or publishing action. The [two wording alternatives](alternatives.md) and [first experiment](research.md#first-experiment) are available for review.
+
+The [research and measurement plan](research.md) records search results, the intent decision and the localization order. The [earlier Edition copy](../../docs/STORE_LISTING.md) remains future copy with evidence requirements in this package.
+
+powered by solver

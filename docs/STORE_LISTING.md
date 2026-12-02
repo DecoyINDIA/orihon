@@ -1,11 +1,15 @@
 # Store listing and launch handoff
 
+The [Google Play launch package](../release/google-play/README.md) is the source
+for the first approved release. The Edition wording below is preserved for
+later review against the [claim evidence](../release/google-play/evidence.md).
+
 Prepared 2 December 2026. **Draft for a future approved production build.**
 Do not submit the composition-study preview or its design mockups as a finished
 Edition. The build's content, translation, device and billing gates remain the
 source of release readiness.
 
-## English listing
+## Future Edition copy
 
 **Name:** Orihon: Origami Wallpapers
 

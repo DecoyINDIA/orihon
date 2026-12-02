@@ -1,0 +1,47 @@
+# Claim and evidence checklist
+
+Checked **2 December 2026**. This package describes the product category and the minimum core experience for the first approved production build. Each launch claim is mapped to a check on that build. A listing with fewer claims still requires the existing product release gates.
+
+## What exists today
+
+| Status | Observed evidence |
+| --- | --- |
+| Shipped to the public | No public production build was evidenced in this review. The repository has no production APK/AAB, GitHub Releases returned no entries, and the release ledger records open production gates. |
+| Verified in an engineering build only | `com.orihon.app.debug`, version `0.1.0-preview`. The repo records 15 instrumentation passes on its delivered local debug APK and a separate hosted CI pass. The listing review installed the debug APK from that CI run and inspected onboarding, Today, wallpaper setup and the applied home wallpaper. Build hashes and captures are in the [shot list](screenshots.md). |
+| Implemented for preview or tested with fixtures | Live clock renderer, settings and themes, Year Book, share flow, local history, date/hemisphere rules, reminders, Shuffle and entitlement logic. Purchases are disabled in the preview. The 8,640-frame sweep covers three reference masks only. Physical-device placement, clock/battery performance and billing remain open. [Verification](../../docs/VERIFICATION.md) |
+| Planned or awaiting production evidence | Approved Prelude and Edition art, source-checked notes across the shipping window, complete production render and language reviews, supported-device results and publisher configuration. [Release gates](../../docs/RELEASE_GATES.md) |
+
+At the listing review snapshot (`d419d61`), the [wallpaper study manifest](../../assets/wallpapers/manifest.json) described a 365-subject plan omitting leap-day No. 060. It recorded 35 light/dark study pairs with both files marked `verified`. That is a study-file status. The [production content manifest](../../content/manifest.json) independently records 366 catalogue entries, zero approved Edition folds, zero approved Prelude folds and three reference IDs. The AI studies are outside the listing asset sources.
+
+## Launch copy and graphics
+
+| Copy or asset | Evidence now | Release check |
+| --- | --- | --- |
+| “Orihon” and “A year, folded.” | Canonical brand brief and actual preview text. | [ ] Publisher confirms the name for release, resolves the open naming/clearance gate and checks the displayed app identity. |
+| “Origami Wallpapers”, “Set a folded-paper wallpaper” and “your Android home screen” | Preview has folded-paper composition studies and a wallpaper action. | [ ] On the signed Play build, inspect a packaged set of rights-cleared, approved origami wallpapers. Apply approved art through the normal app-to-launcher flow on supported phones using the [device workbook](../../docs/DEVICE_TESTS.md). |
+| Creases, texture and soft shadows | The preview renderer displays paper facets and shadows. | [ ] Review these visual details on the signed build's actual artwork and home screen. This copy makes no claim about the physical fabrication or foldability of a design. |
+| Icon and feature graphic | Icon re-exported from the canonical first-fold brand asset in [handoff §2.5](../../CODEX_HANDOFF.md#25-marks-must). It retains the folded sheet and sumi field. The feature graphic uses the app’s bundled Fraunces Light and Instrument Sans, repo palette and a decorative concertina based on the wordmark brief. | [ ] Confirm brand permission and visual consistency with the signed build. The graphic is a brand illustration of folded pages. It contains no wallpaper subjects or interface. |
+
+## Future copy and its proof
+
+The [original Edition copy](../../docs/STORE_LISTING.md#future-edition-copy) belongs here for later review. Import a line only if the feature is part of the approved release scope and its matching evidence is recorded against the final signed artifact and supported markets/devices.
+
+| Claim or line to consider | Evidence required |
+| --- | --- |
+| “A new origami wallpaper every day” or “a page-a-day almanac” | Approved Prelude and Edition assets, calendar continuity and correct shared/hemisphere mapping over the advertised period plus supported-phone tests. Show manual progression and automatic rotation as separate flows. The release content check requires the Prelude and a forward 90-day buffer covering both hemispheres. |
+| “The page turns automatically at midnight” | A real Play test entitlement and successful overnight, reboot, time-zone and DST tests on supported devices. Verify free manual page turns separately. State applicable access conditions accurately. |
+| “365 pairs,” “366 folds” or complete-year availability | An approved manifest and actual artifact/delivery audit for the exact count, both variants, the Leap Fold and availability at install versus later delivery. Resolve 365 study entries versus the 366-subject canon before counting. |
+| “A live clock behind the paper” | Matching production clock report for the actual asset/font/source hashes and observed apply, visibility and legibility across supported devices. Any lock-screen claim also requires manufacturer-specific support and duplicate-clock checks. |
+| “Light and dark,” Year Book, sharing, Shuffle and archive | Approved paired assets and both modes observed on the signed build. Exercise the applicable history, share and archive flows, populate genuine test history, verify Shuffle and its entitlement and confirm precise access terms. |
+| “Works offline” | Airplane-mode acceptance from installation complete, including application, date changes, reboot, entitlements already granted and missing-content behavior. Scope the wording to installed content and verified operations. |
+| “Free,” payment model, local prices or purchase/restore | Authorized publisher product and pricing, matching regional Play displays and actual licensed-track purchase, pending, cancel, restore and revocation evidence. |
+| “No ads,” “no account,” “no subscription” or a privacy promise | Final package, dependency and permission audit, runtime flow and corresponding publisher product and Data safety declarations. |
+| Battery or redraw claims | Run the repeated 24-hour comparison on identified physical devices. Retain the exact build, conditions, results, uncertainty and supporting traces. |
+
+## Final review
+
+- [x] All three English fields and both alternatives fit Google Play limits. Brand and tagline retained. No keyword lists, testimonials, rankings, promotion, prices, offline or cadence promises in launch copy. [Metadata and limits](https://support.google.com/googleplay/android-developer/answer/9898842)
+- [x] Icon and feature graphic checked for dimensions, PNG modes, sRGB profiles, visual clarity and provenance. The icon is full-square for Play masking. The feature graphic is opaque with a centred composition. No platform badges or release artwork were used. [Icon specifications](https://developer.android.com/distribute/google-play/resources/icon-design-specifications) · [Preview asset requirements](https://support.google.com/googleplay/android-developer/answer/9866151)
+- [ ] Final signed AAB, content, clock, localization and device gates pass. Confirm the production bundle offers adequate real content and usable wallpaper functionality. [Functionality policy](https://support.google.com/googleplay/android-developer/answer/9898783)
+- [ ] Every public screenshot represents its evidence-backed release flow and shows approved content. Check at least the two core shots and add optional shots only when their features are confirmed.
+- [ ] Publisher verifies support details, live privacy-policy URL, Data safety, content rating, target audience, account requirements and applicable policy. Obtain explicit approval before Play Console submission.
