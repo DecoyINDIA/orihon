@@ -1336,10 +1336,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "465d4360b23fcad70e513ffc23a1ea7b39642f5c7d55b6f9f8d62081f0c28e5b",
+          "status": "verified"
         }
       }
     },
@@ -1350,16 +1350,16 @@
       "filename": "069-european-field-cricket.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d95e48ed6ce9667a18256744d91b4006ec848c355b925ea109926060575d147d",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3246655385d9c6e23662993643c465c4591386038005a03d56ed292df14b1cf7",
+          "status": "verified"
         }
       }
     },
@@ -1370,16 +1370,16 @@
       "filename": "070-daffodil.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "13fbb06e303e484bbba66c4c9a9d678d0b5f3924893519e4be92d3adc01c9900",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d19ad6a06020f6ca6e344b0321dcb8db7f5d1a8168d17344ab1f0cefdf519dd7",
+          "status": "verified"
         }
       }
     },
