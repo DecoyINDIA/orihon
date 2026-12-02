@@ -2036,10 +2036,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "cc78b7aaf4f34a34f2904b5c52c4881869fe7d5e5a778cf78efaea9633c808ee",
+          "status": "verified"
         }
       }
     },
@@ -2050,16 +2050,16 @@
       "filename": "104-royal-azalea.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "89a905b828dbea1328c1d8b56a795d6ab769ca6b7caef7245e48b1b2f0d04d12",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ebfed16f5b7fa9fc4d349b4e63775ccdb0e8f58cdfa7842f42bad63eb9587fcd",
+          "status": "verified"
         }
       }
     },
@@ -2070,16 +2070,16 @@
       "filename": "105-eurasian-skylark.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "742d4d2817cb98d3c688d24b845e9151ee1e369e9fd19c2230b400ec04c04a38",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "15ad06cd301becad074e7df96de8314405b1bb7bc9c1a1440ae14fc25c610964",
+          "status": "verified"
         }
       }
     },
