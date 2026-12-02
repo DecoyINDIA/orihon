@@ -82,7 +82,7 @@ average over all digits or an intersecting bounding rectangle.
 
 If any glyph exceeds the occlusion budget, the solver nudges the clock upward in
 8dp steps to the 8% safe top, then reduces scale in 5% steps to 60%, then draws the
-clock in front. `BEHIND` also preserves this legibility safety. The foreground
+clock in front. `BEHIND` also preserves this legibility safety. Explicit foreground placement also nudges/shrinks to fit the viewport. The foreground
 fallback restores the requested composition if it fits the viewport. If no
 rendered candidate fits, `fitsViewport=false` is returned; callers must not claim
 a passing render. All requested dimensions and numeric preferences are validated
@@ -113,3 +113,60 @@ October ownership boundaries, refunds/offline restore semantics, free/paid page
 turns, missing content, per-glyph occlusion fallbacks, localized digits, and DST.
 It does not replace the release gate of every approved fold × 1440 minute values
 using actual bundled fonts and artwork, nor the physical device matrix.
+
+
+## Android selection transactions
+
+`OrihonRepository` now stages manual wallpaper changes in a durable pending record.
+Opening Today proposes a page without consuming a Shuffle draw. A successful system
+picker, static wallpaper apply, or non-preview live-engine frame commits active page,
+Shuffle state, actual-date history, and any archive pin together. Cancellation discards
+the proposal. Failed preference commits restore the previous in-memory snapshot and
+report failure instead of claiming success.
+
+The first Shuffle deck imports all lived Almanac subjects for the current calendar
+year. If a page was opened today, switching modes keeps that day's page stable.
+Actual history stores date → actual fold number for both modes. Calendar Year Book
+access remains separate: a Shuffle draw does not pretend the calendar's different
+subject was opened. A manually chosen, owned, past archive fold stays pinned through
+the current local date; automatic rotation resumes on the next date.
+
+
+Static exports stage with `forStatic=true`, so a home live engine cannot consume a
+lock-only request while its bitmap is rendering. A confirmed lock-only static apply
+records lived/opened history and clears the pending request without changing the
+home live page, current-day Shuffle selection, or archive pin. HOME/BOTH applies
+commit the selected page. Static images always omit the app clock.
+
+`RepositoryTransactionTest` uses Android assets and isolated preferences to check
+staging, cancellation, process recreation, presentation tokens, missing-art
+rejection, write-failure rollback, free archive denial, and lock-only preservation.
+These adapter tests simulate the apply confirmation; they do not claim a physical
+OEM wallpaper picker was verified.
+
+## December 2027 Prelude
+
+The launch gift has exactly 31 global introductory pages, one per local date from
+1–31 December 2027. Both hemispheres share the same Prelude. Hemisphere-specific
+seasonal mapping starts on 1 January with Edition 2028. The initial mapping proposal
+uses the canonical Northern December numbers 336–366, so labels still resolve to
+the catalogue; it does not authorize reusing unapproved art.
+
+Runtime reads `prelude-2027/manifest.json` from installed assets. It validates all
+31 dates, unique fold numbers, catalogue identities, schema, year, and shared
+hemisphere policy. It requires the manifest's approval and separately approved
+Prelude artwork under `prelude-2027/NNN/`, with metadata edition 2027. It never
+substitutes the Edition 2028 asset path. The present manifest is explicitly
+unapproved, so absent content is reported as waiting for an update.
+
+Prelude uses the free manual page turn and default depth clock. On 1 January a
+free live wallpaper retains its last explicitly set Prelude fold, including its
+Prelude asset path, until the user turns the page. Today's app view can offer
+Edition 2028's crane separately. An owner of the current Edition can automatically
+transition. Tests cover first/last dates, incomplete manifests, missing art,
+future-page exclusion, and the free/paid year boundary.
+
+The no-repeat promise applies to new Shuffle choices, including imported lived
+Almanac subjects in the same calendar year. Choosing a past archive page or
+returning to the fixed shared Almanac is an explicit revisit; changing the shared
+calendar mapping to suppress such a revisit would break the almanac contract.

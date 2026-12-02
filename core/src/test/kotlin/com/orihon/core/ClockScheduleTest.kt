@@ -59,6 +59,16 @@ class ClockTest {
         assertTrue(result.attempts < 40)
     }
 
+    @Test fun `explicit foreground also shrinks to fit the viewport`() {
+        val result = DepthSolver.resolve(ClockSettings(depth = ClockDepth.IN_FRONT), 100, 100, 1f,
+            AlphaMask.opaqueRect(1, 1)) { placement ->
+            listOf(AlphaMask.opaqueRect((150 * placement.sizeScale).toInt(), 20, 0, placement.topPx.toInt()))
+        }
+        assertTrue(result.placement.inFront)
+        assertTrue(result.fitsViewport)
+        assertEquals(DepthReason.REDUCED_SIZE, result.reason)
+    }
+
     @Test fun `unrenderable glyph does not produce a false fit pass`() {
         val subject = AlphaMask.opaqueRect(1, 1)
         val result = DepthSolver.resolve(ClockSettings(), 100, 100, 1f, subject) {

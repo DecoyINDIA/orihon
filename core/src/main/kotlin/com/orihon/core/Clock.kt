@@ -160,7 +160,7 @@ object DepthSolver {
         require(viewportWidth > 0 && viewportHeight > 0)
         require(density.isFinite() && density > 0f)
         val config = settings.normalized()
-        val original = ClockPlacement(viewportHeight * config.verticalFraction, config.sizeScale)
+        val original = ClockPlacement(viewportHeight * config.verticalFraction, config.sizeScale, config.depth == ClockDepth.IN_FRONT)
         var attempts = 0
         fun inspect(placement: ClockPlacement, reason: DepthReason): DepthSolution {
             attempts++
@@ -174,7 +174,6 @@ object DepthSolver {
             )
         }
         fun DepthSolution.isSafe() = fitsViewport && maxOcclusion <= config.occlusionBudget + .000001
-        if (config.depth == ClockDepth.IN_FRONT) return inspect(original.copy(inFront = true), DepthReason.REQUESTED)
         var result = inspect(original, DepthReason.REQUESTED)
         if (result.isSafe()) return result
 
@@ -189,7 +188,7 @@ object DepthSolver {
         var size = config.sizeScale
         while (size > .60001f) {
             size = max(.6f, size - .05f)
-            result = inspect(ClockPlacement(minimumTop, size), DepthReason.REDUCED_SIZE)
+            result = inspect(ClockPlacement(minimumTop, size, original.inFront), DepthReason.REDUCED_SIZE)
             if (result.isSafe()) return result
         }
         // Foreground restores the chosen composition when it fits. If it does not, keep the

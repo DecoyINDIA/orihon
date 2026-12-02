@@ -15,7 +15,6 @@ data class ShuffleState(
         require(usedNumbers.all { it in 1..366 })
         require(lastFoldNumber == null || lastFoldNumber in usedNumbers)
         require((lastDate == null) == (lastFoldNumber == null))
-        require(usedNumbers.isEmpty() == (lastDate == null))
         require(lastDate == null || lastDate.year == cycleYear)
     }
 }
@@ -39,7 +38,8 @@ object ShuffleEngine {
         require(availableIds.all { it in 1..366 })
         val previous = state?.takeIf { it.editionYear == editionYear }
         // A backwards wall-clock change never resets a deck or consumes another page.
-        if (previous?.lastDate != null && date < previous.lastDate) {
+        if (previous != null && ((previous.lastDate != null && date < previous.lastDate) ||
+                (date.year < previous.cycleYear && previous.usedNumbers.isNotEmpty()))) {
             return ShuffleResult(previous.lastFoldNumber, previous, ShuffleStatus.DATE_ROLLED_BACK)
         }
         val current = if (previous == null || date.year > previous.cycleYear ||
@@ -91,5 +91,30 @@ object ShuffleEngine {
             } while (bits - remainder + bound - 1L < 0L)
             return remainder.toInt()
         }
+    }
+}
+
+/** Reconcile lived pages from any mode before choosing a Shuffle page. This does not draw a page. */
+object ShuffleHistory {
+    fun resume(
+        editionYear: Int,
+        today: LocalDate,
+        seed: Long,
+        persisted: ShuffleState?,
+        history: Map<LocalDate, Int>,
+        livedIds: Set<Int>,
+        availableIds: Set<Int>,
+    ): ShuffleState {
+        require(livedIds.all { it in 1..366 })
+        require(history.values.all { it in 1..366 })
+        val saved = persisted?.takeIf { it.editionYear == editionYear }
+        val current = saved?.takeIf { it.cycleYear >= today.year } ?: ShuffleState(editionYear, today.year, seed)
+        if (current.cycleYear > today.year) return current
+        val thisYear = history.filterKeys { it.year == today.year }
+        val merged = current.copy(usedNumbers = current.usedNumbers + livedIds + thisYear.values)
+        val openedToday = thisYear[today]?.takeIf { it in availableIds }
+        return if (openedToday != null && (merged.lastDate == null || merged.lastDate < today)) {
+            merged.copy(usedNumbers = merged.usedNumbers + openedToday, lastDate = today, lastFoldNumber = openedToday)
+        } else merged
     }
 }
