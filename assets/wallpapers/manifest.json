@@ -1390,16 +1390,16 @@
       "filename": "071-scarlet-tanager.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "850da13516f61b999d35bc16301ce64a605156e5b320cbba8287c0d6d06b0927",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8a521ff1baabe890d7b367f058835d2a05d5108fea28425758dd4b059c6566b5",
+          "status": "verified"
         }
       }
     },
@@ -1410,16 +1410,16 @@
       "filename": "072-mandarin-duck.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "9c4157ff6e72e45dafcd35880d448b90cb2f880c3f7be6eb13f1033176f7bb8b",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "f0cdefb884f9d9f9c5112766f4c28c4ba67c06149cd20f2861ff2b5f670161ef",
+          "status": "verified"
         }
       }
     },
@@ -1430,10 +1430,10 @@
       "filename": "073-platypus.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1be14ff026b0c8072ef7ed0c1b50c01f1071ea779b1ec7f06c5a0619fb3cbfbd",
+          "status": "verified"
         },
         "dark": {
           "width": null,
