@@ -1190,16 +1190,16 @@
       "filename": "061-ocellaris-clownfish.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ba5e738847ea012b780f1b470991be322450887daa5a5d6b223ae27861574e0f",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c2b5e51e1c69cae5cedfc680b167ff1b51af393a95a38126925d8245e0b75641",
+          "status": "verified"
         }
       }
     },
@@ -1210,16 +1210,16 @@
       "filename": "062-primrose.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1434e3e7181d77eb76f80d5577f60871b1c6de6e6af72b273a6e8d8ff3298696",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "f11e1e07a1fe18723d4e2147f105fdc851b06d7cb274a09de5343d9c02b88a25",
+          "status": "verified"
         }
       }
     },
@@ -1230,10 +1230,10 @@
       "filename": "063-himalayan-monal.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1f8b04151395a9378983c0f4b2d4e7f9fbc1885b2ed0e46d6f3c048d52be0b95",
+          "status": "verified"
         },
         "dark": {
           "width": null,
