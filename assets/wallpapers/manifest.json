@@ -3150,16 +3150,16 @@
       "filename": "159-american-bison.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "efa658a623ddaad7990c41fcf261e28720e987bc28a4ed62af9529fe549d2966",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c42e1a3d28d38afaa25a44440c18234ea3a95f6984207feeb3f017f95165c972",
+          "status": "verified"
         }
       }
     },
@@ -3170,16 +3170,16 @@
       "filename": "160-chamomile.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "78913a5b8f06d6494470b3703d1e5b1b4bb203e9080937010548341af29d984d",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e3fd9817fb5c1b4ad6a01e2b09c6264377da67c9800a1d8abd56e1beecf2b58d",
+          "status": "verified"
         }
       }
     },
@@ -3190,10 +3190,10 @@
       "filename": "161-eurasian-wren.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "54477a00ce6a9e9e634cd366d57ea0500feb55adb0e21136f60c92004c4e31a0",
+          "status": "verified"
         },
         "dark": {
           "width": null,
