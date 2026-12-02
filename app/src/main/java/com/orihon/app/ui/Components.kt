@@ -2,18 +2,26 @@ package com.orihon.app.ui
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.animation.ValueAnimator
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
@@ -44,7 +52,8 @@ fun PageHeader(title: String, subtitle: String, modifier: Modifier = Modifier) {
 
 @Composable
 fun PaperPreview(scene: WallpaperScene, now: ZonedDateTime, modifier: Modifier = Modifier,
-                 surface: WallpaperSurface = WallpaperSurface.PREVIEW) {
+                 surface: WallpaperSurface = WallpaperSurface.PREVIEW,
+                 accessible: Boolean = true, animateLastCrease: Boolean = false) {
     val context = LocalContext.current
     val inspecting = LocalInspectionMode.current
     val inspectionBitmap = if (inspecting) remember(scene, now.toEpochSecond() / 60, surface) {
@@ -57,13 +66,45 @@ fun PaperPreview(scene: WallpaperScene, now: ZonedDateTime, modifier: Modifier =
     }
     val description = listOf(scene.name, scene.fieldNote).filter { it.isNotBlank() }.joinToString(". ")
     Box(modifier.clip(RoundedCornerShape(4.dp)).background(if (scene.dark) Sumi else Kozo)
-        .semantics { contentDescription = description }) {
-        (inspectionBitmap ?: bitmap)?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
+        .clearAndSetSemantics { if (accessible) contentDescription = description }) {
+        (inspectionBitmap ?: bitmap)?.let { LastCreaseImage(it, animateLastCrease && !inspecting) }
     }
 }
 
+/** One closing paper plane, never a looping wallpaper animation. System motion-off is immediate. */
 @Composable
-fun FoldThumbnail(entry: FoldContent?, dark: Boolean, modifier: Modifier = Modifier) {
+private fun LastCreaseImage(bitmap: Bitmap, animate: Boolean) {
+    var completed by rememberSaveable { mutableStateOf(!animate || !ValueAnimator.areAnimatorsEnabled()) }
+    val progress = remember { Animatable(if (completed) 1f else 0f) }
+    LaunchedEffect(bitmap) {
+        if (!completed) {
+            if (ValueAnimator.areAnimatorsEnabled()) progress.animateTo(1f, tween(1000)) else progress.snapTo(1f)
+            completed = true
+        }
+    }
+    if (completed) {
+        Image(bitmap.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+    } else {
+        val left = remember { GenericShape { size, _ ->
+            moveTo(0f, 0f); lineTo(size.width / 2, 0f); lineTo(size.width / 2, size.height); lineTo(0f, size.height); close()
+        } }
+        val right = remember { GenericShape { size, _ ->
+            moveTo(size.width / 2, 0f); lineTo(size.width, 0f); lineTo(size.width, size.height); lineTo(size.width / 2, size.height); close()
+        } }
+        Image(bitmap.asImageBitmap(), null, Modifier.fillMaxSize().clip(left), contentScale = ContentScale.Fit)
+        Image(bitmap.asImageBitmap(), null, Modifier.fillMaxSize().graphicsLayer {
+            shape = right; clip = true
+            transformOrigin = TransformOrigin(.5f, .5f)
+            rotationY = -160f * (1f - progress.value)
+            cameraDistance = 16f * density
+        }, contentScale = ContentScale.Fit)
+    }
+}
+
+fun FoldContent.accessibilityLabel(): String = listOf(displayName, note).filter { it.isNotBlank() }.joinToString(". ")
+
+@Composable
+fun FoldThumbnail(entry: FoldContent?, dark: Boolean, modifier: Modifier = Modifier, accessible: Boolean = true) {
     val context = LocalContext.current
     val inspecting = LocalInspectionMode.current
     val path = entry?.takeIf { it.artAvailable }?.assetPath(if (dark) "dark" else "light")
@@ -77,8 +118,10 @@ fun FoldThumbnail(entry: FoldContent?, dark: Boolean, modifier: Modifier = Modif
             }.getOrNull() }
         }
     }
-    Box(modifier.background(if (dark) Sumi else Kozo)) {
-        (inspectionBitmap ?: bitmap)?.let { Image(it.asImageBitmap(), entry?.fold?.name, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
+    Box(modifier.background(if (dark) Sumi else Kozo).clearAndSetSemantics {
+        if (accessible && entry != null) contentDescription = entry.accessibilityLabel()
+    }) {
+        (inspectionBitmap ?: bitmap)?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
     }
 }
 

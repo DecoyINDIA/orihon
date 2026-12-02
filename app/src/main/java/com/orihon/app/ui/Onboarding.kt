@@ -38,7 +38,7 @@ fun Onboarding(repository: OrihonRepository, now: ZonedDateTime, onFinish: () ->
                     Text(uiResources.getString(R.string.ui_a_year_folded_686d24), style = MaterialTheme.typography.displayLarge)
                     Text(uiResources.getString(R.string.ui_one_folded_paper_creature_or_flower_for_89154f))
                     PaperPreview(repository.previewScene(now = now).let { it.copy(clock = it.clock.copy(layout = ClockLayout.NONE, label = FoldLabel.HIDE)) },
-                        now, Modifier.fillMaxWidth().height(360.dp))
+                        now, Modifier.fillMaxWidth().height(360.dp), animateLastCrease = true)
                     if (repository.isReference()) Text(uiResources.getString(R.string.ui_this_preview_contains_three_composition_studies_final_d51202), style = MaterialTheme.typography.bodySmall)
                     Button(onClick = { page = 1 }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(uiResources.getString(R.string.ui_begin_09b538)) }
                 }

@@ -15,6 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import com.orihon.app.data.OrihonRepository
 import com.orihon.core.FoldLabel
 import com.orihon.core.PageStatus
@@ -63,7 +65,7 @@ fun TodayScreen(repository: OrihonRepository, now: ZonedDateTime, busy: Boolean,
         item {
             if (entry?.artAvailable == true) {
                 PaperPreview(repository.previewScene(now = now).let { it.copy(clock = it.clock.copy(label = FoldLabel.HIDE)) },
-                    now.with(date), Modifier.fillMaxWidth().aspectRatio(.72f))
+                    now.with(date), Modifier.fillMaxWidth().aspectRatio(.72f), accessible = false)
             } else {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 64.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     Text(if (now.year < settings.edition && !repository.isPrelude(now.toLocalDate())) uiResources.getString(R.string.ui_a_year_is_taking_shape_82a2b8) else uiResources.getString(R.string.ui_a_new_page_is_waiting_in_an_d2e714), style = MaterialTheme.typography.headlineMedium)
@@ -75,10 +77,12 @@ fun TodayScreen(repository: OrihonRepository, now: ZonedDateTime, busy: Boolean,
         item {
             Column(Modifier.padding(horizontal = 28.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 entry?.let {
+                  Column(Modifier.clearAndSetSemantics { contentDescription = it.accessibilityLabel() }, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Eyebrow(uiResources.getString(R.string.ui_fold_identity, it.fold.id, uiResources.getString(when (it.fold.family) { "Bird" -> R.string.ui_family_bird; "Animal" -> R.string.ui_family_animal; "Insect" -> R.string.ui_family_insect; else -> R.string.ui_family_flower })))
-                    Text(it.fold.name, style = MaterialTheme.typography.headlineMedium)
+                    Text(it.displayName, style = MaterialTheme.typography.headlineMedium)
                     Box(Modifier.width(36.dp).height(3.dp).background(Shu))
                     Text(it.note.ifBlank { uiResources.getString(R.string.ui_the_field_note_for_this_page_is_0a4987) }, style = MaterialTheme.typography.bodyLarge)
+                  }
                 }
                 Spacer(Modifier.height(16.dp))
                 Button(onClick = onSet, enabled = entry?.artAvailable == true && !busy && status in setOf(PageStatus.READY, PageStatus.FROZEN_FREE),

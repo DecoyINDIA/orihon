@@ -21,6 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -30,6 +32,7 @@ import com.orihon.app.BuildConfig
 import com.orihon.app.billing.BillingController
 import com.orihon.app.data.FoldContent
 import com.orihon.app.data.OrihonRepository
+import com.orihon.app.data.PaywallPrompts
 import com.orihon.app.platform.*
 import com.orihon.app.sharing.ShareCards
 import com.orihon.core.ClockLayout
@@ -56,9 +59,17 @@ fun OrihonApp(repository: OrihonRepository, billing: BillingController) {
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val reminders = remember { ReminderScheduler(context) }
+    val paywallPrompts = remember { PaywallPrompts(context) }
     LaunchedEffect(billingState.ownedEditionYears, settings.edition) {
         if (settings.edition in billingState.ownedEditionYears) showPaywall = false
     }
+    LaunchedEffect(settings.onboarded, billingState.ready, billingState.price, billingState.ownedEditionYears, now.toLocalDate()) {
+        if (paywallPrompts.claimDayEight(now.toLocalDate(), repository.ownsEdition(),
+                settings.onboarded && !BuildConfig.REFERENCE_CONTENT && billingState.ready && billingState.price != null)) {
+            showPaywall = true
+        }
+    }
+    LaunchedEffect(showPaywall) { if (showPaywall) paywallPrompts.markSeen() }
 
     LaunchedEffect(owner) {
         owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -210,9 +221,11 @@ fun OrihonApp(repository: OrihonRepository, billing: BillingController) {
             ModalBottomSheet(onDismissRequest = { openedFold = null }, containerColor = MaterialTheme.colorScheme.background) {
                 Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Eyebrow(entry.fold.id)
-                    Text(entry.fold.name, style = MaterialTheme.typography.headlineMedium)
-                    FoldThumbnail(entry, repository.dark(now), Modifier.fillMaxWidth().height(260.dp))
-                    Text(entry.note.ifBlank { uiResources.getString(R.string.ui_this_page_is_waiting_for_its_field_16a7eb) })
+                    Column(Modifier.clearAndSetSemantics { contentDescription = entry.accessibilityLabel() }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text(entry.displayName, style = MaterialTheme.typography.headlineMedium)
+                        FoldThumbnail(entry, repository.dark(now), Modifier.fillMaxWidth().height(260.dp), accessible = false)
+                        Text(entry.note.ifBlank { uiResources.getString(R.string.ui_this_page_is_waiting_for_its_field_16a7eb) })
+                    }
                     if (!entry.artAvailable) Text(uiResources.getString(R.string.ui_a_new_page_is_waiting_in_an_d2e714), style = MaterialTheme.typography.bodySmall)
                     if (repository.canCustomize()) Button(onClick = { openedFold = null; liveWallpaper(entry.fold.number) },
                         enabled = entry.artAvailable && !busy, modifier = Modifier.fillMaxWidth()) { Text(uiResources.getString(R.string.ui_set_this_fold_as_wallpaper_0023b1)) }

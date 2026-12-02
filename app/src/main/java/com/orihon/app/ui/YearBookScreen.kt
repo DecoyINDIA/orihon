@@ -17,6 +17,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.orihon.app.data.FoldContent
 import com.orihon.app.data.OrihonRepository
@@ -51,16 +54,18 @@ fun YearBookScreen(repository: OrihonRepository, now: ZonedDateTime, onFold: (Fo
                 val entry = page.fold?.let { repository.content[it.number] }
                 val actionable = entry != null || (page.status == YearBookStatus.MISSED && !repository.isPrelude(now.toLocalDate()))
                 Column(Modifier.border(BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = .25f)), RoundedCornerShape(2.dp))
-                    .clickable(enabled = actionable) { if (entry != null) onFold(entry) else onPaid() }.padding(8.dp)) {
+                    .clickable(enabled = actionable) { if (entry != null) onFold(entry) else onPaid() }
+                    .semantics(mergeDescendants = true) {}.padding(8.dp)) {
                     Eyebrow(page.monthDay.dayOfMonth.toString().padStart(2, '0'))
-                    if (entry?.artAvailable == true) FoldThumbnail(entry, repository.dark(now), Modifier.fillMaxWidth().aspectRatio(1f))
+                    if (entry?.artAvailable == true) FoldThumbnail(entry, repository.dark(now), Modifier.fillMaxWidth().aspectRatio(1f), accessible = false)
                     else Box(Modifier.fillMaxWidth().aspectRatio(1f).padding(22.dp).border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = .18f)))
                     Text(when (page.status) {
                         YearBookStatus.FUTURE -> uiResources.getString(R.string.ui_unopened_971826)
                         YearBookStatus.AWAITING_LEAP_DAY -> uiResources.getString(R.string.ui_awaiting_29_february_c6ac33)
-                        YearBookStatus.MISSED -> if (entry == null) uiResources.getString(R.string.ui_a_missed_page_c6bb6c) else entry.fold.name
-                        else -> entry?.fold?.name ?: uiResources.getString(R.string.ui_a_page_to_come_984dad)
-                    }, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Start)
+                        YearBookStatus.MISSED -> if (entry == null) uiResources.getString(R.string.ui_a_missed_page_c6bb6c) else entry.displayName
+                        else -> entry?.displayName ?: uiResources.getString(R.string.ui_a_page_to_come_984dad)
+                    }, modifier = if (entry != null) Modifier.clearAndSetSemantics { contentDescription = entry.accessibilityLabel() } else Modifier,
+                        style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Start)
                 }
             }
         }

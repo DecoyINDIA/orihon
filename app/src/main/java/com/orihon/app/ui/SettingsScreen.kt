@@ -88,7 +88,7 @@ fun SettingsScreen(repository: OrihonRepository, billing: BillingUiState, remind
             Text(uiResources.getString(R.string.ui_orihon_is_a_page_a_day_almanac_5f9fa9))
             Text(uiResources.getString(R.string.ui_typography_fraunces_by_undercase_type_instrument_sans_8f12fc))
             repository.todayContent()?.let { entry ->
-                Text(uiResources.getString(R.string.ui_fold_identity, entry.fold.id, entry.fold.name))
+                Text(uiResources.getString(R.string.ui_fold_identity, entry.fold.id, entry.displayName))
                 Text(entry.designer.ifBlank { uiResources.getString(R.string.ui_the_artwork_credit_is_being_prepared_d8fc6b) })
                 if (entry.noteSource.isNotBlank()) TextButton(onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(entry.noteSource))) }) { Text(uiResources.getString(R.string.ui_read_the_field_note_source_44ab4f)) }
             }
