@@ -14,3 +14,8 @@ __pycache__/
 *.pyc
 .DS_Store
 captures/
+
+# Original raster compositions are reproducible from the preserved SVGs.
+design/reference/assets/*.png
+!design/reference/assets/icon_512.png
+!design/reference/assets/play_feature_graphic_1024x500.png
