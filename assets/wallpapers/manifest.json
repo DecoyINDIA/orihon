@@ -2996,10 +2996,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7ec840a024a110ae090596a54e3d283a8b17d1b0aae7fde8e6664bc91e794455",
+          "status": "verified"
         }
       }
     },
@@ -3010,16 +3010,16 @@
       "filename": "152-goldfish.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "cf3ebb80daf8a83242a582bd2259d22eac801f91875e7f1b2f154bbc9419cb0b",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7848c09475733227c92d86eec545ec3dd8819bf210fc1c63d573072b3d6ce763",
+          "status": "verified"
         }
       }
     },
@@ -3030,16 +3030,16 @@
       "filename": "153-pheasant-tailed-jacana.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "46465f21ed5afabde7f2e46fb2abacad6882bfc72fd521a7347a9b3015192fb5",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "84c4e003eb53cf7d82a42aad2a5cf973c2fc061c62ee5a7f446e11b6d712203d",
+          "status": "verified"
         }
       }
     },
