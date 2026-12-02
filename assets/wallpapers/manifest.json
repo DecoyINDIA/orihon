@@ -3096,10 +3096,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "2d9e3b7fb3e84a191cecfd052d81ebf36a825ed860150d057ac90ac641b9211e",
+          "status": "verified"
         }
       }
     },
@@ -3110,16 +3110,16 @@
       "filename": "157-african-elephant.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b5055d071ca803353b70586c28f16af2bcadebe2d2223bebf90bb03ce37d5716",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5d507c834b584398fa0d3b3c6329fa6500239e08215fa087aa7650729a07852c",
+          "status": "verified"
         }
       }
     },
@@ -3130,16 +3130,16 @@
       "filename": "158-carnation.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "46d514a691c163b9770d6cc5dcd94554ac8beb4b9b50a40a2e708d822728d589",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8034d9e099f7df6ea95d081bf0b38c7256ace7aeaa4613daf3336cc4a942b322",
+          "status": "verified"
         }
       }
     },
