@@ -690,16 +690,16 @@
       "filename": "035-blue-morpho.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "81be86227aed5ccedfcfe9e4f292345a2d43ace0ff0e97a996840d184a288ba0",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "dc83a7143c71e8f926cb89c6e0e486d5bb9d2204048ff04b632e140f6bb92ef8",
+          "status": "verified"
         }
       }
     },
@@ -730,16 +730,16 @@
       "filename": "037-meerkat.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e24033bc9cde32c16f5a44d969747d5782abe207eb1d32e8e70072a5f3d64ace",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5f355ef4d71957586955b4ff3794185080956d7329ad4d1ada5e18731e4e8aba",
+          "status": "verified"
         }
       }
     },
@@ -750,10 +750,10 @@
       "filename": "038-lenten-rose.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "0e1e7b687d85f9234de0fd21bde970b1ad694cb1202b477f2620bb2b478e1f41",
+          "status": "verified"
         },
         "dark": {
           "width": null,
