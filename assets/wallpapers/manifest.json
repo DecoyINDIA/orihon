@@ -1690,16 +1690,16 @@
       "filename": "086-flame-of-the-forest.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "913fc452936374fd465b7977af46d69c09c7459a78012cc7a3fa5330de0e2d9f",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b715e83871870ae5c9f647a4b81e7fc029358977dda8474625dffd9674ab1ac6",
+          "status": "verified"
         }
       }
     },
@@ -1710,16 +1710,16 @@
       "filename": "087-indian-pangolin.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "534b92225db9fbba0bedcba622f852b869930ecacf3ec29883ae4e6355856e07",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "eae46ef470e2c7fd12571cef255cef20dae07e95b7c03d2259e1ac3b4c4974b0",
+          "status": "verified"
         }
       }
     },
@@ -1730,10 +1730,10 @@
       "filename": "088-banded-demoiselle.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ee8d2835287cb57bfcf145a72bf2f69cc2f7ccf795d5b97604e6c5ab7ab583b4",
+          "status": "verified"
         },
         "dark": {
           "width": null,
