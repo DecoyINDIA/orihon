@@ -210,10 +210,10 @@
       "filename": "011-fire-salamander.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "93f7406631af8413d4e5389ba82fb8790eb2ef5950db7b8a7940636502450a61",
+          "status": "verified"
         },
         "dark": {
           "width": 887,
@@ -236,10 +236,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "023077ce899b0260c2a096b26e570fef8f838ccad3e19c405b36babb3344826f",
+          "status": "verified"
         }
       }
     },
@@ -250,16 +250,16 @@
       "filename": "013-bird-of-paradise.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "754724635689071d9395d1900dfb3a52da4a86376d0b69f1e562ba952f710cfb",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "6cb5424df8af0c1461d3825926d09d25e04492d001497787f630959b85299a08",
+          "status": "verified"
         }
       }
     },
@@ -270,10 +270,10 @@
       "filename": "014-polar-bear.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3416b82cae6b1c19cc5fa8efe3a9372d9453990433a8f7ba3d2635b5e91ab31d",
+          "status": "verified"
         },
         "dark": {
           "width": null,
