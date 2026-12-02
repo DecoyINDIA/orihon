@@ -8,7 +8,7 @@
     "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "dcd508a5abc54725cad1aefa1f6b9c55c667bb066ff69500d0408f04a81e9c8e",
     "app/src/main/java/com/orihon/app/ui/Paywall.kt": "fa16e203d9241dfdbc007da2997441cd77b94f35ffd964b226d99717af630194",
     "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "4fb3b10234ab2d5cff2dd7e13a06de9137fa2dc05cb62e549a9f20676f7fe5fa",
-    "app/src/main/java/com/orihon/app/ui/Theme.kt": "eef6640dc29046c2e41b52865253b15b67da6561011217c3077c00f1bc79c100",
+    "app/src/main/java/com/orihon/app/ui/Theme.kt": "dc10342b7925cf1a73d7dec50e8a7d1650d3fb2803e152375eadb07eefc739dc",
     "app/src/main/java/com/orihon/app/ui/TodayScreen.kt": "e195556943d6ce1ac58fa9f0f92709c47fe55c35ddce4ce0086a5b68f8376678",
     "app/src/main/java/com/orihon/app/ui/YearBookScreen.kt": "313843d3a2a9a408c190ff2ed271eee9dd3bb21d12b7274ce0ff71c9ab65c4e3"
   },

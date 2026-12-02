@@ -48,7 +48,7 @@ data class AppSettings(
 )
 
 /** Selection is proposed first. Only a confirmed apply/present commits the active page and deck. */
-class OrihonRepository(private val context: Context) {
+class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>? = null) {
     private val prefs = context.getSharedPreferences("orihon_state_v1", Context.MODE_PRIVATE)
     private val receipts = BillingReceiptStore(context)
     private val editionContent: Map<Int, FoldContent>
@@ -69,7 +69,8 @@ class OrihonRepository(private val context: Context) {
 
     init {
         // Enumerate installed directories once, avoiding hundreds of failing AssetManager opens.
-        val installed = context.assets.list("folds/2028").orEmpty().mapNotNull { it.toIntOrNull() }.toSet()
+        // Tooling may supply discovery results; metadata, images and approval still require real assets.
+        val installed = installedFoldIds ?: context.assets.list("folds/2028").orEmpty().mapNotNull { it.toIntOrNull() }.toSet()
         val raw = JSONArray(context.assets.open("catalogue.json").bufferedReader().use { it.readText() })
         val entries = (0 until raw.length()).map { i ->
             val item = raw.getJSONObject(i)
