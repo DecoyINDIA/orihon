@@ -13,9 +13,9 @@ excluded from user-facing factual copy. The original input catalogue is kept
 unchanged in `catalogue/`. `content/catalogue.json` is the generated runtime
 catalogue and records editorial and art status separately.
 
-Ten original Blender paper-sculpture studies are included for Gate 0 review.
-They have real mesh facets, paper thickness, a locked light rig and transparent
-renders. They are **candidates**, not approvals. Their construction has not been
+Ten original Blender paper-sculpture study exports are included for Gate 0 review.
+Their generator creates real mesh facets, paper thickness, a locked light rig and
+transparent renders. They are **candidates**, not approvals. Their construction has not been
 verified as a physically foldable single-sheet model. An artist must assess that
 claim, recognizability, anatomy, visual consistency and rights before they can
 replace the design references or enter a production pack. No image-generation
@@ -34,7 +34,7 @@ metadata record, source, provenance and approval.
 | `content/editorial_notes.json` | Source title, URL, publisher, review date and note per checked subject |
 | `content/reference/folds/2028/NNN/` | Three debug reference layers and metadata |
 | `content/gate0/folds/2028/NNN/` | Ten unapproved Blender candidate layers and metadata |
-| `content/gate0/renders/NNN/` | Transparent PNG, inspectable Blender scene, construction record |
+| `content/gate0/renders/NNN/` | Regenerated local PNG, inspectable Blender scene and construction record; omitted from Git |
 | `content/gate0/contact-sheet.jpg` | Labelled candidate review sheet; never a store screenshot |
 | `content/production/folds/2028/NNN/` | Future approved runtime pack; intentionally empty today |
 | `content/production/prelude-2027/` | Future approved December Prelude; intentionally absent today |
@@ -73,6 +73,11 @@ Rebuild the Blender studies with Blender 4.3 or newer and CPU Cycles:
 blender --background --python tools/content/render_gate0.py -- --output content/gate0
 python tools/content/package_gate0.py
 ```
+
+The large intermediate PNG and `.blend` files are reproducible and excluded from
+Git. A clean checkout contains the 20 runtime WebPs, metadata, manifest and review
+contact sheet; the tests do not require Blender or those intermediate files.
+The render command above recreates the inspectable scenes locally.
 
 The scene uses a fixed orthographic camera, one area key above/left, diffuse paper,
 subtle procedural grain, flat-shaded facets and physical paper thickness. Blender

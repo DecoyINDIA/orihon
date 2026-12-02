@@ -19,3 +19,6 @@ captures/
 design/reference/assets/*.png
 !design/reference/assets/icon_512.png
 !design/reference/assets/play_feature_graphic_1024x500.png
+
+# Blender intermediate scenes and full-resolution source renders are reproducible.
+content/gate0/renders/
