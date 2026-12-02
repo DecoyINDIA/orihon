@@ -1,0 +1,131 @@
+package com.orihon.core
+
+import java.time.Instant
+import java.time.LocalDate
+import org.junit.Assert.*
+import org.junit.Test
+
+class OwnershipTest {
+    @Test fun `September owns one Edition October owns that and next Edition`() {
+        val september = EditionPurchase(2028, Instant.parse("2028-09-30T23:59:59Z"))
+        val october = EditionPurchase(2028, Instant.parse("2028-10-01T00:00:00Z"))
+        assertEquals(setOf(2028), Entitlements.fromPurchases(listOf(september)).ownedYears)
+        assertEquals(setOf(2028, 2029), Entitlements.fromPurchases(listOf(october)).ownedYears)
+    }
+
+    @Test fun `recorded purchase timezone controls October boundary`() {
+        val purchase = EditionPurchase(2028, Instant.parse("2028-09-30T18:30:00Z"), purchaseZoneId = "Asia/Kolkata")
+        assertEquals(setOf(2028, 2029), Entitlements.fromPurchases(listOf(purchase)).ownedYears)
+        assertEquals(setOf(2028), Entitlements.fromPurchases(listOf(purchase.copy(purchasedAt = purchase.purchasedAt.minusSeconds(1)))).ownedYears)
+    }
+
+    @Test fun `purchasing an old Edition later does not grant a bonus`() {
+        assertEquals(setOf(2028), Entitlements.fromPurchases(listOf(EditionPurchase(2028, Instant.parse("2029-12-15T12:00:00Z")))).ownedYears)
+    }
+
+    @Test fun `pending and revoked receipts never grant ownership`() {
+        val purchase = EditionPurchase(2028, Instant.parse("2028-10-01T00:00:00Z"))
+        assertTrue(Entitlements.fromPurchases(listOf(purchase.copy(state = PurchaseState.PENDING), purchase.copy(state = PurchaseState.REVOKED))).ownedYears.isEmpty())
+    }
+
+    @Test fun `offline keeps ownership successful complete sync can revoke refund and bonus`() {
+        val cached = Entitlements(setOf(2028, 2029))
+        assertEquals(cached, OwnershipSync.reconcile(cached, PurchaseSnapshot.Unavailable))
+        assertEquals(Entitlements(), OwnershipSync.reconcile(cached, PurchaseSnapshot.Verified(emptyList())))
+    }
+}
+
+class ShuffleTest {
+    private val ids = (1..366).toSet()
+    private val start = LocalDate.of(2028, 1, 1)
+
+    @Test fun `all 366 days draw different folds and recomposition cannot advance the deck`() {
+        var state: ShuffleState? = null
+        val seen = mutableSetOf<Int>()
+        repeat(366) { day ->
+            val date = start.plusDays(day.toLong())
+            val result = ShuffleEngine.advance(date, 2028, ids, 781L, state)
+            assertEquals(ShuffleStatus.SELECTED, result.status)
+            assertTrue(seen.add(result.foldNumber!!))
+            val repeated = ShuffleEngine.advance(date, 2028, ids, 781L, result.state)
+            assertEquals(ShuffleStatus.ALREADY_SELECTED, repeated.status)
+            assertEquals(result.state, repeated.state)
+            assertEquals(result.foldNumber, repeated.foldNumber)
+            state = repeated.state
+        }
+        assertEquals(ids, seen)
+    }
+
+    @Test fun `next year may repeat but starts another distinct deterministic order`() {
+        val old = ShuffleState(2028, 2028, 9L, ids, LocalDate.of(2028, 12, 31), 366)
+        val next = ShuffleEngine.advance(LocalDate.of(2029, 1, 1), 2028, ids, 9L, old)
+        assertEquals(ShuffleStatus.SELECTED, next.status)
+        assertEquals(2029, next.state.cycleYear)
+        assertEquals(1, next.state.usedNumbers.size)
+        assertNotEquals(ShuffleEngine.order(2028, 2028, 9L), ShuffleEngine.order(2028, 2029, 9L))
+    }
+
+    @Test fun `missed days do not burn unseen folds`() {
+        val first = ShuffleEngine.advance(start, 2028, ids, 1L)
+        val later = ShuffleEngine.advance(start.plusDays(170), 2028, ids, 1L, first.state)
+        assertEquals(2, later.state.usedNumbers.size)
+        assertEquals(ShuffleEngine.order(2028, 2028, 1L)[1], later.foldNumber)
+    }
+
+    @Test fun `new content joins without resetting seen pages`() {
+        val first = ShuffleEngine.advance(start, 2028, setOf(1, 35), 27L)
+        val second = ShuffleEngine.advance(start.plusDays(1), 2028, setOf(1, 35), 27L, first.state)
+        val waiting = ShuffleEngine.advance(start.plusDays(2), 2028, setOf(1, 35), 27L, second.state)
+        assertEquals(ShuffleStatus.WAITING_FOR_CONTENT, waiting.status)
+        assertEquals(second.foldNumber, waiting.foldNumber)
+        assertEquals(second.state, waiting.state)
+        val updated = ShuffleEngine.advance(start.plusDays(2), 2028, ids, 27L, waiting.state)
+        assertEquals(ShuffleStatus.SELECTED, updated.status)
+        assertFalse(updated.foldNumber in setOf(1, 35))
+        assertEquals(3, updated.state.usedNumbers.size)
+    }
+
+    @Test fun `clock rollback cannot reset or consume a page`() {
+        val first = ShuffleEngine.advance(start.plusDays(1), 2028, ids, 1L)
+        for (date in listOf(start, start.minusDays(1))) {
+            val rolled = ShuffleEngine.advance(date, 2028, ids, 99L, first.state)
+            assertEquals(ShuffleStatus.DATE_ROLLED_BACK, rolled.status)
+            assertEquals(first.state, rolled.state)
+        }
+    }
+
+    @Test fun `fully exhausted edition stays put until next year`() {
+        val state = ShuffleState(2028, 2028, 1L, ids, LocalDate.of(2028, 12, 30), 50)
+        val result = ShuffleEngine.advance(LocalDate.of(2028, 12, 31), 2028, ids, 1L, state)
+        assertEquals(ShuffleStatus.EXHAUSTED, result.status)
+        assertEquals(50, result.foldNumber)
+        assertEquals(state, result.state)
+    }
+
+    @Test fun `empty content is explicit and does not consume a page`() {
+        val result = ShuffleEngine.advance(start, 2028, emptySet(), 3L)
+        assertNull(result.foldNumber)
+        assertTrue(result.state.usedNumbers.isEmpty())
+        assertEquals(ShuffleStatus.WAITING_FOR_CONTENT, result.status)
+    }
+
+    @Test fun `empty future-dated deck can recover after correcting the clock`() {
+        val empty = ShuffleEngine.advance(start.plusYears(1), 2028, emptySet(), 3L)
+        val corrected = ShuffleEngine.advance(start, 2028, ids, 3L, empty.state)
+        assertEquals(ShuffleStatus.SELECTED, corrected.status)
+        assertEquals(2028, corrected.state.cycleYear)
+    }
+
+    @Test fun `deck order remains compatible with saved installation seeds`() {
+        assertEquals(
+            listOf(365, 109, 247, 351, 286, 346, 25, 213, 180, 267, 184, 251, 241, 114, 208),
+            ShuffleEngine.order(2028, 2028, 99L).take(15),
+        )
+    }
+
+    @Test fun `deck is stable and changes between users and editions`() {
+        assertEquals(ShuffleEngine.order(2028, 2028, 99L), ShuffleEngine.order(2028, 2028, 99L))
+        assertNotEquals(ShuffleEngine.order(2028, 2028, 99L), ShuffleEngine.order(2028, 2028, 100L))
+        assertNotEquals(ShuffleEngine.order(2028, 2028, 99L), ShuffleEngine.order(2029, 2028, 99L))
+    }
+}
