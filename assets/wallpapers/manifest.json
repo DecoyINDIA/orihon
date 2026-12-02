@@ -630,16 +630,16 @@
       "filename": "032-gharial.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b394093d57f367d48458afdf71263bd4f9f7cc43d46ecbf15eb875f6727e0742",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "44b966ddb4dfb6221ea3344617f2dd5dc894bf282b115ae282d4c8371cd8224d",
+          "status": "verified"
         }
       }
     },
@@ -650,16 +650,16 @@
       "filename": "033-common-pond-skater.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "f0f8cf6aeaa671f2780668f632ea9818b358db45586f5774b5df1c6c68931fbd",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e5c462710109c1642f2800db419e7d32d28ef3e5758cd3ad6f4c28055a340a6b",
+          "status": "verified"
         }
       }
     },
@@ -670,10 +670,10 @@
       "filename": "034-plum-blossom.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "40505438a95e53e59f4f070945365489e4fe5987e30c0405aabb0d2c250af1bc",
+          "status": "verified"
         },
         "dark": {
           "width": null,
