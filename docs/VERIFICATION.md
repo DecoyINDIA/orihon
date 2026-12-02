@@ -1,0 +1,179 @@
+# Verification and delivery
+
+Checked **2 December 2026**. The native Android engineering preview builds and
+the automated results below are observed. Production release remains blocked by
+the [content, review and external acceptance requirements](RELEASE_GATES.md).
+
+## Delivered build
+
+| Item | Value |
+|---|---|
+| Application | `com.orihon.app.debug` |
+| Version | `0.1.0-preview` · version code 1 |
+| Variant | Debug, reference composition studies, purchases disabled |
+| Supported API declaration | Minimum 26, target 36, compile platform 37.1 |
+| Source commit | `02e43384d6ff7c6f08489e4f97bdd9b8e451f4ad` |
+| APK | `app/build/outputs/apk/debug/app-debug.apk` |
+| APK bytes | 16,175,413 |
+| APK SHA-256 | `52686a760329507fc1ebaa3d79a153796f1ee10e4ed687340f5ea23c24ee57fd` |
+| Test APK SHA-256 | `21530efec1ef2fa93f070f712990fbf905a9a985e7ff00405f8299a2dcfb7a92` |
+
+The source commit contains the final code, resources and packaged content; later
+documentation commits do not change this APK. This is a debug-signed install for
+review. Publisher signing, Play distribution and a production AAB are separate
+release work. The manifest's supported API range is not a claim that every version
+or manufacturer has been tested.
+
+## Observed checks
+
+| Check | Result | Scope |
+|---|---|---|
+| Core JVM tests | **63 passed**, zero failures/errors/skips | Calendar, leap dates, hemispheres, Prelude, ownership boundaries, page turns, schedules, persisted Shuffle and history |
+| App JVM tests | **21 passed**, zero failures/errors/skips | Six signed-receipt tests, six catalogue-localization tests, three strict asset-parser tests, three day-eight prompt tests and three native renderer tests |
+| Content Python tests | **21 passed** | Canonical identity, content validation, provenance/approval rules, required calendar window and identity references |
+| Localization Python tests | **8 passed** | Source/review parity, malformed review and catalogue values, placeholders and actual packaged locale checks |
+| Native reference-clock sweep | **8,640 frames passed** | Three reference masks × light/dark × every minute of a 24-hour day |
+| Android instrumentation | **15 passed**, zero failed/skipped statuses | Exact final APK on API 36 ATD; 182.885 seconds |
+| Android lint | **0 errors, 51 warnings** | Debug variant; warning categories are recorded in the evidence |
+| APK assembly | **Passed** | App and instrumentation APKs from the final source |
+
+The suites total **128 passing tests**. The 8,640 frames are iterations inside one renderer test, not 8,640 additional
+independent tests. Lint warnings include KTX suggestions, unused resources,
+plural candidates, configuration reads and intentional synchronous preference
+commits used to protect local state transitions. A clean error count is not a
+claim of zero warnings or complete device acceptance.
+
+The machine-readable result, suite totals, hashes and environment details are in
+[verification.json](evidence/verification.json). The [final Android runner output](evidence/android-instrumentation.txt)
+contains 15 starts, 15 successful statuses and `OK (15 tests)`. An earlier
+14-test pass used an older APK and is not counted as a final-binary pass.
+
+## Clock evidence
+
+[reference-clock.json](evidence/reference-clock.json) records the masks, renderer,
+clock rules and font hashes used by the proof. It runs the actual Android Canvas
+renderer through Robolectric's native Android/Skia graphics at 1080 × 2400, API 35,
+English and 24-hour time. The sweep checks viewport fit and the maximum permitted
+alpha coverage of each clock glyph. It also requires genuine subject/clock
+overlap for each reference composition, so a wholly front-layer clock cannot
+masquerade as successful depth rendering. Separate tests exercise landscape and
+the paper-only lock composition.
+
+This proof covers **Crane 001, Morpho 035 and Lotus 189**, with the default sweep
+configuration. It does not establish every setting combination, 12-hour period
+label, locale, physical display or unproduced artwork. Production requires its
+own complete sweep against all packaged Edition and Prelude masks. The verifier
+rejects a reference-scope report as production evidence.
+
+## Screen inspection and typography
+
+The four [screen renders](SCREENSHOTS.md) use the actual Compose Today, Year Book,
+Clock and Settings functions in Layoutlib. Both implementation review and root
+review inspected the final PNGs. These are individual screen-content viewports,
+without the activity navigation shell or system UI; they are not phone captures.
+
+Inspection identified two concrete defects and the final build corrects both:
+
+- The variable Fraunces font selected its heavy default for UI headings. Pinned
+  static Light, Soft, Light Italic and Instrument Medium instances now preserve
+  the intended weights on API 26 and in the preview renderer. The generator,
+  source hashes, axes and OFL licenses are retained in the repository and app.
+- Unspecified Material 3 roles introduced lavender outlines and switches. All
+  theme roles now use the paper/ink palette, with transparent surface tint.
+
+The four static font payloads inside the delivered APK were compared byte for
+byte with their committed source files. The native clock sweep was regenerated
+after the font correction. Manual image inspection does not approve final art or
+replace full accessibility testing.
+
+## Android runtime environment
+
+The final instrumentation run passed on an API 36 AOSP Automated Test Device (ATD),
+running with software acceleration on this host. The 15 tests cover
+eight repository transactions, five share-card cases, navigation/theme persistence
+and an always-reachable paywall dismissal at 200% font scale on a small viewport.
+
+An earlier attempt was killed by Android's startup watchdog before JUnit discovery.
+The [preserved ANR stack](evidence/runtime-startup-anr.txt) is in DEX extraction and
+class loading, with approximately 6.18 seconds running and 23.27 seconds runnable
+delay; the stock phone process was also timing out. No Orihon application frame or
+Java exception was present in that startup trace. Both unchanged installed APKs
+then completed standard ART `speed` precompilation, and the complete rerun passed.
+Watchdogs and test assertions were retained. The emulator was stopped cleanly
+after evidence capture. These events do not measure physical-phone startup speed.
+
+ATD deliberately disables normal hardware rendering and removes SystemUI,
+the wallpaper picker and other components. Its black screen captures therefore
+cannot be used as app screenshots. These limitations are documented in the
+[Android Developers ATD guide](https://developer.android.com/studio/test/managed-devices#atd).
+The separate Layoutlib images and [actual Canvas share-card output](SCREENSHOTS.md#android-share-card-exports) provide bounded
+visual evidence. No emulator result establishes Play Store transactions, OEM lock
+behavior, the battery target, cold-start performance or the full device matrix.
+
+## Production checks reject incomplete inputs
+
+All three release preflight commands returned a nonzero exit status, as required
+for the present incomplete production material:
+
+| Gate | Observed rejection |
+|---|---|
+| Content | No approved production set; the January launch window requires 178 distinct Edition subjects across both hemisphere calendars, plus 31 separate Prelude pages |
+| Clock | No current production-scope clock report; a passing reference sweep does not satisfy this gate |
+| Localization | Seven 238-entry translation drafts have zero native approvals and are not packaged; English and production-catalogue review records are also incomplete |
+
+See [preflight summary](evidence/release-preflight.json),
+[content report](evidence/release-content.json),
+[content output](evidence/release-content.txt),
+[clock output](evidence/release-clock.txt) and
+[localization output](evidence/release-localization.txt).
+No approval flag, production score or real-world result was invented to turn
+these checks green. Eleven English notes have sources; the full 366-entry Edition
+still has 355 notes to complete and review. The ten Blender art candidates and
+all three supplied reference compositions remain unapproved.
+
+## Reproduce the checks
+
+Use JDK 17 and the SDK versions declared in the build. The Gradle wrapper pins its
+distribution. Content-tool requirements are in `tools/content/requirements.txt`.
+
+```sh
+python tools/content/validate_content.py
+python -m unittest discover -s tools/content -p 'test_*.py'
+python tools/i18n/validate.py
+python -m unittest discover -s tools/i18n -p 'test_*.py'
+./gradlew :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest
+./gradlew :app:connectedDebugAndroidTest
+```
+
+The last command requires a connected supported Android device/emulator. Runtime
+instrumentation is separate from the hosted GitHub workflow. GitHub Actions runs
+the Python checks, JVM suites, lint and debug assembly, and uploads the APK and
+reports for successful runs. See the [workflow history](https://github.com/DecoyINDIA/orihon/actions/workflows/android.yml).
+
+Hosted verification also **passed** for
+[`7dd355d2206f03e28579aa9577505ae13372724e`](https://github.com/DecoyINDIA/orihon/actions/runs/46857274224),
+which contains the same final application source plus documentation. Its result
+was checked on 2 December 2026. Subsequent documentation commits have their own
+workflow runs; this linked result remains the retained evidence for that revision.
+
+To inspect intentional production rejection, run the commands wired into
+`preReleaseBuild`:
+
+```sh
+python tools/content/validate_content.py --release --from-date 2028-01-01 --days 90 --report build/reports/content-release.json
+python tools/platform/verify_clock_report.py
+python tools/i18n/validate.py --release
+```
+
+## Review and remaining acceptance
+
+Calendar/data/billing implementation and content/share/platform/UI work were
+split across agents. Cross-review identified transaction, accessibility,
+localization-boundary and validation defects that were corrected and tested.
+That is engineering peer review within this work, not independent artist, native
+language, counsel or customer approval. The original review scorecard is preserved
+and has not been overwritten with a new invented score.
+
+The [release gate ledger](RELEASE_GATES.md) and [device workbook](DEVICE_TESTS.md)
+identify the evidence still required. The preview is ready for engineering and
+design evaluation; the complete commercial release has not been approved.

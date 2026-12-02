@@ -7,17 +7,32 @@ traceable to CODEX_HANDOFF.md v1.3. Unverified external requirements remain open
 | Task | Scope | Status |
 |---|---|---|
 | 01 | Import canonical brief, catalogue, reference art, and task/release ledger | Complete |
-| 02 | Reproducible Android/Gradle project and CI | In progress |
-| 03 | Calendar, leap years, hemispheres, entitlement, shuffle domain rules | In progress |
-| 04 | Content extraction, provenance, factual sources, validation, Gate 0 candidates | In progress |
-| 05 | Local app state and offline repository | Planned |
-| 06 | Today, onboarding, Year Book, Clock, Settings and purchase UI | Planned |
-| 07 | Live depth-clock wallpaper, static apply and device capability handling | Planned |
-| 08 | Purchase/restore, reminders, date/time/reboot handling | Planned |
-| 09 | Fold, weekly, and yearly share cards | Planned |
-| 10 | Accessibility, localization infrastructure, privacy and release materials | Planned |
-| 11 | Build, automated checks, independent code review and fixes | Planned |
-| 12 | Final release readiness report and device-test handoff | Planned |
+| 02 | Reproducible Android/Gradle project and CI | Implemented; debug build verified and CI workflow included |
+| 03 | Calendar, leap years, hemispheres, entitlement, shuffle domain rules | Complete; 63 core tests including Prelude and rollover regressions |
+| 04 | Content extraction, provenance, factual sources, validation, Gate 0 candidates | Implemented; 11 sourced notes, 10 candidates and 0 approved production folds |
+| 05 | Local app state and offline repository | Implemented; automated integration coverage recorded in Verification |
+| 06 | Today, onboarding, Year Book, Clock, Settings and purchase UI | Implemented; automated integration coverage recorded in Verification |
+| 07 | Live depth-clock wallpaper, static apply and device capability handling | Implemented; automated integration coverage recorded in Verification |
+| 08 | Purchase/restore, reminders, date/time/reboot handling | Implemented; automated integration coverage recorded in Verification |
+| 09 | Fold, weekly, and yearly share cards | Implemented; automated integration coverage recorded in Verification |
+| 10 | Accessibility, localization infrastructure, privacy and release materials | Implemented; automated integration coverage recorded in Verification |
+| 11 | Build, automated checks, independent code review and fixes | Complete for the engineering preview: 128 tests and 8,640 reference-clock frames pass |
+| 12 | Release readiness report and device-test handoff | Complete; external production gates remain open |
+
+## Current verification snapshot
+
+| Check | Result |
+|---|---|
+| Core JVM tests | 63 passed |
+| App JVM tests | 21 passed |
+| Content Python tests | 21 passed |
+| Localization Python tests | 8 passed |
+| Native reference-clock sweep | 8,640 frames passed: 3 subjects × 2 themes × 1,440 minutes |
+| Final Android instrumentation run | 15 passed on the exact delivered APK; API 36 software ATD, 182.885 seconds |
+
+The clock proof covers the three reference compositions. It does not approve
+production art or establish coverage for the rest of the calendar. Detailed
+artifacts and test scope are recorded in [Verification](VERIFICATION.md).
 
 ## Decisions
 
@@ -30,3 +45,57 @@ traceable to CODEX_HANDOFF.md v1.3. Unverified external requirements remain open
   content, fact sources, rights records, and the forward offline window.
 - Default to home-screen clock depth. Lock depth is unavailable until the OEM
   behavior and system-clock configuration are verified on a real device.
+
+The preview's Settings section is **Composition studies**, with **Crane**,
+**Morpho** and **Lotus** choices. **Use today's real date** returns the app view
+to the calendar. Reference selections enable clock controls for evaluation, use
+the selected subject's catalogue date and do not create opened Year Book history.
+Purchases remain disabled in the reference build.
+
+## Prelude runtime decision
+
+The underspecified December launch gift is implemented as 31 global Prelude
+pages, shared by both hemispheres on each local date in December 2027. The
+seasonal hemisphere split begins with Edition 2028 on 1 January. The proposed
+mapping resolves canonical Northern December IDs 336–366. All Prelude assets,
+notes, provenance, and manifest approvals are separate release gates; the mapping
+is not content approval. The free manual-turn rule also applies at year rollover:
+an already applied Prelude wallpaper stays until the user explicitly turns it.
+
+## Integration decisions and corrections
+
+- Prelude is a 31-page **global** introduction on 1–31 December 2027. It uses
+  the Northern December catalogue mapping as its editorial proposal, with separately
+  approved assets. Seasonal hemisphere mappings begin with Edition 2028 on 1 January.
+- A free user’s last applied Prelude page remains until an explicit page turn in
+  January. No staged picker preview consumes a Shuffle draw.
+- A wallpaper change commits active page, Shuffle state, and lived history together
+  after successful application/presentation. Setting lock-only static paper preserves
+  an existing home live wallpaper.
+- Today, live wallpaper, and share cards use the same proposed/confirmed selection.
+  History records the actual subject seen; Shuffle views do not claim unrelated
+  Almanac dates. New Shuffle choices exclude previous lived subjects. Explicit archive
+  revisits and switching back to the fixed shared Almanac are intentional exceptions.
+- The current preview is English. Hindi, Spanish, Brazilian Portuguese, German, French,
+  Japanese and Indonesian translation files remain review drafts, excluded from the APK.
+  Release preflight requires reviewed locale material before the specified global launch.
+- Purchases use signed Play receipts and UTC transaction dates for a reproducible
+  1 October inclusion rule across reinstall/restore and timezone changes.
+
+## Final audit corrections
+
+- Purchase and dismissal actions stay outside the paywall's scrolling body. The
+  one-time day-eight prompt requires completed onboarding, unowned content and
+  configured production billing; an earlier explicit paywall visit suppresses it.
+- Onboarding has a one-second closing-paper animation and respects disabled system
+  animations. Final art and crease fidelity remain part of art-direction review.
+- Fold names and sourced notes have one merged accessibility announcement. The
+  reviewed catalogue loader preserves canonical identity and the source URL.
+- App text, platform/billing/reminder messages and share captions are externalized.
+  Each of seven additional languages has 238 complete, unreviewed drafts. The
+  release validator checks actual packaged translations and review/source parity.
+- Malformed JSON identity types, stale source text, missing native review and notes
+  of 120 or more Unicode code points cannot become accepted catalogue translations.
+- Rendered-screen inspection and final font-instance corrections are recorded in
+  [Verification](VERIFICATION.md). Physical-device measurements and real Play
+  transactions are not inferred from code or emulator results.

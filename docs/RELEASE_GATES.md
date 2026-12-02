@@ -1,22 +1,58 @@
-# Release gates
+# Production release gates
 
-This is a working record, not a claim of release approval. See CODEX_HANDOFF.md
-§14–15 and REVIEW_LOG.md. Passing a build does not close these gates.
+**Production release is not approved.** The native Android preview is implemented;
+shipping the complete almanac requires the evidence below. The canonical basis is
+CODEX_HANDOFF.md §14–15 and the original REVIEW_LOG.md. Current test results,
+artifact hashes and their limits are recorded in [Verification](VERIFICATION.md).
 
-| Gate | Required evidence | Current state |
+| Gate | Evidence now | Required to close |
 |---|---|---|
-| Native build | Android debug APK, tests, lint; production AAB after configured signing | Pending implementation |
-| Gate 0 art | Ten original folded-paper renders reviewed for form, consistency and readability | Open; supplied images are references |
-| Launch content | Prelude + at least 90 future days for each hemisphere; both themes; source and rights record for each | Open; 366 catalogue entries alone are not artworks |
-| Editorial | Primary-source-backed, reviewed note under 120 characters per shipped fold | Open |
-| Clock | Per-glyph occlusion checks and fallback for every shipped mask and all 1,440 minutes | Open |
-| Devices | Pixel, Samsung, OnePlus/OPPO, vivo, Xiaomi; wallpaper, clock, reboot, date/zone behavior | Open; physical devices required |
-| Battery/performance | Measured 24-hour static-wallpaper comparison; startup/frame measurements | Open; physical-device measurements required |
-| Billing | Play product setup, purchase/restore/refund/late-year tests and regional prices | Open; Play Console test environment required |
-| Name | Recall study plus trademark clearance in target markets | Open; founder/counsel |
-| Localization | Native-speaker review of en, hi, es, pt-BR, de, fr, ja, id; RTL exercise | Open |
-| Commercial | Price research and keyword baseline | Open; these are hypotheses in the brief |
-| Store | Real application screenshots, truthful privacy/Data safety, developer account publishing requirements | Open |
+| Native engineering | Installable debug APK; calendar, repository, billing, sharing, renderer and UI checks; CI on `main` | Retain a passing final build; configure publisher-owned signing for the production AAB |
+| Gate 0 art | Ten original Blender candidates, transparent light/dark exports, provenance and a review contact sheet | Artist review and recorded approval of all ten: paper construction, recognizable anatomy, consistent light/paper/camera, rights and foldability claims |
+| Launch content | Canonical 366-subject Edition; explicit shared 31-day Prelude schedule; production validator and install-time pack | Approved Prelude artwork plus the next 90 days for both hemispheres. The January 2028 window requires **178** distinct Edition subjects, not just Northern 001–090 |
+| Editorial | Eleven source-checked English notes; source ledger and identity checks | Complete and review every shipped note under 120 Unicode code points. The full Edition still has **355** missing notes |
+| Clock | All 1,440 minutes × two themes × three reference masks pass the native sweep; fit/occlusion/fallback checks are implemented | Repeat with every actual production Edition and Prelude mask and retain a current asset/font/source-hashed production report; finish configuration and device checks |
+| Localization | Seven complete **238**-entry app-copy draft ledgers; reviewed-only catalogue loader; 397-row source templates per language; actual-package release checks | Native review of English and the seven required translations; translated catalogue coverage for all shipped folds; package matching reviewed resources and test their actual screens/RTL behavior |
+| Android devices | Automated Android runtime tests; Compose/Layoutlib screen inspection; real Canvas output | Pixel, Samsung, OnePlus/OPPO, vivo and Xiaomi acceptance for home/lock destinations, reboot, time/zone changes, accessibility and manufacturer restrictions |
+| Battery and performance | Visible-only minute rendering, no continuous hidden loop; no physical measurement claimed | Identified mid-range device: repeated 24-hour static-wallpaper comparison, startup and frame measurements against the brief |
+| Billing | Signed-receipt, ownership and boundary tests; acknowledgement/restore/offline/revocation handling | Publisher Play Console product and public key, internal-track licence testers, real purchase/pending/cancel/restore/refund/account-change tests and regional prices |
+| Name and commercial | [Preliminary primary-source research](COMMERCIAL_RESEARCH.md), including an India price observation and a software-name collision lead; original hypotheses preserved | Founder/counsel naming and trademark decisions, name recall, price experiments and keyword baseline; no clearance or market-validation result is invented |
+| Store and publisher | Draft listing, privacy policy, support guide and device workbook | Approved artwork and real app screenshots, verified support contact/public policy, final Data safety/SDK review, developer-account requirements and signed store submission |
 
-Do not publish a production release, advertise unverified lock-screen support,
-or replace the above with simulated evidence.
+## Content production starts with review
+
+Review the [ten-candidate contact sheet](../content/gate0/contact-sheet.jpg) and
+individual source records before producing hundreds of assets. No candidate or
+supplied reference has been promoted to production. The studies are not certified
+as physically foldable single-sheet designs. See [Content production](CONTENT.md)
+for source, rights, approval and packaging rules.
+
+The Prelude mapping is an explicit implementation decision: 31 shared pages from
+1–31 December 2027, using canonical Northern December IDs 336–366 as the proposal.
+Seasonal hemisphere mapping begins with Edition 2028. Its schedule remains
+unapproved and cannot substitute for its own artwork, notes or review.
+
+## Enforced build gates
+
+`preReleaseBuild` depends on all three checks:
+
+1. `verifyReleaseContent`: every shipped asset plus the required forward window,
+   canonical identity, notes/sources, variant checksums, rights and recorded approval.
+2. `verifyReleaseClock`: a production-scope render report covering every packaged
+   subject, both themes and all 1,440 minute values, with current source/font hashes.
+   A reference-scope report cannot unlock production.
+3. `verifyReleaseLocales`: native review records, exact reviewed packaged text,
+   locale configuration, English source-review hashes, and reviewed catalogue
+   translations for the actual shipped Edition/Prelude window.
+
+These checks currently reject production packaging. The rejection is intentional,
+and is recorded in the verification evidence. Editing a single top-level approval
+flag cannot satisfy the asset, provenance, source, review and coverage checks.
+
+## External evidence
+
+Use [Device acceptance](DEVICE_TESTS.md) to record observed results. Automated test
+devices do not establish OEM lock-screen support or battery equivalence. Purchase
+fixtures do not establish real Play billing behavior. Draft translation text does
+not establish native language quality. The current preview is suitable for
+engineering and design review; it is not a completed store release.
