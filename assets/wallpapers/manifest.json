@@ -1836,10 +1836,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "639180b6417eb912a514d98f5325ac77d00555d4c5666954b90a2e19727d4bad",
+          "status": "verified"
         }
       }
     },
@@ -1850,16 +1850,16 @@
       "filename": "094-japanese-macaque.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7015669a573723e1f5e7098fe8de215b9557e160675604ecd829e0afed8b85d9",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "0437c4ac77de07692d00f9f20ceb90705ad0f544883eecc48e64882e30d2154b",
+          "status": "verified"
         }
       }
     },
@@ -1870,16 +1870,16 @@
       "filename": "095-ranunculus.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ce63c4cda52dede109835d3f997bb4ac7bd7f4366a470b3bf2296dfc4a5209e0",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "58d2a18bfb387b550de629b8389f43d2bd57bb5e32448cb7441ab933f6ede02b",
+          "status": "verified"
         }
       }
     },
