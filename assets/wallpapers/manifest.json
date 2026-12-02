@@ -1536,10 +1536,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5c360525b3a07f100d2835e245d4835c4a321edaf0bb2137826a908a1698dd4c",
+          "status": "verified"
         }
       }
     },
@@ -1550,16 +1550,16 @@
       "filename": "079-european-robin.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "40818c2ee3a9f8035036cb976a07f85fc4eabf9ed4ec37902bac6908dd4b98a2",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b5dcd8163a7c2d3c7957696b1e1ebe8d919be8e3f49ffadb891e98c3da0c66ac",
+          "status": "verified"
         }
       }
     },
@@ -1570,16 +1570,16 @@
       "filename": "080-southern-cassowary.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "804213668bb409786ed2750de8e934bee34567d7313eca0f35e8402464ff44c9",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "31e996d1e140f051bfbf9345e6995fb7deb1d449ab3357c74ce7a09860d52115",
+          "status": "verified"
         }
       }
     },
