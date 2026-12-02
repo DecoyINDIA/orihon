@@ -530,16 +530,16 @@
       "filename": "027-blue-tiger-butterfly.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ad3e559f42ccad81f5407b716eabf8219c64c0d53132bc6ce47d06ad33ee1f8b",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1f1ece30480be51f58b35b005e9ce55021afa9944f51d923ea40e36978d3447e",
+          "status": "verified"
         }
       }
     },
@@ -550,16 +550,16 @@
       "filename": "028-flamingo-flower.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "cd51d1cb809f642a7f7a9f8363a76041e2c2e091c155ed3b4e7badcd8c3a41eb",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "2f216c188875c04a8c77747096aac50c37cd90cd89ad2154a0255725e90610dd",
+          "status": "verified"
         }
       }
     },
@@ -570,10 +570,10 @@
       "filename": "029-arctic-fox.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "475dca5c452b061bafeb2968362af7df85b722febb64fe7e58bb3ebaef3b915e",
+          "status": "verified"
         },
         "dark": {
           "width": null,
