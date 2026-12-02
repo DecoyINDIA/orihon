@@ -1736,10 +1736,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "175bf287c663f0b2ffc83a0dadc697c26725b0bb03413eea35e52739ccc41b1b",
+          "status": "verified"
         }
       }
     },
@@ -1750,16 +1750,16 @@
       "filename": "089-gouldian-finch.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3a724e89e0c75d54f7e89b64c4d205bec363e39a538a7d81a872b0641d0996cb",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "dd4c6f2cec15bb5f49b0fb513168fcf63000352ef0f6695f627a041772d4a69b",
+          "status": "verified"
         }
       }
     },
@@ -1770,16 +1770,16 @@
       "filename": "090-waratah.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "875606b510fba550e3f5e4a052d07433beb0b8b0dc0af7b844c9c378e07af902",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "2f7690576770809eb3da9439ae7bbced8b4fd1d121a7ca4d12f092672ead6a34",
+          "status": "verified"
         }
       }
     },
