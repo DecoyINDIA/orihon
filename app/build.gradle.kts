@@ -82,7 +82,11 @@ val verifyReleaseClock = tasks.register<Exec>("verifyReleaseClock") {
     workingDir(rootProject.projectDir)
     commandLine("python3", "tools/platform/verify_clock_report.py")
 }
-tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn(verifyReleaseClock) }
+val verifyReleaseLocales = tasks.register<Exec>("verifyReleaseLocales") {
+    workingDir(rootProject.projectDir)
+    commandLine("python3", "tools/i18n/validate.py", "--release")
+}
+tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn(verifyReleaseClock, verifyReleaseLocales) }
 
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 

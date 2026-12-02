@@ -179,4 +179,9 @@
         <item quantity="one">Edition %1$d · %2$d page opened</item>
         <item quantity="other">Edition %1$d · %2$d pages opened</item>
     </plurals>
+    <string name="ui_prelude_title">December Prelude 2027</string>
+    <plurals name="ui_period_book_opened">
+        <item quantity="one">%1$s · %2$d page opened</item>
+        <item quantity="other">%1$s · %2$d pages opened</item>
+    </plurals>
 </resources>

@@ -37,6 +37,10 @@ jobs:
           python -m pip install -r tools/content/requirements.txt
           python tools/content/validate_content.py
           python -m unittest discover -s tools/content -p 'test_*.py'
+      - name: Validate translation ledgers and resource tooling
+        run: |
+          python tools/i18n/validate.py
+          python -m unittest discover -s tools/i18n -p 'test_*.py'
       - name: Calendar rules, Android checks and preview APK
         run: ./gradlew :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --stacktrace
       - name: Upload verification reports
