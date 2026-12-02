@@ -576,10 +576,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "86979d7a644c103df7be0a654a979c156472ac9cfc1e8e0c4fb38021e1dc616d",
+          "status": "verified"
         }
       }
     },
@@ -590,16 +590,16 @@
       "filename": "030-ring-tailed-lemur.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "bb6411f6dacb5568ca25963cb673476a2211b7549621eeae443f2b8d69acbe89",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "0b27f371d08de96c43c668d36c083dd08311ab075a3feb8dddd4df4fe01234bb",
+          "status": "verified"
         }
       }
     },
@@ -610,16 +610,16 @@
       "filename": "031-green-tiger-beetle.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "2b281624fc60a05a8d7946f628acd05ebf894199118512eed357ff1965baed12",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7a461260c4ccc90a88d0fe58241fe53bb954c1e9e3f110ecfa62cdbb234df333",
+          "status": "verified"
         }
       }
     },
