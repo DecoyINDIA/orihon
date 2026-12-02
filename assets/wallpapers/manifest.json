@@ -676,10 +676,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b60bbaee5a7045f1a79abe7e2a93eee21575e48ab4c6826d2da77225027405c5",
+          "status": "verified"
         }
       }
     },
@@ -710,16 +710,16 @@
       "filename": "036-common-kestrel.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "84087595a24767ab593ef8b0304755a4440dbfd0213921d19cce6411d5fa0c98",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "2bcbc6b2db933cda644e1650ebce1e8332678808a8837d6db4e16349a4ba5c27",
+          "status": "verified"
         }
       }
     },
