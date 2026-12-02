@@ -31,6 +31,8 @@ data class FoldContent(
     val quietAnchor: SubjectAnchor = SubjectAnchor(y = .42f),
     val designer: String = "",
     val assetDirectory: String = "folds/2028/${fold.number.toString().padStart(3, '0')}",
+    /** Display copy may be translated; Fold remains the canonical catalogue identity. */
+    val displayName: String = fold.name,
 ) {
     fun assetPath(variant: String): String = "$assetDirectory/subject_$variant.webp"
 }
@@ -54,6 +56,7 @@ class OrihonRepository(private val context: Context) {
     private val editionAvailableIds: Set<Int>
     private val preludeAvailableIds: Set<Int>
     private val preludeSchedule: PreludeSchedule?
+    private val localizedCatalogue: CatalogueLocalizer
     val content: Map<Int, FoldContent> get() = contentForEdition(displayYear())
     val catalogue: Catalogue
     val availableIds: Set<Int> get() = availableForEdition(displayYear())
@@ -103,6 +106,11 @@ class OrihonRepository(private val context: Context) {
         preludeSchedule = prelude.first
         preludeContent = prelude.second
         preludeAvailableIds = preludeContent.values.filter { it.artAvailable }.mapTo(mutableSetOf()) { it.fold.number }
+        localizedCatalogue = CatalogueLocalizer(
+            english = mapOf(2028 to editionContent, PreludeSchedule.YEAR to preludeContent),
+            configurationLocales = { context.resources.configuration.locales.toLanguageTags() },
+            readDocument = CatalogueTranslationAssets(context.assets)::read,
+        )
         mutableSettings = MutableStateFlow(readSettings())
         installationSeed = if (prefs.contains("shuffle_seed")) prefs.getLong("shuffle_seed", 0L) else SecureRandom().nextLong()
         if (!prefs.contains("shuffle_seed")) commitSafely(prefs.edit().putLong("shuffle_seed", installationSeed))
@@ -120,7 +128,8 @@ class OrihonRepository(private val context: Context) {
     fun displayYear(date: LocalDate = LocalDate.now()): Int = if (isPrelude(date)) PreludeSchedule.YEAR else settings.value.edition
     fun displayPeriodLabel(date: LocalDate = LocalDate.now()): String = if (isPrelude(date)) "Prelude 2027" else "Edition ${settings.value.edition}"
     fun contentFor(number: Int, date: LocalDate = LocalDate.now()): FoldContent? = contentForEdition(displayYear(date))[number]
-    private fun contentForEdition(year: Int): Map<Int, FoldContent> = if (year == PreludeSchedule.YEAR) preludeContent else editionContent
+    private fun contentForEdition(year: Int): Map<Int, FoldContent> =
+        localizedCatalogue.content(if (year == PreludeSchedule.YEAR) PreludeSchedule.YEAR else 2028)
     private fun availableForEdition(year: Int): Set<Int> = if (year == PreludeSchedule.YEAR) preludeAvailableIds else editionAvailableIds
     fun ownsEdition() = !isPrelude() && ownership().owns(settings.value.edition)
     fun canCustomize() = isReference() || ownsEdition()
@@ -167,7 +176,7 @@ class OrihonRepository(private val context: Context) {
         val dark = dark(now)
         return WallpaperScene(
             subjectAssetPath = entry?.takeIf { it.artAvailable }?.assetPath(if (dark) "dark" else "light"),
-            foldNo = entry?.fold?.number ?: 0, name = entry?.fold?.name.orEmpty(), fieldNote = entry?.note.orEmpty(),
+            foldNo = entry?.fold?.number ?: 0, name = entry?.displayName.orEmpty(), fieldNote = entry?.note.orEmpty(),
             dark = dark, clock = clock, clockAnchor = entry?.clockAnchor ?: SubjectAnchor(),
             quietAnchor = entry?.quietAnchor ?: SubjectAnchor(y = .42f), contentMissing = entry?.artAvailable != true,
             presentationToken = token,
