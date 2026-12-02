@@ -430,16 +430,16 @@
       "filename": "022-alpine-ibex.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c073ceaa81cff2fb5c950ec5939a1f7b20202630311bcba43988d53a903a7752",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "dbf51a69c3110547ebe0be4505f7a7535e47c9b4e6131960ec5d56c385fb4fd0",
+          "status": "verified"
         }
       }
     },
@@ -450,16 +450,16 @@
       "filename": "023-leopard-gecko.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "fad206137b8516f80c201bbb610c2addaeea937b2387ae9eb8dba861bbef0d70",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1b76b65e1121dfd1c3e4406d454dc4ec7a39775eef351e330a1b50b7b8788da0",
+          "status": "verified"
         }
       }
     },
@@ -470,10 +470,10 @@
       "filename": "024-purple-sunbird.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d0a815846bc5f7877e04a8fac6e083d6c0573d30f212e6806bc891aef4bce08d",
+          "status": "verified"
         },
         "dark": {
           "width": null,
