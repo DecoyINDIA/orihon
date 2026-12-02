@@ -3196,10 +3196,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8439dad79b9f5a540e91e7f2a42c4d9ca93c16b3c2d64ff30c8f8893ce348242",
+          "status": "verified"
         }
       }
     },
@@ -3210,16 +3210,16 @@
       "filename": "162-madonna-lily.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d4e19f30455486b5a34437c1af12f44b8382aff6f06b8f1e14e6be5b53f0e155",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "dd209242d74077d1558f12a1beac1a5605d3d6c7016e04f640a1c659a1c6089a",
+          "status": "verified"
         }
       }
     },
@@ -3230,16 +3230,16 @@
       "filename": "163-weaver-ant.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c29c12b401d0e2d73750f55c54e53740c27fd1e19fe5ea03aa1b40975773a777",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "6b462898a9cd4553a1189434d4e1164463119284d67f6e412bf1fd3ace475610",
+          "status": "verified"
         }
       }
     },
