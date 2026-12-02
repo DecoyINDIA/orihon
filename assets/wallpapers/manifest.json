@@ -1290,16 +1290,16 @@
       "filename": "066-fragrant-freesia.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "03edd7e700b43203dd407868aae1371744e1002cdc9feaff55ce8c0601c18b02",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "200515d6b05ba16591508c5b9477922a263f877eab602f6f9190cb9d5e2a9868",
+          "status": "verified"
         }
       }
     },
@@ -1310,16 +1310,16 @@
       "filename": "067-snow-leopard.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "81959a5958d1d6c1f0631c7b13ae3523a3178aea2e63707d6997f9c03ca8f063",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "cb8a8a7222e975d5cdf279131472c85b52f70eb3facd49669fbc2a3be7e33d74",
+          "status": "verified"
         }
       }
     },
@@ -1330,10 +1330,10 @@
       "filename": "068-brown-bear.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "9eeb9720e84479434f6e11b63eb84311ef3ec6c9d8448f345d3daf342027c97a",
+          "status": "verified"
         },
         "dark": {
           "width": null,
