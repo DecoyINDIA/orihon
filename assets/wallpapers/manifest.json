@@ -6970,16 +6970,16 @@
       "filename": "350-baltimore-oriole.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e0633189f89075d6a0883f62e235892563a93212ff6ecca3684bf775d02157ad",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a2f49bac7f25f43fdc469ea067059eb305c85c5ec4021deb7e2ec26fd1af9a4e",
+          "status": "verified"
         }
       }
     },
@@ -6990,16 +6990,16 @@
       "filename": "351-amaryllis.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a9a71e2ff7cea5bd34980b4e5563eab4ea5ffb0d78a5a7ae2931229a199895c8",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "272a3da2a007eda4305a1d13663f574aca2b70bf5cfacaadc76d3c4dcecaa9c6",
+          "status": "verified"
         }
       }
     },
@@ -7010,10 +7010,10 @@
       "filename": "352-european-paper-wasp.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "50a039e8533151ad45af4ec14bda3ee4ab177c15539ae58df799476c3a2aec2d",
+          "status": "verified"
         },
         "dark": {
           "width": null,
