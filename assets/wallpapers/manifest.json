@@ -5076,10 +5076,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "25e3b29eb18b5f9b3bdc2d0339e2c78baef430a81d101f560297bb6b81297752",
+          "status": "verified"
         }
       }
     },
@@ -5090,16 +5090,16 @@
       "filename": "256-garden-dahlia.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b484f0d850a9afda94f1301e4abcad3d603ea45dd4b5de5d2178c17675adde17",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d46ee1bb5eaf995ffe0badc2c0d516cc848d7c3447717f10b02de2be4c9f5a8c",
+          "status": "verified"
         }
       }
     },
@@ -5110,16 +5110,16 @@
       "filename": "257-malayan-tapir.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a6a04d3ca7d2db476acdd8a76a3edc462f3d445ea980dbba28b4dd4e3910b719",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "66a86759d3d6dd0a57268b0497e35140384dc2a3452ea19009ad847130461213",
+          "status": "verified"
         }
       }
     },
