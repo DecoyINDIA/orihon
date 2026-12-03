@@ -6530,16 +6530,16 @@
       "filename": "328-rafflesia.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "dc9c615d515c02623e2d036270caa0a2ded72983880b798b8992c1f8bc97f98e",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c1cc2342ebf61cc727b0bef382a7fd6031c45d35f5a3727c1c47b010b08f69d0",
+          "status": "verified"
         }
       }
     },
@@ -6550,16 +6550,16 @@
       "filename": "329-osprey.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1f80f49c4c9683885a6ed8fac8ca3f58e330b729cdb50637fd656b77a1983f5b",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "569e240c163a1345d6836ec0a1f6f1cbd4492473a01ac709c6692f50ad871a4f",
+          "status": "verified"
         }
       }
     },
@@ -6570,10 +6570,10 @@
       "filename": "330-common-wombat.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1a864d15c49725226cd1f87dcc99d4d282de34a1694db812cfc8feef63c5696d",
+          "status": "verified"
         },
         "dark": {
           "width": null,
