@@ -6916,10 +6916,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "67a715d86fc817d863cf47ff69dfa981276444ff39b356e1466faebd02c6eed3",
+          "status": "verified"
         }
       }
     },
@@ -6930,16 +6930,16 @@
       "filename": "348-cheetah.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d3daa18157ba242762054d800589dcfc9018e54f0541b1f2db95ddeddb2b6b23",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "788f7cb0d6afd20aee617129566c586aede7b188f287b6787c09a3a672cd2ef8",
+          "status": "verified"
         }
       }
     },
@@ -6950,16 +6950,16 @@
       "filename": "349-european-bee-eater.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "53e1a94d1852bc763ea7dce8080c11c4c58974fb37c598e7c4769eef33685bff",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7c5bc29c64a35097739650752831f95c36f59e5b6c7ae35c1f22c6190e919082",
+          "status": "verified"
         }
       }
     },
