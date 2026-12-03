@@ -3790,16 +3790,16 @@
       "filename": "191-three-toed-sloth.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d67d94cd063aa924278969c2c069f491150e4986e61c766d5bdb6ab77592cc29",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d144a4f91a739970568dee4cec61d15c48c3c9b0ad55b6f8a1c0509bc2cb58dd",
+          "status": "verified"
         }
       }
     },
@@ -3850,10 +3850,10 @@
       "filename": "194-tiger-lily.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "4a7eabecc550e00e73937b2b0afb0c859158bf9f62b3d59d7feb337ff726b6ed",
+          "status": "verified"
         },
         "dark": {
           "width": null,
