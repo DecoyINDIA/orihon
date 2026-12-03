@@ -4576,10 +4576,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "750e3e5901126ccc1854f8cacac1a06ce67f0bea74b6750acb737c0f288314cc",
+          "status": "verified"
         }
       }
     },
@@ -4590,16 +4590,16 @@
       "filename": "231-hardy-fuchsia.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "10b1501d70f6f3de5f962a9f8e7fcaaf6b6677dad509b6e98275ec9e976e8f91",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5adf6eda4e170b5f985b364a3e18aa8250e99b201088086163ed02433df04d17",
+          "status": "verified"
         }
       }
     },
@@ -4610,16 +4610,16 @@
       "filename": "232-japanese-quail.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ecb950fc4348de76c858614e1c918235bccfe2f2b08b3a83761333e3c86215d2",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "619067dc54b09e457a46a565b8bee6fa5e5108238b3f88f0f51f664c5aacedf8",
+          "status": "verified"
         }
       }
     },
