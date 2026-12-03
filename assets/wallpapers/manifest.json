@@ -6816,10 +6816,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3a433a15b90c900b1ba8c3c092cd3e42a91989bf9888028429839322da4623ba",
+          "status": "verified"
         }
       }
     },
@@ -6830,16 +6830,16 @@
       "filename": "343-caribbean-hermit-crab.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "37025883de49e223198aa06684ce5f2973ef07d134c6ee2cb38f8af416067d94",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "0ae8caaf0e8768175f4ae571b35abd0f9e99a4a9d9f441a56e1de46714894cef",
+          "status": "verified"
         }
       }
     },
@@ -6850,16 +6850,16 @@
       "filename": "344-wood-duck.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8e3614914ea6cdd8e2c5529d0eb481bdda4bfe2b3e732833ebda9a535fa10171",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a324db0cfa573a2c1d371a6567c42eae31853f1825b7bc03eda029de2678cdbe",
+          "status": "verified"
         }
       }
     },
