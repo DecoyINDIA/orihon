@@ -4830,16 +4830,16 @@
       "filename": "243-gloriosa-lily.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "78e2956bd93fe49755921b454147d9da4eab7d4d3559b36fff6915936f2507c2",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "04e91a008674aa261bb4363df8800cf655fe3b37681ee90afb5a936cad87a523",
+          "status": "verified"
         }
       }
     },
@@ -4850,16 +4850,16 @@
       "filename": "244-fallow-deer.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "efde7968d511b2a5aa5da0bb638b23c8ea6b5d3fa43de1c1bff6cea98af1c215",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "9915863d1cec5926ee80c200cd1c12365c6641d417e372541e33e3c1c0c80e98",
+          "status": "verified"
         }
       }
     },
@@ -4870,10 +4870,10 @@
       "filename": "245-budgerigar.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "18ec47dae4ec2278781ed1ae80f7a43bbe5f20b2b474ae38731294507a33d4d5",
+          "status": "verified"
         },
         "dark": {
           "width": null,
