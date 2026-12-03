@@ -6676,10 +6676,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3a9d4856832fa28594f6dee636052fe31b7f4d14a336a110e281c9ec2520cb3e",
+          "status": "verified"
         }
       }
     },
@@ -6690,16 +6690,16 @@
       "filename": "336-common-green-darner.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d3799a853a53bb4b09d8073f75832dc6a7803eb47be5e78c16b371778a2eedcb",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "91d182f3689a35460d9a6b9aedb34ff6b0d102d788e987c3e092b29e5ea4ac68",
+          "status": "verified"
         }
       }
     },
@@ -6710,16 +6710,16 @@
       "filename": "337-snowy-owl.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "f5d05a94efac578d9640207873bc02d053a5dc00e8ba187a247f5a1a96db78a2",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b9507467a755f63f69c2ee0eb1f161df26c733654a5ff0949ed8335f8200b144",
+          "status": "verified"
         }
       }
     },
