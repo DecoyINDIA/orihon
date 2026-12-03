@@ -3976,10 +3976,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "347f3da462fdc6d6bdb741d661615f1be5780ab904fa087239639296643698d6",
+          "status": "verified"
         }
       }
     },
@@ -3990,16 +3990,16 @@
       "filename": "201-eurasian-hoopoe.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "30cf8fc4421fa49365364de22b0fe038aa992c2066953226f398b0bfaf5a4ebd",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "bcde192b1245fd82334638296bb13db00007c76963b3d79f6f29592481341353",
+          "status": "verified"
         }
       }
     },
@@ -4010,16 +4010,16 @@
       "filename": "202-arabian-jasmine.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "4810101c68be4e7c5e1f2525dae7eb7fba38532c65ab52c1cc874e54602849c7",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "597a5995da9b25e68dd27bed3c79062dc6db8654ea12eb709beb4a84859272f4",
+          "status": "verified"
         }
       }
     },
