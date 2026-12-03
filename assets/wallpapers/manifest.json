@@ -4730,16 +4730,16 @@
       "filename": "238-harbour-seal.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "cb60cc0010eb4d4c73d0dabfdb76b1301c512b52a63fad555a28f7734bb3fa3f",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "0a95d99ec294d5a8790218edc773b4baaf7b0ded44d9b40063416e5c0aa23460",
+          "status": "verified"
         }
       }
     },
@@ -4750,16 +4750,16 @@
       "filename": "239-blue-passionflower.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c6c198523893dd725ec108dcefd15a733a620a100712522e999bb1a4383eb03f",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a1c56745e6f23964c5c9a499ff91ba5aa5e75daa6a83b1bde6c6723b81f361a9",
+          "status": "verified"
         }
       }
     },
@@ -4770,10 +4770,10 @@
       "filename": "240-golden-birdwing.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7d18868f1d0819806bee5dee11f9c18dedc226272b1a7784ae31419f0f7f76f8",
+          "status": "verified"
         },
         "dark": {
           "width": null,
