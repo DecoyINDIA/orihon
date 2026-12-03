@@ -4276,10 +4276,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "6257c05f71d1d13c2daacf191582f7e266d22010f5688eaf23905807f85327d3",
+          "status": "verified"
         }
       }
     },
@@ -4290,16 +4290,16 @@
       "filename": "216-hoatzin.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ea73d984d6fe107500c13fd34be28494bb52e40bc167b6136727600495afdc3b",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7d3bc3897e6e98d5f4e9ab622c3409a81abc18c4103a894f467f00cebf08cc66",
+          "status": "verified"
         }
       }
     },
@@ -4310,16 +4310,16 @@
       "filename": "217-superb-lyrebird.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "da7a6605f6c5ae5e66c25fac0199cf95ea035a0abaa1d93ded067ab8479736d9",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "bcb7368d6aa289bf49302c8a8c1d63368d9a7a8c551111c45051bb8e5904553f",
+          "status": "verified"
         }
       }
     },
