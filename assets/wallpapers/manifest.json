@@ -5130,16 +5130,16 @@
       "filename": "258-eurasian-nuthatch.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "cba7cce4f8cce36672447a4042bedc27300e5e5c40b87f9ce38c0a4a9cb2a437",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "cc1e2fbda5440fac80c9b6a1fd47a2e9122d74268e5f72643b52d22ba2e33476",
+          "status": "verified"
         }
       }
     },
@@ -5150,16 +5150,16 @@
       "filename": "259-red-billed-blue-magpie.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "50220cf528de1e59409fbcb1da642dfdf3b1d5a1262dcd3055c0e5a44f922940",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c0f495d768110babcd3eb0b46ba5b518c1e2f58ca450290f8e4e3ff4a7575c13",
+          "status": "verified"
         }
       }
     },
@@ -5170,10 +5170,10 @@
       "filename": "260-stag-beetle.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d85d86094fe5267c834888f139e4d4dc035179b37ec0c6406bfa44cda068cc1b",
+          "status": "verified"
         },
         "dark": {
           "width": null,
