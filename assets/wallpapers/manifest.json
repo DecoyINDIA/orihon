@@ -6276,10 +6276,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "06ea762bc525b81fd82ba552237681a3d5b5dc77d2442b7564982a259f3b1964",
+          "status": "verified"
         }
       }
     },
@@ -6290,16 +6290,16 @@
       "filename": "316-bengal-tiger.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "34038f1ef694851abbb970787ef01654295f30a99974154d6daa866042e6e381",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ba128895827543861db075183b2cd734c5b4a4dd685e87e7e76a9d9c74bbb4b7",
+          "status": "verified"
         }
       }
     },
@@ -6310,16 +6310,16 @@
       "filename": "317-guineafowl-puffer.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "082671c67262dfaec3f289ed148d8c9816ab6042b2e19194cead020dd98ed9cc",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3eb26459fd0ab0a72c7fbbf6dbb0a12f30a85624292fa08932b53c1f435422c1",
+          "status": "verified"
         }
       }
     },
