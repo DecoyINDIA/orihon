@@ -6076,10 +6076,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1b643e26e788ab18efec7c30eb6c1e3ff864fff3f8485cc4352927896af5f52b",
+          "status": "verified"
         }
       }
     },
@@ -6090,16 +6090,16 @@
       "filename": "306-comet-moth.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7bca7afddce8facdcb5809a2d804de5b53625f7e6f945c1241b332675631e2ab",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "0848323ebc2ae943aa6bdee5b1e7733ca6c8fb90b99683cf05d0a45d4eda0780",
+          "status": "verified"
         }
       }
     },
@@ -6110,16 +6110,16 @@
       "filename": "307-giant-manta-ray.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "eae043aab308805beb675e06731656e706ddf9cc654db79291bd89a33e483a99",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8f2b53552daf271f388db883d5b4478c4d73856f00e7ef3063e29c19af323967",
+          "status": "verified"
         }
       }
     },
