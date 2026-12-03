@@ -5930,16 +5930,16 @@
       "filename": "298-candela-lanternfly.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "511f4a6d37d64af210f14695a8fcc976545dbbd8cd984eab9fdb5840dc81be16",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "2f60013b9f49d7150941f946f4fc379fb0b88ec58245036a3c9201960104ef1f",
+          "status": "verified"
         }
       }
     },
@@ -5950,16 +5950,16 @@
       "filename": "299-ruby-tailed-wasp.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3c7c4b8cd42798cbbe13981d9660b5a192f2a7112152b6faa6204368626ea9c1",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "bb27fbc7bccfc0dbc661d569cdb8ab2e5fa8c30d5bba5daa843bdc6ce68e7355",
+          "status": "verified"
         }
       }
     },
@@ -5970,10 +5970,10 @@
       "filename": "300-lion.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ace440cf479ad512e34b1576e176a710c8a4105c2c26170cbb8885969bf31400",
+          "status": "verified"
         },
         "dark": {
           "width": null,
