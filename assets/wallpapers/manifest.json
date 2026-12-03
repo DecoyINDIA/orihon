@@ -3890,16 +3890,16 @@
       "filename": "196-moon-jellyfish.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "765819cb7149101d0c923a10c8a8006b6415979acac7831364525c6ae61b0f93",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "18fbee569c2171bcc5638478f0c13efca94ad2b1ef5f709cd2d4f8bbb68af5b5",
+          "status": "verified"
         }
       }
     },
@@ -3910,16 +3910,16 @@
       "filename": "197-edelweiss.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "9e99550be30c8e60f4e7ae28b4fc70a36ad315333a39dc447182ea4923c85d66",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1861a64a1d70a24143c260830967878a341ecba02dc4d29a7a3f3b5e849b8942",
+          "status": "verified"
         }
       }
     },
