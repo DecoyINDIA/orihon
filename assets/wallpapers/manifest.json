@@ -4630,16 +4630,16 @@
       "filename": "233-bighorn-sheep.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "0331f6ee1d13762ede0ed271e13bb0ba5fef7d524577b820f7efd66c92ddee76",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "bd82b0a2e8aa31c904bedd851a9d4e46b00d0cfbecc8249ba70969484419b4db",
+          "status": "verified"
         }
       }
     },
@@ -4650,16 +4650,16 @@
       "filename": "234-mountain-gorilla.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "80b07481d574a721175ba8ab4d60375e99e79531dbee41d3cbc66124f446c6ce",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b3ead8a1a2cd5e6660aec02b5c638c6556d6d742a679e48855586f5ea765f390",
+          "status": "verified"
         }
       }
     },
@@ -4670,10 +4670,10 @@
       "filename": "235-sunflower.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "29ec5a1613bc8cf22b53d262760174f1e6b913492cc2e3e53b997c223aa635cf",
+          "status": "verified"
         },
         "dark": {
           "width": null,
