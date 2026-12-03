@@ -38,10 +38,23 @@ SHA-256 and model-card licence declaration are recorded in every candidate and i
 the run log. The first pilot's measurements remain in
 `content/cutout-review/run-log.json`.
 
+If the cache is missing, download only the pinned
+[BiRefNet ONNX weights](https://huggingface.co/onnx-community/BiRefNet-ONNX/resolve/534d3c82d3bb8b2f0867db6dfbc3a525b8e42f67/onnx/model.onnx)
+before starting. The tool verifies the hash on every invocation. No study is sent
+to the model publisher or any inference service.
+
 ```sh
-python tools/content/cutout_studies.py pilot
+python tools/content/cutout_studies.py pilot --threads 3 --clock-anchor-overrides docs/evidence/paired-pilot-anchors.json
 python -m unittest discover -s tools/content -p 'test_cutout_studies.py'
 ```
+
+The CLI also accepts explicit IDs, inclusive ranges such as `336-366`, and
+`all` for the 365 available pairs. Use disjoint ranges and a unique `--run-log`
+for each worker. Reruns verify source and output hashes and reuse verified work
+with matching inputs, settings and code. A flagged fold makes the command return
+nonzero after writing the other results. A stored replacement matte can be
+supplied as `--corrections <directory>` with a grayscale
+`NNN_light.png` or `NNN_dark.png` at source resolution.
 
 The tool refuses to overwrite reviewed content. Its threshold and background
 unmixing are heuristics. Review full-resolution assets and 200%
@@ -87,8 +100,9 @@ Every schema-version 1 study cutout has the following files.
   `occlusion_mask_bbox` maps `light` and `dark` to normalized
   `[left, top, right, bottom]` arrays from the corresponding nonzero alpha
   bounding box, with exclusive right and bottom and six decimal places.
-- `canvas_normalization.light` and `canvas_normalization.dark` record `scale`
-  and `fit`. Flag any variant enlarged by more than 2.0×.
+- `canvas_normalization.light` and `canvas_normalization.dark` record `scale`,
+  `fit` and `source_bbox` (exclusive right and bottom in original study pixels).
+  Flag any variant enlarged by more than 2.0×.
 - `backdrop.light` and `backdrop.dark` each contain `sha256`, `bytes`, `size`,
   `fit_method` (`quadratic_rgb`), `mean_rgb` and `edge_rgb` (rounded RGB
   means over the full plate and its one-pixel perimeter), `clock_rgb` (ink

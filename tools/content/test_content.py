@@ -7,10 +7,14 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from PIL import Image, ImageDraw
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_content import compile_content, write_json
 from build_prelude import manifest as prelude_manifest
-from validate_content import load, required_folds, validate_catalogue, validate_fold, validate_release
+from validate_content import (MODEL_REVISION, WEIGHTS_SHA256, clock_contrast, cutout_trace_checks, digest, load,
+                              plate_stats, required_folds, validate_candidate, validate_catalogue,
+                              validate_fold, validate_release)
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -67,6 +71,91 @@ class ContentTests(unittest.TestCase):
         errors = validate_fold(ROOT / "content/reference/folds/2028/001", self.rows[0], True)
         self.assertTrue(any("no production approval" in e for e in errors))
         self.assertTrue(any("rights have not" in e for e in errors))
+
+    def study_candidate(self, tmp):
+        row = self.rows[0]
+        folder = tmp / "001"
+        folder.mkdir()
+        studies = tmp / "studies"
+        meta = load(ROOT / "content/reference/folds/2028/001/meta.json")
+        meta.update(art_status="candidate", release_approved=False, approval={}, provenance={
+            "kind": "ai_study_cutout", "sources": {}, "cutout_model": {
+                "name": "onnx-community/BiRefNet-ONNX", "revision": MODEL_REVISION,
+                "weights_sha256": WEIGHTS_SHA256, "licence_text": "license: mit",
+                "licence_source": f"https://huggingface.co/onnx-community/BiRefNet-ONNX/blob/{MODEL_REVISION}/README.md",
+            },
+        }, occlusion_mask_bbox={}, canvas_normalization={}, backdrop={}, variants={})
+        study = {"id": 1, "filename": "001-test.png", "variants": {}}
+        for variant, colour, left in (("light", (220, 215, 209), 200), ("dark", (38, 27, 42), 180)):
+            # Deliberately different mask boxes. An old shared-mask check fails this healthy pair.
+            subject = Image.new("RGBA", (1440, 1440))
+            ImageDraw.Draw(subject).rectangle((left, 500, left + 979, 899), fill="#915431")
+            plate = Image.new("RGB", (270, 600), colour)
+            original = Image.new("RGB", (600, 1000), colour)
+            src_box = [40, 400, 560, 610]
+            ImageDraw.Draw(original).rectangle((40, 400, 559, 609), fill="#915431")
+            relative = Path("originals") / variant / study["filename"]
+            path = studies / relative
+            path.parent.mkdir(parents=True)
+            original.save(path)
+            study["variants"][variant] = {"sha256": digest(path)}
+            meta["provenance"]["sources"][variant] = {
+                "path": (Path("assets/wallpapers") / relative).as_posix(), "sha256": digest(path),
+            }
+            meta["occlusion_mask_bbox"][variant] = [round(n / 1440, 6) for n in subject.getbbox()]
+            meta["canvas_normalization"][variant] = {"scale": 1.88, "fit": "Lanczos", "source_bbox": src_box}
+            for stem, image, key in (("subject", subject, "variants"), ("backdrop", plate, "backdrop")):
+                output = folder / f"{stem}_{variant}.webp"
+                image.save(output, lossless=True)
+                meta[key][variant] = {"sha256": digest(output), "size": list(image.size), "bytes": output.stat().st_size}
+            mean, edge = plate_stats(plate)
+            rgb, ratio = clock_contrast(plate)
+            meta["backdrop"][variant].update(fit_method="quadratic_rgb", mean_rgb=mean, edge_rgb=edge,
+                                              clock_rgb=list(rgb), clock_contrast_ratio=ratio)
+        write_json(folder / "meta.json", meta)
+        write_json(studies / "manifest.json", {"items": [study]})
+        return folder, row, meta, studies
+
+    def test_study_checks_each_mask_and_candidate_fails_release(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder, row, meta, studies = self.study_candidate(Path(tmp))
+            self.assertEqual([], validate_candidate(folder, row, studies))
+            errors = validate_fold(folder, row, True, studies_root=studies)
+            self.assertTrue(any("no production approval" in e for e in errors))
+            self.assertTrue(any("generator terms" in e for e in errors))
+            meta["occlusion_mask_bbox"]["dark"] = meta["occlusion_mask_bbox"]["light"]
+            write_json(folder / "meta.json", meta)
+            self.assertEqual(["No. 001 dark: occlusion mask bbox disagrees with its alpha"],
+                             validate_candidate(folder, row, studies))
+
+    def test_study_plate_checks_bytes_trace_and_contrast(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder, row, _, studies = self.study_candidate(Path(tmp))
+            path = folder / "backdrop_dark.webp"
+            plate = Image.new("RGB", (270, 600), "#999999")
+            ImageDraw.Draw(plate).rectangle((160, 85, 230, 125), fill="#444444")
+            plate.save(path, lossless=True)
+            errors = validate_candidate(folder, row, studies)
+            self.assertTrue(any("dark: backdrop checksum" in e for e in errors))
+            # Rehashing the changed file does not clear the independent pixel checks.
+            meta = load(folder / "meta.json")
+            meta["backdrop"]["dark"].update(sha256=digest(path), bytes=path.stat().st_size)
+            write_json(folder / "meta.json", meta)
+            errors = validate_candidate(folder, row, studies)
+            self.assertTrue(any("dark: backdrop minimum clock contrast" in e for e in errors))
+            self.assertTrue(any("dark: backdrop contains non-quadratic detail" in e for e in errors))
+            self.assertTrue(any("dark: backdrop differs" in e for e in errors))
+
+    def test_study_cutout_screen_flags_backdrop_tint_and_soft_shadow(self):
+        plate = Image.new("RGB", (270, 600), (210, 210, 210))
+        subject = Image.new("RGBA", (1440, 1440))
+        pixels = ImageDraw.Draw(subject)
+        pixels.rectangle((180, 400, 1259, 879), fill=(51, 40, 36, 255))
+        pixels.rectangle((180, 388, 1259, 399), fill=(210, 210, 210, 128))
+        pixels.rectangle((180, 880, 1259, 1023), fill=(183, 183, 183, 128))
+        errors = cutout_trace_checks(subject, plate, (600, 1000), [20, 300, 580, 650])
+        self.assertTrue(any("possible halo" in e for e in errors))
+        self.assertTrue(any("possible leftover shadow" in e for e in errors))
 
     def test_gate_zero_candidates_are_complete_layers_but_not_approved(self):
         manifest_path = ROOT / "content/gate0/manifest.json"

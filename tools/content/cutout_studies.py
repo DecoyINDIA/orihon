@@ -1,185 +1,424 @@
-"""Offline BiRefNet cutouts. Outputs remain unreviewed candidates."""
+"""Generate unapproved Orihon cutouts from paired studies using local BiRefNet."""
+
 import argparse
+from functools import lru_cache
 import hashlib
 import json
+import os
 from pathlib import Path
-import sys
+import shutil
+import time
+from uuid import uuid4
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageFilter, __version__ as pillow_version
+
+from validate_content import validate_candidate
 
 ROOT = Path(__file__).resolve().parents[2]
 REVISION = '534d3c82d3bb8b2f0867db6dfbc3a525b8e42f67'
 WEIGHTS_SHA256 = '58f621f00f5d756097615970a88a791584600dcf7c45b18a0a6267535a1ebd3c'
-MODEL = {'name': 'onnx-community/BiRefNet-ONNX', 'revision': REVISION,
-         'weights_sha256': WEIGHTS_SHA256, 'licence_text': 'license: mit',
-         'licence_source': f'https://huggingface.co/onnx-community/BiRefNet-ONNX/blob/{REVISION}/README.md'}
+MODEL = {
+    'name': 'onnx-community/BiRefNet-ONNX',
+    'revision': REVISION,
+    'weights_sha256': WEIGHTS_SHA256,
+    'licence_text': 'license: mit',
+    'licence_source': f'https://huggingface.co/onnx-community/BiRefNet-ONNX/blob/{REVISION}/README.md',
+}
 PILOT = (1, 3, 4, 5, 16, 19, 29, 61, 76, 90)
+THEMES = ('light', 'dark')
+CANVAS = 1440
+PLATE_SIZE = (270, 600)
+INK = (42, 38, 34)
+BONE = (232, 225, 212)
 
 
 def digest(path):
-    h = hashlib.sha256()
-    with path.open('rb') as f:
-        for chunk in iter(lambda: f.read(1024 * 1024), b''):
-            h.update(chunk)
-    return h.hexdigest()
+    with path.open('rb') as src:
+        return hashlib.file_digest(src, 'sha256').hexdigest()
 
 
-def cutout(image, mask):
-    """Suppress low-confidence backdrop and unmix beige at fractional edges.
+def read_json(path):
+    return json.loads(path.read_text(encoding='utf-8'))
 
-    The segmentation threshold is a heuristic; fine parts and residual shadows
-    still require visual review, and cannot be certified by this operation.
-    """
-    rgb = np.asarray(image.convert('RGB'), dtype=np.float32)
-    m = np.asarray(mask, dtype=np.float32) / 255
-    # Discard low-confidence background/shadow rather than interpreting it as paper.
-    alpha = np.clip((m - .5) * 2, 0, 1)
-    border = np.concatenate((rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]))
-    background = np.median(border, axis=0)
-    # Invert the standard foreground/background blend on antialiased pixels.
-    safe = np.maximum(alpha[..., None], 1 / 255)
-    foreground = np.clip((rgb - (1 - alpha[..., None]) * background) / safe, 0, 255)
-    rgba = np.dstack((np.rint(foreground).astype('uint8'), np.rint(alpha * 255).astype('uint8')))
-    rgba[rgba[:, :, 3] == 0, :3] = 0
-    return Image.fromarray(rgba, 'RGBA')
+
+def write_json(path, content):
+    temp = path.with_suffix('.tmp')
+    temp.write_text(json.dumps(content, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
+    temp.replace(path)
+
+
+@lru_cache(maxsize=4)
+def coordinates(size, step=1):
+    w, h = size
+    return np.meshgrid(
+        (np.arange(0, w, step, dtype=np.float64) + .5) * (2 / w) - 1,
+        (np.arange(0, h, step, dtype=np.float64) + .5) * (2 / h) - 1,
+        sparse=True,
+    )
+
+
+def quadratic(x, y):
+    return np.stack(np.broadcast_arrays(np.ones(1), x, y, x * x, x * y, y * y), axis=-1)
+
+
+def evaluate_fit(coefficients, size):
+    x, y = (axis[..., None] for axis in coordinates(size))
+    a, b, c, d, e, f = coefficients
+    return np.clip(a + x * (b + x * d + y * e) + y * (c + y * f), 0, 255)
+
+
+def fit_background(rgb, mask):
+    """Fit six terms per channel using robust background-only samples."""
+    size = mask.size
+    # Leave a margin around BiRefNet's foreground. A second robust rejection step
+    # excludes study cast shadows, background texture spikes and missed features.
+    sampled_mask = Image.fromarray(np.asarray(mask)[::8, ::8])
+    foreground_margin = sampled_mask.filter(ImageFilter.MaxFilter(5))
+    background = np.asarray(foreground_margin) < 32
+    features = quadratic(*coordinates(size, 8))[background]
+    targets = rgb[::8, ::8][background]
+    if len(targets) < 100:
+        raise ValueError('insufficient background samples after foreground exclusion')
+    good = np.ones(len(targets), dtype=bool)
+    for _ in range(4):
+        coefficients, _, rank, _ = np.linalg.lstsq(features[good], targets[good], rcond=None)
+        if rank != 6:
+            raise ValueError('background samples do not span a two-dimensional gradient')
+        residual = np.abs(features.dot(coefficients) - targets).max(axis=1)
+        baseline = np.median(residual)
+        scale = 1.4826 * np.median(np.abs(residual - baseline))
+        good = residual <= max(5, baseline + 2.75 * scale)
+    return coefficients
+
+
+def cutout(rgb, mask, backdrop, correction=None):
+    matte = np.asarray(mask, dtype=np.float32) / 255
+    if correction is None:
+        # Keep thin confident details and suppress soft shadow candidates whose
+        # RGB is explained by a simple darkening of the local fitted backdrop.
+        light_fraction = (rgb * backdrop).sum(axis=2) / np.maximum((backdrop * backdrop).sum(axis=2), 1)
+        shadow_distance = np.abs(rgb - backdrop * light_fraction[..., None]).max(axis=2)
+        shadow_like = (light_fraction < .98) & (shadow_distance < 5)
+        threshold = np.where(shadow_like, .72, .42)
+        alpha = np.clip((matte - threshold) / (.92 - threshold), 0, 1)
+    else:
+        alpha = np.asarray(correction, dtype=np.float32) / 255
+
+    # Reverse the backdrop contribution, only where the alpha blends colours.
+    alpha = alpha[..., None]
+    foreground = np.clip((rgb - (1 - alpha) * backdrop) / np.maximum(alpha, 1 / 255), 0, 255)
+    rgba = np.rint(np.concatenate((foreground, alpha * 255), axis=2)).astype('uint8')
+    rgba[rgba[..., 3] == 0] = 0
+    return Image.fromarray(rgba)
 
 
 def normalize(image):
     box = image.getchannel('A').getbbox()
     if box is None:
-        raise ValueError('empty mask')
+        raise ValueError('empty subject matte')
     cropped = image.crop(box)
-    scale = 1354 / max(cropped.size)
+    scale = min(1296 / cropped.width, 1354 / cropped.height)
     size = tuple(max(1, round(v * scale)) for v in cropped.size)
-    cropped = cropped.resize(size, Image.Resampling.LANCZOS)
-    canvas = Image.new('RGBA', (1440, 1440))
-    canvas.paste(cropped, ((1440 - size[0]) // 2, (1440 - size[1]) // 2))
-    return canvas, scale
+    resized = cropped.resize(size, Image.Resampling.LANCZOS)
+    canvas = Image.new('RGBA', (CANVAS, CANVAS))
+    canvas.paste(resized, ((CANVAS - size[0]) // 2, (CANVAS - size[1]) // 2))
+    return canvas, box, scale
 
 
-def check(folder):
-    meta = json.loads((folder / 'meta.json').read_text(encoding='utf-8'))
-    images = []
-    errors = []
-    for theme in ('light', 'dark'):
-        path = folder / f'subject_{theme}.webp'
-        with Image.open(path) as im:
-            im.load()
-            if im.format != 'WEBP' or im.size != (1440, 1440) or im.mode != 'RGBA':
-                errors.append(f'{theme}: invalid dimensions or RGBA format')
-            images.append(im.convert('RGBA'))
-        if path.read_bytes()[12:16] != b'VP8L':
-            errors.append(f'{theme}: not lossless WebP')
-        if meta['variants'][theme]['sha256'] != digest(path):
-            errors.append(f'{theme}: checksum mismatch')
-    a, b = (im.getchannel('A') for im in images)
-    if a.tobytes() != b.tobytes():
-        errors.append('alpha differs')
-    box = a.getbbox()
-    if not box or a.getextrema()[0] != 0:
-        errors.append('missing subject or transparency')
-    elif box[0] == 0 or box[1] == 0 or box[2] == 1440 or box[3] == 1440:
-        errors.append('alpha touches canvas edge')
-    if box:
-        width = (box[2] - box[0]) / 1440
-        if width < .55 or width > .90:
-            errors.append(f'fill width {width:.1%} outside 55–90%; flower leaf/pad exceptions require review')
-    return errors
+def luminance(rgb):
+    srgb = np.asarray(rgb, dtype=np.float64) / 255
+    linear = np.where(srgb <= .04045, srgb / 12.92, ((srgb + .055) / 1.055) ** 2.4)
+    return linear @ [.2126, .7152, .0722]
 
 
-def run(num, session, output):
-    manifest = json.loads((ROOT / 'assets/wallpapers/manifest.json').read_text(encoding='utf-8'))
-    item = next(x for x in manifest['items'] if x['id'] == num)
-    source = ROOT / 'assets/wallpapers/originals/light' / item['filename']
-    if digest(source) != item['variants']['light']['sha256']:
-        raise ValueError(f'{source}: source checksum mismatch')
-    row = next(x for x in json.loads((ROOT / 'content/catalogue.json').read_text(encoding='utf-8')) if x['fold_no'] == num)
-    image = Image.open(source).convert('RGB')
+def backdrop_record(path, plate):
+    rgb = np.asarray(plate)
+    luminances = luminance(rgb[:330])
+
+    def minimum_contrast(color):
+        low = np.minimum(luminances, luminance(color))
+        high = np.maximum(luminances, luminance(color))
+        return float(((high + .05) / (low + .05)).min())
+
+    clock_rgb = max((INK, BONE), key=minimum_contrast)
+    edges = np.concatenate((rgb[0], rgb[-1], rgb[1:-1, 0], rgb[1:-1, -1]))
+    return {
+        **file_record(path, plate),
+        'fit_method': 'quadratic_rgb',
+        'mean_rgb': rgb.mean(axis=(0, 1)).round().astype(int).tolist(),
+        'edge_rgb': edges.mean(axis=0).round().astype(int).tolist(),
+        'clock_rgb': list(clock_rgb),
+        'clock_contrast_ratio': round(minimum_contrast(clock_rgb), 6),
+    }
+
+
+def file_record(path, image):
+    return {'sha256': digest(path), 'bytes': path.stat().st_size, 'size': list(image.size)}
+
+
+def infer(image, session):
     sample = image.resize((1024, 1024), Image.Resampling.LANCZOS)
-    x = np.asarray(sample, dtype=np.float32) / 255
-    x = (x - np.array([.485, .456, .406], dtype=np.float32)) / np.array([.229, .224, .225], dtype=np.float32)
-    logits = session.run(None, {'input_image': x.transpose(2, 0, 1)[None]})[0][0, 0]
+    rgb = np.asarray(sample, dtype=np.float32) / 255
+    means = np.array([.485, .456, .406], dtype=np.float32)
+    deviations = np.array([.229, .224, .225], dtype=np.float32)
+    input_image = ((rgb - means) / deviations).transpose(2, 0, 1)[None]
+    logits = session.run(None, {'input_image': input_image})[0][0, 0]
     probabilities = 255 / (1 + np.exp(-np.clip(logits, -30, 30)))
-    mask = Image.fromarray(probabilities.astype('uint8')).resize(image.size, Image.Resampling.LANCZOS)
-    light, scale = normalize(cutout(image, mask))
-    channels = light.split()
-    dark = Image.merge('RGBA', tuple(c.point(lambda v: round(v * .86)) for c in channels[:3]) + (channels[3],))
+    return Image.fromarray(probabilities.astype('uint8')).resize(image.size, Image.Resampling.LANCZOS)
+
+
+def load_mask(image, get_session, cache, source_hash, inference_stack):
+    key = hashlib.sha256(json.dumps([source_hash, MODEL, inference_stack], sort_keys=True).encode()).hexdigest()
+    path = cache / f'{key}.png'
+    if path.is_file():
+        try:
+            with Image.open(path) as stored:
+                if stored.size == image.size and stored.mode == 'L':
+                    return stored.copy()
+        except OSError:
+            pass
+    mask = infer(image, get_session())
+    cache.mkdir(parents=True, exist_ok=True)
+    # Separate temporary files protect the shared inference cache across ranges.
+    temp = path.with_suffix(f'.{os.getpid()}.tmp')
+    mask.save(temp, format='PNG')
+    temp.replace(path)
+    return mask
+
+
+def checked_candidate(folder):
+    if not folder.exists():
+        return {}
+    if not (folder / 'meta.json').is_file() and not any(folder.iterdir()):
+        return {}
+    meta = read_json(folder / 'meta.json')
+    if (meta.get('art_status') != 'candidate' or meta.get('release_approved') is not False
+            or meta.get('approval') or meta.get('provenance', {}).get('rights_status')):
+        raise ValueError(f'{folder}: refusing to replace reviewed or unrecognized content')
+    return meta
+
+
+def encode_variant(image, mask, correction, folder, theme):
+    rgb = np.asarray(image, dtype=np.float32)
+    coefficients = fit_background(rgb, correction if correction is not None else mask)
+    backdrop = evaluate_fit(coefficients, image.size).astype(np.float32)
+    subject, source_bbox, scale = normalize(cutout(rgb, mask, backdrop, correction))
+    plate = Image.fromarray(evaluate_fit(coefficients, PLATE_SIZE).round().astype('uint8'))
+    subject_path = folder / f'subject_{theme}.webp'
+    plate_path = folder / f'backdrop_{theme}.webp'
+    subject.save(subject_path, format='WEBP', lossless=True, exact=True)
+    plate.save(plate_path, format='WEBP', lossless=True)
+    normalization = {'scale': scale, 'fit': '94% square envelope, Lanczos', 'source_bbox': list(source_bbox)}
+    bbox = [round(v / CANVAS, 6) for v in subject.getchannel('A').getbbox()]
+    return file_record(subject_path, subject), backdrop_record(plate_path, plate), normalization, bbox
+
+
+def run_fold(item, row, output, get_session, stack, cache, corrections, rebuild, clock_anchor_y=.36):
+    num = item['id']
     folder = output / f'{num:03}'
-    if folder.exists() and not (folder / 'meta.json').exists() and any(folder.iterdir()):
-        raise ValueError(f'{folder}: refusing to overwrite unrecognized content')
-    if (folder / 'meta.json').exists():
-        existing = json.loads((folder / 'meta.json').read_text(encoding='utf-8'))
-        if existing.get('art_status') != 'candidate' or existing.get('release_approved') is not False or existing.get('approval') or existing.get('provenance', {}).get('rights_status'):
-            raise ValueError(f'{folder}: refusing to overwrite reviewed content')
-    folder.mkdir(parents=True, exist_ok=True)
-    variants = {}
-    for theme, im in (('light', light), ('dark', dark)):
-        path = folder / f'subject_{theme}.webp'
-        im.save(path, 'WEBP', lossless=True, method=6, exact=True)
-        variants[theme] = {'sha256': digest(path), 'bytes': path.stat().st_size, 'size': list(im.size)}
-    bbox = light.getchannel('A').getbbox()
-    meta = {'schema_version': 1, 'id': num, 'fold_id': row['fold_id'], 'edition': 2028,
-            'name': row['name'], 'family': row['family'], 'pose': row['pose'],
-            'paper': [v for v in (row['paper_primary'], row['paper_accent']) if v],
-            'field_note': row['field_note'], 'field_note_source': row['field_note_source'],
-            'editorial_status': row['editorial_status'],
-            'anchor': {'clock': {'x': .5, 'y': .36, 'scale': .88}, 'quiet': {'x': .5, 'y': .42, 'scale': .88}},
-            'occlusion_mask_bbox': [round(v / 1440, 6) for v in bbox],
-            'canvas_normalization': {'scale': scale, 'fit': '94% square, Lanczos'},
-            'provenance': {'kind': 'ai_study_cutout', 'source': source.relative_to(ROOT).as_posix(),
-                           'source_sha256': digest(source), 'cutout_model': MODEL,
-                           'description': 'AI-generated paper-sculpture image, cut out; not a verified foldable model.'},
-            'art_status': 'candidate', 'release_approved': False, 'variants': variants}
-    (folder / 'meta.json').write_text(json.dumps(meta, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    return check(folder)
+    if folder.resolve().parent != output.resolve():
+        raise ValueError(f'{folder}: refusing to write through a linked candidate directory')
+    existing = checked_candidate(folder)
+    sources = {}
+    for theme in THEMES:
+        path = ROOT / 'assets/wallpapers/originals' / theme / item['filename']
+        source_hash = digest(path)
+        if source_hash != item['variants'][theme]['sha256']:
+            raise ValueError(f'{path}: source checksum mismatch')
+        sources[theme] = {'path': path.relative_to(ROOT).as_posix(), 'sha256': source_hash}
+        correction = corrections / f'{num:03}_{theme}.png' if corrections else None
+        if correction and correction.exists():
+            sources[theme]['correction'] = {'path': correction.relative_to(ROOT).as_posix(), 'sha256': digest(correction)}
+
+    signature = hashlib.sha256(json.dumps([sources, row, stack, clock_anchor_y], sort_keys=True).encode()).hexdigest()
+    if not rebuild and existing.get('build_signature') == signature and all(
+        path.is_file() and digest(path) == existing.get(key, {}).get(theme, {}).get('sha256')
+        for key, prefix in (('variants', 'subject'), ('backdrop', 'backdrop'))
+        for theme in THEMES
+        for path in (folder / f'{prefix}_{theme}.webp',)
+    ):
+        return existing, 'resumed'
+
+    meta = {
+        'schema_version': 1, 'id': num, 'fold_id': row['fold_id'], 'edition': 2028,
+        'name': row['name'], 'family': row['family'], 'pose': row['pose'],
+        'paper': [v for v in (row['paper_primary'], row['paper_accent']) if v],
+        'field_note': row['field_note'], 'field_note_source': row['field_note_source'],
+        'editorial_status': row['editorial_status'],
+        'anchor': {'clock': {'x': .5, 'y': clock_anchor_y, 'scale': .88}, 'quiet': {'x': .5, 'y': .42, 'scale': .88}},
+        'occlusion_mask_bbox': {}, 'canvas_normalization': {}, 'backdrop': {}, 'variants': {},
+        'provenance': {
+            'kind': 'ai_study_cutout', 'sources': sources, 'cutout_model': MODEL,
+            'description': 'AI-generated paper sculpture image converted to a cutout. Foldability is unverified.',
+        },
+        'art_status': 'candidate', 'release_approved': False, 'build_signature': signature,
+    }
+    # A normal sibling directory inherits the output ACL. Python's secure
+    # temporary-directory ACL would survive a Windows rename and block Android
+    # tools launched under another local account from reading the candidates.
+    pending = output / f'.{num:03}-{uuid4().hex}'
+    pending.mkdir()
+    try:
+        for theme in THEMES:
+            source = sources[theme]
+            with Image.open(ROOT / source['path']) as original:
+                image = original.convert('RGB')
+            correction = None
+            if 'correction' in source:
+                with Image.open(ROOT / source['correction']['path']) as stored:
+                    if stored.size != image.size or stored.mode != 'L':
+                        raise ValueError(f'{theme}: correction mask must be grayscale and match the original dimensions')
+                    correction = stored.copy()
+            mask = correction if correction is not None else load_mask(
+                image, get_session, cache, source['sha256'], stack['inference'],
+            )
+            records = encode_variant(image, mask, correction, pending, theme)
+            for field, record in zip(('variants', 'backdrop', 'canvas_normalization', 'occlusion_mask_bbox'), records):
+                meta[field][theme] = record
+        write_json(pending / 'meta.json', meta)
+        if not folder.exists():
+            pending.replace(folder)
+        else:
+            # Publish the checksums last. Resume detects and regenerates interrupted copies.
+            for path in sorted(pending.glob('*.webp')):
+                path.replace(folder / path.name)
+            (pending / 'meta.json').replace(folder / 'meta.json')
+    finally:
+        if pending.exists():
+            shutil.rmtree(pending)
+    return meta, 'generated'
 
 
-def sheet(numbers, output, destination):
-    # Preview approximates the renderer's two alpha shadows; Android uses BlurMaskFilter.
-    result = Image.new('RGB', (900, len(numbers) * 520), '#F2EDE4')
-    d = ImageDraw.Draw(result)
-    for i, num in enumerate(numbers):
-        for j, theme in enumerate(('light', 'dark')):
-            bg = '#F2EDE4' if theme == 'light' else '#16130F'
-            panel = Image.new('RGBA', (450, 520), bg)
-            draw = ImageDraw.Draw(panel)
-            draw.text((160, 20), f'No. {num:03} {theme} - candidate', fill='#2A2622' if not j else '#E8E1D4')
-            clock_font = ImageFont.truetype(str(ROOT / 'app/src/main/res/font/fraunces_light.ttf'), 120)
-            draw.text((135, 48), '09\n41', font=clock_font, fill='#2A2622' if not j else '#E8E1D4', spacing=-25)
-            art = Image.open(output / f'{num:03}' / f'subject_{theme}.webp').convert('RGBA').resize((400, 400), Image.Resampling.LANCZOS)
-            for blur, offset, opacity in ((10, 12, .26 if not j else .50), (2.4, 2, .14 if not j else .30)):
-                alpha = art.getchannel('A').filter(ImageFilter.GaussianBlur(blur)).point(lambda x: round(x * opacity))
-                layer = Image.new('RGBA', (400, 400), (0, 0, 0, 0)); layer.putalpha(alpha)
-                panel.alpha_composite(layer, (25 + offset, 65 + offset))
-            panel.alpha_composite(art, (25, 65))
-            result.paste(panel.convert('RGB'), (j * 450, i * 520))
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    result.save(destination)
-    # Centered crop of the uppermost subject edge, enlarged 200%.
-    art = Image.open(output / f'{numbers[0]:03}' / 'subject_light.webp').convert('RGBA')
-    bbox = art.getchannel('A').getbbox()
-    area = art.crop((max(0, (bbox[0]+bbox[2])//2-100), max(0, bbox[1]-50), min(1440, (bbox[0]+bbox[2])//2+100), min(1440, bbox[1]+150)))
-    area.resize((area.width * 2, area.height * 2), Image.Resampling.NEAREST).save(destination.with_name(destination.stem + '-edge-200.png'))
+def fold_ids(specifications, available):
+    selection = set()
+    for spec in specifications:
+        if spec == 'all':
+            selection.update(available)
+        elif spec == 'pilot':
+            selection.update(PILOT)
+        else:
+            start, separator, stop = spec.partition('-')
+            first, last = int(start), int(stop) if separator else int(start)
+            if not 1 <= first <= last <= 366:
+                raise ValueError(f'invalid fold range: {spec}')
+            selection.update(range(first, last + 1))
+    return sorted(selection)
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('folds', nargs='+', type=int, choices=PILOT)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('folds', nargs='+', help='fold IDs, inclusive ranges, pilot, or all available studies')
     parser.add_argument('--weights', type=Path, default=ROOT / 'build/birefnet/model.onnx')
-    parser.add_argument('--output', type=Path, default=ROOT / 'content/production/folds/2028')
-    parser.add_argument('--sheet', type=Path, default=ROOT / 'build/cutout-review/quick-sheet.png')
+    parser.add_argument('--output', type=Path, default=ROOT / 'build/cutout-candidates/folds/2028')
+    parser.add_argument('--mask-cache', type=Path, default=ROOT / 'build/cutout-masks')
+    parser.add_argument('--corrections', type=Path, help='repository directory of NNN_{light,dark}.png replacement mattes')
+    parser.add_argument('--clock-anchor-overrides', type=Path, help='JSON mapping NNN to clock anchor y after sweep')
+    parser.add_argument('--run-log', type=Path, help='distinct log path for each parallel range')
+    parser.add_argument('--provider', default='CPUExecutionProvider')
+    parser.add_argument('--threads', type=int, default=1)
+    parser.add_argument('--low-memory', action='store_true', help='release ONNX CPU buffers instead of retaining an arena')
+    parser.add_argument('--rebuild', action='store_true', help='re-encode every selected fold from cached masks')
     args = parser.parse_args()
+    output = args.output.resolve()
+    if output.is_relative_to(ROOT / 'content/production'):
+        parser.error('candidate output must stay outside content/production')
+    if args.threads < 1:
+        parser.error('--threads must be positive')
+    if args.corrections:
+        args.corrections = args.corrections.resolve()
+        if not args.corrections.is_relative_to(ROOT):
+            parser.error('record corrections inside the repository')
+    if not args.weights.is_file():
+        parser.error(f'missing weights: download the pinned ONNX weights to {args.weights} before running offline')
     if digest(args.weights) != WEIGHTS_SHA256:
-        raise SystemExit('BiRefNet weights SHA-256 mismatch')
+        parser.error('BiRefNet weights SHA-256 mismatch')
+
     import onnxruntime as ort
-    options = ort.SessionOptions(); options.intra_op_num_threads = 1; options.inter_op_num_threads = 1
-    session = ort.InferenceSession(str(args.weights), sess_options=options, providers=['CPUExecutionProvider'])
-    failures = {num: run(num, session, args.output) for num in args.folds}
-    sheet(args.folds, args.output, args.sheet)
-    print(json.dumps(failures, indent=2))
-    return int(any(failures.values()))
+
+    if args.provider not in ort.get_available_providers() or args.provider == 'AzureExecutionProvider':
+        parser.error(f'choose an installed offline ONNX provider; installed: {ort.get_available_providers()}')
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = args.threads
+    options.inter_op_num_threads = 1
+    if args.low_memory:
+        options.enable_cpu_mem_arena = False
+        options.enable_mem_pattern = False
+    if args.provider == 'DmlExecutionProvider':
+        options.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
+        options.enable_mem_pattern = False
+    providers = [args.provider, 'CPUExecutionProvider'] if args.provider != 'CPUExecutionProvider' else [args.provider]
+
+    @lru_cache(maxsize=1)
+    def get_session():
+        try:
+            session = ort.InferenceSession(str(args.weights), sess_options=options, providers=providers)
+        except Exception as error:
+            parser.error(f'cannot initialize {args.provider}: {error}')
+        if session.get_providers()[0] != args.provider:
+            parser.error(f'requested provider could not initialize: {args.provider}')
+        return session
+
+    stack = {
+        'pipeline_sha256': digest(Path(__file__)),
+        'inference': {
+            'onnxruntime': ort.__version__, 'providers': providers,
+            'threads': args.threads, 'numpy': np.__version__, 'pillow': pillow_version,
+        },
+    }
+    if args.low_memory:
+        stack['inference']['low_memory'] = True
+    items = {item['id']: item for item in read_json(ROOT / 'assets/wallpapers/manifest.json')['items']}
+    rows = {item['fold_no']: item for item in read_json(ROOT / 'content/catalogue.json')}
+    try:
+        selected = fold_ids(args.folds, items)
+        overrides = read_json(args.clock_anchor_overrides) if args.clock_anchor_overrides else {}
+        available = {f'{num:03}' for num in items}
+        if not isinstance(overrides, dict) or any(
+            key not in available
+            or type(value) not in (int, float) or not 0 <= value <= 1 for key, value in overrides.items()
+        ):
+            raise ValueError('clock anchor overrides must map available three-digit fold IDs to normalized y values')
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
+    output.mkdir(parents=True, exist_ok=True)
+    log_path = args.run_log or output.parent.parent / 'run-log.json'
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    log = {
+        'status': 'in_progress', 'model': MODEL, 'stack': stack,
+        'validator_sha256': digest(ROOT / 'tools/content/validate_content.py'),
+        'source_manifest_sha256': digest(ROOT / 'assets/wallpapers/manifest.json'),
+        'catalogue_sha256': digest(ROOT / 'content/catalogue.json'),
+        'requested': selected, 'missing_studies': sorted(set(rows) - set(items)), 'folds': {},
+    }
+    if args.clock_anchor_overrides:
+        log['clock_anchor_overrides_sha256'] = digest(args.clock_anchor_overrides)
+    write_json(log_path, log)
+    for num in selected:
+        tick = time.perf_counter()
+        try:
+            if num not in items:
+                raise ValueError('no study pair in the input manifest')
+            meta, status = run_fold(
+                items[num], rows[num], output, get_session, stack, args.mask_cache,
+                args.corrections, args.rebuild, overrides.get(f'{num:03}', .36),
+            )
+            folder = output / f'{num:03}'
+            result = {
+                'status': status, 'flags': validate_candidate(folder, rows[num]),
+                'metadata_sha256': digest(folder / 'meta.json'),
+                'variants': meta['variants'], 'backdrop': meta['backdrop'],
+            }
+        except Exception as error:
+            result = {'status': 'failed', 'flags': [f'{type(error).__name__}: {error}']}
+        result['seconds'] = round(time.perf_counter() - tick, 3)
+        log['folds'][f'{num:03}'] = result
+        write_json(log_path, log)
+        print(f"{num:03} {result['status']} {result['seconds']:.2f}s {', '.join(result['flags'])}", flush=True)
+    log['status'] = 'complete_with_flags' if any(fold['flags'] for fold in log['folds'].values()) else 'complete'
+    write_json(log_path, log)
+    return int(log['status'] != 'complete')
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    raise SystemExit(main())
