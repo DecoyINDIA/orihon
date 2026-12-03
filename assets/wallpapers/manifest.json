@@ -6630,16 +6630,16 @@
       "filename": "333-green-sea-turtle.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "997172fe2d267711889ab2c9302eccf3f3a95a4a2d529994d5ae4fdf71f46d10",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5ce903da12213f7e8268b922b0ba5414538e1d11e79d7b9c43308f139169e619",
+          "status": "verified"
         }
       }
     },
@@ -6650,16 +6650,16 @@
       "filename": "334-kea.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "63a00afbcd6fee49b23dd27f5b081e6af96bf8e15472a13e179eed316456e966",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d864cf6f3ccbc2bda70e639be6d51510e45e979d99685d276e00ac285dee8ffb",
+          "status": "verified"
         }
       }
     },
@@ -6670,10 +6670,10 @@
       "filename": "335-black-capped-chickadee.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "f972abe5ca60153f4453e34694df1407e5c50984636f2aa5a7ffbe26be955d71",
+          "status": "verified"
         },
         "dark": {
           "width": null,
