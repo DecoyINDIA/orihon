@@ -3576,10 +3576,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7a8489feb5c17a64c1ce26bf9e1c7383e2f716ef3720f8cc96d9ca41b79fd80b",
+          "status": "verified"
         }
       }
     },
@@ -3590,16 +3590,16 @@
       "filename": "181-foxglove.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c4f33ea2da07614b56f456e0229cad85735f22c23b33a7e793d79646b34ad655",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e6bfe4ab61fb6067c324f30c270450735df8f680b0737910b16a07832754f4d6",
+          "status": "verified"
         }
       }
     },
@@ -3610,16 +3610,16 @@
       "filename": "182-periodical-cicada.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8fbe41a31e04dfeadc10d26149a8f7e58d0612f3afd1d092f3aa314a85b79db0",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "bf615c7a9cf8bc5fc1796108848845412764fe18b7700775e09a26d6dab67180",
+          "status": "verified"
         }
       }
     },
