@@ -5876,10 +5876,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e78a372bc1c77b01573292f96fe7dbe35b71b834c66f9943a8db0b04fa2d8aef",
+          "status": "verified"
         }
       }
     },
@@ -5890,16 +5890,16 @@
       "filename": "296-blue-jay.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "f89f9092f5610e21185d4479a8ad62a2b158ee130b3f5f88728b6a2e915ba91f",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d3bbfae1d8d90900eddae69fc5bcafad213be8f224b30ee00572a2f793df3e47",
+          "status": "verified"
         }
       }
     },
@@ -5910,16 +5910,16 @@
       "filename": "297-keel-billed-toucan.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "4963d97b358d55ee24c9796802bce213cf73e5248de7e634a73708580f46c497",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "dfb1b8d6f5aa7b794d138b3cd9a2222f6bd74a6ad6d8b2a858005d9134383f9b",
+          "status": "verified"
         }
       }
     },
