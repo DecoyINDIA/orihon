@@ -6730,16 +6730,16 @@
       "filename": "338-wasp-beetle.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "cee46035991cc5f7814b9c9cb8a156aeebb6b39ab597b84f38c1e12f7c6795f1",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "f0acd391144b67120075ea58cbb00bd60f9e6300adc2dc83779b55f758dacdb7",
+          "status": "verified"
         }
       }
     },
@@ -6750,16 +6750,16 @@
       "filename": "339-indian-rhinoceros.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "91aa7c4dad67352096bbc5b4e2563433c5f54819816448b0da6e18b1addf6367",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d730649c2484e590e8118ea000175106a4e5110d66b820ce7c227437ee85d0b7",
+          "status": "verified"
         }
       }
     },
