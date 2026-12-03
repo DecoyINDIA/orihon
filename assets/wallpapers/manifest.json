@@ -5376,10 +5376,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "9d77c5113e546d21bcf2bcb52cb5299da0825d182deaacb355e76803206737dd",
+          "status": "verified"
         }
       }
     },
@@ -5390,16 +5390,16 @@
       "filename": "271-sweet-osmanthus.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "48737f51d9b487057b7a6e3746d94b8797c79307326ce8144ff2b29aecce58c3",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ec4e013ac29b0014962cb500279b076579c1370d4c7aa3dd1796a4ee7b8ff9e5",
+          "status": "verified"
         }
       }
     },
@@ -5410,16 +5410,16 @@
       "filename": "272-brimstone.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "52ffffd805a07dcc03c0074a20f44a585fc19fa0536b49ca9b9080dace1dae37",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "6d9d0a86660b70ffe02b70ba8645df9e1196f6ec72aac7588e454eff8e523f3d",
+          "status": "verified"
         }
       }
     },
