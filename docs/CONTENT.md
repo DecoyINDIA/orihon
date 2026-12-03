@@ -79,6 +79,11 @@ none was made in this pilot. The cutout model's licence does not clear the
 unknown source generator, design IP or artwork for release. No pilot candidate
 has been approved, and the original Blender Gate 0 manifest remains unchanged.
 
+The measured Edition batch has 365 study pairs and one missing study (060).
+The local proof and review inputs are in `build/cutout-verified/folds/2028/`.
+See the [payload manifest](evidence/cutout-edition-manifest.json) and
+[visual triage](evidence/cutout-triage.md) for per-fold hashes and issues.
+
 In the first pilot, the structure check passed for all ten. The fill-width check failed for 004,
 005, 016 and 061; these candidates have not been adjusted. The native clock
 sweep reached its final depth assertion after all 28,800 frames, then failed

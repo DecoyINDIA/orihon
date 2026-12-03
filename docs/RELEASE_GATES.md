@@ -11,7 +11,7 @@ artifact hashes and their limits are recorded in [Verification](VERIFICATION.md)
 | Gate 0 art | Ten original Blender candidates and ten paired study cutouts in the ignored build tree. The reviewed engineering samples and per-fold findings are recorded with the run | Artist review and recorded approval of all ten: paper construction, recognizable anatomy, consistent light/paper/camera, rights and foldability claims |
 | Launch content | Canonical 366-subject Edition; explicit shared 31-day Prelude schedule; production validator and install-time pack | Approved Prelude artwork plus the next 90 days for both hemispheres. The January 2028 window requires **178** distinct Edition subjects, not just Northern 001–090 |
 | Editorial | Eleven source-checked English notes; source ledger and identity checks | Complete and review every shipped note under 120 Unicode code points. The full Edition still has **355** missing notes |
-| Clock | Inline passed all 8,640 reference and 28,800 paired pilot native frames. Stacked reference depth and Inline fit at 09:11 and 23:59 are tested separately | Repeat with every actual production Edition and Prelude mask and retain a current asset/font/source-hashed production report; finish configuration and device checks |
+| Clock | Inline passed all 8,640 reference and 1,051,200 Edition candidate checks. Stacked reference depth and Inline fit at 09:11 and 23:59 are tested separately | Repeat with every actual production Edition and Prelude mask and retain a current asset/font/source-hashed production report; finish configuration and device checks |
 | Localization | Each of seven app-copy ledgers has **185 drafts and six entries awaiting translation**. Reviewed-only catalogue loader, 397-row source templates per language and actual-package release checks | Complete and review English and seven required translations, including the shipped catalogue. Package the reviewed resources and test their screens and RTL behavior |
 | Android devices | Automated Android runtime tests; Compose/Layoutlib screen inspection; real Canvas output | Pixel, Samsung, OnePlus/OPPO, vivo and Xiaomi acceptance for home/lock destinations, reboot, time/zone changes, accessibility and manufacturer restrictions |
 | Battery and performance | Visible-only minute rendering, no continuous hidden loop; no physical measurement claimed | Identified mid-range device: repeated 24-hour static-wallpaper comparison, startup and frame measurements against the brief |
@@ -40,6 +40,12 @@ found issues across all ten pilot folds, including thin edges, retained scenery 
 shadow and material appearance. The [triage report](evidence/cutout-triage.md)
 records the fold-by-fold findings and links the Android contact sheet and edge
 crops. The [original Blender sheet](../content/gate0/contact-sheet.jpg) is retained.
+
+All 365 available study pairs have now been converted in the ignored build
+tree, and both variants of every pair have had an engineering visual
+inspection. The [batch manifest](evidence/cutout-edition-manifest.json) and
+[verification results](VERIFICATION.md#edition-candidate-batch) record measured
+payload sizes and outstanding art issues. Fold 060 still needs both studies.
 
 The Prelude mapping is an explicit implementation decision: 31 shared pages from
 1–31 December 2027, using canonical Northern December IDs 336–366 as the proposal.

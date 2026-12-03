@@ -264,3 +264,39 @@ and [Prelude manifest](evidence/prelude-cutout-candidates.json).
 | --- | ---: | ---: | ---: |
 | Transparent subjects | 62 | 54,727,242 | 427,916 / 898,733 / 1,456,068 |
 | Reconstructed plates | 62 | 463,138 | 2,842 / 7,728 / 12,090 |
+
+### Edition candidate batch
+
+The local run generated all 365 available study pairs. Fold 060 is the only
+missing study. DirectML ran out of memory on the host, and OpenVINO failed
+during Intel Arc inference. Three resumable CPU ranges completed the batch
+after the December range and pilot. Every staged WebP was checked against
+its recorded SHA-256. See the [batch run](evidence/cutout-edition-run.json)
+and [payload manifest](evidence/cutout-edition-manifest.json).
+
+| Edition payload | Files | Total bytes | Min / median / max bytes |
+| --- | ---: | ---: | ---: |
+| Transparent subjects | 730 | 619,641,328 | 257,304 / 850,308 / 1,600,824 |
+| Reconstructed plates | 730 | 5,266,238 | 1,502 / 7,390 / 14,444 |
+| Shared grain | 1 | 4,159 | 4,159 |
+
+The 177 available Edition pairs in the 90-day launch window account for
+303,638,536 bytes of images. Adding the 31 Prelude pairs and shared grain
+brings that subtotal to 358,833,075 bytes. Metadata, application code, pack
+overhead and Play compression are outside this subtotal.
+
+The engineering visual inspection covered both variants of all 365 folds,
+including source comparison, all 730 native previews and 200% edge samples.
+It recorded findings on 247 folds. The automated validator passed 322 folds and
+flagged 43. It found 56 variant fill-width issues, four possible halos and three
+plates below 4.5:1 clock-zone contrast (065 dark, 169 dark and 190 dark). The
+[fold-by-fold visual triage](evidence/cutout-triage.md) records the observed
+issues separately from the [automated findings](evidence/cutout-edition-validation.json).
+
+The native candidate sweep passed all 1,051,200 checks, covering 1,440 minute
+values for each variant of every Edition fold. The first 306 and last 59 fold
+runs share the same source and font hashes. Their combined proof matches all
+1,825 staged asset and metadata hashes in the payload manifest. Shared anchors
+include a separately tested adjustment for fold 252. See the
+[Edition clock proof](evidence/cutout-edition-clock.json) and
+[anchor map](evidence/cutout-edition-anchors.json).
