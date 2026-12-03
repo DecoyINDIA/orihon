@@ -4476,10 +4476,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c15f5c70980a279313fe2b36156e0eb1201f4304dcbd248a7538ee0914f29109",
+          "status": "verified"
         }
       }
     },
@@ -4490,16 +4490,16 @@
       "filename": "226-emperor-dragonfly.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ed0d3516ad028cc9ac234a652f7191b85ea7f3e670cbcbf95bf94153f26a1dff",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "84ec5cf0f64639d9a495c76b3421f4a88646ce7a739b6242f7985d6687af3bb5",
+          "status": "verified"
         }
       }
     },
@@ -4510,16 +4510,16 @@
       "filename": "227-garden-nasturtium.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e46e5a942d1759e665e076b4d5960097407d9533d87af63081d7a4e93ee783e4",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "fecf4ffb7424f0e2282c389e6a4ddf1d69aea6f15f9f5732e326d4924e93c20b",
+          "status": "verified"
         }
       }
     },
