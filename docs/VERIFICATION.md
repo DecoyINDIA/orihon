@@ -203,3 +203,14 @@ and has not been overwritten with a new invented score.
 The [release gate ledger](RELEASE_GATES.md) and [device workbook](DEVICE_TESTS.md)
 identify the evidence still required. The preview is ready for engineering and
 design evaluation; the complete commercial release has not been approved.
+
+## 3 December 2026 local release preflight
+
+On JDK 17, Gradle configured the release task with no publisher key and rejects
+a partially supplied signing configuration. No actual signing credential or
+signed bundle was tested. `:app:bundleRelease` failed as designed at the content
+gate with 178 required Edition subjects and missing metadata; it did not produce
+an AAB. Existing core and app debug unit-test tasks passed from Gradle cache.
+The content suite passed 23 tests and localization passed 8 tests with Python
+UTF-8 mode enabled. The first localization run under Windows' default codepage
+failed reading UTF-8 drafts; set `PYTHONUTF8=1` for these checks.

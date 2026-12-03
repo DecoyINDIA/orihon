@@ -25,3 +25,15 @@ Choose **App → Personalization**. In **Manage tags**, look for **Wallpaper** f
 The [research and measurement plan](research.md) records search results, the intent decision and the localization order. The [earlier Edition copy](../../docs/STORE_LISTING.md) remains future copy with evidence requirements in this package.
 
 powered by solver
+
+## Publisher-owned upload signing
+
+The release build accepts `ORIHON_KEYSTORE` (absolute or repository-relative
+path), `ORIHON_KEYSTORE_PASSWORD`, `ORIHON_KEY_ALIAS`, and
+`ORIHON_KEY_PASSWORD` from the build environment. Set all four together; a
+partial configuration fails. When unset, Gradle does not configure a release
+signing key. Keep the publisher's keystore and credentials outside Git, logs,
+and CI artifacts. The content, clock and locale gates still apply. Configure
+Play App Signing and verify the upload certificate with the publisher before an
+internal-track upload; this project has not verified a publisher key or signed
+production bundle.

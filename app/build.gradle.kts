@@ -6,6 +6,13 @@ plugins {
 val validateProductionArt = providers.gradleProperty("orihon.validateProductionArt")
     .map { it.toBooleanStrict() }.orElse(false)
 
+// Publisher-owned upload key; credentials are supplied only through the environment.
+val signingNames = listOf("ORIHON_KEYSTORE", "ORIHON_KEYSTORE_PASSWORD", "ORIHON_KEY_ALIAS", "ORIHON_KEY_PASSWORD")
+val signingValues = signingNames.map { providers.environmentVariable(it).orNull }
+require(signingValues.all { it.isNullOrBlank() } || signingValues.all { !it.isNullOrBlank() }) {
+    "Set all four ORIHON signing environment variables or leave all unset."
+}
+
 android {
     namespace = "com.orihon.app"
     compileSdk { version = release(37) { minorApiLevel = 1 } }
@@ -19,6 +26,14 @@ android {
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+    if (signingValues.all { !it.isNullOrBlank() }) {
+        signingConfigs.create("publisher") {
+            storeFile = rootProject.file(signingValues[0]!!)
+            storePassword = signingValues[1]
+            keyAlias = signingValues[2]
+            keyPassword = signingValues[3]
+        }
+    }
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
@@ -26,6 +41,7 @@ android {
             buildConfigField("boolean", "REFERENCE_CONTENT", "true")
         }
         release {
+            signingConfig = signingConfigs.findByName("publisher")
             isMinifyEnabled = true
             isShrinkResources = true
             buildConfigField("boolean", "REFERENCE_CONTENT", "false")
