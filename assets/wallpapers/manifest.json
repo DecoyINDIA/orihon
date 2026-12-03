@@ -4130,16 +4130,16 @@
       "filename": "208-resplendent-quetzal.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "86759815b260a6717e258b912964c4d7ef97614edc07b1cb6b2ad0c72d177202",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "340837202ba72e2575cbcb5437186af7fe8d3e5e6b579cb4d961c4ef41c595fb",
+          "status": "verified"
         }
       }
     },
@@ -4150,16 +4150,16 @@
       "filename": "209-siamese-fighting-fish.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "72e4b7c4bd1b66e41d57ea3b012102a5ee932792cd02ce2d573ed35abe091296",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b45cc37208967da440b83e3b3173bf307aed983a5b8d66ef9ddb2e260b941a16",
+          "status": "verified"
         }
       }
     },
@@ -4170,10 +4170,10 @@
       "filename": "210-bigleaf-hydrangea.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5085f387ac5a49fa6c7b2eae8ccb719d2f4e088175a0cbddc577c76e6e6643a7",
+          "status": "verified"
         },
         "dark": {
           "width": null,
