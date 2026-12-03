@@ -17,9 +17,11 @@ each one needs four things before the app can use it:
 1. **A cutout.** The subject must sit on a transparent canvas.
 2. **No baked shadow.** Each study has its own cast shadow on the backdrop. The app
    draws its own, so the baked one must go, or every fold shows two.
-3. **Matching light and dark.** The light studies (887 × 1774) and dark studies
-   (841 × 1870) are separate compositions. The app needs both variants to share
-   identical alpha geometry.
+3. **Two separate studies per fold.** The light study (887 × 1774) and the dark
+   study (841 × 1870) are two different renders, with their own subject shape and
+   their own coloured backdrop, not one design recoloured. Each is cut out on its
+   own. **Amended 3 December 2026:** the owner prefers the studies' own backdrops to
+   flat white and black, so each variant also keeps its backdrop (see Backdrops).
 4. **Metadata and approval.** Each fold needs a `meta.json` with anchors, occlusion
    bounds, provenance, rights and a recorded review.
 
@@ -27,8 +29,8 @@ each one needs four things before the app can use it:
 
 | Input | Use |
 |---|---|
-| `assets/wallpapers/originals/light/NNN-*.png` | **The only art source.** One per subject; 365 subjects |
-| `assets/wallpapers/originals/dark/NNN-*.png` | Not used. Kept unchanged as reference |
+| `assets/wallpapers/originals/light/NNN-*.png` | Art source for the light variant; 365 subjects |
+| `assets/wallpapers/originals/dark/NNN-*.png` | Art source for the dark variant; 365 subjects |
 | `assets/wallpapers/manifest.json` | Source hashes and dimensions |
 | `catalogue/orihon_almanac_2028.csv` | Canonical names, papers, poses |
 | Fold **060, Red-eyed Tree Frog** (29 Feb) | **No study exists.** It falls inside the January launch window, so the owner must generate one in the same style before launch |
@@ -43,10 +45,18 @@ already require (see [Content production](CONTENT.md)):
 
 ```
 content/production/folds/2028/NNN/
-  subject_light.webp   lossless, RGBA, 1440 px high
-  subject_dark.webp    lossless, RGBA, same size and byte-identical alpha
-  meta.json            schema_version 1, same fields as the Gate 0 folds
+  subject_light.webp   lossless, RGBA, 1440 px high, cut out of the light study
+  subject_dark.webp    lossless, RGBA, 1440 px high, cut out of the dark study
+  backdrop_light.webp  lossless, RGB, smooth reconstructed backdrop (see Backdrops)
+  backdrop_dark.webp   lossless, RGB, smooth reconstructed backdrop
+  meta.json            schema_version 1, same fields as the Gate 0 folds, plus
+                       per-variant occlusion_mask_bbox and a `backdrop` record
 ```
+
+The two subject alphas are **no longer required to be identical**. Update
+`validate_content.py`, the production clock sweep and their tests so that each
+variant is checked against its own mask. Keep one shared `anchor` per fold unless the
+sweep shows a variant needs its own; if so, allow a per-variant anchor in `meta.json`.
 
 - **Canvas.** Square 1440 × 1440. Crop to the alpha bounding box, then fit the
   subject within 94% of the canvas, centred, aspect preserved. This matches the
@@ -55,9 +65,10 @@ content/production/folds/2028/NNN/
   because it invents detail that differs from the reviewed source. Record the scale
   factor in `canvas_normalization`. Flag any fold scaled by more than 2.0× for a
   close sharpness review.
-- **Dark variant.** Derive it from the light cutout: copy alpha exactly and lower
-  RGB by 14%, as §4.1 and `package_gate0.py` already do. This guarantees identical
-  geometry.
+- **Dark variant.** Cut it out of the dark study with the same tool and settings.
+  **Do not derive it from the light cutout** (that was the earlier plan; it would
+  discard the dark studies' look). The 14% value rule in §4.1 does not apply to
+  studies.
 - **Encoding.** Lossless WebP. Optional encryption follows `assetpacks/README.md`.
 
 ## Pipeline
@@ -73,13 +84,15 @@ service.**
 2. **Remove the shadow.** The alpha may contain paper only. Cast and contact shadow
    pixels on the backdrop must become fully transparent. Soft alpha is allowed only
    at real paper edges, for anti-aliasing.
-3. **Decontaminate edges.** Remove the beige backdrop colour from semi-transparent
-   edge pixels, so there is no light halo when the subject sits on dark sumi.
+3. **Decontaminate edges.** Remove that variant's own backdrop colour from
+   semi-transparent edge pixels, so there is no halo when the subject sits on its
+   backdrop, and none on the opposite theme's backdrop.
 4. **Keep fine parts.** Legs, antennae, beaks, stems and wing tips must survive. If
    the model drops them, use a recorded manual mask correction (a stored mask file,
    applied by the tool), never an ad-hoc edit.
-5. **Normalise** to the canvas, **derive dark**, and **encode**, as above.
-6. **Write metadata.**
+5. **Normalise** each variant to the canvas and **encode**, as above.
+6. **Reconstruct the backdrop** for each variant, as described under Backdrops.
+7. **Write metadata.**
    - `anchor.clock` defaults to `{x: 0.5, y: 0.36, scale: 0.88}` and `anchor.quiet`
      to `{x: 0.5, y: 0.42, scale: 0.88}`. Scale must be 0.55–1.0 and quiet y ≥ 0.30.
      Adjust per fold only to satisfy the clock sweep.
@@ -87,14 +100,44 @@ service.**
    - Fill `paper`, `pose` and `family` from the catalogue.
    - Set `art_status: "candidate"`, `release_approved: false` and an empty
      `approval`. **The tool never writes an approval.**
-7. **Produce review sheets.** For each batch, render contact sheets of every cutout
-   on light kozo and on dark sumi, with the runtime shadow and a sample clock, plus
-   200% edge crops.
+8. **Produce review sheets.** For each batch, render contact sheets of every fold
+   in both variants on its own backdrop, with the runtime shadow and a sample inline
+   clock (`09:11`), plus 200% edge crops.
+
+## Backdrops
+
+The app currently paints flat kozo (white) or sumi (black) behind every fold. Use
+each study's own backdrop instead, because the owner prefers it. The light studies
+sit on pale tinted paper and the dark studies on deep coloured paper.
+
+- **Clean plate.** The study's backdrop has the subject and its shadow in it, and
+  the runtime anchors can move the subject, so the backdrop must be rebuilt without
+  them. Mask out the subject and shadow, fit a smooth low-order 2-D gradient per
+  colour channel to the remaining backdrop pixels (this keeps the colour and the
+  light falloff), and render it with no subject. This must be deterministic. **No
+  generative inpainting.**
+- **Size.** Store each plate as a low-resolution lossless WebP, for example
+  270 × 600, and scale it with bilinear filtering at runtime. Paper grain comes from
+  **one shared grain texture** applied by the renderer, not from per-fold images.
+  Expect tens of kilobytes per plate. If the reviewer finds a plate flatter than the
+  study, raise the plate resolution for that fold and record the size.
+- **Cover fit.** The plate fills the screen. Crop the sides, never stretch.
+- **Fallback.** When a fold has no plate (reference and Gate 0 folds), keep flat
+  kozo or sumi.
+- **Clock colour.** The renderer's Auto colour chooses ink or bone from the plate
+  luminance under the clock. Add a contrast check: each variant's plate and the
+  default clock colour reach at least 4.5:1 across the clock zone. Record the colour
+  pair in `meta.json`.
+- **`meta.json` record.** Add `backdrop` with the plate hashes, the fit method, the
+  mean and edge colours, and the contrast ratio.
 
 ## Automated checks (fail the batch)
 
 - Output passes `validate_content.py` structure checks: 1440 px high, alpha present,
-  transparent pixels present, light and dark alpha identical, hashes match.
+  transparent pixels present, hashes match. Each variant is checked against its own
+  alpha.
+- Backdrop plates contain no trace of the subject or its shadow (compare the plate
+  against the study outside the mask) and meet the clock contrast check above.
 - No opaque pixel touches the canvas edge (a sign of a clipped subject).
 - Halo check: semi-transparent edge pixels have no strong backdrop tint.
 - Shadow check: no large low-saturation, low-contrast region attached below the
@@ -106,7 +149,8 @@ service.**
 
 ## Human review (per fold)
 
-The reviewer checks each fold on both backgrounds and records **accept** or
+The reviewer checks each fold in both variants on their own backdrops, and records
+**accept** or
 **reject with a reason**:
 
 - Reads as folded paper, matching §4.1, not glossy, plastic or low-poly 3D.
@@ -139,7 +183,7 @@ with these ten, keeping the Blender records as history:
 | 019 | Bottlenose Dolphin | Smooth grey with little texture |
 | 029 | Arctic Fox | White subject, fur-like folds |
 | 061 | Ocellaris Clownfish | Fins, saturated colour |
-| 076 | Common Raven | Black subject on dark sumi |
+| 076 | Common Raven | Black subject; grey-blue light backdrop, rust-red dark backdrop |
 | 090 | Waratah | Full-width flower |
 
 All ten fall inside the January 2028 window, so pilot work counts toward launch.
@@ -191,9 +235,24 @@ setup and trademark. These remain open in [Release gates](RELEASE_GATES.md).
 
 ## Codex task
 
-> Implement docs/ART_CUTOUT_BRIEF.md up to the human-review boundary. Build
-> `tools/content/cutout_studies.py` with tests and the automated checks. Run it on
-> the ten Gate 0 pilot folds only. Write candidate folders, contact sheets on both
-> backgrounds, and a run log with model details. Do not set any approval or rights
-> field. Update docs/CONTENT.md and docs/RELEASE_GATES.md. Verify, commit and push
-> to main, then stop for review before processing more folds.
+> Rework the pilot to match the amended docs/ART_CUTOUT_BRIEF.md. The ten pilot
+> folds already in `content/production` were built with the dark variant derived
+> from the light one, so regenerate them with a separate dark cutout and add the
+> backdrop plates. Move them out of `content/production` into a candidate folder if
+> the release validator or the asset pack could ever treat them as shippable. Then:
+>
+> 1. Update `cutout_studies.py`, `validate_content.py`, the production clock sweep
+>    and their tests for per-variant masks and for backdrops.
+> 2. Teach the renderer (`WallpaperRenderer.kt`) to draw the fold's backdrop plate
+>    cover-fit with one shared grain texture, falling back to flat kozo or sumi.
+>    Keep the Auto clock colour readable (4.5:1) on every plate.
+> 3. Change the default clock layout to Inline (`HH:MM` on one horizontal line), in
+>    `core`, `OrihonRepository.kt` and any test fixtures. Keep Stacked as an option.
+>    Check that `09:11` and `23:59` fit at 100% size, that Auto depth still holds,
+>    and that the 1,440-minute sweep passes in both variants.
+> 4. Regenerate the review sheets (both variants on their own backdrops with the
+>    inline clock). Update docs/CONTENT.md, docs/RELEASE_GATES.md and
+>    docs/DEVICE_TESTS.md. Do not set any approval or rights field.
+>
+> Verify, make one commit per numbered item, push each to main, and stop for review
+> before processing more folds.

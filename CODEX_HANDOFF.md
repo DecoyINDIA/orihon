@@ -185,7 +185,7 @@ The live depth clock includes the default face, Auto layout and light and dark v
 
 | Control | Range | Default |
 |---|---|---|
-| Layout | Stacked (HH over MM) / Inline (HH:MM) / Date only / None | Stacked |
+| Layout | Stacked (HH over MM) / Inline (HH:MM) / Date only / None | **Inline** (amended 3 Dec 2026; was Stacked) |
 | Face | 4 faces (§2.4) | Fraunces Light |
 | Size | 60–140% | 100% |
 | Vertical position | Top band 8–45% of height, snapping to the safe zone | 18% |
