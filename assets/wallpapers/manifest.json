@@ -3930,16 +3930,16 @@
       "filename": "198-green-shield-bug.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "24b857aefbb96bde3e6cf2f2f59d9900a894b8918b8dd7bfc7509333dc12e292",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ad117267ee6d11d6718f07400ea76975cca47508c5b81705eddbeb2d4d8f4f23",
+          "status": "verified"
         }
       }
     },
@@ -3950,16 +3950,16 @@
       "filename": "199-cornflower.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "904eb9ae3e55d2cecd940ae84333c35161ad332a2f6eaa72ce2dca0046ca5597",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3528f9cec72e70df3bb417321350cac6b204a4f708d6ac54fe93815cbbea046f",
+          "status": "verified"
         }
       }
     },
@@ -3970,10 +3970,10 @@
       "filename": "200-eurasian-oystercatcher.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ee3cc89c112958336f41e39d260aec299e78cec1bddcbc04927b6b5a4aab3e06",
+          "status": "verified"
         },
         "dark": {
           "width": null,
