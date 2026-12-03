@@ -6030,16 +6030,16 @@
       "filename": "303-andean-condor.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "cb30eab83dde1adad69fb0a5c68fad19e6b0721a4caa14e5be45223bb2f0cc6a",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "fa5fd3e97021d3799ec72ac7179639246d9a87ba72182c9f62e24bbeef8b3b40",
+          "status": "verified"
         }
       }
     },
@@ -6050,16 +6050,16 @@
       "filename": "304-roseate-spoonbill.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "41ec626a12d4be7ac51476fcd8b7955fbf00b1c3c47922bde6088e11804ab7d4",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7caa10050a635e01ce24e664e60b247c28f325d64df2f652e97fbb6468d556aa",
+          "status": "verified"
         }
       }
     },
@@ -6070,10 +6070,10 @@
       "filename": "305-axolotl.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "cc432562d8b7101c0c46c1d529f2e9532730f4ce90cba3110f042b78c48f2006",
+          "status": "verified"
         },
         "dark": {
           "width": null,
