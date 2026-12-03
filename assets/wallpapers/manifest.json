@@ -5330,16 +5330,16 @@
       "filename": "268-atlantic-puffin.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c3ffcfcf4d8409d33aa706fb3fc498ae769f5250e4a5fbb1929676179f899cab",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c6b360c6a51df418677503a07352b19c0bc4242055f7ef23dae7c377842fe928",
+          "status": "verified"
         }
       }
     },
@@ -5350,16 +5350,16 @@
       "filename": "269-emperor-moth.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "311fda6cc0784d79207e118a13deda8576066aebf8a756d58c891610230160f9",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "6039e28e45567589f13fe9247f271c391ac75a9ee95d22bb5e23b14ebffe0439",
+          "status": "verified"
         }
       }
     },
@@ -5370,10 +5370,10 @@
       "filename": "270-galapagos-tortoise.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7ab6862250f328e2b1d0b5465430f07a11c2e902967f41181e0ea23a220fe8fd",
+          "status": "verified"
         },
         "dark": {
           "width": null,
