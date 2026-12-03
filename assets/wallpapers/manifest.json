@@ -4930,16 +4930,16 @@
       "filename": "248-garden-cosmos.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "2e14e01ae4797634e54cef0ae0400870f2abc09dc4320869d7dd618450cd6fa7",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b1ee185d005dbe2642e861ee9ad6cbc2d58abb8cdb35f5f2b7f3771843bcf674",
+          "status": "verified"
         }
       }
     },
@@ -4950,16 +4950,16 @@
       "filename": "249-lowland-tapir.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "56466627cc454ce5d4c7565c83d818b744ddcb862ef3c772be38e0b497a3247f",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "902fe04f22cf192fa3a285d0866b50b63fa031083360645856b338ae452626ec",
+          "status": "verified"
         }
       }
     },
@@ -4970,10 +4970,10 @@
       "filename": "250-northern-cardinal.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "0238ca0fc75b1ee455ced35da2a1cb4a3535ac010523b1098cd45fef6cb20175",
+          "status": "verified"
         },
         "dark": {
           "width": null,
