@@ -4176,10 +4176,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3b18df750a2eabbf8d7061dc3f8079fc8c1e1e9985fd0708ae038135a1d4c23d",
+          "status": "verified"
         }
       }
     },
@@ -4190,16 +4190,16 @@
       "filename": "211-scarlet-ibis.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "869aaefce03a512dce145cbaea956039a78d4901a028b764b76a11c919d81281",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3f0ad7699b687a9ba7f6224486327256ef6e0d8662b4c459fea45b4a74ade9ea",
+          "status": "verified"
         }
       }
     },
@@ -4210,16 +4210,16 @@
       "filename": "212-queen-of-the-night.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ed3e4325c0d48811d0e9d8b73c5f8935f78445916a7add8802f23a607a47f73d",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "90a0669a041dcd94232e84d94500724a5e66ebaaefc80c1c59ba489dad5ab36e",
+          "status": "verified"
         }
       }
     },
