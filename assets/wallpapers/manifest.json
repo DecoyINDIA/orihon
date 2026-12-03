@@ -3830,16 +3830,16 @@
       "filename": "193-crimson-rose.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "6c5ab2aeb8d7aea2a5a2c657ec630aadbccdabcd53b0692913651174a9269799",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d553c84f914aea145bfd11628fbb59e4a4fcff9d8a52bdd5c99375e22936e9db",
+          "status": "verified"
         }
       }
     },
@@ -3856,10 +3856,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7477ed14aa71e07bcf927d351092a468269366beefa2e96b7765751282d99718",
+          "status": "verified"
         }
       }
     },
@@ -3870,16 +3870,16 @@
       "filename": "195-giant-prickly-stick-insect.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "226f9ede5ed6dd2f799a1df1fadd669173e200a9b9f7ac41dc1e30c7fc7042ee",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "01099f06ac8fe042d1ea8cf87c552f81b215ba5f0a88ae38d69e69e8b2df4554",
+          "status": "verified"
         }
       }
     },
