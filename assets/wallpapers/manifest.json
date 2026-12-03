@@ -3410,16 +3410,16 @@
       "filename": "172-asian-elephant.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8e7b2f16fc235cd69b479ca7190a7f560243954c9475b689b4e55bd31c72eff6",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c24eca4a9b97d01d916114231d3393a468d35d79fb6a528f3fcb7cc08c8ac4b2",
+          "status": "verified"
         }
       }
     },
@@ -3450,16 +3450,16 @@
       "filename": "174-nine-banded-armadillo.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "647b5505e12cf9c9b27ec12e19fdc1b336708a71ea9b7f92b294ed94f31a0a56",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "bc0a7e458ae8c1d39ec81d27bf5f4e1c3efcef2e5a1694a1dfe14c7e6a9486aa",
+          "status": "verified"
         }
       }
     },
@@ -3470,10 +3470,10 @@
       "filename": "175-barberton-daisy.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3cd5b40b299023613c6fa5a9dbe76e53ba6b886d9bd2aab57e4e34072e132341",
+          "status": "verified"
         },
         "dark": {
           "width": null,
