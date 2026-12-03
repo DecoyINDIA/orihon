@@ -18,7 +18,7 @@ enum class FoldLabel { AUTO, SHOW, HIDE }
 enum class ClockColour { AUTO, SHU }
 
 data class ClockSettings(
-    val layout: ClockLayout = ClockLayout.STACKED,
+    val layout: ClockLayout = ClockLayout.INLINE,
     val face: ClockFace = ClockFace.FRAUNCES_LIGHT,
     val depth: ClockDepth = ClockDepth.AUTO,
     val alignment: ClockAlignment = ClockAlignment.CENTRE,

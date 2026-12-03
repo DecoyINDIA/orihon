@@ -1,5 +1,7 @@
 package com.orihon.app.platform
 
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import java.io.ByteArrayInputStream
 import java.io.InputStream
 import javax.crypto.Cipher
@@ -7,6 +9,9 @@ import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.SecretKeySpec
 
 private val artMagic = "ORIHON01".toByteArray(Charsets.US_ASCII)
+
+internal fun decodeArt(path: String, open: (String) -> InputStream, keyHex: String): Bitmap? =
+    runCatching { openSubject(open(path), keyHex).use { BitmapFactory.decodeStream(it) } }.getOrNull()
 
 /** Authentication completes before any decrypted bytes reach the image decoder. */
 internal fun openSubject(input: InputStream, keyHex: String): InputStream {

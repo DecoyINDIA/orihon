@@ -19,6 +19,7 @@ data class WallpaperScene(
     val quietAnchor: SubjectAnchor = SubjectAnchor(y = .42f),
     val contentMissing: Boolean = false,
     val presentationToken: String? = null,
+    val backdropAssetPath: String? = null,
 )
 
 /** Application implements this durable bridge. A service can start before any Activity exists. */

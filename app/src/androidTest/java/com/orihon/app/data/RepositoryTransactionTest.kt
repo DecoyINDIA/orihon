@@ -7,6 +7,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.orihon.app.platform.WallpaperSurface
 import com.orihon.core.ClockFace
+import com.orihon.core.ClockLayout
 import com.orihon.core.ClockSettings
 import com.orihon.core.Hemisphere
 import com.orihon.core.RotationMode
@@ -124,6 +125,19 @@ class RepositoryTransactionTest {
         val scene = recreated.wallpaperScene(second, WallpaperSurface.HOME)
         assertTrue(scene.foldNo in recreated.availableIds)
         assertEquals(ClockFace.FRAUNCES_ITALIC, scene.clock.face)
+    }
+
+    @Test fun defaultLayoutIsInlineAndAnExplicitStackedChoiceSurvivesRecreation() {
+        assertEquals(ClockLayout.INLINE, repository.previewScene().clock.layout)
+        assertTrue(prefs.edit().putString("settings", """{"clock":{}}""").commit())
+        val restored = OrihonRepository(context)
+        assertEquals(ClockLayout.INLINE, restored.previewScene().clock.layout)
+
+        restored.clock(restored.settings.value.clock.copy(layout = ClockLayout.STACKED))
+        assertEquals(ClockLayout.STACKED, OrihonRepository(context).previewScene().clock.layout)
+
+        restored.clock(ClockSettings())
+        assertEquals(ClockLayout.INLINE, OrihonRepository(context).previewScene().clock.layout)
     }
 
     private class IsolatedContext(base: Context) : ContextWrapper(base) {

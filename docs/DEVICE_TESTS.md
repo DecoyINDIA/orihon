@@ -57,10 +57,15 @@ personal information from evidence before sharing it.
 
 ## Legibility, accessibility and speed
 
-- Render every shipped fold at all 1,440 minute values with the real fonts. Check
-  alpha coverage per digit, viewport fit and the nudge/reduce/front fallback.
+- Render every shipped fold at all 1,440 minute values in both light and dark
+  with Inline, the default layout, and the bundled fonts. Check alpha coverage
+  per digit, viewport fit and the nudge/reduce/front fallback.
   Three reference artworks do not satisfy the complete production-content gate.
-- Test stacked, inline, date-only and no-clock layouts, all faces, 60–140% size,
+- On a fresh install and after **Reset clock settings**, check that the time is
+  on one horizontal line. At 100% size, check that **09:11** and **23:59** fit in
+  both variants with Auto depth. Select **Stacked**, restart the app and confirm
+  that the selected layout persists.
+- Test Inline, Stacked, date-only and no-clock layouts, all faces, 60–140% size,
   extreme positions and budget values. Include landscape and unusually narrow
   screens. Long localized dates and 12-hour period labels must fit.
 - Enable TalkBack, 200% font size, large display size, dark mode, RTL pseudo-locale

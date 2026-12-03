@@ -80,7 +80,7 @@ class ShareCards(context: Context) {
         val colour = colours(dark)
         val bitmap = WallpaperRenderer(context).use { renderer ->
             val scene = repository.previewScene(entry.fold.number, now).copy(
-                subjectAssetPath = entry.assetPath(if (dark) "dark" else "light"), contentMissing = false,
+                subjectAssetPath = entry.assetPath(if (dark) "dark" else "light"), backdropAssetPath = null, contentMissing = false,
                 clock = noClock(), clockAnchor = SubjectAnchor(.5f, .15f, .66f), name = "", fieldNote = "",
             )
             renderer.renderBitmap(WIDTH, HEIGHT, scene, now)
@@ -150,7 +150,8 @@ class ShareCards(context: Context) {
                     block(canvas, date.format(DateTimeFormatter.ofPattern("d MMM", locale)), x, y, cellWidth, 30, sans, 22f, 20f, colour.ink, Layout.Alignment.ALIGN_CENTER)
                     if (entry != null) {
                         val scene = repository.previewScene(entry.fold.number, now).copy(
-                            subjectAssetPath = entry.assetPath(if (colour.background == SUMI) "dark" else "light"), contentMissing = false,
+                            subjectAssetPath = entry.assetPath(if (colour.background == SUMI) "dark" else "light"),
+                            backdropAssetPath = null, contentMissing = false,
                             clock = noClock(), clockAnchor = SubjectAnchor(.5f, .015f, .65f), name = "", fieldNote = "",
                         )
                         val art = renderer.renderBitmap(cellWidth, 204, scene, now)

@@ -3,12 +3,15 @@ package com.orihon.app.platform
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.BitmapShader
 import android.graphics.BlurMaskFilter
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
-import android.graphics.RadialGradient
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffColorFilter
 import android.graphics.Rect
+import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
 import android.text.format.DateFormat
@@ -17,6 +20,7 @@ import android.text.StaticLayout
 import android.text.TextDirectionHeuristics
 import android.text.TextPaint
 import com.orihon.app.R
+import com.orihon.app.BuildConfig
 import com.orihon.core.AlphaMask
 import com.orihon.core.ClockAlignment
 import com.orihon.core.ClockColour
@@ -30,20 +34,24 @@ import com.orihon.core.ClockText
 import com.orihon.core.DepthSolution
 import com.orihon.core.DepthSolver
 import com.orihon.core.FoldLabel
+import java.io.InputStream
 import java.time.ZonedDateTime
 import java.util.Locale
 import kotlin.math.floor
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.pow
 import kotlin.math.roundToInt
-import kotlin.random.Random
 
 /** Software-canvas compositor shared by the live engine, preview, static export and tests.
  * Background and art/shadow layers are cached. Only clock glyphs change each minute.
  * The instance belongs to one rendering thread; close it when its surface disappears.
  */
-class WallpaperRenderer(private val context: Context) : AutoCloseable {
+class WallpaperRenderer(
+    private val context: Context,
+    private val openAsset: (String) -> InputStream = { context.assets.open(it) },
+) : AutoCloseable {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         typeface = context.resources.getFont(R.font.instrument_sans)
@@ -55,7 +63,11 @@ class WallpaperRenderer(private val context: Context) : AutoCloseable {
         ClockFace.FRAUNCES_ITALIC to context.resources.getFont(R.font.fraunces_light_italic),
     )
     private var layerKey: LayerKey? = null
+    private var backgroundKey: BackgroundKey? = null
     private var background: Bitmap? = null
+    private var grain: Bitmap? = null
+    internal var autoClockColour = INK
+        private set
     private var art: Bitmap? = null
     private var subjectMask = AlphaMask(1, 1, byteArrayOf(0))
     private var cachedClockKey: ClockKey? = null
@@ -88,8 +100,11 @@ class WallpaperRenderer(private val context: Context) : AutoCloseable {
         if (width <= 0 || height <= 0) return
         val quiet = surface == WallpaperSurface.LOCK_PAPER
         val anchor = if (quiet) scene.quietAnchor else scene.clockAnchor
+        ensureBackground(BackgroundKey(width, height, scene.backdropAssetPath, scene.dark))
         ensureLayers(LayerKey(width, height, scene.subjectAssetPath, scene.dark, anchor))
-        background?.let { canvas.drawBitmap(it, 0f, 0f, null) }
+        val studyBackdrop = background
+        if (studyBackdrop != null) canvas.drawBitmap(studyBackdrop, 0f, 0f, null)
+        else canvas.drawColor(if (scene.dark) SUMI else KOZO)
         var config = scene.clock.normalized()
         val text = ClockFormatter.format(now.toLocalDateTime(), config, Locale.getDefault(), DateFormat.is24HourFormat(context))
         val hasClock = !quiet && config.layout != ClockLayout.NONE
@@ -102,10 +117,10 @@ class WallpaperRenderer(private val context: Context) : AutoCloseable {
             solution = solveDepth(config, text, width, height)
         }
         lastDepthSolution = solution
-        if (hasClock && solution?.placement?.inFront == false) drawClock(canvas, config, text, solution.placement, scene.dark)
+        if (hasClock && solution?.placement?.inFront == false) drawClock(canvas, config, text, solution.placement)
         art?.let { canvas.drawBitmap(it, 0f, 0f, null) }
-        if (hasClock && solution?.placement?.inFront == true) drawClock(canvas, config, text, solution.placement, scene.dark)
-        if (hasClock && solution != null) drawSmallClockLabels(canvas, config, text, solution.placement, scene.dark)
+        if (hasClock && solution?.placement?.inFront == true) drawClock(canvas, config, text, solution.placement)
+        if (hasClock && solution != null) drawSmallClockLabels(canvas, config, text, solution.placement)
         val showLabel = surface != WallpaperSurface.HOME && config.label != FoldLabel.HIDE
         if (showLabel && scene.name.isNotBlank()) drawFoldLabel(canvas, scene)
     }
@@ -121,36 +136,53 @@ class WallpaperRenderer(private val context: Context) : AutoCloseable {
         return solution
     }
 
+    private fun ensureBackground(key: BackgroundKey) {
+        if (backgroundKey == key) return
+        background?.recycle()
+        background = null
+        backgroundKey = key
+        autoClockColour = if (key.dark) BONE else INK
+        val plate = key.path?.let { decodeArt(it, openAsset, BuildConfig.ART_KEY) } ?: return
+        try {
+            val scale = max(key.width.toFloat() / plate.width, key.height.toFloat() / plate.height)
+            val left = (key.width - plate.width * scale) / 2f
+            val top = (key.height - plate.height * scale) / 2f
+            val destination = RectF(left, top, left + plate.width * scale, top + plate.height * scale)
+            val visibleClockZone = Rect(
+                (floor(-left / scale).toInt() - 1).coerceAtLeast(0),
+                (floor(-top / scale).toInt() - 1).coerceAtLeast(0),
+                (ceil((key.width - left) / scale).toInt() + 1).coerceAtMost(plate.width),
+                (ceil((key.height * .55f - top) / scale).toInt() + 1).coerceAtMost(plate.height),
+            )
+            autoClockColour = plateClockColour(plate, visibleClockZone)
+            val texture = grain ?: BitmapFactory.decodeResource(context.resources, R.drawable.paper_grain).also { grain = it }
+            val grainPaint = Paint().apply {
+                shader = BitmapShader(texture, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT)
+                // Add grain in the direction that preserves or improves the chosen contrast.
+                colorFilter = PorterDuffColorFilter(if (autoClockColour == INK) Color.WHITE else Color.BLACK,
+                    PorterDuff.Mode.SRC_IN)
+            }
+            background = Bitmap.createBitmap(key.width, key.height, Bitmap.Config.ARGB_8888).also {
+                val canvas = Canvas(it)
+                canvas.drawBitmap(plate, null, destination, Paint(Paint.FILTER_BITMAP_FLAG))
+                canvas.drawPaint(grainPaint)
+            }
+        } finally {
+            plate.recycle()
+        }
+    }
+
     private fun ensureLayers(key: LayerKey) {
         if (layerKey == key) return
-        background?.recycle()
         art?.recycle()
+        art = null
         layerKey = key
         cachedClockKey = null
         val w = key.width
         val h = key.height
-        background = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { bitmap ->
-            val c = Canvas(bitmap)
-            val base = if (key.dark) SUMI else KOZO
-            c.drawColor(base)
-            paint.shader = RadialGradient(w * .2f, h * .05f, max(w, h) * .9f,
-                if (key.dark) intArrayOf(0x13372F25, 0x0016130F) else intArrayOf(0x1CFFFFFF, 0x0C615242), null, Shader.TileMode.CLAMP)
-            c.drawRect(0f, 0f, w.toFloat(), h.toFloat(), paint)
-            paint.shader = null
-            paint.color = if (key.dark) 0x07E8E1D4 else 0x072A2622
-            paint.strokeWidth = max(.5f, w / 1600f)
-            val random = Random(745)
-            repeat(700) {
-                val x = random.nextFloat() * w
-                val y = random.nextFloat() * h
-                c.drawLine(x, y, x + random.nextFloat() * w * .012f, y + random.nextFloat() * h * .003f, paint)
-            }
-        }
-        art = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         subjectMask = AlphaMask(1, 1, byteArrayOf(0))
-        val source = key.path?.let { path -> runCatching {
-            openSubject(context.assets.open(path), com.orihon.app.BuildConfig.ART_KEY).use { BitmapFactory.decodeStream(it) }
-        }.getOrNull() } ?: return
+        val source = key.path?.let { decodeArt(it, openAsset, BuildConfig.ART_KEY) } ?: return
+        art = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         try {
             val scaledWidth = (w * key.anchor.scale.coerceIn(.1f, 1.2f)).roundToInt().coerceAtLeast(1)
             val scaledHeight = (source.height * scaledWidth.toFloat() / source.width).roundToInt().coerceAtLeast(1)
@@ -169,6 +201,21 @@ class WallpaperRenderer(private val context: Context) : AutoCloseable {
                 if (scaled !== source) scaled.recycle()
             }
         } finally { source.recycle() }
+    }
+
+    private fun plateClockColour(plate: Bitmap, zone: Rect): Int {
+        val pixels = IntArray(zone.width() * zone.height())
+        plate.getPixels(pixels, 0, zone.width(), zone.left, zone.top, zone.width(), zone.height())
+        val ink = luminance(INK)
+        val bone = luminance(BONE)
+        var minInk = Double.POSITIVE_INFINITY
+        var minBone = Double.POSITIVE_INFINITY
+        for (pixel in pixels) {
+            val light = luminance(pixel)
+            minInk = min(minInk, (max(ink, light) + .05) / (min(ink, light) + .05))
+            minBone = min(minBone, (max(bone, light) + .05) / (min(bone, light) + .05))
+        }
+        return if (minInk >= minBone) INK else BONE
     }
 
     private fun drawShadow(canvas: Canvas, subject: Bitmap, left: Int, top: Int, blur: Float, offset: Float, opacity: Float) {
@@ -220,10 +267,10 @@ class WallpaperRenderer(private val context: Context) : AutoCloseable {
         return result
     }
 
-    private fun drawClock(canvas: Canvas, config: ClockSettings, text: ClockText, placement: ClockPlacement, dark: Boolean) {
+    private fun drawClock(canvas: Canvas, config: ClockSettings, text: ClockText, placement: ClockPlacement) {
         paint.shader = null
         paint.alpha = 255
-        paint.color = if (config.colour == ClockColour.SHU) SHU else if (dark) BONE else INK
+        paint.color = if (config.colour == ClockColour.SHU) SHU else autoClockColour
         glyphs(config, text, placement, canvas.width).forEach { glyph ->
             paint.typeface = glyph.face
             paint.textSize = glyph.size
@@ -232,11 +279,11 @@ class WallpaperRenderer(private val context: Context) : AutoCloseable {
     }
 
     /** Date and AM/PM remain foreground text, independent of the decorative occlusion layer. */
-    private fun drawSmallClockLabels(canvas: Canvas, config: ClockSettings, text: ClockText, placement: ClockPlacement, dark: Boolean) {
+    private fun drawSmallClockLabels(canvas: Canvas, config: ClockSettings, text: ClockText, placement: ClockPlacement) {
         if (config.layout == ClockLayout.NONE) return
         val w = canvas.width.toFloat()
         labelPaint.typeface = context.resources.getFont(R.font.instrument_sans)
-        labelPaint.color = if (dark) BONE else INK
+        labelPaint.color = autoClockColour
         labelPaint.textAlign = when (config.alignment) {
             ClockAlignment.LEFT -> Paint.Align.LEFT
             ClockAlignment.CENTRE -> Paint.Align.CENTER
@@ -309,12 +356,15 @@ class WallpaperRenderer(private val context: Context) : AutoCloseable {
     override fun close() {
         background?.recycle(); background = null
         art?.recycle(); art = null
+        grain?.recycle(); grain = null
+        backgroundKey = null
         layerKey = null
         cachedClockKey = null
         cachedSolution = null
         subjectMask = AlphaMask(1, 1, byteArrayOf(0))
     }
 
+    private data class BackgroundKey(val width: Int, val height: Int, val path: String?, val dark: Boolean)
     private data class LayerKey(val width: Int, val height: Int, val path: String?, val dark: Boolean, val anchor: SubjectAnchor)
     private data class ClockKey(val layer: LayerKey?, val config: ClockSettings, val hour: String, val minute: String)
     companion object {
@@ -323,5 +373,13 @@ class WallpaperRenderer(private val context: Context) : AutoCloseable {
         const val INK = -0xD5D9DE // #2A2622
         const val BONE = -0x171E2C // #E8E1D4
         const val SHU = -0x37BBD1 // #C8442F
+
+        private val linear = DoubleArray(256) {
+            val srgb = it / 255.0
+            if (srgb <= .04045) srgb / 12.92 else ((srgb + .055) / 1.055).pow(2.4)
+        }
+
+        private fun luminance(colour: Int): Double =
+            .2126 * linear[Color.red(colour)] + .7152 * linear[Color.green(colour)] + .0722 * linear[Color.blue(colour)]
     }
 }

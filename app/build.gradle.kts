@@ -5,6 +5,11 @@ plugins {
 
 val validateProductionArt = providers.gradleProperty("orihon.validateProductionArt")
     .map { it.toBooleanStrict() }.orElse(false)
+val candidateArtDir = providers.gradleProperty("orihon.candidateArtDir")
+val candidateClockFolds = providers.gradleProperty("orihon.candidateClockFolds").orElse("")
+require(!validateProductionArt.get() || !candidateArtDir.isPresent) {
+    "The candidate clock sweep and production clock sweep require separate runs."
+}
 
 val encryptArt = providers.gradleProperty("orihon.encryptArt").map { it.toBooleanStrict() }.orElse(false)
 val artKey = if (encryptArt.get()) providers.environmentVariable("ORIHON_ART_KEY").orNull else null
@@ -74,14 +79,25 @@ tasks.withType<Test>().configureEach {
     systemProperty("robolectric.dependency.repo.url", "https://repo.maven.apache.org/maven2")
     systemProperty("orihon.validateProductionArt", validateProductionArt.get())
     systemProperty("orihon.projectRoot", rootProject.projectDir.absolutePath)
+    systemProperty("orihon.candidateClockFolds", candidateClockFolds.get())
+    candidateArtDir.orNull?.let { path ->
+        val candidateDirectory = rootProject.file(path)
+        systemProperty("orihon.candidateArtDir", candidateDirectory.absolutePath)
+        inputs.dir(candidateDirectory)
+    }
     maxHeapSize = "1024m"
     if (name == "testDebugUnitTest") {
-        val scope = if (validateProductionArt.get()) "production" else "reference"
+        val scope = when {
+            candidateArtDir.isPresent -> "candidate"
+            validateProductionArt.get() -> "production"
+            else -> "reference"
+        }
         outputs.file(rootProject.layout.buildDirectory.file("reports/clock/$scope-clock.json"))
         inputs.files(rootProject.file("core/src/main/kotlin/com/orihon/core/Clock.kt"),
             file("src/main/java/com/orihon/app/platform/WallpaperRenderer.kt"),
             file("src/main/java/com/orihon/app/platform/SubjectArt.kt"),
-            file("src/main/java/com/orihon/app/platform/WallpaperScene.kt"))
+            file("src/main/java/com/orihon/app/platform/WallpaperScene.kt"),
+            file("src/main/res/drawable-nodpi/paper_grain.png"))
     }
 }
 

@@ -29,8 +29,17 @@ fun ClockScreen(repository: OrihonRepository, now: ZonedDateTime) {
         PaperPreview(repository.previewScene(now = now), now, Modifier.align(Alignment.CenterHorizontally).width(240.dp).height(374.dp))
         Column(Modifier.padding(24.dp)) {
             SettingSection(uiResources.getString(R.string.ui_layout_a51190)) {
-                ChoiceRow(listOf(uiResources.getString(R.string.ui_stacked_c2fed7), uiResources.getString(R.string.ui_inline_99ed40), uiResources.getString(R.string.ui_date_only_3280b0), uiResources.getString(R.string.ui_none_dc937b)), clock.layout.ordinal,
-                    { change(clock.copy(layout = ClockLayout.entries[it])) })
+                val layouts = listOf(
+                    ClockLayout.INLINE to R.string.ui_inline_99ed40,
+                    ClockLayout.STACKED to R.string.ui_stacked_c2fed7,
+                    ClockLayout.DATE_ONLY to R.string.ui_date_only_3280b0,
+                    ClockLayout.NONE to R.string.ui_none_dc937b,
+                )
+                ChoiceRow(
+                    layouts.map { (_, label) -> uiResources.getString(label) },
+                    layouts.indexOfFirst { (layout, _) -> layout == clock.layout },
+                    { change(clock.copy(layout = layouts[it].first)) },
+                )
             }
             SettingSection(uiResources.getString(R.string.ui_face_304afc)) {
                 ChoiceRow(listOf("Fraunces Light", "Fraunces Soft", "Instrument Sans", "Fraunces Italic"), clock.face.ordinal,

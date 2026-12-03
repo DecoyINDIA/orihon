@@ -32,8 +32,11 @@ data class FoldContent(
     val assetDirectory: String = "folds/2028/${fold.number.toString().padStart(3, '0')}",
     /** Display copy may be translated; Fold remains the canonical catalogue identity. */
     val displayName: String = fold.name,
+    val backdropVariants: Set<String> = emptySet(),
 ) {
     fun assetPath(variant: String): String = "$assetDirectory/subject_$variant.webp"
+    fun backdropPath(variant: String): String? =
+        if (variant in backdropVariants) "$assetDirectory/backdrop_$variant.webp" else null
 }
 
 data class AppSettings(
@@ -96,7 +99,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
             FoldContent(fold, note, source, assetPresent && (BuildConfig.REFERENCE_CONTENT || approved),
                 metadata?.optString("art_status") ?: "missing",
                 anchor("clock", SubjectAnchor()), anchor("quiet", SubjectAnchor(y = .42f)),
-                metadata?.optString("designer").orEmpty())
+                metadata?.optString("designer").orEmpty(), backdropVariants = backdropVariants(metadata))
         }
         editionContent = entries.associateBy { it.fold.number }
         catalogue = Catalogue.fromFolds(entries.map { it.fold })
@@ -161,13 +164,16 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
     private fun scene(number: Int?, now: ZonedDateTime, clock: ClockSettings, token: String? = null,
                       editionYear: Int = displayYear(now.toLocalDate())): WallpaperScene {
         val entry = number?.let { contentForEdition(editionYear)[it] }
+        val art = entry?.takeIf { it.artAvailable }
         val dark = dark(now)
+        val variant = if (dark) "dark" else "light"
         return WallpaperScene(
-            subjectAssetPath = entry?.takeIf { it.artAvailable }?.assetPath(if (dark) "dark" else "light"),
+            subjectAssetPath = art?.assetPath(variant),
             foldNo = entry?.fold?.number ?: 0, name = entry?.displayName.orEmpty(), fieldNote = entry?.note.orEmpty(),
             dark = dark, clock = clock, clockAnchor = entry?.clockAnchor ?: SubjectAnchor(),
             quietAnchor = entry?.quietAnchor ?: SubjectAnchor(y = .42f), contentMissing = entry?.artAvailable != true,
             presentationToken = token,
+            backdropAssetPath = art?.backdropPath(variant),
         )
     }
 
@@ -482,10 +488,16 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
             val source = row.optString("field_note_source")
             FoldContent(fold, row.optString("field_note").takeIf { source.startsWith("https://") }.orEmpty(), source,
                 available, meta?.optString("art_status").orEmpty(), anchor("clock", SubjectAnchor()),
-                anchor("quiet", SubjectAnchor(y = .42f)), meta?.optString("designer").orEmpty(), directory)
+                anchor("quiet", SubjectAnchor(y = .42f)), meta?.optString("designer").orEmpty(), directory,
+                backdropVariants = backdropVariants(meta))
         }
         schedule to entries.associateBy { it.fold.number }
     }.getOrDefault(null to emptyMap())
+
+    private fun backdropVariants(meta: JSONObject?): Set<String> {
+        val backdrop = meta?.optJSONObject("backdrop") ?: return emptySet()
+        return setOf("light", "dark").filterTo(mutableSetOf()) { backdrop.optJSONObject(it) != null }
+    }
 
     private data class FrameDraft(val token: String, val key: String, val context: String, val date: LocalDate, val result: PageSelection)
     private data class PendingPage(val token: String, val date: LocalDate, val context: String,
@@ -552,7 +564,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
             defaults.copy(hemisphere = o.enum("hemisphere", defaults.hemisphere), theme = o.enum("theme", defaults.theme),
                 rotation = o.enum("rotation", defaults.rotation), onboarded = o.optBoolean("onboarded"),
                 referenceNumber = if (BuildConfig.REFERENCE_CONTENT) o.optInt("reference", 0).takeIf { it in editionAvailableIds } else null,
-                clock = ClockSettings(layout = c.enum("layout", ClockLayout.STACKED), face = c.enum("face", ClockFace.FRAUNCES_LIGHT),
+                clock = ClockSettings(layout = c.enum("layout", defaults.clock.layout), face = c.enum("face", ClockFace.FRAUNCES_LIGHT),
                     depth = c.enum("depth", ClockDepth.AUTO), alignment = c.enum("alignment", ClockAlignment.CENTRE),
                     sizeScale = c.optDouble("size", 1.0).toFloat(), verticalFraction = c.optDouble("vertical", .18).toFloat(),
                     occlusionBudget = c.optDouble("budget", .25).toFloat(), showDate = c.optBoolean("showDate", true),

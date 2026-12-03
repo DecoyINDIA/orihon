@@ -2,8 +2,8 @@
   "schema_version": 1,
   "mode": "proposal_only",
   "source_sha256": {
-    "app/src/main/java/com/orihon/app/ui/ClockScreen.kt": "9c48670e07421211b6e38c44c3ae17f27910a050418ef90a205a91eeb74a3be9",
-    "app/src/main/java/com/orihon/app/ui/Components.kt": "c6feb3e40f5f747936af0eb8ea3984f692ed00ed9478dd53667acf470760133c",
+    "app/src/main/java/com/orihon/app/ui/ClockScreen.kt": "6d1d11666a1cca0aaf3009664496cdfb2e09629b9f587f995b5844b4c08389af",
+    "app/src/main/java/com/orihon/app/ui/Components.kt": "6fe038e8467340c9cc37c30302b6a62c98b88319bf854db47ab4069c6af5b127",
     "app/src/main/java/com/orihon/app/ui/Onboarding.kt": "0ebcc79ff403b39e7352c7467deec49da5e8b09cb91031b3007cb904ede20bd0",
     "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "be096fb58a88c67b4ffcef2d03f73f91644dff30beb12ec75f88f8b372e7ff2f",
     "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "1f8535abcd86fadcb401773f740be17f3c476abb6fc9ece69a1e966f808f9ecc",
@@ -322,9 +322,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 36,
-          "start": 1899,
-          "end": 1916
+          "line": 45,
+          "start": 2180,
+          "end": 2197
         }
       ]
     },
@@ -335,9 +335,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 36,
-          "start": 1845,
-          "end": 1861
+          "line": 45,
+          "start": 2126,
+          "end": 2142
         }
       ]
     },
@@ -348,9 +348,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 36,
-          "start": 1863,
-          "end": 1878
+          "line": 45,
+          "start": 2144,
+          "end": 2159
         }
       ]
     },
@@ -417,9 +417,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 36,
-          "start": 1880,
-          "end": 1897
+          "line": 45,
+          "start": 2161,
+          "end": 2178
         }
       ]
     },
@@ -430,9 +430,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 56,
-          "start": 4087,
-          "end": 4092
+          "line": 65,
+          "start": 4368,
+          "end": 4373
         }
       ]
     },
