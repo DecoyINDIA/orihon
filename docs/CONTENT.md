@@ -25,32 +25,32 @@ model was used for these studies.
 the top-level manifest: the release validator inspects each required asset,
 metadata record, source, provenance and approval.
 
-## AI study cutout pilot
+## AI study cutout workflow
 
-The ten pilot subjects use the light study files only. The original studies are
-unchanged. `tools/content/cutout_studies.py` runs the pinned BiRefNet ONNX model
+The first ten cutout experiments used only the light study and derived a dark
+variant. Those historical candidates live under
+`content/cutout-review/legacy/folds/2028/`. The original studies are unchanged.
+`tools/content/cutout_studies.py` runs the pinned BiRefNet ONNX model
 locally and checks its weight hash before inference. Install the pinned Python
 packages from `tools/content/requirements-cutout.txt`; place the exact weights in
 `build/birefnet/model.onnx` (the ignored build directory). The model revision,
 SHA-256 and model-card licence declaration are recorded in every candidate and in
+the run log. The first pilot's measurements remain in
 `content/cutout-review/run-log.json`.
 
 ```sh
-python tools/content/cutout_studies.py 1 3 4 5 16 19 29 61 76 90
+python tools/content/cutout_studies.py pilot
 python -m unittest discover -s tools/content -p 'test_cutout_studies.py'
 ```
 
 The tool refuses to overwrite reviewed content. Its threshold and background
-unmixing are heuristics, not proof that all shadow, halo or backdrop pixels have
-been removed or that fine parts survived. Its generated quick contact sheet
-approximates Android shadow rendering; the labelled native contact sheet is made
-from Android/Skia clock-sweep previews. Review full-resolution assets and 200%
+unmixing are heuristics. Review full-resolution assets and 200%
 edge crops on both backgrounds. Record any manual mask correction separately;
 none was made in this pilot. The cutout model's licence does not clear the
 unknown source generator, design IP or artwork for release. No pilot candidate
 has been approved, and the original Blender Gate 0 manifest remains unchanged.
 
-The structure check passed for all ten. The fill-width check fails for 004,
+In the first pilot, the structure check passed for all ten. The fill-width check failed for 004,
 005, 016 and 061; these candidates have not been adjusted. The native clock
 sweep reached its final depth assertion after all 28,800 frames, then failed
 because 061 never overlapped the clock in either theme. Every candidate lacks a
@@ -68,21 +68,56 @@ the failures and checks not performed; no image is ready for release.
 | `content/gate0/folds/2028/NNN/` | Ten unapproved Blender candidate layers and metadata |
 | `content/gate0/renders/NNN/` | Regenerated local PNG, inspectable Blender scene and construction record; omitted from Git |
 | `content/gate0/contact-sheet.jpg` | Labelled candidate review sheet; never a store screenshot |
-| `content/production/folds/2028/NNN/` | Unapproved AI study cutout pilot candidates; release validation rejects them |
+| `build/cutout-candidates/folds/2028/NNN/` | Ignored AI study cutout output for engineering review |
+| `content/production/folds/2028/NNN/` | Release inputs, subject to validation for each shipped fold |
 | `content/cutout-review/` | Candidate review sheets, edge crops and run record |
 | `content/production/prelude-2027/` | Explicit unapproved global December schedule; no artwork supplied |
 
-Each runtime fold directory contains `subject_light.webp`, `subject_dark.webp`
-and `meta.json`. Both subjects require a 1440-pixel-high transparent canvas, identical
-alpha geometry and no cast shadow; pilot shadow removal still needs review. The Android renderer generates a shadow from
-the alpha mask and composites it over the clock, below the paper.
+### Study cutout contract
+
+Every schema-version 1 study cutout has the following files.
+
+| File | Encoding and content |
+| --- | --- |
+| `subject_light.webp`, `subject_dark.webp` | Lossless RGBA WebP on a 1440 × 1440 canvas. Each cutout uses its own study. Crop to alpha, fit inside 94% of the canvas with Lanczos, centre it and retain transparent padding. The two alphas may differ. |
+| `backdrop_light.webp`, `backdrop_dark.webp` | Lossless RGB WebP, 270 × 600, fitted in normalized study coordinates. Fit a smooth quadratic RGB surface to background samples after excluding the subject and cast shadow. No generative inpainting. |
+| `meta.json` | Existing catalogue identity, editorial, anchor and release fields plus the variant records below. |
+
+- `variants.light` and `variants.dark` retain `sha256`, `bytes` and `size`.
+  `occlusion_mask_bbox` maps `light` and `dark` to normalized
+  `[left, top, right, bottom]` arrays from the corresponding nonzero alpha
+  bounding box, with exclusive right and bottom and six decimal places.
+- `canvas_normalization.light` and `canvas_normalization.dark` record `scale`
+  and `fit`. Flag any variant enlarged by more than 2.0×.
+- `backdrop.light` and `backdrop.dark` each contain `sha256`, `bytes`, `size`,
+  `fit_method` (`quadratic_rgb`), `mean_rgb` and `edge_rgb` (rounded RGB
+  means over the full plate and its one-pixel perimeter), `clock_rgb` (ink
+  `[42,38,34]` or bone `[232,225,212]`), and `clock_contrast_ratio`.
+  Use WCAG relative luminance. Across all columns and rows in the upper 55%
+  of the plate, take the minimum contrast for each clock colour and choose
+  the larger minimum (ink on a tie). The measured ratio must reach 4.5:1.
+- `provenance.sources.light` and `provenance.sources.dark` each contain
+  `path` (repository-relative) and `sha256`. Record the pinned BiRefNet ONNX
+  revision `534d3c82d3bb8b2f0867db6dfbc3a525b8e42f67`, weights SHA-256
+  `58f621f00f5d756097615970a88a791584600dcf7c45b18a0a6267535a1ebd3c`,
+  and the model-card licence declaration in `provenance.cutout_model` and
+  the run log. Inference and processing are offline.
+- Generated art is recorded as `art_status: "candidate"` and
+  `release_approved: false`. Leave approval empty and generator terms,
+  designer and rights pending wherever evidence is missing.
+
+The renderer cover-fits the selected plate and adds one shared grain texture.
+Without a plate it uses flat kozo or sumi. The selected subject's alpha drives
+the runtime shadow and clock depth. Existing reference and Blender folds retain
+their shared bounding box and have no plate. The wallpaper caches the background
+and grain with its artwork layers across clock ticks.
 
 `anchor.clock` and `anchor.quiet` each contain `{x, y, scale}`. `x` is the
 horizontal centre divided by screen width. `y` is the **top of the subject
 canvas**, divided by screen height. `scale` is subject canvas width divided by
 screen width. Preserve the image aspect ratio. The normalized
-`occlusion_mask_bbox` is a coarse bounding box; clock legibility must use the
-actual alpha mask, not treat the whole bounding box as solid paper.
+`occlusion_mask_bbox` is a coarse bounding box. Clock legibility uses the
+actual alpha mask of the selected variant.
 
 The Morpho's generated paper list includes `kuro` for its black body, matching the
 supplied artwork. The original catalogue omits that accent; the generated record
