@@ -6476,10 +6476,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "13ba4f83277b14b6c65ee10bccf7545aeefc4cbbf52ae8cd991ceacf3844d88f",
+          "status": "verified"
         }
       }
     },
@@ -6490,16 +6490,16 @@
       "filename": "326-red-squirrel.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "bb9b85adbdc28e05429e27031d8731a0b6179ecf62d43169744e0b0b5699980d",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "0fdba0513d415cea52b931634306e7fd5c3db04f1d9d1f389423d1d3e863f56b",
+          "status": "verified"
         }
       }
     },
@@ -6510,16 +6510,16 @@
       "filename": "327-bald-eagle.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "155bfa3de9b91b3280d7bd916afd4cb013b1be8a41734464bd38d908b3af9ce7",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "554cec21df7055e6115973eb4eafc31d51387d6b8dfc5ac5888ee087b3ae97b0",
+          "status": "verified"
         }
       }
     },
