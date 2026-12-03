@@ -56,6 +56,22 @@ nonzero after writing the other results. A stored replacement matte can be
 supplied as `--corrections <directory>` with a grayscale
 `NNN_light.png` or `NNN_dark.png` at source resolution.
 
+On a host with limited memory, `--low-memory` releases ONNX CPU buffers between
+operators. Retain the same provider, thread count and memory option when resuming
+a range. The run log records these settings and each variant's output bytes.
+
+After inference, `tools/content/fit_cutout_anchors.py` proposes shared clock
+anchors from samples of both mattes. Its `--stage` option copies the verified
+WebPs byte-for-byte into a separate ignored build directory and records the
+input metadata hash for each changed anchor. Run the native sweep against the
+staged tree to check all minutes. Use the `--keep` map to retain proven anchors.
+The proof stays scoped to candidates.
+
+```sh
+python tools/content/fit_cutout_anchors.py build/cutout-candidates/folds/2028 --output build/cutout-anchors.json --stage build/cutout-verified/folds/2028 --keep docs/evidence/paired-pilot-anchors.json
+./gradlew :app:testDebugUnitTest --tests 'com.orihon.app.platform.WallpaperRendererTest.everyMinuteAcrossAllPackagedFoldsAndBothThemesPreservesDigitBudget' -Porihon.candidateArtDir=build/cutout-verified
+```
+
 The tool refuses to overwrite reviewed content. Its threshold and background
 unmixing are heuristics. Review full-resolution assets and 200%
 edge crops on both backgrounds. Record any manual mask correction separately;
@@ -229,8 +245,8 @@ Each row contains `date`, `fold_no`, `fold_id`, `name`, `family`, `field_note` a
 `field_note_source`. Its schedule currently has `release_approved: false`.
 Missing field notes remain empty. No Prelude art folder or approval is supplied.
 
-Actual runtime assets belong in `prelude-2027/NNN/`, with the same subject/meta
-filenames and requirements as Edition assets. Their metadata uses `edition:
+Actual runtime assets belong in `prelude-2027/NNN/`, with the same subject,
+plate and metadata requirements as Edition assets. Their metadata uses `edition:
 2027`; all other catalogue identity and editorial fields match the canonical
 ledger. Every mapped folder must pass approval, rights, provenance, source,
 variant and checksum validation, and every extra shipped folder is rejected.
@@ -238,6 +254,12 @@ The release runtime must not enable a Prelude whose manifest is unapproved.
 
 Run `python tools/content/build_prelude.py` to refresh an unapproved schedule after
 editorial changes. The generator refuses to overwrite an approved manifest.
+
+Run `python tools/content/build_prelude.py --cutout-candidates build/cutout-verified/folds/2028`
+to export the available December cutouts as separate unapproved 2027 candidates.
+The ignored `build/prelude-candidates/prelude-2027/` export includes the 2028
+metadata hashes and its own file manifest. Its schedule remains outside the
+asset pack.
 
 ## Field-note corrections and sources
 

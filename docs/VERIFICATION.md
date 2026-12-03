@@ -219,3 +219,48 @@ The subsequent uncached `:core:test :app:testDebugUnitTest --rerun-tasks`
 completed successfully: 56 core and 12 app tests, with no failures. Separate
 release checks rejected missing production clock proof and incomplete reviewed
 locales. They do not establish physical-device or battery performance.
+
+## Paired cutout and Inline clock verification
+
+- The two host JVM suites, Android lint, debug APK and instrumentation APK
+  assembly passed on JDK 17. The 31 Python content tests and eight localization
+  tests passed. The content, clock and locale release checks each returned exit 1.
+- The Android/Skia renderer verified 8,640 reference and 28,800 paired pilot
+  Inline frames across both themes. The reference assets retain a separate
+  Stacked depth regression. 09:11 and 23:59 fit at the default size in both
+  variants. See the [reference proof](evidence/reference-clock.json) and
+  [candidate pilot proof](evidence/paired-pilot-clock.json).
+- All 16 instrumentation tests passed on the available API 36 emulator. The
+  test build used a separate debug application ID because the installed preview
+  had a different signing certificate. This preserved the existing installation
+  and its data. Physical-device, battery and Play behavior remain unmeasured.
+- Nine pilot folds passed candidate validation. No. 005 light reported 44.0%
+  fill width against the 55% minimum. The twenty plates measured a minimum
+  clock-zone contrast of 5.27:1. Two runs from the same local mattes produced
+  identical hashes for all 50 output files. See the [first run](evidence/paired-pilot-run-log.json),
+  [repeat](evidence/paired-pilot-repeat-log.json) and [visual triage](evidence/cutout-triage.md).
+
+| Pilot payload | Files | Total bytes | Min / median / max bytes |
+| --- | ---: | ---: | ---: |
+| Transparent subjects | 20 | 17,335,580 | 473,308 / 913,607 / 1,182,296 |
+| Reconstructed plates | 20 | 167,346 | 2,554 / 9,235 / 11,380 |
+| Shared grain | 1 | 4,159 | 4,159 |
+
+The subjects use lossless WebP and exceed the original 150 KB per-subject
+budget. These are source payload measurements. The approved pack, compressed
+download and on-device storage sizes remain unmeasured.
+
+### Prelude candidate export
+
+All 31 Northern December Edition folds passed candidate content validation and
+89,280 native Inline frames. After an initial lack of overlap in the light
+variants for 357 and 359, the shared anchors were adjusted and every minute
+was rerun. The separately exported Prelude copies matched all 124 WebP
+checksums. A test of the production check rejected the unapproved candidate.
+See the [Edition clock proof](evidence/prelude-edition-clock.json)
+and [Prelude manifest](evidence/prelude-cutout-candidates.json).
+
+| Prelude payload | Files | Total bytes | Min / median / max bytes |
+| --- | ---: | ---: | ---: |
+| Transparent subjects | 62 | 54,727,242 | 427,916 / 898,733 / 1,456,068 |
+| Reconstructed plates | 62 | 463,138 | 2,842 / 7,728 / 12,090 |
