@@ -5176,10 +5176,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "22b5fbc3993e96e2aa2cf15592fa198ac3598840fd132ca54a550c0e1015bbf9",
+          "status": "verified"
         }
       }
     },
@@ -5190,16 +5190,16 @@
       "filename": "261-short-beaked-echidna.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5718d58385403d80cb47a88bbd6cbc590103172b4a842bd94a14482dba8d2e74",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ddf2f5cabbbdb2ff10a095caccd5b3f1c8f31f5c12f3851895111aababee62c2",
+          "status": "verified"
         }
       }
     },
@@ -5210,16 +5210,16 @@
       "filename": "262-capybara.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "6c890b0d06c9d3c4714fe6a9396e42605238a8891e40522e0b311f9ad7747898",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "86a8bfd61e4b937877d16e489df335ab6f641c2a42fb0865234c43e3a5293e29",
+          "status": "verified"
         }
       }
     },
