@@ -3296,10 +3296,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c8872d7bec5863382b8fe755e68c78f227e6b829d6eedb09b8ea680a90ecd6ff",
+          "status": "verified"
         }
       }
     },
@@ -3310,16 +3310,16 @@
       "filename": "167-fennec-fox.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b70826dfcb54522ecfafeff1ed7f85554f8f802442bb56168cf4735679229e30",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "182156b2e90f81312fe6f67176874e5047acf4b65196401788163f1da5891ac7",
+          "status": "verified"
         }
       }
     },
@@ -3330,16 +3330,16 @@
       "filename": "168-madagascan-sunset-moth.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "994295974edce897ecbec297c7a31f814dbcd4db12e885e5f7a88971fd3498d1",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "2d9656549e731e43a56d5d10fc01ae1b6a202d8389fc39b7e96ae49378763107",
+          "status": "verified"
         }
       }
     },
