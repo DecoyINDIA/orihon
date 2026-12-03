@@ -5476,10 +5476,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "bd1011a7ef53a2031690d06e0067d8ff8e2c4792c2bdd33bb452085346fab939",
+          "status": "verified"
         }
       }
     },
@@ -5490,16 +5490,16 @@
       "filename": "276-common-mormon.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8ce299f64c261dff5e8c8e8328a89bf4a1bce551b9de473d27dd2dd6db62a47a",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "2d8403fe81e8d0c7be1314fafaab5b5a54f0600ea99a082a1dbb0d999e9312e5",
+          "status": "verified"
         }
       }
     },
@@ -5510,16 +5510,16 @@
       "filename": "277-king-cobra.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b75b196dc7ec339839b0fe0d0cd8bb28a4ae9aabec3112455a94a1279a257971",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7406d4317b44e15b543fa51c78fe389a190bec89b1d44c9e25fb181efcf37403",
+          "status": "verified"
         }
       }
     },
