@@ -3250,16 +3250,16 @@
       "filename": "164-oxeye-daisy.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e636f442965f817c5aaafec09e113a85a38fe5f0263827b5019b839b2f20c6ac",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5a9d846794b7fff5b850bb4d4e94d79eb5fc53733c46f8d055a220ffb009a314",
+          "status": "verified"
         }
       }
     },
@@ -3270,16 +3270,16 @@
       "filename": "165-harpy-eagle.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "497f7c651abef021010e7be279e8727449eaf12ceab21ad295154adddbe5194d",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c64d2886ee5c017c01f4cbc401a5ff8fd34c332bbd86dc2b4167738a74f2b0b2",
+          "status": "verified"
         }
       }
     },
@@ -3290,10 +3290,10 @@
       "filename": "166-gardenia.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "daa921c3c5c082fa038277d5573c0096cf21c52c27519e0003e93718f90ca0af",
+          "status": "verified"
         },
         "dark": {
           "width": null,
