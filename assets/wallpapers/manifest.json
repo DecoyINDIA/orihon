@@ -4030,16 +4030,16 @@
       "filename": "203-okapi.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "17897814ea0b12d1aaa9a84b9ffb6c5a4207024d36976208a1950d809f67d318",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8e48303b1876e84c2969a8afca2ce0e53d268d69827e7eb501f2b9a140aafec5",
+          "status": "verified"
         }
       }
     },
@@ -4050,16 +4050,16 @@
       "filename": "204-european-white-water-lily.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "4ffb2cd8fabd0d15b3e0dcaf9fce132dab8a696c9708195960e00645bb411292",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8ee90b30ea1d417998b84dd2906b401eae10cd3e9b194db5025de0ab68e7724b",
+          "status": "verified"
         }
       }
     },
@@ -4070,10 +4070,10 @@
       "filename": "205-common-eastern-firefly.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "106d2490fff5a33ff1fb7f9177035f3dfb8d5ce60fd1a5e420a1a140084f2952",
+          "status": "verified"
         },
         "dark": {
           "width": null,
