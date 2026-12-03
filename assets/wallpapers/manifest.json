@@ -4530,16 +4530,16 @@
       "filename": "228-northern-gannet.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "88361867da6d9a5667a2d2a49b008e69fd18cdb442b3edf852b7499b2e6700ba",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8460b7d8aeec402089ccdad94811603144f861a8da0acdd4f6585604da47e745",
+          "status": "verified"
         }
       }
     },
@@ -4550,16 +4550,16 @@
       "filename": "229-great-hammerhead.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b44d0e419ee70e24811f242fb9def04257cd89e7e325b50d58938d4315f2ffb9",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b3bfaf384d201c76cfe716b2fea1323885c6a8147561b8075ea208d0a64b1be1",
+          "status": "verified"
         }
       }
     },
@@ -4570,10 +4570,10 @@
       "filename": "230-eurasian-magpie.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c3d4c59f16ce26203240e0cbef68cecd0dd174b68a0c9d533cb50d6893a30280",
+          "status": "verified"
         },
         "dark": {
           "width": null,
