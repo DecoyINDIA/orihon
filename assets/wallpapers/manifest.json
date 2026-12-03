@@ -3476,10 +3476,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "977e9688073ad5af054db483c9e4162a34be6c0e000280dcd500d34e744622a1",
+          "status": "verified"
         }
       }
     },
@@ -3490,16 +3490,16 @@
       "filename": "176-sea-otter.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "4f0a75983ee4ec6d756fd106f258cec29f686607210061f03829a5c9f3080dd9",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "4ab3c32352b6ad211eabbfc693114bcb6dad7c0bb06b8450c631f87772085ab5",
+          "status": "verified"
         }
       }
     },
@@ -3510,16 +3510,16 @@
       "filename": "177-trumpet-gentian.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "94888476fadeb837f56feb9d31b495460687705b3ce55174728901437b677ac0",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8dd7193d1f59ad496d816b1ab27b6a4445ecc14ac0de7e5aa020181b20de50ff",
+          "status": "verified"
         }
       }
     },
