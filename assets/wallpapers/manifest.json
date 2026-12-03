@@ -7270,16 +7270,16 @@
       "filename": "365-japanese-rhinoceros-beetle.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "2de1c5e1133bdd24a0b80e076fb8a951ed8f9740dae2a94fba4e561af49a6793",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "01e5349c762811d7082c9c46f60ac68f0e735611a558c03cd9f439547654cbfd",
+          "status": "verified"
         }
       }
     },
@@ -7290,16 +7290,16 @@
       "filename": "366-arctic-tern.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c62033d17d64708e249a1dcd7d7f0c4dd75e68026a5a3fbc6bfffcaa485f08a2",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5ac110f7ae39cad112431dafb7d908e3666051d11791fbf9c8f6c3249c54feb7",
+          "status": "verified"
         }
       }
     }
