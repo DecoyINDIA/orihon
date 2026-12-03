@@ -6376,10 +6376,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5a8b7893c82d41f6849831467b761f55c2d4438bb4dbbf97dc02abb1f19c69d9",
+          "status": "verified"
         }
       }
     },
@@ -6390,16 +6390,16 @@
       "filename": "321-luna-moth.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "13b5161b8d2e77c40c2181dc97377078463aaea67f585c171f6d675cfbd31f36",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7752fedb25a154409a32ed9150e6a8a6e2b103e3d2ba701db280bb56b0874bcc",
+          "status": "verified"
         }
       }
     },
@@ -6410,16 +6410,16 @@
       "filename": "322-painted-lady.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c9376aa5d961d9f6e2b7a3ee8696f3d2e5d113e02855ac0f937ffcd91f5dda00",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "03d6bfff4ce08eb1ae0dab0287006bf9a9ddbee80d1002bf8056176266cf6a65",
+          "status": "verified"
         }
       }
     },
