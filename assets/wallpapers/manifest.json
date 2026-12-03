@@ -3676,10 +3676,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e75472c7e37d5b83b0dd30f64bd7dea004efa2d103d5139c5bfc48a15bfcc580",
+          "status": "verified"
         }
       }
     },
@@ -3690,16 +3690,16 @@
       "filename": "186-siberian-larkspur.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "14aa05174fd27aed70f2fba708b19bb7a589171dda98c18ba93ac940d8ea5c85",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "59b7590482a43e65155ed8472a83e178303b3853473ea029a485c2a3e8feb429",
+          "status": "verified"
         }
       }
     },
@@ -3710,16 +3710,16 @@
       "filename": "187-snow-goose.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ab7337c40e59d4bba595ea6028bc4de37e5a94d0e94dc34db0f2d4e95992b421",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5c245aeb94733db95689eef1caa2c95d4be9931eff5d3b6b28a552f00bae6fc4",
+          "status": "verified"
         }
       }
     },
