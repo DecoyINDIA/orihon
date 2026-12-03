@@ -4976,10 +4976,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "4434e9bcb01b116dbc2ab05cd7a32795753c6058d9b8b0f83e931dba5fe8f37d",
+          "status": "verified"
         }
       }
     },
@@ -4990,16 +4990,16 @@
       "filename": "251-hippopotamus.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "19d6e941ad6f136ebbee5e5d0fe1f49d5dc0a75ab60aef085343b5b872b88f95",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "60972139b914587f02a3c732a8665c89463972f5316c389124e2362e04a8bfb2",
+          "status": "verified"
         }
       }
     },
@@ -5010,16 +5010,16 @@
       "filename": "252-common-swift.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "aba02d12ce4d240ceb25ef44d5c50229962b52598c2ba2993437672d5659adcc",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "2cc6b7dfde66dceca7d9b62aa39b86822305877e67f083d7029e29eaa21082c3",
+          "status": "verified"
         }
       }
     },
