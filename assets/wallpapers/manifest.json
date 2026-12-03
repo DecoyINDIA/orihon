@@ -5776,10 +5776,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b6e911247d9eb9038bd55be27227590210584910a0ae4270862db70157a150cc",
+          "status": "verified"
         }
       }
     },
@@ -5790,16 +5790,16 @@
       "filename": "291-grey-heron.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "0d1367027043987a11bdfee2ba01bfc453f08d2b1c6d0b74591f37140bbc5623",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c67e3bbea8368598f6641ff35d395ae92b7ddb43cb19da3a13c4f855d94451c7",
+          "status": "verified"
         }
       }
     },
@@ -5810,16 +5810,16 @@
       "filename": "292-pied-avocet.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c37c9fe2b27c9bee26a87284ec76d82242cfb6eae068202703a423c238cbb4be",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "9e12b20ade479dd7f104022d27feb3f009ceac2455d666391decd113ee22a447",
+          "status": "verified"
         }
       }
     },
