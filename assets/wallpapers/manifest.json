@@ -5430,16 +5430,16 @@
       "filename": "273-clouded-leopard.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c139fc0df2efaf49d0ab1f869a33111ae13d61f7ab267462b0d3655ec7cf4668",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "552c7b26621336eefdffbf5c39936e0e2139f858361959ff6640065d036ad487",
+          "status": "verified"
         }
       }
     },
@@ -5450,16 +5450,16 @@
       "filename": "274-california-sea-lion.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "bf398d4ac6eaaca67e69f05d17ede031d867c6bd43914e9c1cf4f039a1a8db2c",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "745b0304e0194d2fd363ec74187821bcdc7a10b45fd4e6d5d36ca227655f3368",
+          "status": "verified"
         }
       }
     },
@@ -5470,10 +5470,10 @@
       "filename": "275-secretarybird.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a17809c707d8e3adc97bad47018069fb13e914f737aa7589bbd804a4cab10b3d",
+          "status": "verified"
         },
         "dark": {
           "width": null,
