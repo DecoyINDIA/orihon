@@ -4876,10 +4876,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1a3fe73a009dbc67ba7cb695717ccc75214c01f666457ee0a2aeb12f5eadb85a",
+          "status": "verified"
         }
       }
     },
@@ -4890,16 +4890,16 @@
       "filename": "246-beluga.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1248242dae45f950a7c2df5ee2e4a2dc8f682c1a6985fd7ac1e1dba50f378c28",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b9e034d1ad72ea0364187d29284a4bf36e596e644531689c1e5fcd0c0ef4190d",
+          "status": "verified"
         }
       }
     },
@@ -4910,16 +4910,16 @@
       "filename": "247-mountain-hare.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b5d121fdd1287fe438699a02d604aa309264e7cfcea7222584738d490273c702",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ac6bf154800ce4e97fefafa41f78be85c55efb2aca825635c894a8ee1740c325",
+          "status": "verified"
         }
       }
     },
