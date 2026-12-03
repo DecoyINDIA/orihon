@@ -7216,10 +7216,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ac88a37edbc0bcc746cecd27caa0122e33871618a6a8c079f9e66c7cacb83a72",
+          "status": "verified"
         }
       }
     },
@@ -7230,16 +7230,16 @@
       "filename": "363-european-badger.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "f4a17a6ca7745f23a38cc65fa59e2e0652f6d08b65a38919fff899e6de99621e",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3ed27a2de520643264a7513eecd591d763200f341d1c8f0f8a679f2498ccfe23",
+          "status": "verified"
         }
       }
     },
@@ -7250,16 +7250,16 @@
       "filename": "364-seven-spot-ladybird.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "23e4a4eda722f0df57e2194d48a4e28db044fcde207f54885f5d8d9189116f75",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "9bc0d2d8fe8838f02c2af1d15399bae20b5ac350af819d8d45d2c545e4f8c7d1",
+          "status": "verified"
         }
       }
     },
