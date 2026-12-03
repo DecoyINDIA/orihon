@@ -5676,10 +5676,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "09bd732c31c0e27af277f7104549f1686d028c3d7ee8d50b23ba54e612eff38f",
+          "status": "verified"
         }
       }
     },
@@ -5690,16 +5690,16 @@
       "filename": "286-chrysanthemum.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e45029ab1fffbf10323a2b545d71b3503af151445172422ffc0dd093f992dac3",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "0201da20119d9d5350024262d0c98a3f721e86ac02a31a6a3e2ca1f3ef07cc16",
+          "status": "verified"
         }
       }
     },
@@ -5710,16 +5710,16 @@
       "filename": "287-eurasian-lynx.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a37bed2836a2fa87e00763e82739821bdf536cf44247ebe30b03e69a8d5d42d2",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8c66bc7a47ebbbb025c4cb156840d2dd00e41f42d959eade4982dc9c4192759a",
+          "status": "verified"
         }
       }
     },
