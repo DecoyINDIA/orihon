@@ -4676,10 +4676,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5c937f7914cc67a17fde953012fae4cb1057d6096e45321b0d5bf73eac2294ff",
+          "status": "verified"
         }
       }
     },
@@ -4690,16 +4690,16 @@
       "filename": "236-scarlet-macaw.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "d125f25466f358afa6c0038441a52c591c4b17c5e9a0e5da145d3a9f6ffebc01",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "96c81e56f7c08e66335ce527dd5764b2c2d1cf07b12e3b3c7d756c9ba5a11f18",
+          "status": "verified"
         }
       }
     },
@@ -4710,16 +4710,16 @@
       "filename": "237-emu.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "4c95e5ee687ac2899cc2e88570c0833b35b6bc467421b920150d08bdf995e9e4",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "0ad66b1932a62253bdc537ca242505618f1eecb29be5b7a8da25b4f6982a1e12",
+          "status": "verified"
         }
       }
     },
