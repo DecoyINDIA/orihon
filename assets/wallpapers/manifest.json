@@ -5030,16 +5030,16 @@
       "filename": "253-monarch-butterfly.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "aa89b059e6141c8ff15a77f58c9e39dc28abe01ecf3c65a2fd933e2b76c7a10b",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "718c2274133823fa91e970ca8d84a65b690e41bfb701b3fbea331eead10cf317",
+          "status": "verified"
         }
       }
     },
@@ -5050,16 +5050,16 @@
       "filename": "254-red-admiral.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5546d7afc444b62a301b05084c5ce069ea69b68defcd5a1d082f77a355ca7c68",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "31266147753edfd7d675ab06e23d3f1f519a9b708e5d85349f8dd8cd8d95b8f9",
+          "status": "verified"
         }
       }
     },
@@ -5070,10 +5070,10 @@
       "filename": "255-reindeer.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c7b9f6ad87ce06ea7715bd7c3e4cd3fc1aa79af2efc64b124fd567a26989b75d",
+          "status": "verified"
         },
         "dark": {
           "width": null,
