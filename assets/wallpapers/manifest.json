@@ -6870,16 +6870,16 @@
       "filename": "345-european-rabbit.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "fde6dcd1d8b0ff8717efd1ccae690db93ad3867ece9c10754fe07de3f4a4d900",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e6a1565bf60faf9dae763ba2c64185c667bf238208d53b6396b217d7ee9c1f75",
+          "status": "verified"
         }
       }
     },
@@ -6890,16 +6890,16 @@
       "filename": "346-common-kingfisher.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "bb12f7b879149198f8b187423d41172eb1c1f1dd57fd0f5bde8f10b8624a346c",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "6da300261f2c04d7d0dbe2526a3459c829ecaaa21205503aba1ab560804e16c3",
+          "status": "verified"
         }
       }
     },
@@ -6910,10 +6910,10 @@
       "filename": "347-north-island-brown-kiwi.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "f1a9b67111bf0ffce051e3deb3c41dce8c4fc47a785c2cc1c0f0432d9425964f",
+          "status": "verified"
         },
         "dark": {
           "width": null,
