@@ -112,7 +112,8 @@ Catalogue assignments are defaults from a documented rule set (`source/build_cat
 - **Rolling production**: launch with ≥90 approved folds ahead of the calendar, and keep a buffer of ≥90 days at all times. Track a weekly approval rate.
 - **Gate 0**: 10 test folds signed off for consistency before any volume production.
 - **IP [MUST]**: each fold is (a) an original design, (b) a traditional public-domain base, or (c) licensed and credited. Keep a provenance log per fold (`provenance` field). Do not depict recognisable designs by named origami artists without a licence.
-- AI image generation is **not** used for final artwork. It may be used for internal thumbnails only.
+- ~~AI image generation is **not** used for final artwork. It may be used for internal thumbnails only.~~
+  **Amended 3 December 2026:** final subject art may come from the AI wallpaper studies through the cutout route in [docs/ART_CUTOUT_BRIEF.md](docs/ART_CUTOUT_BRIEF.md). Approval, rights and the IP rule above still apply to every fold.
 
 ### 4.3 Asset spec per fold **[MUST]**
 ```

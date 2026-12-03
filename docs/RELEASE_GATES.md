@@ -23,9 +23,10 @@ artifact hashes and their limits are recorded in [Verification](VERIFICATION.md)
 
 AI-generated wallpaper studies and a 365-subject planning manifest live in
 `assets/wallpapers/`. The user has authorized continuing the study library;
-these images are not approved production art. The canonical brief excludes AI generation from final artwork;
-these flattened images also lack the separately composited subject layers needed
-by the app. Rights, foldability and production suitability remain unverified.
+these images are not approved production art. On 3 December 2026 the brief was
+amended to allow them as a source for final art through the
+[cutout route](ART_CUTOUT_BRIEF.md). As supplied, these flattened images lack the
+transparent subject layers, matching light/dark geometry and metadata the app needs. Rights, foldability and production suitability remain unverified.
 The 365-image plan omits catalogue No. 060, the leap-day fold; the full Edition
 still requires all 366 subjects.
 
