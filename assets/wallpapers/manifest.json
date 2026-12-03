@@ -5976,10 +5976,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "df0d43e7b5b3cdc6bd741f6800d755b1ee242fe1a261ca2e493647a30027d3f0",
+          "status": "verified"
         }
       }
     },
@@ -5990,16 +5990,16 @@
       "filename": "301-goliath-beetle.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "448017e87210950f94a332e31497bb9ba33e88332645b1c16b2c1ec4d12798bc",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1bd431be7d69b780f8a426019fb45092aba2dcc04ccbdb7b5a54013a095b8625",
+          "status": "verified"
         }
       }
     },
@@ -6010,16 +6010,16 @@
       "filename": "302-african-marigold.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "2eff40cfc2897a942e1f9c25bc2366e539e1e19fa9eb5a6c8deeef4505fa84cc",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "cec8af222b996ad3c29eb6de8721c5c9598d2fafab5c0523fc629a9f36fba214",
+          "status": "verified"
         }
       }
     },
