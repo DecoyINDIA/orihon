@@ -8,7 +8,7 @@ artifact hashes and their limits are recorded in [Verification](VERIFICATION.md)
 | Gate | Evidence now | Required to close |
 |---|---|---|
 | Native engineering | Installable debug APK; calendar, repository, sharing, renderer and UI checks; CI on `main` | Retain a passing final build and configure publisher-owned signing for the production AAB |
-| Gate 0 art | Ten original Blender candidates, transparent light/dark exports, provenance and a review contact sheet | Artist review and recorded approval of all ten: paper construction, recognizable anatomy, consistent light/paper/camera, rights and foldability claims |
+| Gate 0 art | Ten original Blender candidates and ten unapproved AI study cutout candidates, with review sheets and a run record | Artist review and recorded approval of all ten: paper construction, recognizable anatomy, consistent light/paper/camera, rights and foldability claims |
 | Launch content | Canonical 366-subject Edition; explicit shared 31-day Prelude schedule; production validator and install-time pack | Approved Prelude artwork plus the next 90 days for both hemispheres. The January 2028 window requires **178** distinct Edition subjects, not just Northern 001–090 |
 | Editorial | Eleven source-checked English notes; source ledger and identity checks | Complete and review every shipped note under 120 Unicode code points. The full Edition still has **355** missing notes |
 | Clock | All 1,440 minutes × two themes × three reference masks pass the native sweep; fit/occlusion/fallback checks are implemented | Repeat with every actual production Edition and Prelude mask and retain a current asset/font/source-hashed production report; finish configuration and device checks |
@@ -28,13 +28,20 @@ amended to allow them as a source for final art through the
 [cutout route](ART_CUTOUT_BRIEF.md). As supplied, these flattened images lack the
 transparent subject layers, matching light/dark geometry and metadata the app needs. Rights, foldability and production suitability remain unverified.
 The 365-image plan omits catalogue No. 060, the leap-day fold; the full Edition
-still requires all 366 subjects.
+still requires all 366 subjects. The source generator, generator terms and designer
+remain unrecorded; no rights or art approval has been granted. Verify the current
+Google Play AI-generated-content policy at submission time.
 
-Review the [ten-candidate contact sheet](../content/gate0/contact-sheet.jpg) and
-individual source records before producing hundreds of assets. No candidate or
-supplied reference has been promoted to production. The studies are not certified
+Review the [AI cutout contact sheet](../content/cutout-review/pilot-native.png),
+edge crops and run record, plus the [original Blender sheet](../content/gate0/contact-sheet.jpg),
+before producing hundreds of assets. Candidate files in the production tree remain unapproved and release validation rejects them. The studies are not certified
 as physically foldable single-sheet designs. See [Content production](CONTENT.md)
 for source, rights, approval and packaging rules.
+
+The pilot's fill-width check fails for 004, 005, 016 and 061. The native
+28,800-frame sweep failed its final depth check because 061 did not overlap the
+clock in either theme. The other candidates' visual quality remains unreviewed;
+the run record also identifies missing designer and editorial evidence.
 
 The Prelude mapping is an explicit implementation decision: 31 shared pages from
 1–31 December 2027, using canonical Northern December IDs 336–366 as the proposal.

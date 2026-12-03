@@ -23,7 +23,7 @@ class CutoutTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp)
             im = Image.new('RGBA', (1440, 1440))
-            im.paste((60, 70, 80, 255), (500, 500, 800, 800))
+            im.paste((60, 70, 80, 255), (200, 500, 1200, 800))
             variants = {}
             for theme in ('light', 'dark'):
                 path = folder / f'subject_{theme}.webp'
@@ -34,6 +34,22 @@ class CutoutTests(unittest.TestCase):
             variants['dark']['sha256'] = 'wrong'
             (folder / 'meta.json').write_text(json.dumps({'variants': variants}))
             self.assertTrue(any('checksum' in e for e in cut.check(folder)))
+            im.putpixel((0, 0), (1, 1, 1, 255))
+            im.save(folder / 'subject_dark.webp', 'WEBP', lossless=True, exact=True)
+            self.assertTrue(any('alpha differs' in e for e in cut.check(folder)))
+
+    def test_rejects_too_narrow_fill(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            im = Image.new('RGBA', (1440, 1440))
+            im.paste((60, 70, 80, 255), (500, 500, 800, 800))
+            variants = {}
+            for theme in ('light', 'dark'):
+                path = folder / f'subject_{theme}.webp'
+                im.save(path, 'WEBP', lossless=True, exact=True)
+                variants[theme] = {'sha256': cut.digest(path)}
+            (folder / 'meta.json').write_text(json.dumps({'variants': variants, 'family': 'Bird'}))
+            self.assertTrue(any('fill width' in e for e in cut.check(folder)))
 
     def test_repeat_encoding_is_byte_identical(self):
         image = Image.new('RGBA', (100, 100), (37, 72, 123, 128))
@@ -47,7 +63,7 @@ class CutoutTests(unittest.TestCase):
         class Session:
             def run(self, *_args):
                 result = np.full((1, 1, 1024, 1024), -20, dtype=np.float32)
-                result[:, :, 300:800, 300:700] = 20
+                result[:, :, 300:800, 100:900] = 20
                 return [result]
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp)

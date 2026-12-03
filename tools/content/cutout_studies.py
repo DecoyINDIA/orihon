@@ -81,6 +81,10 @@ def check(folder):
         errors.append('missing subject or transparency')
     elif box[0] == 0 or box[1] == 0 or box[2] == 1440 or box[3] == 1440:
         errors.append('alpha touches canvas edge')
+    if box:
+        width = (box[2] - box[0]) / 1440
+        if width < .55 or width > .90:
+            errors.append(f'fill width {width:.1%} outside 55–90%; flower leaf/pad exceptions require review')
     return errors
 
 
@@ -102,6 +106,8 @@ def run(num, session, output):
     channels = light.split()
     dark = Image.merge('RGBA', tuple(c.point(lambda v: round(v * .86)) for c in channels[:3]) + (channels[3],))
     folder = output / f'{num:03}'
+    if folder.exists() and not (folder / 'meta.json').exists() and any(folder.iterdir()):
+        raise ValueError(f'{folder}: refusing to overwrite unrecognized content')
     if (folder / 'meta.json').exists():
         existing = json.loads((folder / 'meta.json').read_text(encoding='utf-8'))
         if existing.get('art_status') != 'candidate' or existing.get('release_approved') is not False or existing.get('approval') or existing.get('provenance', {}).get('rights_status'):
@@ -162,7 +168,7 @@ def main():
     parser.add_argument('folds', nargs='+', type=int, choices=PILOT)
     parser.add_argument('--weights', type=Path, default=ROOT / 'build/birefnet/model.onnx')
     parser.add_argument('--output', type=Path, default=ROOT / 'content/production/folds/2028')
-    parser.add_argument('--sheet', type=Path, default=ROOT / 'content/cutout-review/contact-sheet.png')
+    parser.add_argument('--sheet', type=Path, default=ROOT / 'build/cutout-review/quick-sheet.png')
     args = parser.parse_args()
     if digest(args.weights) != WEIGHTS_SHA256:
         raise SystemExit('BiRefNet weights SHA-256 mismatch')

@@ -25,6 +25,38 @@ model was used for these studies.
 the top-level manifest: the release validator inspects each required asset,
 metadata record, source, provenance and approval.
 
+## AI study cutout pilot
+
+The ten pilot subjects use the light study files only. The original studies are
+unchanged. `tools/content/cutout_studies.py` runs the pinned BiRefNet ONNX model
+locally and checks its weight hash before inference. Install the pinned Python
+packages from `tools/content/requirements-cutout.txt`; place the exact weights in
+`build/birefnet/model.onnx` (the ignored build directory). The model revision,
+SHA-256 and model-card licence declaration are recorded in every candidate and in
+`content/cutout-review/run-log.json`.
+
+```sh
+python tools/content/cutout_studies.py 1 3 4 5 16 19 29 61 76 90
+python -m unittest discover -s tools/content -p 'test_cutout_studies.py'
+```
+
+The tool refuses to overwrite reviewed content. Its threshold and background
+unmixing are heuristics, not proof that all shadow, halo or backdrop pixels have
+been removed or that fine parts survived. Its generated quick contact sheet
+approximates Android shadow rendering; the labelled native contact sheet is made
+from Android/Skia clock-sweep previews. Review full-resolution assets and 200%
+edge crops on both backgrounds. Record any manual mask correction separately;
+none was made in this pilot. The cutout model's licence does not clear the
+unknown source generator, design IP or artwork for release. No pilot candidate
+has been approved, and the original Blender Gate 0 manifest remains unchanged.
+
+The structure check passed for all ten. The fill-width check fails for 004,
+005, 016 and 061; these candidates have not been adjusted. The native clock
+sweep reached its final depth assertion after all 28,800 frames, then failed
+because 061 never overlapped the clock in either theme. Every candidate lacks a
+recorded designer, and nine also lack a sourced field note. The run record lists
+the failures and checks not performed; no image is ready for release.
+
 ## Files and runtime contract
 
 | Path | Purpose |
@@ -36,12 +68,13 @@ metadata record, source, provenance and approval.
 | `content/gate0/folds/2028/NNN/` | Ten unapproved Blender candidate layers and metadata |
 | `content/gate0/renders/NNN/` | Regenerated local PNG, inspectable Blender scene and construction record; omitted from Git |
 | `content/gate0/contact-sheet.jpg` | Labelled candidate review sheet; never a store screenshot |
-| `content/production/folds/2028/NNN/` | Future approved runtime pack; intentionally empty today |
+| `content/production/folds/2028/NNN/` | Unapproved AI study cutout pilot candidates; release validation rejects them |
+| `content/cutout-review/` | Candidate review sheets, edge crops and run record |
 | `content/production/prelude-2027/` | Explicit unapproved global December schedule; no artwork supplied |
 
 Each runtime fold directory contains `subject_light.webp`, `subject_dark.webp`
-and `meta.json`. Both subjects have a 1440-pixel-high transparent canvas, identical
-alpha geometry and no cast shadow. The Android renderer generates a shadow from
+and `meta.json`. Both subjects require a 1440-pixel-high transparent canvas, identical
+alpha geometry and no cast shadow; pilot shadow removal still needs review. The Android renderer generates a shadow from
 the alpha mask and composites it over the clock, below the paper.
 
 `anchor.clock` and `anchor.quiet` each contain `{x, y, scale}`. `x` is the
