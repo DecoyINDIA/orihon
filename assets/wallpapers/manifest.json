@@ -6130,16 +6130,16 @@
       "filename": "308-green-drake-mayfly.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3cd6046da6bbd849d72f21b2136944af4f26f3d16c52864e55eba7fed75e26e9",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "010f205c907b30d3bacbf90a8ee0be6e69bf1130ad73856d8903bd24ef3e9259",
+          "status": "verified"
         }
       }
     },
@@ -6150,16 +6150,16 @@
       "filename": "309-red-fox.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "af6ebf1f87af57bef89762ca44c50e6020073ebb5b625e2553fcabb8451e80af",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "4ea502b6c79cab37fd1d89bd0d7cc7ad133424a0dcff2e7282e7b7f452a441c6",
+          "status": "verified"
         }
       }
     },
@@ -6170,10 +6170,10 @@
       "filename": "310-grey-crowned-crane.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e83ddb4023c5f3cd0267cedf4ba66aaf5b2dfd4343958ceaca617fe74193623c",
+          "status": "verified"
         },
         "dark": {
           "width": null,
