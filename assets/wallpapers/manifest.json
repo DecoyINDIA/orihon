@@ -5630,16 +5630,16 @@
       "filename": "283-hercules-beetle.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a14ef45aae24de5d4ed4ece7599f8849e610a46925d28256c500d3cd5bce81d3",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5d15433fe3168095df41dd9363a28e9ade3f05c18ec8d0460061a2e17c6cdbaa",
+          "status": "verified"
         }
       }
     },
@@ -5650,16 +5650,16 @@
       "filename": "284-great-crested-grebe.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8e0fdf80f2637832ec0c205ebf743792881cd06186b3d4eb147d425ca17ba90c",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a17ae48ab9f7f0c02426f16eff9647fe304e0cc286ee7eef3d4478f88cc5281a",
+          "status": "verified"
         }
       }
     },
@@ -5670,10 +5670,10 @@
       "filename": "285-rainbow-lorikeet.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "efefd9aab70db09ebdcc4bace76e3ff89e755e5c5516778ce7730d6d4753ab34",
+          "status": "verified"
         },
         "dark": {
           "width": null,
