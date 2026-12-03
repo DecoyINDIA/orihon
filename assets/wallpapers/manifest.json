@@ -5576,10 +5576,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "be8b5f41356de2c0bc8aef39bf351b4c0204b42a88a5a4115d6e71273c68921b",
+          "status": "verified"
         }
       }
     },
@@ -5590,16 +5590,16 @@
       "filename": "281-eurasian-otter.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ae76e175768776b45c821ec3584b567ef1fc1957edf97a8cdc1159e02ca14b6b",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "701b71cb8b208c962eabedaa4b93c8ccbf0cbbbaf55e8a1605e9ff0d79498278",
+          "status": "verified"
         }
       }
     },
@@ -5610,16 +5610,16 @@
       "filename": "282-wilson-s-bird-of-paradise.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "765d6cdbd707dacff8214ba4940a5f9ff1d1324146ad052f17232f4f86730009",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1347e86d444f8ec3a2d79fbe343a568d2ff0a51726edae95bc96f0001069ef79",
+          "status": "verified"
         }
       }
     },
