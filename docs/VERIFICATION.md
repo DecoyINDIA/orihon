@@ -300,3 +300,9 @@ runs share the same source and font hashes. Their combined proof matches all
 include a separately tested adjustment for fold 252. See the
 [Edition clock proof](evidence/cutout-edition-clock.json) and
 [anchor map](evidence/cutout-edition-anchors.json).
+
+A clean detached checkout independently passed the full sweep and matched all
+1,825 asset hashes. It also reran the JVM, Python and API 36 emulator suites,
+lint, assembly and release checks. The
+[independent report](evidence/cutout-independent-verification.md) includes the
+fresh proof hash and observations for the random sample of 20 folds.
