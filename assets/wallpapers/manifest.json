@@ -5230,16 +5230,16 @@
       "filename": "263-japanese-anemone.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "47910b4d6ec8a27e83c03a957913315fc82b2f81618d2d1fb7bc8a2f9cd7f603",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "979ebc1b53cc3d43cd8d93dbd43d72a7404ff00bf7c0c76327c606340636b64b",
+          "status": "verified"
         }
       }
     },
@@ -5250,16 +5250,16 @@
       "filename": "264-common-myna.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e50de47d16b2a99d3182d72d87a5e0576e35a796f68d642841772fa49fa8056a",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c0e88d9b2c332aff2746580485729a32972a2e2d9d140d24651077c2e587a415",
+          "status": "verified"
         }
       }
     },
@@ -5270,10 +5270,10 @@
       "filename": "265-bactrian-camel.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b7bea541cb3dd57d9769899b6e5a8ccd8e043aaf0c7e492b15fbc92a3fd88d62",
+          "status": "verified"
         },
         "dark": {
           "width": null,
