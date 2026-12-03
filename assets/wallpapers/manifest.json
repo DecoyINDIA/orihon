@@ -3630,16 +3630,16 @@
       "filename": "183-panther-chameleon.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7f23c9d160b02b682ad2e877025ec30bb696b1f49937aa1cb6a1092fbd667d30",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3381c96c577dd836734557a51fee526709f799f0b15e292c720356d5ae20ad66",
+          "status": "verified"
         }
       }
     },
@@ -3650,16 +3650,16 @@
       "filename": "184-scotch-thistle.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "81defe6874ee5782abab19d448b8026e65eedbc10476c3a21e048da0347f5a90",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "dff0f808b017d98195a201c3ffcac5a9afa8a528576e27bd57b69ee5bb1b97ff",
+          "status": "verified"
         }
       }
     },
@@ -3670,10 +3670,10 @@
       "filename": "185-rosy-faced-lovebird.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "4ed61033538908cdd36e465730d9c5f78131152bc87f15d3bf13317e1c8fe5ed",
+          "status": "verified"
         },
         "dark": {
           "width": null,
