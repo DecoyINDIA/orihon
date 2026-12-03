@@ -6330,16 +6330,16 @@
       "filename": "318-scarlet-darter.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "cb1ac6f1ba577ae7d58560088f47e62315ce646ccbcb0bc976c87db73e18b772",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b872ec6b34459317f107507312fc065eeda7932bef1e685ba013e13f8bc0430f",
+          "status": "verified"
         }
       }
     },
@@ -6350,16 +6350,16 @@
       "filename": "319-java-sparrow.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "bca87fda6e925862a0d8370554aa211378f0989e05bbca49684d44478dfa3f4f",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c76fd1e9ec3bba9fd089807625964c0acce1a66dd6b34c2e41ae490ba8d54c56",
+          "status": "verified"
         }
       }
     },
@@ -6370,10 +6370,10 @@
       "filename": "320-blue-whale.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a3e058376027301724c8136931648f4ec9b278ebaec4758cbf92636c67c46d58",
+          "status": "verified"
         },
         "dark": {
           "width": null,
