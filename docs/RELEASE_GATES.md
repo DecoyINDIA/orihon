@@ -70,8 +70,8 @@ design review.
 The 730 supplied PNGs occupy 1,750,433,665 bytes. They are RGB flattened
 studies; fold 060 and all production alpha, approval and provenance remain
 missing. Lossless conversion is an engineering measurement, not production
-content. The conversion manifest and actual bundle measurements are not yet
-complete. The release build was attempted and stopped at `verifyReleaseContent`:
+content. The conversion manifest is complete; actual bundle measurements are
+not yet complete. The release build was attempted and stopped at `verifyReleaseContent`:
 178 distinct Edition subjects are required, and production metadata is absent.
 No signed AAB or Play-delivered size has been verified.
 
@@ -80,9 +80,8 @@ Google's [current size limits](https://support.google.com/googleplay/android-dev
 1.5 GB per asset pack, and 4 GB cumulative for modules and install-time packs.
 Bundletool estimates are similar to, not identical to, Play Console results.
 A measured launch and full-year bundle, representative-device APK set, monthly
-cumulative plan, encryption implementation and performance comparison remain
-open. The existing content, clock and locale gates must not be bypassed to
-claim a release. Battery acceptance needs physical measurement.
+cumulative plan and device performance comparison remain open. The existing
+content, clock and locale gates must not be bypassed to claim a release. Battery acceptance needs physical measurement.
 
 External work still includes approved non-AI subject art and provenance, sourced
 notes, reviewed translations, real-device and 24-hour battery acceptance,
@@ -93,5 +92,25 @@ The 3 December study conversion completed: 730 files, 1,151,891,602 WebP
 bytes from 1,750,433,665 PNG bytes, with pixel equality checked. See the
 [raw study-size evidence and limitations](evidence/wallpaper-study-sizes.md).
 This does not close the bundle-size gate: no production AAB, bundletool device
-estimate or Play Console measurement exists. Optional art encryption, its load
-tests and decode-time comparison have not been implemented or verified.
+estimate or Play Console measurement exists.
+
+## Optional art encryption
+
+`-Porihon.encryptArt=true` enables AES-256-GCM for each staged subject file;
+the default is plain WebP. Set `ORIHON_ART_KEY` outside Git to exactly 64 hex
+characters representing a randomly generated 32-byte key before the build.
+A missing or invalid key fails the build. Keep it out of shell history, logs,
+Git and shared build artifacts. The key is embedded in the application when
+encryption is enabled, so this is **casual-extraction deterrence only, not DRM**.
+Generated BuildConfig, APKs, bundles and local build caches can contain the key;
+protect them accordingly. Avoid publishing build scans or verbose logs containing
+build environment details. Keep the key stable for a release and its asset packs.
+
+Each staged subject has a fresh random 12-byte nonce and an authenticated tag;
+metadata and source production files remain unchanged. The loader accepts plain
+and encrypted files and authenticates before decoding. The content, clock and
+locale gates still apply to release builds. Encryption changes compressed size
+and each file adds 36 bytes before packaging; bundletool and Play measurements
+are still required. Test the final Play-delivered build on physical devices.
+Host decoding results are in [art encryption evidence](evidence/art-encryption.md);
+they are not device or battery results and do not close those gates.

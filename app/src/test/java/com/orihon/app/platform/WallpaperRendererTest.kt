@@ -79,6 +79,7 @@ class WallpaperRendererTest {
         val root = File(requireNotNull(System.getProperty("orihon.projectRoot")))
         val sources = listOf(
             "app/src/main/java/com/orihon/app/platform/WallpaperRenderer.kt",
+            "app/src/main/java/com/orihon/app/platform/SubjectArt.kt",
             "app/src/main/java/com/orihon/app/platform/WallpaperScene.kt",
             "core/src/main/kotlin/com/orihon/core/Clock.kt",
             "app/src/test/java/com/orihon/app/platform/WallpaperRendererTest.kt",

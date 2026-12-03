@@ -29,6 +29,7 @@ def verify():
     assets = {f"{folder}/{name}" for folder in folders
               for name in ("meta.json", "subject_light.webp", "subject_dark.webp")}
     sources = {"app/src/main/java/com/orihon/app/platform/WallpaperRenderer.kt",
+               "app/src/main/java/com/orihon/app/platform/SubjectArt.kt",
                "app/src/main/java/com/orihon/app/platform/WallpaperScene.kt",
                "core/src/main/kotlin/com/orihon/core/Clock.kt",
                "app/src/test/java/com/orihon/app/platform/WallpaperRendererTest.kt"}

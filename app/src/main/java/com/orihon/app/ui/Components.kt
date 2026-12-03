@@ -27,6 +27,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import com.orihon.app.data.FoldContent
 import com.orihon.app.data.OrihonRepository
+import com.orihon.app.platform.openSubject
 import com.orihon.app.platform.WallpaperRenderer
 import com.orihon.app.platform.WallpaperScene
 import com.orihon.app.platform.WallpaperSurface
@@ -109,12 +110,12 @@ fun FoldThumbnail(entry: FoldContent?, dark: Boolean, modifier: Modifier = Modif
     val inspecting = LocalInspectionMode.current
     val path = entry?.takeIf { it.artAvailable }?.assetPath(if (dark) "dark" else "light")
     val inspectionBitmap = if (inspecting) remember(path) { path?.let {
-        context.assets.open(it).use { input -> BitmapFactory.decodeStream(input, null, BitmapFactory.Options().apply { inSampleSize = 4 }) }
+        openSubject(context.assets.open(it), com.orihon.app.BuildConfig.ART_KEY).use { input -> BitmapFactory.decodeStream(input, null, BitmapFactory.Options().apply { inSampleSize = 4 }) }
     } } else null
     val bitmap by produceState<Bitmap?>(null, path) {
         value = path?.let {
             withContext(Dispatchers.IO) { runCatching {
-                context.assets.open(it).use { input -> BitmapFactory.decodeStream(input, null, BitmapFactory.Options().apply { inSampleSize = 4 }) }
+                openSubject(context.assets.open(it), com.orihon.app.BuildConfig.ART_KEY).use { input -> BitmapFactory.decodeStream(input, null, BitmapFactory.Options().apply { inSampleSize = 4 }) }
             }.getOrNull() }
         }
     }

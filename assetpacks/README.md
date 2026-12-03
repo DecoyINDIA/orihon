@@ -64,3 +64,14 @@ fabrication, or production staging is performed. Keep the output out of Git.
 These flat AI studies cannot satisfy the production subject-alpha, rights,
 metadata or approval requirements, and cannot be staged into this pack. Approved
 production assets must pass the existing validators and clock sweep first.
+
+
+## Optional encryption
+
+Supply `ORIHON_ART_KEY` through a protected environment as 64 hex characters
+for a random 256-bit key, then run `./gradlew :app:bundleRelease
+-Porihon.encryptArt=true`. PowerShell users should quote the `-P` argument.
+Without the property, files remain plain. Encryption is casual-extraction
+deterrence, not DRM: the key ships in the app. See the
+[release gates](../docs/RELEASE_GATES.md#optional-art-encryption) for key
+handling, measurement and remaining device verification.

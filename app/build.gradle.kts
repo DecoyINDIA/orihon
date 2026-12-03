@@ -6,6 +6,12 @@ plugins {
 val validateProductionArt = providers.gradleProperty("orihon.validateProductionArt")
     .map { it.toBooleanStrict() }.orElse(false)
 
+val encryptArt = providers.gradleProperty("orihon.encryptArt").map { it.toBooleanStrict() }.orElse(false)
+val artKey = if (encryptArt.get()) providers.environmentVariable("ORIHON_ART_KEY").orNull else null
+require(!encryptArt.get() || (artKey != null && artKey.matches(Regex("[0-9a-fA-F]{64}")))) {
+    "ORIHON_ART_KEY must contain exactly 64 hexadecimal characters when art encryption is enabled."
+}
+
 // Publisher-owned upload key; credentials are supplied only through the environment.
 val signingNames = listOf("ORIHON_KEYSTORE", "ORIHON_KEYSTORE_PASSWORD", "ORIHON_KEY_ALIAS", "ORIHON_KEY_PASSWORD")
 val signingValues = signingNames.map { providers.environmentVariable(it).orNull }
@@ -25,6 +31,7 @@ android {
         versionCode = 1
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "ART_KEY", "\"${artKey.orEmpty()}\"")
     }
     if (signingValues.all { !it.isNullOrBlank() }) {
         signingConfigs.create("publisher") {
@@ -73,6 +80,7 @@ tasks.withType<Test>().configureEach {
         outputs.file(rootProject.layout.buildDirectory.file("reports/clock/$scope-clock.json"))
         inputs.files(rootProject.file("core/src/main/kotlin/com/orihon/core/Clock.kt"),
             file("src/main/java/com/orihon/app/platform/WallpaperRenderer.kt"),
+            file("src/main/java/com/orihon/app/platform/SubjectArt.kt"),
             file("src/main/java/com/orihon/app/platform/WallpaperScene.kt"))
     }
 }

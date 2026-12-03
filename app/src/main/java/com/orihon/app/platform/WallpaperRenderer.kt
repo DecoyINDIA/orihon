@@ -149,7 +149,7 @@ class WallpaperRenderer(private val context: Context) : AutoCloseable {
         art = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         subjectMask = AlphaMask(1, 1, byteArrayOf(0))
         val source = key.path?.let { path -> runCatching {
-            context.assets.open(path).use { BitmapFactory.decodeStream(it) }
+            openSubject(context.assets.open(path), com.orihon.app.BuildConfig.ART_KEY).use { BitmapFactory.decodeStream(it) }
         }.getOrNull() } ?: return
         try {
             val scaledWidth = (w * key.anchor.scale.coerceIn(.1f, 1.2f)).roundToInt().coerceAtLeast(1)
