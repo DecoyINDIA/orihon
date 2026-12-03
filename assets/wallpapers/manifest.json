@@ -7116,10 +7116,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3e7548efb62278bbc3b07dbf80d47a8f259faf3c014d93b5bd7cfe840fab583f",
+          "status": "verified"
         }
       }
     },
@@ -7130,16 +7130,16 @@
       "filename": "358-wandering-albatross.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c4c038924702e3994645cc8079ff41a6ee928f245733570eaef28777a5a441c2",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3783e370b6797fad3193734d596ce48510739008d5cd106f17ad05ae62c9ee2a",
+          "status": "verified"
         }
       }
     },
@@ -7150,16 +7150,16 @@
       "filename": "359-red-panda.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "af76be63841b51f5793eb3d0b1a79ba98430c90b0d5d839d1d782dbab6c3e261",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "01a8aedfdbbb6ce978c5fe1e7bb788a020973fb10d316017a7a5de6867d0e66d",
+          "status": "verified"
         }
       }
     },
