@@ -3396,10 +3396,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "29792f1c76cb38032863373b76084a0588a4d56e2d22db8fab1d07b3f349260f",
+          "status": "verified"
         }
       }
     },
@@ -3430,16 +3430,16 @@
       "filename": "173-alpine-clematis.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "dfbb9fe3e652e06dd7b6a061b309a6b26110cccf46f3d638d240f588de96f01e",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "6ce0010f75f37d0f8aa7d329abcdbb7872d9df1bb6489941a90a29373003cd87",
+          "status": "verified"
         }
       }
     },
