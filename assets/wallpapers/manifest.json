@@ -4430,16 +4430,16 @@
       "filename": "223-chinese-hibiscus.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "dcc4563fbf52f08504e64fb259af3b2efd439e582957cc3556e6e11af9e40f70",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "47290ad89ce97cfd3a14731bf4a3c894dcd97b98ae81a6bab82e4ede3929f1db",
+          "status": "verified"
         }
       }
     },
@@ -4450,16 +4450,16 @@
       "filename": "224-laughing-kookaburra.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8fac0acb5afc397d4bb45b7972f949eba0d574e4823ff54d41bf408803ad1946",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c3f1b6b39b7a208d9321f8b6bdc5e4ff480af04c4de58fedefb954e0a12b5879",
+          "status": "verified"
         }
       }
     },
@@ -4470,10 +4470,10 @@
       "filename": "225-arabian-horse.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "40113b68cd76dd82219717f564692e264d10102361766150600ccb47b6ea37c4",
+          "status": "verified"
         },
         "dark": {
           "width": null,
