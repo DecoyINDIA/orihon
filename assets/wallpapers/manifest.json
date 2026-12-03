@@ -3730,16 +3730,16 @@
       "filename": "188-narwhal.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5e6bfa968dcf28ba94650d60fee57e805bb86bda61f5120500c5bee5c9fe287b",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "cf558780bfd4ebd4ed94b887e4cd5b153dcca7ecf11a44c99c7eb9423ef28638",
+          "status": "verified"
         }
       }
     },
@@ -3750,16 +3750,16 @@
       "filename": "189-sacred-lotus.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "61f188400aeb3f0e1fd37e522ea94ebc63b0512e97ce230709aeb36acfdd8807",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5eec049163caaa459000876cdbacd1653196c315b799df654c0eb29e864a8416",
+          "status": "verified"
         }
       }
     },
@@ -3770,10 +3770,10 @@
       "filename": "190-dugong.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "f0d0569334da6997ac3a09ebe710bf102ea4fa6dd24608cf103f90164b5b55c3",
+          "status": "verified"
         },
         "dark": {
           "width": null,
