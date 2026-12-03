@@ -6230,16 +6230,16 @@
       "filename": "313-lobster-claw-heliconia.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "60486b7a7555f67d5977d31f5aac18ec8127a92ab7bff1c316b33a37c1c1e345",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "bec427d91a8a79458e197dc903057814989b4af08605147e971c97d40d964d62",
+          "status": "verified"
         }
       }
     },
@@ -6250,16 +6250,16 @@
       "filename": "314-peacock-butterfly.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "0d453401640cb51a7fab7e5e620c4b415ef5f2fa12148fc0ff993495c7249e34",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a50c0c77687395a357389c424f896df15f9e37257435ff3658b447d563e44ec1",
+          "status": "verified"
         }
       }
     },
@@ -6270,10 +6270,10 @@
       "filename": "315-barn-owl.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e5946e55e84664e3ff9d067d4a1e13161c696c91c6508bd008bfbd0b71a88351",
+          "status": "verified"
         },
         "dark": {
           "width": null,
