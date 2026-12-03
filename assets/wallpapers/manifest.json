@@ -6576,10 +6576,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "89deb58d8af4641bfed86aebfb2fc41d2470074536818954c9b459be41dcd466",
+          "status": "verified"
         }
       }
     },
@@ -6590,16 +6590,16 @@
       "filename": "331-peregrine-falcon.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "6ab52d6c5bd33eff4fd43940fb8027685e9264816386581cdee33ad53c7af73a",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3e1541eb09160a2f6e2b43c74b44b47b06028fecf73fb683ccaa3ec4fd1ab732",
+          "status": "verified"
         }
       }
     },
@@ -6610,16 +6610,16 @@
       "filename": "332-kakapo.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "24e61adb0d2fc16ee040d1682be6fe5c7687b390734f575434811a783055e1d3",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "225a8508b5a42ae503b4c1425d5d44e0467fc403002920547e24b1e3baf114a9",
+          "status": "verified"
         }
       }
     },
