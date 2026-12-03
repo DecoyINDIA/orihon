@@ -3350,16 +3350,16 @@
       "filename": "169-sweet-pea.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1d246eb2cddc37d94d291680320614fe89a78af02f698ec8f8bf1b6227500022",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "30515ece60309fbeaeb9a3617ae846c3c41673ba96dffd6607a7c8c889afa63f",
+          "status": "verified"
         }
       }
     },
@@ -3370,16 +3370,16 @@
       "filename": "170-great-green-bush-cricket.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b4cca68b145bf3d0e3654e1c28ae11794204e16a0011c466296b64b5d2def486",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "6365f66f52d0dc12c44f2dfc17f052daef2b6c48a182ae9642ad8deb553cc0ab",
+          "status": "verified"
         }
       }
     },
@@ -3390,10 +3390,10 @@
       "filename": "171-himalayan-blue-poppy.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1963ea82ce3972384b3d6b6336beb77f0177c64cfbd1679870782c2dd214030e",
+          "status": "verified"
         },
         "dark": {
           "width": null,
