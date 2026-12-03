@@ -4776,10 +4776,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "4bc42417416f97ce49168e2594954402d5846f8731fcdfa7becf7f7efa1685f2",
+          "status": "verified"
         }
       }
     },
@@ -4790,16 +4790,16 @@
       "filename": "241-green-iguana.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8f5ff26e48e0b1e229dc45a3659521413691e183268d8b17c93e917da6905f22",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "61651b578cc38fb7e8b6f737761f2e355be1b36e91544685f5aa4e90305c3908",
+          "status": "verified"
         }
       }
     },
@@ -4810,16 +4810,16 @@
       "filename": "242-baya-weaver.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "3d6b278fff01f4bb078d3bf158c2452fe146b0f0d4dea84cef7b712753f6cac6",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "fca8801fcc32baec6b0b8301f1db373cafc179e520d036e9a08d3e4367319b2f",
+          "status": "verified"
         }
       }
     },
