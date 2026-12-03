@@ -3530,16 +3530,16 @@
       "filename": "178-komodo-dragon.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "920509d5891ad50ed6216c229d5ead3f764dc0c21712cf21269b9e3e99f1e7b5",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ae1e6855f8086dfda1043f11e9007bfd885cb19ff843bef5dcc533da9c8c8c1d",
+          "status": "verified"
         }
       }
     },
@@ -3550,16 +3550,16 @@
       "filename": "179-damask-rose.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "2f3a8bdbf68950d679aedbc03af57bd594a4101ed5c3200c7105a868334b24bd",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "64f70bd80c33c7de1bde1e533d4784bc0dd291556df544e36661af1ea9954fbf",
+          "status": "verified"
         }
       }
     },
@@ -3570,10 +3570,10 @@
       "filename": "180-koala.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "fc1490a84b30b6c6bb61cdfc6b93e07e74c92138e41dd6494997c9b09a5f483c",
+          "status": "verified"
         },
         "dark": {
           "width": null,
