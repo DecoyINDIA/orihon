@@ -7070,16 +7070,16 @@
       "filename": "355-rainbow-scarab.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ac8d0b6ea6904f8211f96a84224e1d31edc24a448fa9d96f3bff3d0c036f5d0d",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "2cb2cb4e19d477188b4bf880d769f791a37b02fdf43e41b334e2f11c998b0815",
+          "status": "verified"
         }
       }
     },
@@ -7090,16 +7090,16 @@
       "filename": "356-common-octopus.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "144d2cb1a49476c77be6a4122b1e7c4037cfa6e799ca8796f897bce589d1ef81",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "edc6df00c0c2e2affd236a7859c70bb76df2d9d76a12393e53a8de9a57e1ed81",
+          "status": "verified"
         }
       }
     },
@@ -7110,10 +7110,10 @@
       "filename": "357-leafcutter-ant.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "76f1f3cfeacb71b7b7131080a099a7d201ffb28158b98952ae91e9b24211897d",
+          "status": "verified"
         },
         "dark": {
           "width": null,
