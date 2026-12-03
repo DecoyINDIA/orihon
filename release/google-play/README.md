@@ -37,3 +37,14 @@ and CI artifacts. The content, clock and locale gates still apply. Configure
 Play App Signing and verify the upload certificate with the publisher before an
 internal-track upload; this project has not verified a publisher key or signed
 production bundle.
+
+## Data safety preparation
+
+The current application stores settings and history locally, disables Android
+backup, and declares no internet, advertising ID or billing permission. Sharing
+is initiated by the user through Android's share flow. The source manifest
+requests wallpaper setting, boot completion and optional notifications; inspect
+the final merged release manifest and every included SDK before making the
+publisher's Play Data safety declaration. Google Play's purchase and delivery
+handling and any user-selected sharing destination are outside this local code
+review. The Console declaration and public privacy-policy URL remain unverified.

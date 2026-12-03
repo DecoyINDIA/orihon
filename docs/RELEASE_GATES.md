@@ -88,3 +88,10 @@ External work still includes approved non-AI subject art and provenance, sourced
 notes, reviewed translations, real-device and 24-hour battery acceptance,
 publisher signing and Play Console setup, tax and buyer pricing decisions, and
 trademark clearance. No external approval or measurement is implied here.
+
+The 3 December study conversion completed: 730 files, 1,151,891,602 WebP
+bytes from 1,750,433,665 PNG bytes, with pixel equality checked. See the
+[raw study-size evidence and limitations](evidence/wallpaper-study-sizes.md).
+This does not close the bundle-size gate: no production AAB, bundletool device
+estimate or Play Console measurement exists. Optional art encryption, its load
+tests and decode-time comparison have not been implemented or verified.

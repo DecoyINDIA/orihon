@@ -214,3 +214,8 @@ an AAB. Existing core and app debug unit-test tasks passed from Gradle cache.
 The content suite passed 23 tests and localization passed 8 tests with Python
 UTF-8 mode enabled. The first localization run under Windows' default codepage
 failed reading UTF-8 drafts; set `PYTHONUTF8=1` for these checks.
+
+The subsequent uncached `:core:test :app:testDebugUnitTest --rerun-tasks`
+completed successfully: 56 core and 12 app tests, with no failures. Separate
+release checks rejected missing production clock proof and incomplete reviewed
+locales. They do not establish physical-device or battery performance.
