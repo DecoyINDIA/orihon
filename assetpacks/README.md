@@ -49,3 +49,18 @@ the modules. Normal preview development uses `assembleDebug`, with its reference
 content in the base APK. Public publishing uses only the gated release AAB.
 
 Source: [Android install-time asset-delivery integration](https://developer.android.com/guide/playcore/asset-delivery/integrate-java).
+
+## Study conversion (not production artwork)
+
+`python tools/content/convert_studies.py --workers 8` converts the untouched
+`assets/wallpapers/originals/{light,dark}` PNGs to lossless WebP in
+`build/wallpaper-studies/`. Pillow with WebP support is required. The manifest
+at `build/wallpaper-studies-manifest.json` records source and output hashes,
+byte counts, dimensions and encoder versions. Each file is decoded and compared
+pixel-for-pixel, including on resume. `complete` is true only after the entire
+run succeeds. Method 6 is used; no lossy fallback, metadata, resizing, alpha
+fabrication, or production staging is performed. Keep the output out of Git.
+
+These flat AI studies cannot satisfy the production subject-alpha, rights,
+metadata or approval requirements, and cannot be staged into this pack. Approved
+production assets must pass the existing validators and clock sweep first.

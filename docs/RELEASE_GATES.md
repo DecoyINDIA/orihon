@@ -64,3 +64,27 @@ lock-screen support and battery equivalence require physical devices. Checkout,
 redownload and refunds require a future Play release. Draft translations require
 native language review. The current preview is suitable for engineering and
 design review.
+
+## 3 December 2026: conversion and size work in progress
+
+The 730 supplied PNGs occupy 1,750,433,665 bytes. They are RGB flattened
+studies; fold 060 and all production alpha, approval and provenance remain
+missing. Lossless conversion is an engineering measurement, not production
+content. The conversion manifest and actual bundle measurements are not yet
+complete. The release build was attempted and stopped at `verifyReleaseContent`:
+178 distinct Edition subjects are required, and production metadata is absent.
+No signed AAB or Play-delivered size has been verified.
+
+Google's [current size limits](https://support.google.com/googleplay/android-developer/answer/9859372?hl=en)
+(accessed 3 December 2026) are compressed download limits: 500 MB base,
+1.5 GB per asset pack, and 4 GB cumulative for modules and install-time packs.
+Bundletool estimates are similar to, not identical to, Play Console results.
+A measured launch and full-year bundle, representative-device APK set, monthly
+cumulative plan, encryption implementation and performance comparison remain
+open. The existing content, clock and locale gates must not be bypassed to
+claim a release. Battery acceptance needs physical measurement.
+
+External work still includes approved non-AI subject art and provenance, sourced
+notes, reviewed translations, real-device and 24-hour battery acceptance,
+publisher signing and Play Console setup, tax and buyer pricing decisions, and
+trademark clearance. No external approval or measurement is implied here.
