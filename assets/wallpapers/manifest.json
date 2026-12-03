@@ -4376,10 +4376,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a1ebe1777232aad2ea97cc2f5b851d0c9442923c195585de4bf7d4adc050c7fc",
+          "status": "verified"
         }
       }
     },
@@ -4390,16 +4390,16 @@
       "filename": "221-common-ostrich.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "4388b760fbff2ce0d555072c02a05b6f341257081b66440a431946b21a826965",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "fce817b0b2ac2b8c0a0e5b22bf25cf3df4f6a9ad4dac94c43415cf88654e7903",
+          "status": "verified"
         }
       }
     },
@@ -4410,16 +4410,16 @@
       "filename": "222-warbling-white-eye.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "eed3efdf70782938a59aa081789074fe8135bd42a2c56f62519a2d41e6c1962c",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "becb741a1ad9d3b4785edeb01ce127083ffaa906827111a535e38342a9bc6356",
+          "status": "verified"
         }
       }
     },
