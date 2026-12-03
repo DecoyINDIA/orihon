@@ -5830,16 +5830,16 @@
       "filename": "293-chambered-nautilus.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "0768973264be505cbf406f493695f20407471b8aa27c9ae284c7033fc1936f39",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "394d59883fb0b29a3abd82395f0eb1959f3fe3298f11a19f5ee7276d63138f7e",
+          "status": "verified"
         }
       }
     },
@@ -5850,16 +5850,16 @@
       "filename": "294-saffron-crocus.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "c14b7d3ccf3c8fbe05faa8d1c9b30173e54254ea928782a92dd389390949de58",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "f131e7a62d3ac7c0c63d6f726b92ebe7177aa48af6729c49196b3a944391e7ab",
+          "status": "verified"
         }
       }
     },
@@ -5870,10 +5870,10 @@
       "filename": "295-giant-anteater.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "44ebdb88add256a93ab161ecabd2605c45787b62b7f162707bce8adcb261629e",
+          "status": "verified"
         },
         "dark": {
           "width": null,
