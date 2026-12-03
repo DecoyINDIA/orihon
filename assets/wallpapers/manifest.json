@@ -5730,16 +5730,16 @@
       "filename": "288-azure-damselfly.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "79f8b1a691addf3b5ce341e6ff0aeef32c1efc1b06391f165174ea5d36dee741",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8a6ed2a5fe57d51a117adf21f8b9a9a116def5eef2bbe8812f4ea2bd84a23297",
+          "status": "verified"
         }
       }
     },
@@ -5750,16 +5750,16 @@
       "filename": "289-european-nightjar.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "53530fadd02f9f3e91c1962f14da1e4c9bfe705298a4392986b158a8b68b1110",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "77374adfe1a8af30ff2f520a124c41a429e8c86893f2c0e7d6e151448ecfe98f",
+          "status": "verified"
         }
       }
     },
@@ -5770,10 +5770,10 @@
       "filename": "290-freshwater-angelfish.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8c30d8cf6d4bd47d0d94e815edcd90242cb82cd1a50357d10ba3a2ebbb8ae747",
+          "status": "verified"
         },
         "dark": {
           "width": null,
