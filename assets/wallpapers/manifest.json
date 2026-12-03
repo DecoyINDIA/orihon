@@ -7016,10 +7016,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "35bb6825884b5d14f62c7f13f4dad55c5c832657d0117428f2cc25886dd3a3d9",
+          "status": "verified"
         }
       }
     },
@@ -7030,16 +7030,16 @@
       "filename": "353-zebra-longwing.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "640cd88102cec35e03187fa0ac062768902d9f962a7b1ea6127512c05fd86c96",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5fab4d18a6188e7c52d6114e4ab85fa78f27583f8041d928ca295eae8ab2d627",
+          "status": "verified"
         }
       }
     },
@@ -7050,16 +7050,16 @@
       "filename": "354-greater-flamingo.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "420692a46d8724da0b62cc2241b7c4abcf2c49508aa1cdeec4e09a3e370b2422",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b69867808f6816f733094957214cd7fa30bb291629b5c8b32f278c2193ee84b1",
+          "status": "verified"
         }
       }
     },
