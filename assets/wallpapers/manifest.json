@@ -3776,10 +3776,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8f8cd4d85b656c4edcb43c08119d001192b43cdd922ab3f080b243f889c6f773",
+          "status": "verified"
         }
       }
     },
@@ -3810,16 +3810,16 @@
       "filename": "192-frangipani.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "1d9ab29628d6d7ef4aecd34c5ef4efd6762653ccbe64770f24efaa34db3bd942",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "a8016eb57422cb1f02daf212f2ce214682f05c3236856201803388216e71558f",
+          "status": "verified"
         }
       }
     },
