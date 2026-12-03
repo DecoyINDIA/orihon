@@ -4330,16 +4330,16 @@
       "filename": "218-moose.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "83dc23c6b4c4358fc5a78c3bc56762c76ec2c702ae8f22e496947fc69291194c",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "fdc783d34f3497fde2e3ca18811da14d04740c98350cc8dc71d666eda839509a",
+          "status": "verified"
         }
       }
     },
@@ -4350,16 +4350,16 @@
       "filename": "219-morning-glory.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ea482c5cd6b6bfae02ca96bd960a82b0bfa0e3e04adfe385bb1668f301214321",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "683c82f25f71c1af619b5156701e61e9ff89389f8f86a2e85a2ea745380432b0",
+          "status": "verified"
         }
       }
     },
@@ -4370,10 +4370,10 @@
       "filename": "220-thorn-treehopper.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5e3664ba3416a5099adc40e118d9915f130d9ba8b2dfba52dd84f4674a835413",
+          "status": "verified"
         },
         "dark": {
           "width": null,
