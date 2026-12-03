@@ -26,6 +26,19 @@ class ClockTest {
         assertEquals(0.0, glyph.occludedBy(AlphaMask.opaqueRect(2, 1, 12, 10)), 0.0)
     }
 
+    @Test fun `repositioned glyph preserves exact alpha weights and viewport bounds`() {
+        val pixels = byteArrayOf(0, 64, 192.toByte(), 128.toByte())
+        val glyph = AlphaMask(2, 2, pixels)
+        val placed = glyph.withOrigin(-1, 2)
+        pixels.fill(0)
+        val subject = AlphaMask(1, 2, byteArrayOf(128.toByte(), 255.toByte()), 0, 2)
+        assertEquals(384L, placed.alphaArea)
+        assertEquals(64, placed.alphaAt(0, 2))
+        assertEquals(40832.0 / (255 * 384), placed.occludedBy(subject), 0.0)
+        assertTrue(glyph.fitsInside(2, 2))
+        assertFalse(placed.fitsInside(2, 4))
+    }
+
     @Test fun `overlapping one small digit cannot be hidden by average area of larger digits`() {
         val subject = AlphaMask.opaqueRect(10, 10, 0, 180)
         val result = DepthSolver.resolve(ClockSettings(), 1000, 1000, 1f, subject) { placement ->

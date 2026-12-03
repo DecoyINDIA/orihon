@@ -32,7 +32,7 @@
   },
   "source_sha256": {
     "app\/src\/main\/java\/com\/orihon\/app\/platform\/SubjectArt.kt": "4571c563d46b73d02b7b2df8de0af489d763bfc097352b475a42d41db5fca817",
-    "app\/src\/main\/java\/com\/orihon\/app\/platform\/WallpaperRenderer.kt": "5d4dfb97a31d95ddab4b187df67f6bd2c1fa8222a68cc4b6ecfd2fe0d3ae6048",
+    "app\/src\/main\/java\/com\/orihon\/app\/platform\/WallpaperRenderer.kt": "6098a8afbc7d355176f48b63cd97d5271c038c6f3763fadfec0b109efae5511e",
     "app\/src\/main\/java\/com\/orihon\/app\/platform\/WallpaperScene.kt": "03071e20e3fb0340426705fcf2a7717694911ca108c90551195bb8ab7e974d0d",
     "app\/src\/main\/res\/drawable-nodpi\/paper_grain.png": "28d346948eeda84ee27a4891c50680e5b35a2826dd0cd133504802e7fb9064f5",
     "app\/src\/main\/res\/font\/fraunces.ttf": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb",
@@ -43,6 +43,6 @@
     "app\/src\/main\/res\/font\/instrument_medium.ttf": "aff6ebdd95ce7bf949b4306b7e851d5629dd377703ba6973ea0f3cc7f8c9d1b7",
     "app\/src\/main\/res\/font\/instrument_sans.ttf": "b24f1812584816958afcf22e22d08e44318c5e51651e25d2438efdde389b33b1",
     "app\/src\/test\/java\/com\/orihon\/app\/platform\/WallpaperRendererTest.kt": "f7d4c0d111a3d3d44a65478906006b7ca5be38d0a9c9c8b5a5d6129bf681acff",
-    "core\/src\/main\/kotlin\/com\/orihon\/core\/Clock.kt": "98e62af59444c73b1cfefa67d7cac45980d498e470f903ce6c8a95940b954b02"
+    "core\/src\/main\/kotlin\/com\/orihon\/core\/Clock.kt": "9e36d5dbf6a8bfc38f22a43e796d79ab1a45f4fd86272a694c83b1ea6b6b916f"
   }
 }

@@ -19,6 +19,7 @@ import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextDirectionHeuristics
 import android.text.TextPaint
+import android.util.LruCache
 import com.orihon.app.R
 import com.orihon.app.BuildConfig
 import com.orihon.core.AlphaMask
@@ -72,6 +73,9 @@ class WallpaperRenderer(
     private var subjectMask = AlphaMask(1, 1, byteArrayOf(0))
     private var cachedClockKey: ClockKey? = null
     private var cachedSolution: DepthSolution? = null
+    private val glyphRasters = object : LruCache<GlyphRasterKey, AlphaMask>(3 * 1024 * 1024) {
+        override fun sizeOf(key: GlyphRasterKey, value: AlphaMask): Int = value.width * value.height
+    }
 
     var lastDepthSolution: DepthSolution? = null
         private set
@@ -230,6 +234,7 @@ class WallpaperRenderer(
     }
 
     private data class Glyph(val value: String, val x: Float, val baseline: Float, val size: Float, val face: Typeface)
+    private data class GlyphRasterKey(val value: String, val localX: Float, val localBaseline: Float, val size: Float, val face: Typeface)
 
     private fun glyphs(config: ClockSettings, text: ClockText, placement: ClockPlacement, width: Int): List<Glyph> {
         if (config.layout == ClockLayout.NONE || config.layout == ClockLayout.DATE_ONLY) return emptyList()
@@ -260,11 +265,18 @@ class WallpaperRenderer(
         val height = max(1, bounds.height() + pad * 2 + 1)
         val originX = floor(glyph.x + bounds.left).toInt() - pad
         val originY = floor(glyph.baseline + bounds.top).toInt() - pad
+        // Keep the exact local drawing offsets used by Skia, including fractions.
+        val key = GlyphRasterKey(glyph.value, glyph.x - originX, glyph.baseline - originY, glyph.size, glyph.face)
+        glyphRasters.get(key)?.let { return it.withOrigin(originX, originY) }
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-        Canvas(bitmap).drawText(glyph.value, glyph.x - originX, glyph.baseline - originY, p)
-        val result = alphaMask(bitmap, originX, originY)
-        bitmap.recycle()
-        return result
+        val raster = try {
+            Canvas(bitmap).drawText(glyph.value, key.localX, key.localBaseline, p)
+            alphaMask(bitmap, 0, 0)
+        } finally {
+            bitmap.recycle()
+        }
+        glyphRasters.put(key, raster)
+        return raster.withOrigin(originX, originY)
     }
 
     private fun drawClock(canvas: Canvas, config: ClockSettings, text: ClockText, placement: ClockPlacement) {
@@ -354,6 +366,7 @@ class WallpaperRenderer(
     }
 
     override fun close() {
+        glyphRasters.evictAll()
         background?.recycle(); background = null
         art?.recycle(); art = null
         grain?.recycle(); grain = null

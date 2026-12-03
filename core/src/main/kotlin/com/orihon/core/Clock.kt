@@ -81,46 +81,66 @@ object ClockFormatter {
 }
 
 /** A glyph or subject alpha raster placed in viewport coordinates. Alpha is 0..255. */
-class AlphaMask(
+class AlphaMask private constructor(
     val width: Int,
     val height: Int,
-    alpha: ByteArray,
-    val originX: Int = 0,
-    val originY: Int = 0,
+    private val raster: Raster,
+    val originX: Int,
+    val originY: Int,
 ) {
-    private val pixels = alpha.copyOf()
-    init {
+    constructor(width: Int, height: Int, alpha: ByteArray, originX: Int = 0, originY: Int = 0) :
+        this(width, height, Raster(alpha.copyOf()), originX, originY) {
         require(width > 0 && height > 0) { "Mask dimensions must be positive" }
-        require(width.toLong() * height == pixels.size.toLong()) { "Mask size does not match pixels" }
+        require(width.toLong() * height == alpha.size.toLong()) { "Mask size does not match pixels" }
     }
+
+    private class Raster(val pixels: ByteArray) {
+        val alphaArea: Long by lazy { pixels.sumOf { (it.toInt() and 255).toLong() } }
+    }
+
+    /** Reposition a raster without copying its immutable pixels. */
+    fun withOrigin(x: Int, y: Int): AlphaMask =
+        if (x == originX && y == originY) this else AlphaMask(width, height, raster, x, y)
+
     fun alphaAt(x: Int, y: Int): Int {
         val localX = x - originX
         val localY = y - originY
         return if (localX in 0 until width && localY in 0 until height) {
-            pixels[localY * width + localX].toInt() and 255
+            raster.pixels[localY * width + localX].toInt() and 255
         } else 0
     }
-    val alphaArea: Long by lazy { pixels.sumOf { (it.toInt() and 255).toLong() } }
+    val alphaArea: Long get() = raster.alphaArea
 
     /** Fraction of this glyph's alpha area hidden by the subject, never a union bounding box. */
     fun occludedBy(subject: AlphaMask): Double {
-        if (alphaArea == 0L) return 0.0
         val startX = max(originX, subject.originX)
         val endX = min(originX + width, subject.originX + subject.width)
         val startY = max(originY, subject.originY)
         val endY = min(originY + height, subject.originY + subject.height)
+        if (startX >= endX || startY >= endY) return 0.0
+        val area = alphaArea
+        if (area == 0L) return 0.0
+        val glyphPixels = raster.pixels
+        val subjectPixels = subject.raster.pixels
+        val overlapWidth = endX - startX
         var covered = 0L
-        for (y in startY until endY) for (x in startX until endX) {
-            covered += alphaAt(x, y).toLong() * subject.alphaAt(x, y)
+        for (y in startY until endY) {
+            val glyphRow = (y - originY) * width + (startX - originX)
+            val subjectRow = (y - subject.originY) * subject.width + (startX - subject.originX)
+            for (i in 0 until overlapWidth) {
+                val glyphAlpha = glyphPixels[glyphRow + i].toInt() and 255
+                val subjectAlpha = subjectPixels[subjectRow + i].toInt() and 255
+                covered += glyphAlpha * subjectAlpha
+            }
         }
-        return covered.toDouble() / (255.0 * alphaArea)
+        return covered.toDouble() / (255.0 * area)
     }
 
     fun fitsInside(width: Int, height: Int): Boolean {
         if (originX >= 0 && originY >= 0 && originX.toLong() + this.width <= width && originY.toLong() + this.height <= height) return true
         // Ignore transparent padding. A glyph outside the viewport is not a legible fallback.
         for (y in 0 until this.height) for (x in 0 until this.width) {
-            if ((pixels[y * this.width + x].toInt() and 255) > 0 &&
+            if ((raster.pixels[y * this.width + x].toInt() and 255) > 0 &&
                 (x + originX !in 0 until width || y + originY !in 0 until height)) return false
         }
         return true
