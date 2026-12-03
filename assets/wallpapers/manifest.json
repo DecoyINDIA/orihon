@@ -4230,16 +4230,16 @@
       "filename": "213-alpaca.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ae36f057dd51322e367769041f1dbfa4a57fe02b90e5270c2ee4ea324e5d1149",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e24a5f999ad483980a8fba8f9ff8e734e1e8408dbdff833d46fe3d9424086ee9",
+          "status": "verified"
         }
       }
     },
@@ -4250,16 +4250,16 @@
       "filename": "214-indian-pitta.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ce28e67e53e9e46399ad875fabdfc600a2389dfa63426ba45f077fab5bcb5851",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8cf6fb01814c8d382aead509711321e9f5c7691145caab1dfdb878c618783d7f",
+          "status": "verified"
         }
       }
     },
@@ -4270,10 +4270,10 @@
       "filename": "215-common-zinnia.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "fc8f0500263fcb996f823289832fdddd37617358f9c5090ba1b710047f907e11",
+          "status": "verified"
         },
         "dark": {
           "width": null,
