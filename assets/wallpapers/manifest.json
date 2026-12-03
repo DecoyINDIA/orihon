@@ -6430,16 +6430,16 @@
       "filename": "323-red-crossbill.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5ec3cd1068f635377c0dae536acae57da94a99d1127ab681a855ee0527d951e4",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8635ad2be18fcc5454792d793c4c9204d0f6768706d0cdd4c1c794cfd17dd5bf",
+          "status": "verified"
         }
       }
     },
@@ -6450,16 +6450,16 @@
       "filename": "324-glasswing-butterfly.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "44e2a1c716d23c2b93e404c1020e9b5861face8a183341a415adc32cebf612a1",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "19d79d0d41c503b10dd3b3ad936278b4895122ecb1ac9cc72a96ad3c448d2726",
+          "status": "verified"
         }
       }
     },
@@ -6470,10 +6470,10 @@
       "filename": "325-green-orchid-bee.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "77cdc5140e3edab69b2f4404c2f9781bc37e0856e0211004ddcaffc2d595e87c",
+          "status": "verified"
         },
         "dark": {
           "width": null,
