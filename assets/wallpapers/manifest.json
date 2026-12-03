@@ -5530,16 +5530,16 @@
       "filename": "278-coast-banksia.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "cfcab426fa46d7eaaedb3f1a7d1607a8187fc6194713d7781d62a96436cfc42d",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "70ac82f0ece5b868f0723606674dabf37fcd05d3343da146abe2adee26e6cc11",
+          "status": "verified"
         }
       }
     },
@@ -5550,16 +5550,16 @@
       "filename": "279-common-green-lacewing.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "5ffab00210e1ef607e8971c812384c498521a212e080d8c3ce24736136903b61",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "8e722b5596afe059d2edc267329a558c1b3c5794de195bdd2f37bc6d29fee5af",
+          "status": "verified"
         }
       }
     },
@@ -5570,10 +5570,10 @@
       "filename": "280-painted-stork.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b0b5a8ed2449e4f47181663ff0b1afe9c0e6b30eea5bddcce106e906b1589205",
+          "status": "verified"
         },
         "dark": {
           "width": null,
