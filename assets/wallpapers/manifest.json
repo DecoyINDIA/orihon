@@ -5276,10 +5276,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b11be97dd593397a633d2574038cf6dfc8eb5b477302fe7f0ebd1c666e5ab135",
+          "status": "verified"
         }
       }
     },
@@ -5290,16 +5290,16 @@
       "filename": "266-blackbuck.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "e43bb6732d82b306a0127bafe2fa731ae0600885b1b48a6ec1a3125d6909f825",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "eec7baea419c006c1c1a661d095c51c8654c3d28fc6202f90fef185d2fae0ce2",
+          "status": "verified"
         }
       }
     },
@@ -5310,16 +5310,16 @@
       "filename": "267-domestic-silk-moth.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "da3650fc5cbe5d80f2a004e523f215defb999108da290a1fdf273f39ea322588",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "694a233b15e48788d6ed83464dae70b48c863878f0bb388d1824ed0809b7cf53",
+          "status": "verified"
         }
       }
     },
