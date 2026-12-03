@@ -6176,10 +6176,10 @@
           "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "f9080b275dea3b9b11812de13030bff18e3c934afe546179ec8f8badaa924557",
+          "status": "verified"
         }
       }
     },
@@ -6190,16 +6190,16 @@
       "filename": "311-sarus-crane.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "55910ee499ede1e7a691125af3b30a9aa4c244a3795ec52f4fc694959733083d",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "b9c92a79242e1d766021883316268b7d5a6627840e08646a731331f37e0f7664",
+          "status": "verified"
         }
       }
     },
@@ -6210,16 +6210,16 @@
       "filename": "312-red-deer.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "2c6ad4ec315edbed22f808b08591c1a8b4e6842b89d1c7000a1fa0863125247b",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "2f34bf9e40bbafd2d11eca99afdaca16c0c07457a785297dbe551551d678d8b6",
+          "status": "verified"
         }
       }
     },
