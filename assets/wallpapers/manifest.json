@@ -6770,16 +6770,16 @@
       "filename": "340-violet-carpenter-bee.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "26078c3724a3ff8be8dda469ce0a8be8355109b9d3909140fa9dfdaebda2fb16",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "ef8cc16f198c47d2973639dd0d240a6a52b16b2638f727deb89095b8727c76cb",
+          "status": "verified"
         }
       }
     },
@@ -6790,16 +6790,16 @@
       "filename": "341-torch-ginger.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "090b2d15b1eb72b1d8f9df3474681b81e5f64917235c77546ddaa053db7b3438",
+          "status": "verified"
         },
         "dark": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "7993f02c4dfec9995266af18447933708a35f993d1b79ae3f770bf0a8bdb4f63",
+          "status": "verified"
         }
       }
     },
@@ -6810,10 +6810,10 @@
       "filename": "342-raccoon.png",
       "variants": {
         "light": {
-          "width": null,
-          "height": null,
-          "sha256": null,
-          "status": "planned"
+          "width": 841,
+          "height": 1870,
+          "sha256": "870796046937effde2301cb489c30e37256b78fce8fdb54fc8388566aa1cf11f",
+          "status": "verified"
         },
         "dark": {
           "width": null,
