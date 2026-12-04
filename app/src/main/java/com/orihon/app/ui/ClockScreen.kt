@@ -7,6 +7,7 @@ import com.orihon.app.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -14,8 +15,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import com.orihon.app.data.OrihonRepository
 import com.orihon.app.platform.WallpaperScene
 import com.orihon.core.*
@@ -55,7 +58,9 @@ private fun ClockPreview(scene: WallpaperScene, now: ZonedDateTime, title: Strin
         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp)) {
             PaperIcon(R.drawable.nav_clock)
-            Text(title, style = MaterialTheme.typography.titleMedium)
+            val style = MaterialTheme.typography.titleMedium
+            Text(title, Modifier.fillMaxWidth(), style = style, textAlign = TextAlign.Center, maxLines = 1,
+                autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = style.fontSize))
         }
         BoxWithConstraints(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.CenterStart) {
             val width = minOf(maxWidth, maxHeight * (9f / 16f))
