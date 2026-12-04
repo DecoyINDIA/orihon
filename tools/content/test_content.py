@@ -1,5 +1,6 @@
 """Run with python -m unittest discover -s tools/content -p 'test_*.py'."""
 import copy
+from paper_variant import DEFAULT_VARIANT
 from datetime import date
 from pathlib import Path
 import sys
@@ -62,7 +63,7 @@ class ContentTests(unittest.TestCase):
         changed[0]["paper_accent"] = "shu"
         self.assertTrue(any("paper token" in e for e in validate_catalogue(changed)))
 
-    def test_reference_layers_have_alpha_and_match_geometry(self):
+    def test_reference_layers_have_alpha(self):
         for num in (1, 35, 189):
             folder = ROOT / "content/reference/folds/2028" / f"{num:03}"
             self.assertEqual([], validate_fold(folder, self.rows[num-1], False))
@@ -116,7 +117,7 @@ class ContentTests(unittest.TestCase):
         write_json(studies / "manifest.json", {"items": [study]})
         return folder, row, meta, studies
 
-    def test_study_checks_each_mask_and_candidate_fails_release(self):
+    def test_study_checks_selected_mask_and_candidate_fails_release(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder, row, meta, studies = self.study_candidate(Path(tmp))
             self.assertEqual([], validate_candidate(folder, row, studies))
@@ -126,7 +127,8 @@ class ContentTests(unittest.TestCase):
             meta["occlusion_mask_bbox"]["dark"] = meta["occlusion_mask_bbox"]["light"]
             write_json(folder / "meta.json", meta)
             self.assertEqual(["No. 001 dark: occlusion mask bbox disagrees with its alpha"],
-                             validate_candidate(folder, row, studies))
+                             validate_candidate(folder, row, studies, variant="dark"))
+            self.assertEqual([], validate_candidate(folder, row, studies, variant="light"))
 
     def test_study_plate_checks_bytes_trace_and_contrast(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -135,13 +137,13 @@ class ContentTests(unittest.TestCase):
             plate = Image.new("RGB", (270, 600), "#999999")
             ImageDraw.Draw(plate).rectangle((160, 85, 230, 125), fill="#444444")
             plate.save(path, lossless=True)
-            errors = validate_candidate(folder, row, studies)
+            errors = validate_candidate(folder, row, studies, variant="dark")
             self.assertTrue(any("dark: backdrop checksum" in e for e in errors))
             # Rehashing the changed file does not clear the independent pixel checks.
             meta = load(folder / "meta.json")
             meta["backdrop"]["dark"].update(sha256=digest(path), bytes=path.stat().st_size)
             write_json(folder / "meta.json", meta)
-            errors = validate_candidate(folder, row, studies)
+            errors = validate_candidate(folder, row, studies, variant="dark")
             self.assertTrue(any("dark: backdrop minimum clock contrast" in e for e in errors))
             self.assertTrue(any("dark: backdrop contains non-quadratic detail" in e for e in errors))
             self.assertTrue(any("dark: backdrop differs" in e for e in errors))
@@ -190,7 +192,7 @@ class ContentTests(unittest.TestCase):
             extra.mkdir(parents=True)
             with patch("validate_content.validate_fold", return_value=[]) as check:
                 validate_release(content, date(2028, 1, 1), require_prelude=False)
-            check.assert_any_call(extra, outside, True)
+            check.assert_any_call(extra, outside, True, variant=DEFAULT_VARIANT)
 
     def test_shipped_unknown_edition_and_noncanonical_folder_are_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

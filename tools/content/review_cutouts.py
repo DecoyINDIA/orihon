@@ -9,10 +9,12 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 
+from paper_variant import DEFAULT_VARIANT
+
 ROOT = Path(__file__).resolve().parents[2]
 FONT = ROOT / "app/src/main/res/font/fraunces_light.ttf"
 GRAIN = ROOT / "app/src/main/res/drawable-nodpi/paper_grain.png"
-THEMES = ("light", "dark")
+THEMES = (DEFAULT_VARIANT,)
 PANEL = (144, 320)
 EDGE_SIZE = 100
 PAPER = "#f2ede4"
@@ -123,11 +125,11 @@ def labelled_cell(destination, image, x, y, size, label):
 def render_sheet(folders, destination, report_path, report, grain):
     col, image_h = PANEL
     row = image_h + 42
-    sheet = Image.new("RGB", (4 * col, row * len(folders)), PAPER)
+    sheet = Image.new("RGB", (2 * col, row * len(folders)), PAPER)
     for index, folder in enumerate(folders):
         meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
         size = EDGE_SIZE * 2
-        details = Image.new("RGB", (4 * size, 24 + 5 * (size + 18)), PAPER)
+        details = Image.new("RGB", (2 * size, 24 + 5 * (size + 18)), PAPER)
         ImageDraw.Draw(sheet).text((4, index * row + 4),
                                    f'{meta["fold_id"]}  {meta["name"]}  |  Candidate', fill=INK)
         ImageDraw.Draw(details).text((4, 4),

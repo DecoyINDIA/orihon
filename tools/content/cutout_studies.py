@@ -13,6 +13,8 @@ from uuid import uuid4
 import numpy as np
 from PIL import Image, ImageFilter, __version__ as pillow_version
 
+from paper_variant import DEFAULT_VARIANT, add_variant_argument
+
 from validate_content import validate_candidate
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,7 +28,6 @@ MODEL = {
     'licence_source': f'https://huggingface.co/onnx-community/BiRefNet-ONNX/blob/{REVISION}/README.md',
 }
 PILOT = (1, 3, 4, 5, 16, 19, 29, 61, 76, 90)
-THEMES = ('light', 'dark')
 CANVAS = 1440
 PLATE_SIZE = (270, 600)
 INK = (42, 38, 34)
@@ -214,14 +215,14 @@ def encode_variant(image, mask, correction, folder, theme):
     return file_record(subject_path, subject), backdrop_record(plate_path, plate), normalization, bbox
 
 
-def run_fold(item, row, output, get_session, stack, cache, corrections, rebuild, clock_anchor_y=.36):
+def run_fold(item, row, output, get_session, stack, cache, corrections, rebuild, clock_anchor_y=.36, variant=DEFAULT_VARIANT):
     num = item['id']
     folder = output / f'{num:03}'
     if folder.resolve().parent != output.resolve():
         raise ValueError(f'{folder}: refusing to write through a linked candidate directory')
     existing = checked_candidate(folder)
     sources = {}
-    for theme in THEMES:
+    for theme in (variant,):
         path = ROOT / 'assets/wallpapers/originals' / theme / item['filename']
         source_hash = digest(path)
         if source_hash != item['variants'][theme]['sha256']:
@@ -235,7 +236,7 @@ def run_fold(item, row, output, get_session, stack, cache, corrections, rebuild,
     if not rebuild and existing.get('build_signature') == signature and all(
         path.is_file() and digest(path) == existing.get(key, {}).get(theme, {}).get('sha256')
         for key, prefix in (('variants', 'subject'), ('backdrop', 'backdrop'))
-        for theme in THEMES
+        for theme in (variant,)
         for path in (folder / f'{prefix}_{theme}.webp',)
     ):
         return existing, 'resumed'
@@ -260,7 +261,7 @@ def run_fold(item, row, output, get_session, stack, cache, corrections, rebuild,
     pending = output / f'.{num:03}-{uuid4().hex}'
     pending.mkdir()
     try:
-        for theme in THEMES:
+        for theme in (variant,):
             source = sources[theme]
             with Image.open(ROOT / source['path']) as original:
                 image = original.convert('RGB')
@@ -308,6 +309,7 @@ def fold_ids(specifications, available):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    add_variant_argument(parser)
     parser.add_argument('folds', nargs='+', help='fold IDs, inclusive ranges, pilot, or all available studies')
     parser.add_argument('--weights', type=Path, default=ROOT / 'build/birefnet/model.onnx')
     parser.add_argument('--output', type=Path, default=ROOT / 'build/cutout-candidates/folds/2028')
@@ -397,15 +399,15 @@ def main():
     for num in selected:
         tick = time.perf_counter()
         try:
-            if num not in items:
-                raise ValueError('no study pair in the input manifest')
+            if num not in items or args.variant not in items[num]['variants']:
+                raise ValueError('no study in the input manifest for the requested variant')
             meta, status = run_fold(
                 items[num], rows[num], output, get_session, stack, args.mask_cache,
-                args.corrections, args.rebuild, overrides.get(f'{num:03}', .36),
+                args.corrections, args.rebuild, overrides.get(f'{num:03}', .36), variant=args.variant,
             )
             folder = output / f'{num:03}'
             result = {
-                'status': status, 'flags': validate_candidate(folder, rows[num]),
+                'status': status, 'flags': validate_candidate(folder, rows[num], variant=args.variant),
                 'metadata_sha256': digest(folder / 'meta.json'),
                 'variants': meta['variants'], 'backdrop': meta['backdrop'],
             }

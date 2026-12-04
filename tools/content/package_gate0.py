@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Encode unapproved Blender study renders as inspectable runtime-format layers."""
 from __future__ import annotations
+import argparse
 import hashlib
 import json
 from pathlib import Path
-import sys
 
 from PIL import Image, ImageDraw, ImageFont
+
+from paper_variant import add_variant_argument
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -17,6 +19,9 @@ def write(path, obj):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_variant_argument(parser)
+    variant = parser.parse_args().variant
     gate=ROOT/"content/gate0"
     rows={r["fold_no"]:r for r in json.loads((ROOT/"content/catalogue.json").read_text())}
     candidates=[]
@@ -35,17 +40,14 @@ def main():
         original.alpha_composite(crop,((1440-crop.width)//2,(1440-crop.height)//2))
         folder=gate/"folds/2028"/f"{num:03}"
         folder.mkdir(parents=True,exist_ok=True)
-        variants={}
-        for theme in ("light","dark"):
-            im=original.copy()
-            if theme=="dark":
-                # The brief asks for the same geometry with facet values -14%.
-                # Alpha is copied exactly. This is deterministic colour math.
-                channels=im.split()
-                im=Image.merge("RGBA",tuple(c.point(lambda x:round(x*.86)) for c in channels[:3])+(channels[3],))
-            target=folder/f"subject_{theme}.webp"
-            im.save(target,"WEBP",quality=90,method=6,exact=True)
-            variants[theme]={"sha256":hashlib.sha256(target.read_bytes()).hexdigest(),"bytes":target.stat().st_size,"size":list(im.size)}
+        im=original
+        if variant=="dark":
+            # Lower facet values by 14% and preserve alpha exactly.
+            channels=im.split()
+            im=Image.merge("RGBA",tuple(c.point(lambda x:round(x*.86)) for c in channels[:3])+(channels[3],))
+        target=folder/f"subject_{variant}.webp"
+        im.save(target,"WEBP",quality=90,method=6,exact=True)
+        variants={variant:{"sha256":hashlib.sha256(target.read_bytes()).hexdigest(),"bytes":target.stat().st_size,"size":list(im.size)}}
         alpha=original.getchannel("A")
         bbox=alpha.getbbox()
         meta={"schema_version":1,"id":num,"fold_id":row["fold_id"],"edition":2028,"name":row["name"],"family":row["family"],
@@ -71,15 +73,14 @@ def main():
     # mistaken for store screenshots or an approved content collection.
     sheet=Image.new("RGB",(1800,1120),"#F2EDE4")
     d=ImageDraw.Draw(sheet)
-    font_path="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-    font=ImageFont.truetype(font_path,23)
-    small=ImageFont.truetype(font_path,16)
+    font=ImageFont.load_default(size=23)
+    small=ImageFont.load_default(size=16)
     d.text((40,28),"orihon  /  Gate 0 candidates",fill="#2A2622",font=font)
     d.text((40,64),"Ten original folded-paper studies. Art, physical foldability and rights review still required.",fill="#2A2622",font=small)
     for idx,num in enumerate(candidates[:10]):
         x=idx%5*360
         y=idx//5*495+115
-        im=Image.open(gate/"folds/2028"/f"{num:03}"/"subject_light.webp").convert("RGBA")
+        im=Image.open(gate/"folds/2028"/f"{num:03}"/f"subject_{variant}.webp").convert("RGBA")
         im.thumbnail((340,370),Image.Resampling.LANCZOS)
         sheet.paste(im,(x+(360-im.width)//2,y),im)
         d.text((x+20,y+383),f"No. {num:03}",fill="#2A2622",font=small)

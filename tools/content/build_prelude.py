@@ -8,6 +8,8 @@ import shutil
 
 from build_content import write_json
 
+from paper_variant import DEFAULT_VARIANT
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -65,7 +67,7 @@ def export_candidates(source, data):
             raise ValueError(f"{destination}: refusing to replace reviewed content")
         assets = {}
         for prefix, key in (("subject", "variants"), ("backdrop", "backdrop")):
-            for variant in ("light", "dark"):
+            for variant in (DEFAULT_VARIANT,):
                 name = f"{prefix}_{variant}.webp"
                 record = meta[key][variant]
                 if digest(origin / name) != record["sha256"]:

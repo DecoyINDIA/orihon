@@ -54,7 +54,7 @@ class CutoutTests(unittest.TestCase):
             def run(self, *_args):
                 self.calls += 1
                 logits = np.full((1, 1, 1024, 1024), -20, dtype=np.float32)
-                end = 900 if self.calls == 1 else 700
+                end = 900
                 logits[:, :, 300:650, 100:end] = 20
                 return [logits]
 
@@ -69,15 +69,15 @@ class CutoutTests(unittest.TestCase):
             folder = out / '001'
             first = {path.name: path.read_bytes() for path in folder.iterdir()}
             self.assertEqual(cut.run_fold(*args, rebuild=False), (meta, 'resumed'))
-            (folder / 'backdrop_dark.webp').write_bytes(b'partial write')
+            (folder / f'backdrop_{cut.DEFAULT_VARIANT}.webp').write_bytes(b'partial write')
             self.assertEqual(cut.run_fold(*args, rebuild=False), (meta, 'generated'))
             self.assertEqual(first, {path.name: path.read_bytes() for path in folder.iterdir()})
-            self.assertEqual(session.calls, 2)
+            self.assertEqual(session.calls, 1)
             self.assertFalse(meta['release_approved'])
             self.assertNotIn('approval', meta)
             self.assertNotIn('rights_status', meta['provenance'])
-            self.assertNotEqual(meta['occlusion_mask_bbox']['light'], meta['occlusion_mask_bbox']['dark'])
-            for theme in cut.THEMES:
+            self.assertEqual(set(meta['occlusion_mask_bbox']), {cut.DEFAULT_VARIANT})
+            for theme in (cut.DEFAULT_VARIANT,):
                 source = meta['provenance']['sources'][theme]
                 self.assertEqual(source['sha256'], item['variants'][theme]['sha256'])
                 self.assertIn(f'/{theme}/', source['path'])

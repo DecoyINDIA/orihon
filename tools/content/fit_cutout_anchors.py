@@ -11,6 +11,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 
+from paper_variant import DEFAULT_VARIANT
+
 ROOT = Path(__file__).resolve().parents[2]
 WIDTH, HEIGHT = 360, 800
 SAMPLE_TIMES = ("09:11", "23:59", "00:00", "11:11", "12:34", "20:08")
@@ -56,7 +58,7 @@ def propose(folder, meta, samples):
     side = round(WIDTH * anchor["scale"])
     left = round(WIDTH * anchor["x"] - side / 2)
     masks = []
-    for variant in ("light", "dark"):
+    for variant in (DEFAULT_VARIANT,):
         with Image.open(folder / f"subject_{variant}.webp") as subject:
             alpha = subject.getchannel("A").resize((side, side), Image.Resampling.BILINEAR)
             masks.append(np.asarray(alpha, dtype=np.float32))
@@ -99,7 +101,7 @@ def stage_candidate(source, destination, meta, anchor):
         require_candidate(json.loads(output_meta.read_text(encoding="utf-8")))
     destination.mkdir(parents=True, exist_ok=True)
     for prefix, field in (("subject", "variants"), ("backdrop", "backdrop")):
-        for theme in ("light", "dark"):
+        for theme in (DEFAULT_VARIANT,):
             filename = f"{prefix}_{theme}.webp"
             original = source / filename
             with original.open("rb") as stream:

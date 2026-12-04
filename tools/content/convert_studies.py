@@ -7,6 +7,8 @@ import os
 from pathlib import Path
 from PIL import Image, features
 
+from paper_variant import DEFAULT_VARIANT, add_variant_argument
+
 
 def sha(path):
     h = hashlib.sha256()
@@ -53,11 +55,11 @@ def verify(original, path):
             raise ValueError(f'Unexpected metadata: {path}')
 
 
-def convert(source, output, manifest, workers=1):
+def convert(source, output, manifest, workers=1, variant=DEFAULT_VARIANT):
     source, output, manifest = source.resolve(), output.resolve(), manifest.resolve()
     if source == output or source in output.parents or output in source.parents:
         raise ValueError('Source and output directories must be separate')
-    files = sorted(source.glob('*/*.png'))
+    files = sorted((source / variant).glob('*.png'))
     if not files:
         raise ValueError('No PNG files found')
     records = {}
@@ -91,9 +93,10 @@ def convert(source, output, manifest, workers=1):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    add_variant_argument(parser)
     parser.add_argument('--source', type=Path, default=Path('assets/wallpapers/originals'))
     parser.add_argument('--output', type=Path, default=Path('build/wallpaper-studies'))
     parser.add_argument('--manifest', type=Path, default=Path('build/wallpaper-studies-manifest.json'))
     parser.add_argument('--workers', type=int, default=1)
     args = parser.parse_args()
-    convert(args.source, args.output, args.manifest, args.workers)
+    convert(args.source, args.output, args.manifest, args.workers, args.variant)

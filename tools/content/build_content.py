@@ -16,6 +16,8 @@ import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageColor, ImageDraw
 
+from paper_variant import DEFAULT_VARIANT, add_variant_argument
+
 ROOT = Path(__file__).resolve().parents[2]
 REFERENCE = {1: "crane", 35: "morpho", 189: "lotus"}
 # Subject silhouettes need individual top anchors to intersect the default clock.
@@ -74,7 +76,7 @@ def extract_subject(source: Path, output: Path) -> dict:
     }
 
 
-def compile_content(package: Path, output: Path = ROOT / "content") -> dict:
+def compile_content(package: Path, output: Path = ROOT / "content", variant: str = DEFAULT_VARIANT) -> dict:
     catalogue_path = package / "catalogue" / "orihon_almanac_2028.json"
     if not catalogue_path.exists():
         catalogue_path = ROOT / "catalogue" / "orihon_almanac_2028.json"
@@ -124,10 +126,9 @@ def compile_content(package: Path, output: Path = ROOT / "content") -> dict:
     for num, subject in REFERENCE.items():
         row = rows[num-1]
         folder = output / "reference" / "folds" / "2028" / f"{num:03}"
-        variants = {}
-        for theme in ("light", "dark"):
-            source = package / "assets" / f"wall_{num:03}_{subject}_{theme}.svg"
-            variants[theme] = extract_subject(source, folder / f"subject_{theme}.webp")
+        source_name = f"wall_{num:03}_{subject}_{variant}.svg"
+        source = package / "assets" / source_name
+        variants = {variant: extract_subject(source, folder / f"subject_{variant}.webp")}
         meta = {
             "schema_version": 1,
             "id": num,
@@ -142,8 +143,8 @@ def compile_content(package: Path, output: Path = ROOT / "content") -> dict:
             "pose": row["pose"],
             "anchor": {"clock": {"x": .5, "y": REFERENCE_CLOCK_TOP[num], "scale": .88}, "quiet": {"x": .5, "y": .42, "scale": .88}},
             "anchor_semantics": "x is horizontal centre; y is subject canvas top; scale is width/screen width. All normalized.",
-            "occlusion_mask_bbox": variants["light"]["occlusion_mask_bbox"],
-            "provenance": {"kind": "supplied_reference", "source": f"design/reference/assets/wall_{num:03}_{subject}_light.svg", "rights_status": "not_verified", "description": "Vector layout stand-in supplied in orihon_package.zip, isolated without baked clock or shadow."},
+            "occlusion_mask_bbox": variants[variant]["occlusion_mask_bbox"],
+            "provenance": {"kind": "supplied_reference", "source": f"design/reference/assets/{source_name}", "rights_status": "not_verified", "description": "Vector layout stand-in supplied in orihon_package.zip, isolated without baked clock or shadow."},
             "designer": "Supplied Orihon design package; authorship not independently verified",
             "art_status": "reference",
             "release_approved": False,
@@ -157,10 +158,11 @@ def compile_content(package: Path, output: Path = ROOT / "content") -> dict:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    add_variant_argument(parser)
     parser.add_argument("--package", type=Path, default=ROOT / "design" / "reference")
     parser.add_argument("--output", type=Path, default=ROOT / "content")
     args = parser.parse_args()
-    manifest = compile_content(args.package, args.output)
+    manifest = compile_content(args.package, args.output, args.variant)
     print(f"Compiled {manifest['catalogue_count']} catalogue rows, {manifest['source_checked_notes']} sourced notes, 3 DEBUG reference subjects; 0 production approvals.")
 
 
