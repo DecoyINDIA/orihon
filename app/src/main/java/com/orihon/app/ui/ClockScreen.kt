@@ -52,12 +52,16 @@ private fun ClockPreview(scene: WallpaperScene, now: ZonedDateTime, title: Strin
         horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.widthIn(max = 112.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp)) {
             PaperIcon(R.drawable.nav_clock)
             Text(title, style = MaterialTheme.typography.titleMedium)
         }
-        PaperPreview(scene, now, Modifier.fillMaxHeight().aspectRatio(9f / 16f, matchHeightConstraintsFirst = true),
-            renderWidth = 360, renderHeight = 640)
+        BoxWithConstraints(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.CenterStart) {
+            val width = minOf(maxWidth, maxHeight * (9f / 16f))
+            PaperPreview(scene, now, Modifier.width(width).aspectRatio(9f / 16f),
+                renderWidth = 360, renderHeight = 640)
+        }
     }
 }
 

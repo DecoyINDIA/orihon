@@ -259,19 +259,20 @@ private fun BottomTabs(selectedTab: Int, onSelect: (Int) -> Unit) {
                     .paper(if (selected) Leaf else Washi, if (selected) PaperLevel.LEAF else PaperLevel.STOCK,
                         folded = selected, grain = false)
                     .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(index) })
-                    .padding(horizontal = 4.dp, vertical = 6.dp),
+                    .padding(horizontal = 2.dp, vertical = 6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.Top),
             ) {
                 PaperIcon(icon, tint = color)
                 Text(
                     title,
+                    modifier = Modifier.fillMaxWidth(),
                     color = color,
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
                     textAlign = TextAlign.Center,
                     maxLines = if (singleWord) 1 else 2,
-                    autoSize = if (singleWord) TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 12.sp) else null,
+                    autoSize = if (singleWord) TextAutoSize.StepBased(minFontSize = 7.sp, maxFontSize = 12.sp) else null,
                 )
             }
         }
