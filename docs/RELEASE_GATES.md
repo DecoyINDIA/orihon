@@ -22,11 +22,12 @@ artifact hashes and their limits are recorded in [Verification](VERIFICATION.md)
 | Store and publisher | [Google Play launch package](../release/google-play/README.md) is the first launch priority. English (India) copy and brand exports are prepared, and debug captures are retained as evidence | Approved artwork in the signed build and production phone captures, verified support contact/public policy, final Data safety/SDK review, developer-account requirements and approval before Console submission |
 
 The [wallpaper Apply audit](IMPLEMENTATION.md#wallpaper-setup-and-apply-audit)
-records repeated prompts and inconsistent destination choices. Before release,
-verify the simplified flow for first apply, cancellation, destination changes
-and automatic live rotation across the device matrix. Home live picker and
-rotation evidence from the emulator does not establish Lock only or Both
-behavior on physical devices.
+records repeated prompts, Home-only live confirmation and a discarded static
+failure result. Before release, verify first apply, cancellation with Orihon
+already active, archive selection without consuming a Shuffle draw, static
+write failures, destination changes and offline live rotation. The Android 16
+emulator evidence covers Home live installation and rotation. Lock only and
+Both still need physical-device acceptance.
 
 ## Content production starts with review
 

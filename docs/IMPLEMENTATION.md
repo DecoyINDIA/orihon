@@ -56,8 +56,8 @@ reconcile that instruction with this newer user request when implementing it.
 
 ### Wallpaper setup and Apply audit
 
-Reviewed the Android UI, wallpaper service and repository. The findings below
-describe the current code. The simplified flow is a request for the next session.
+Reviewed the Android UI, wallpaper service, repository and Android APIs. The
+findings describe the existing flow and the changes needed before release.
 
 | Where | What repeats or diverges today |
 |---|---|
@@ -67,26 +67,59 @@ describe the current code. The simplified flow is a request for the next session
 | Onboarding and Settings (`Onboarding.kt`, `SettingsScreen.kt`) | Both offer a hemisphere choice. The earlier feedback above calls for removing the setup question and deriving a default from the device time zone. |
 | Today navigation (`TodayScreen.kt`, `OrihonApp.kt`) | **Open your Year Book** and the **Year Book** bottom tab open the same destination. Review whether the extra Today shortcut earns its space. The artwork review build’s **Next wallpaper** and Home double-tap are debug controls for cycling artwork, separate from Apply. |
 
+#### Apply correctness
+
+| Priority | Finding | Impact |
+|---|---|---|
+| High | [Picker result handler](../app/src/main/java/com/orihon/app/ui/OrihonApp.kt#L90) ignores the activity result and asks whether Orihon is live on Home. The same Home-only check gates the short circuit before picker launch. | A device that installs Orihon live on Lock only can land on the cancellation branch and lose its staged selection if the engine has yet to commit it. If Home already uses Orihon, the app takes the refresh path and skips the picker, so that action cannot change the destination. Reopening the picker for an existing install would also require distinguishing cancellation from an unchanged Home install. |
+| High | [Static setter](../app/src/main/java/com/orihon/app/platform/WallpaperActions.kt#L39) discards the ID returned by `setBitmap`. [Android documents zero as failure](https://developer.android.com/reference/android/app/WallpaperManager#setBitmap(android.graphics.Bitmap,%20android.graphics.Rect,%20boolean,%20int)). | An unsuccessful static write can show success and commit history. Both can also save the proposed Shuffle draw and active page even though Android kept the previous wallpaper. |
+| High | A [staged live request](../app/src/main/java/com/orihon/app/data/OrihonRepository.kt#L174) is visible to all of Orihon’s non-preview engines, and the first posted matching frame can commit it. | If Apply starts reopening the picker on an existing install, the current engine can commit an archive selection or Shuffle draw before the user confirms the new destination. Keep picker staging preview-only until verification of that request. Preserve post-render commit for ordinary daily rotation. |
+| Medium | [Static Apply](../app/src/main/java/com/orihon/app/ui/OrihonApp.kt#L113) always stages the current page. It writes to Android before committing app state, and Lock and Both remain selectable despite the capability message. | Reusing this handler from the Year Book would apply the wrong fold. A failed local save after a successful Android write can leave the phone changed while the app reports failure. Gate every route on policy and art availability, carry the exact selected fold through the request, and distinguish Android success from a local save failure. |
+
+On API 34 and later Android offers [per-destination live wallpaper
+queries](https://developer.android.com/reference/android/app/WallpaperManager#getWallpaperInfo(int)).
+Use the Orihon service component to identify an install and refresh status on
+return from the picker or system settings. On AOSP Android 13 the [wallpaper
+service requires a privileged read or broad package
+visibility](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/android13-release/services/core/java/com/android/server/wallpaper/WallpaperManagerService.java#2414).
+Orihon does not declare either permission. Treat an unverifiable result as
+unknown and keep an Apply entry available. Keep the picker result, destination
+query and successful engine presentation distinct when deciding whether a
+particular request succeeded.
+
+#### Flow and acceptance
+
 Use one **Apply** action when Orihon needs to be installed as wallpaper, when
 the user changes its destination, or when they explicitly choose a past fold.
 Reveal **Home only**, **Lock only** and **Both** after tapping Apply. Use one
 shared flow and give each destination choice a single owner. Android’s public
 [live wallpaper intent](https://developer.android.com/reference/android/app/WallpaperManager#ACTION_CHANGE_LIVE_WALLPAPER)
 opens a system preview for confirmation and takes the wallpaper component as
-input. Check the available destinations on supported devices before promising
-that all three can be applied directly. Keep the Home depth clock and the
-paper-only lock presentation where supported, with a clear indication if a
-route sets a static image that will stay on the same fold.
+input. Android should own the destination choice for live wallpaper. Offer
+app-owned choices only for explicit static application, and label them with
+what changes. **Lock only** should preserve Home. **Both** as a static choice
+replaces Home’s live clock and daily rotation with the same fixed paper image
+on both screens. Verify the system picker’s available live destinations across
+supported devices before naming them in the app.
 
 Once Orihon’s live wallpaper is active, new available daily folds already
 render automatically on the live surface. Remove the routine Apply prompt from
 Today in that state and keep a single place to change the destination. Verify
 first apply, skipping setup, cancelling and retrying, each supported destination,
-and an offline day change. Check that Lock only preserves Home, Both provides the
-behavior its label promises, and archive selection or picker cancellation does
-not accidentally consume a Shuffle draw. Existing Android 16 emulator evidence
-covers the Home live picker and automatic rotation. See [Verification](VERIFICATION.md)
-and [Release gates](RELEASE_GATES.md).
+and an offline day change. Repeat cancellation while an Orihon engine is
+already installed, check cancellation and retry with a selected past fold, and
+check that neither cancellation nor archive selection consumes a Shuffle draw.
+For a static set, exercise both a zero return and a local save failure after
+Android accepts the image. Check external wallpaper replacement, app recreation
+while the picker is open, and both sides of the API 34 query boundary.
+
+Existing tests cover repository staging and cancellation, reference-page
+preservation for static Lock, and rendering from a different local date. They
+simulate wallpaper results. Prior Android 16 emulator evidence covers Home live
+installation and offline rotation. A read-only emulator check during this audit
+also showed Orihon’s service assigned to Home and a separate system image
+assigned to Lock. Picker cancellation, destination changes and the OEM matrix
+remain open. See [Verification](VERIFICATION.md) and [Release gates](RELEASE_GATES.md).
 
 ## Standalone light app
 
