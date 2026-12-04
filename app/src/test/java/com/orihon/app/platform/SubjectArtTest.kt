@@ -1,5 +1,6 @@
 package com.orihon.app.platform
 
+import com.orihon.app.BuildConfig
 import android.app.Application
 import android.graphics.BitmapFactory
 import org.junit.Assert.*
@@ -46,7 +47,7 @@ class SubjectArtTest {
     }
 
     @Test fun hostBitmapDecodeComparison() {
-        val plain = RuntimeEnvironment.getApplication().assets.open("folds/2028/001/subject_light.webp").use { it.readBytes() }
+        val plain = RuntimeEnvironment.getApplication().assets.open("folds/2028/001/subject_${BuildConfig.PAPER_VARIANT}.webp").use { it.readBytes() }
         val encrypted = encrypt(plain)
         fun decode(bytes: ByteArray): Long {
             val start = System.nanoTime()

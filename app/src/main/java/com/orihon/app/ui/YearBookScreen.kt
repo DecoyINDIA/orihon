@@ -56,7 +56,7 @@ fun YearBookScreen(repository: OrihonRepository, now: ZonedDateTime, onFold: (Fo
                     .clickable(enabled = entry != null) { entry?.let(onFold) }
                     .semantics(mergeDescendants = true) {}.padding(8.dp)) {
                     Eyebrow(page.monthDay.dayOfMonth.toString().padStart(2, '0'))
-                    if (entry?.artAvailable == true) FoldThumbnail(entry, repository.dark(now), Modifier.fillMaxWidth().aspectRatio(1f), accessible = false)
+                    if (entry?.artAvailable == true) FoldThumbnail(entry, Modifier.fillMaxWidth().aspectRatio(1f), accessible = false)
                     else Box(Modifier.fillMaxWidth().aspectRatio(1f).padding(22.dp).border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = .18f)))
                     Text(when (page.status) {
                         YearBookStatus.FUTURE -> uiResources.getString(R.string.ui_unopened_971826)

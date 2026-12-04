@@ -1,5 +1,6 @@
 package com.orihon.app.platform
 
+import com.orihon.app.BuildConfig
 import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -26,10 +27,11 @@ class BackdropRendererTest {
     @Test fun backdropIsCoverFittedCachedAndChoosesInkOrBoneFromPixels() {
         val pale = Color.rgb(210, 194, 170)
         val deep = Color.rgb(55, 45, 70)
-        val plates = mapOf("light" to plate(deep), "dark" to plate(pale))
+        val dark = BuildConfig.PAPER_VARIANT == "dark"
+        val plates = mapOf("primary" to plate(deep), "alternate" to plate(pale))
         val opened = mutableListOf<String>()
-        val scene = WallpaperScene(null, 1, "", "", false, ClockSettings(layout = ClockLayout.NONE),
-            backdropAssetPath = "light")
+        val scene = WallpaperScene(null, 1, "", "", dark, ClockSettings(layout = ClockLayout.NONE),
+            backdropAssetPath = "primary")
         val minute = ZonedDateTime.parse("2028-01-01T09:11:00Z")
         WallpaperRenderer(RuntimeEnvironment.getApplication()) { path ->
             opened += path
@@ -52,14 +54,15 @@ class BackdropRendererTest {
             assertPlate(scene, minute, deep)
             assertEquals(WallpaperRenderer.BONE, renderer.autoClockColour)
             assertPlate(scene, minute.plusMinutes(1), deep)
-            assertEquals(listOf("light"), opened)
-            assertPlate(scene.copy(dark = true, backdropAssetPath = "dark"), minute, pale)
+            assertEquals(listOf("primary"), opened)
+            assertPlate(scene.copy(backdropAssetPath = "alternate"), minute, pale)
             assertEquals(WallpaperRenderer.INK, renderer.autoClockColour)
-            assertPlate(scene.copy(backdropAssetPath = "missing"), minute, WallpaperRenderer.KOZO, hasGrain = false)
-            assertEquals(WallpaperRenderer.INK, renderer.autoClockColour)
-            assertPlate(scene.copy(dark = true, backdropAssetPath = null), minute, WallpaperRenderer.SUMI, hasGrain = false)
-            assertEquals(WallpaperRenderer.BONE, renderer.autoClockColour)
-            assertEquals(listOf("light", "dark", "missing"), opened)
+            val fallback = if (dark) WallpaperRenderer.SUMI else WallpaperRenderer.KOZO
+            val clockColour = if (dark) WallpaperRenderer.BONE else WallpaperRenderer.INK
+            assertPlate(scene.copy(backdropAssetPath = "missing"), minute, fallback, hasGrain = false)
+            assertEquals(clockColour, renderer.autoClockColour)
+            assertPlate(scene.copy(backdropAssetPath = null), minute, fallback, hasGrain = false)
+            assertEquals(listOf("primary", "alternate", "missing"), opened)
         }
     }
 

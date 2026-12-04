@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.orihon.app.BuildConfig
 import com.orihon.app.data.OrihonRepository
-import com.orihon.app.data.PaperTheme
 import com.orihon.app.platform.ReminderScheduler
 import com.orihon.core.Hemisphere
 import com.orihon.core.RotationMode
@@ -44,10 +43,6 @@ fun SettingsScreen(repository: OrihonRepository, reminders: ReminderScheduler, r
                     repository.rotation(RotationMode.entries[it])
                 })
                 Text(uiResources.getString(R.string.ui_shuffle_keeps_a_record_on_this_phone_a93a20), style = MaterialTheme.typography.bodySmall)
-            }
-            SettingSection(uiResources.getString(R.string.ui_light_and_dark_596443)) {
-                ChoiceRow(listOf(uiResources.getString(R.string.ui_system_6725e7), uiResources.getString(R.string.ui_light_dbcd5e), uiResources.getString(R.string.ui_dark_60acc5), uiResources.getString(R.string.ui_evening_458c1f)), settings.theme.ordinal, { repository.theme(PaperTheme.entries[it]) })
-                if (settings.theme == PaperTheme.EVENING) Text(uiResources.getString(R.string.ui_dark_from_19_00_to_07_00_d4556a), style = MaterialTheme.typography.bodySmall)
             }
             SettingSection(uiResources.getString(R.string.ui_a_daily_reminder_4e96e9)) {
                 SwitchRow(uiResources.getString(R.string.ui_today_s_page_2d41c9), uiResources.getString(R.string.ui_one_reminder_a_day_at_the_time_04c364), reminder.enabled, onReminder)

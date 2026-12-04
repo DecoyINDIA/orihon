@@ -3,14 +3,14 @@
   "mode": "proposal_only",
   "source_sha256": {
     "app/src/main/java/com/orihon/app/ui/ClockScreen.kt": "6d1d11666a1cca0aaf3009664496cdfb2e09629b9f587f995b5844b4c08389af",
-    "app/src/main/java/com/orihon/app/ui/Components.kt": "6fe038e8467340c9cc37c30302b6a62c98b88319bf854db47ab4069c6af5b127",
+    "app/src/main/java/com/orihon/app/ui/Components.kt": "4afd55a29d2c94bf097317def56a0b30ff035bc8445e113e2a200fa35f51a92c",
     "app/src/main/java/com/orihon/app/ui/Onboarding.kt": "0ebcc79ff403b39e7352c7467deec49da5e8b09cb91031b3007cb904ede20bd0",
-    "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "be096fb58a88c67b4ffcef2d03f73f91644dff30beb12ec75f88f8b372e7ff2f",
-    "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "1f8535abcd86fadcb401773f740be17f3c476abb6fc9ece69a1e966f808f9ecc",
-    "app/src/main/java/com/orihon/app/ui/Theme.kt": "dc10342b7925cf1a73d7dec50e8a7d1650d3fb2803e152375eadb07eefc739dc",
+    "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "1cf780c8b638042bd01547f0f4ed915594e0ccc246bc0a072bfb31b94f34975e",
+    "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "52cfaea5cf43fc8a83bc0040fb11d6aa0fd44a4a5663cfe4a2e9fb88ca7a47ae",
+    "app/src/main/java/com/orihon/app/ui/Theme.kt": "7f6fb60800f90ed94dedad0b4bbaf32dda6dc0af5962d3d531fd3df3a7c5c55e",
     "app/src/main/java/com/orihon/app/ui/TodayScreen.kt": "642b0a0fcb75e904755a9aadc3143d9bfe4428f8a691c4691d2ac0ea55e13c1f",
     "app/src/main/java/com/orihon/app/ui/Welcome.kt": "1ca28f7c4864c6c303d367350613b714bfedcef9a1be436b88ec66574b2f6369",
-    "app/src/main/java/com/orihon/app/ui/YearBookScreen.kt": "7ffa5fde2078f2393c054d0c749258490581363f201e268829e9db4a2d56a0d2"
+    "app/src/main/java/com/orihon/app/ui/YearBookScreen.kt": "5484059f279736e418f8fc92056ed34c1cc1b3261f81cc2fad11bb891cc59e15"
   },
   "notice": "Kotlin sources have not been changed. Review each call site's Compose/context API and translation meaning.",
   "entries": [
@@ -232,20 +232,6 @@
       "migrated": true
     },
     {
-      "key": "ui_dark_60acc5",
-      "source": "Dark",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_dark_from_19_00_to_07_00_d4556a",
-      "source": "Dark from 19:00 to 07:00 in your phone's timezone. No location access.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_date_and_numerals_03a350",
       "source": "Date and numerals",
       "translatable": true,
@@ -269,13 +255,6 @@
     {
       "key": "ui_edition_dates_follow_your_phone_s_timezone_240b2c",
       "source": "Edition dates follow your phone’s timezone.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_evening_458c1f",
-      "source": "Evening",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -446,20 +425,6 @@
     {
       "key": "ui_left_58eb90",
       "source": "Left",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_light_and_dark_596443",
-      "source": "Light and dark",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_light_dbcd5e",
-      "source": "Light",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -794,13 +759,6 @@
     {
       "key": "ui_suggested_from_your_timezone_orihon_never_requests_2cca95",
       "source": "Suggested from your timezone. Orihon never requests your location.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_system_6725e7",
-      "source": "System",
       "translatable": true,
       "locations": [],
       "migrated": true

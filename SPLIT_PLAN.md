@@ -1,6 +1,6 @@
 # Orihon split plan
 
-Next subtask: L1. The dark repository starts with the combined D0–D2 commit.
+Next subtask: L2. The dark repository starts with the combined D0–D2 commit.
 
 Baseline: `pre-split` at `7a0b62ee29c8a02d18aeab9317eb5aa13440d3bf`.
 

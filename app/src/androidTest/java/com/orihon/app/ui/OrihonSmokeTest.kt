@@ -1,6 +1,5 @@
 package com.orihon.app.ui
 
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -14,7 +13,7 @@ import org.junit.runner.RunWith
 class OrihonSmokeTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
-    @Test fun welcomeSetupAndAppearanceSurviveActivityRecreation() {
+    @Test fun welcomeSetupSurvivesActivityRecreation() {
         fun text(id: Int) = compose.activity.getString(id)
         fun click(id: Int) = compose.onNode(hasText(text(id)) and hasClickAction()).performClick()
         if (compose.onAllNodesWithText(text(R.string.ui_get_started)).fetchSemanticsNodes().isNotEmpty()) {
@@ -30,15 +29,9 @@ class OrihonSmokeTest {
         click(R.string.ui_settings_74a883)
         compose.onNodeWithText("Restore purchases").assertDoesNotExist()
         compose.onNodeWithText(text(R.string.ui_make_room_for_paper_56123f)).assertExists()
-        val dark = compose.onNode(hasText(text(R.string.ui_dark_60acc5)) and hasClickAction())
-        dark.performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
-        dark.assertIsSelected()
         compose.activityRule.scenario.recreate()
         compose.onNodeWithText(text(R.string.ui_get_started)).assertDoesNotExist()
         click(R.string.ui_settings_74a883)
-        dark.assertIsSelected()
-        compose.onNode(hasText(text(R.string.ui_system_6725e7)) and hasClickAction())
-            .performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         click(R.string.ui_today_2b065c)
     }
 }

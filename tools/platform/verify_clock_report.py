@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+VARIANT = "light"
 REPORT = ROOT / "build/reports/clock/production-clock.json"
 CONTENT = ROOT / "content/production"
 
@@ -17,15 +18,15 @@ def verify():
     if not REPORT.is_file():
         raise ValueError("Missing production clock proof. Run testDebugUnitTest with -Porihon.validateProductionArt=true.")
     report = json.loads(REPORT.read_text())
-    required_assets = {"meta.json", "subject_light.webp", "subject_dark.webp"}
-    plate_assets = {"backdrop_light.webp", "backdrop_dark.webp"}
+    required_assets = {"meta.json", f"subject_{VARIANT}.webp"}
+    plate_assets = {f"backdrop_{VARIANT}.webp"}
     folders = sorted({p.parent.relative_to(CONTENT).as_posix()
                       for p in CONTENT.rglob("*") if p.name in required_assets | plate_assets})
     if not folders or report.get("fold_paths") != folders:
         raise ValueError("Clock proof does not cover every shipped Edition and Prelude fold.")
     expected = {"scope": "production", "passed": True, "minutes_per_fold": 1440,
-                "variants": ["light", "dark"], "width": 1080, "height": 2400,
-                "frames": len(folders) * 2880, "hour_format": "24", "layout": "inline",
+                "variants": [VARIANT], "width": 1080, "height": 2400,
+                "frames": len(folders) * 1440, "hour_format": "24", "layout": "inline",
                 "findings": {}, "sdk": 35, "graphics": "Robolectric native Android/Skia"}
     for key, value in expected.items():
         if report.get(key) != value:
@@ -49,7 +50,7 @@ def verify():
         for path in paths:
             if not (base / path).is_file() or digest(base / path) != recorded[path]:
                 raise ValueError(f"Stale clock proof: {path}")
-    print(f"Clock proof verified: {len(folders)} production folds, {len(folders) * 2880} native frames.")
+    print(f"Clock proof verified: {len(folders)} production folds, {len(folders) * 1440} native frames.")
 
 
 if __name__ == "__main__":

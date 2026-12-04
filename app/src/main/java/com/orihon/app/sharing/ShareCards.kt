@@ -76,11 +76,11 @@ class ShareCards(context: Context) {
             }
         }
         val now = ZonedDateTime.now()
-        val dark = repository.dark(now)
+        val dark = repository.dark()
         val colour = colours(dark)
         val bitmap = WallpaperRenderer(context).use { renderer ->
             val scene = repository.previewScene(entry.fold.number, now).copy(
-                subjectAssetPath = entry.assetPath(if (dark) "dark" else "light"), backdropAssetPath = null, contentMissing = false,
+                subjectAssetPath = entry.assetPath(), backdropAssetPath = null, contentMissing = false,
                 clock = noClock(), clockAnchor = SubjectAnchor(.5f, .15f, .66f), name = "", fieldNote = "",
             )
             renderer.renderBitmap(WIDTH, HEIGHT, scene, now)
@@ -122,7 +122,7 @@ class ShareCards(context: Context) {
         val lived = repository.livedHistory(editionYear).mapValues { editionYear to it.value } +
             repository.livedHistory(PreludeSchedule.YEAR).mapValues { PreludeSchedule.YEAR to it.value }
         val now = ZonedDateTime.now()
-        val colour = colours(repository.dark(now))
+        val colour = colours(repository.dark())
         val bitmap = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
         try {
             val canvas = Canvas(bitmap)
@@ -150,7 +150,7 @@ class ShareCards(context: Context) {
                     block(canvas, date.format(DateTimeFormatter.ofPattern("d MMM", locale)), x, y, cellWidth, 30, sans, 22f, 20f, colour.ink, Layout.Alignment.ALIGN_CENTER)
                     if (entry != null) {
                         val scene = repository.previewScene(entry.fold.number, now).copy(
-                            subjectAssetPath = entry.assetPath(if (colour.background == SUMI) "dark" else "light"),
+                            subjectAssetPath = entry.assetPath(),
                             backdropAssetPath = null, contentMissing = false,
                             clock = noClock(), clockAnchor = SubjectAnchor(.5f, .015f, .65f), name = "", fieldNote = "",
                         )

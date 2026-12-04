@@ -1,5 +1,7 @@
 package com.orihon.app.ui
 
+import com.orihon.app.BuildConfig
+
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.animation.ValueAnimator
@@ -105,21 +107,21 @@ private fun LastCreaseImage(bitmap: Bitmap, animate: Boolean) {
 fun FoldContent.accessibilityLabel(): String = listOf(displayName, note).filter { it.isNotBlank() }.joinToString(". ")
 
 @Composable
-fun FoldThumbnail(entry: FoldContent?, dark: Boolean, modifier: Modifier = Modifier, accessible: Boolean = true) {
+fun FoldThumbnail(entry: FoldContent?, modifier: Modifier = Modifier, accessible: Boolean = true) {
     val context = LocalContext.current
     val inspecting = LocalInspectionMode.current
-    val path = entry?.takeIf { it.artAvailable }?.assetPath(if (dark) "dark" else "light")
+    val path = entry?.takeIf { it.artAvailable }?.assetPath()
     val inspectionBitmap = if (inspecting) remember(path) { path?.let {
-        openSubject(context.assets.open(it), com.orihon.app.BuildConfig.ART_KEY).use { input -> BitmapFactory.decodeStream(input, null, BitmapFactory.Options().apply { inSampleSize = 4 }) }
+        openSubject(context.assets.open(it), BuildConfig.ART_KEY).use { input -> BitmapFactory.decodeStream(input, null, BitmapFactory.Options().apply { inSampleSize = 4 }) }
     } } else null
     val bitmap by produceState<Bitmap?>(null, path) {
         value = path?.let {
             withContext(Dispatchers.IO) { runCatching {
-                openSubject(context.assets.open(it), com.orihon.app.BuildConfig.ART_KEY).use { input -> BitmapFactory.decodeStream(input, null, BitmapFactory.Options().apply { inSampleSize = 4 }) }
+                openSubject(context.assets.open(it), BuildConfig.ART_KEY).use { input -> BitmapFactory.decodeStream(input, null, BitmapFactory.Options().apply { inSampleSize = 4 }) }
             }.getOrNull() }
         }
     }
-    Box(modifier.background(if (dark) Sumi else Kozo).clearAndSetSemantics {
+    Box(modifier.background(if (BuildConfig.PAPER_VARIANT == "dark") Sumi else Kozo).clearAndSetSemantics {
         if (accessible && entry != null) contentDescription = entry.accessibilityLabel()
     }) {
         (inspectionBitmap ?: bitmap)?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }

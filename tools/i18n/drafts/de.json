@@ -253,22 +253,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_dark_60acc5",
-      "source": "Dark",
-      "translation": "Dunkel",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_dark_from_19_00_to_07_00_d4556a",
-      "source": "Dark from 19:00 to 07:00 in your phone's timezone. No location access.",
-      "translation": "Dunkel von 19:00 bis 07:00 Uhr in der Zeitzone deines Handys. Kein Standortzugriff.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_date_and_numerals_03a350",
       "source": "Date and numerals",
       "translation": "Datum und Ziffern",
@@ -297,14 +281,6 @@
       "source": "Edition dates follow your phone’s timezone.",
       "translation": null,
       "status": "missing",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_evening_458c1f",
-      "source": "Evening",
-      "translation": "Abends",
-      "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
     },
@@ -424,22 +400,6 @@
       "key": "ui_left_58eb90",
       "source": "Left",
       "translation": "Links",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_light_and_dark_596443",
-      "source": "Light and dark",
-      "translation": "Hell und dunkel",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_light_dbcd5e",
-      "source": "Light",
-      "translation": "Hell",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -792,14 +752,6 @@
       "key": "ui_suggested_from_your_timezone_orihon_never_requests_2cca95",
       "source": "Suggested from your timezone. Orihon never requests your location.",
       "translation": "Vorschlag anhand deiner Zeitzone. Orihon fragt nie nach deinem Standort.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_system_6725e7",
-      "source": "System",
-      "translation": "System",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null

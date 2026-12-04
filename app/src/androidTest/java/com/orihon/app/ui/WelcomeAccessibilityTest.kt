@@ -29,7 +29,7 @@ class WelcomeAccessibilityTest {
             val config = Configuration(LocalConfiguration.current).apply { screenHeightDp = 480; screenWidthDp = 320 }
             CompositionLocalProvider(LocalConfiguration provides config,
                 LocalDensity provides Density(LocalDensity.current.density, 2f)) {
-                OrihonTheme(false) {
+                OrihonTheme() {
                     Welcome(repository, ZonedDateTime.now(), onStart = {}, onSkip = { dismissed = true; true })
                 }
             }

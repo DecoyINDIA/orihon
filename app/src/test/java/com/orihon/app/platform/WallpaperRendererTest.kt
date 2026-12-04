@@ -1,5 +1,6 @@
 package com.orihon.app.platform
 
+import com.orihon.app.BuildConfig
 import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -64,9 +65,9 @@ class WallpaperRendererTest {
         val assets = JSONObject()
         try {
             WallpaperRenderer(context, openAsset = open).use { renderer ->
-                for (folder in folders) for (dark in listOf(false, true)) {
-                    val theme = if (dark) "dark" else "light"
-                    val scene = scene(folder, dark, open)
+                for (folder in folders) {
+                    val theme = BuildConfig.PAPER_VARIANT
+                    val scene = scene(folder, open)
                     listOfNotNull("$folder/meta.json", scene.subjectAssetPath, scene.backdropAssetPath).forEach { path ->
                         assets.put(path, sha256(open(path).use(InputStream::readBytes)))
                     }
@@ -119,7 +120,7 @@ class WallpaperRendererTest {
                 }
             }
         } finally { frame.recycle() }
-        assertTrue("Every packaged fold needs both variants and all minute values", frames == folders.size * 2880)
+        assertTrue("Every packaged fold needs its paper variant and all minute values", frames == folders.size * 1440)
         val sources = listOf(
             "app/src/main/java/com/orihon/app/platform/WallpaperRenderer.kt",
             "app/src/main/java/com/orihon/app/platform/SubjectArt.kt",
@@ -131,7 +132,7 @@ class WallpaperRendererTest {
         val sourceHashes = JSONObject().apply { sources.sorted().forEach { put(it, sha256(File(root, it).readBytes())) } }
         val report = JSONObject().put("scope", scope).put("passed", findings.length() == 0)
             .put("fold_paths", JSONArray(folders)).put("frames", frames).put("minutes_per_fold", 1440)
-            .put("variants", JSONArray(listOf("light", "dark"))).put("width", 1080).put("height", 2400)
+            .put("variants", JSONArray(listOf(BuildConfig.PAPER_VARIANT))).put("width", 1080).put("height", 2400)
             .put("sdk", 35).put("hour_format", "24").put("graphics", "Robolectric native Android/Skia")
             .put("layout", "inline").put("findings", findings)
             .put("asset_sha256", assets).put("source_sha256", sourceHashes)
@@ -144,7 +145,7 @@ class WallpaperRendererTest {
 
     @Test fun landscapeWithLargeLowForegroundClockFitsTheViewport() {
         WallpaperRenderer(context).use { renderer ->
-            val frame = renderer.renderBitmap(1600, 720, scene(35, true).copy(clock = ClockSettings(
+            val frame = renderer.renderBitmap(1600, 720, scene(35).copy(clock = ClockSettings(
                 layout = ClockLayout.STACKED, depth = ClockDepth.IN_FRONT, sizeScale = 1.4f, verticalFraction = .45f)),
                 midnight.plusHours(23).plusMinutes(59), WallpaperSurface.HOME)
             frame.recycle()
@@ -157,8 +158,8 @@ class WallpaperRendererTest {
         val frame = Bitmap.createBitmap(1080, 2400, Bitmap.Config.ARGB_8888)
         try {
             WallpaperRenderer(context).use { renderer ->
-                for (dark in listOf(false, true)) for (minute in listOf(9 * 60 + 11, 23 * 60 + 59)) {
-                    val scene = scene(1, dark)
+                for (minute in listOf(9 * 60 + 11, 23 * 60 + 59)) {
+                    val scene = scene(1)
                     val foreground = scene.copy(clock = scene.clock.copy(depth = ClockDepth.IN_FRONT))
                     renderer.draw(Canvas(frame), foreground, midnight.plusMinutes(minute.toLong()), WallpaperSurface.HOME)
                     val solution = requireNotNull(renderer.lastDepthSolution)
@@ -171,14 +172,14 @@ class WallpaperRendererTest {
 
     @Test fun lockPaperHasNoClockLayer() {
         WallpaperRenderer(context).use { renderer ->
-            val frame = renderer.renderBitmap(360, 800, scene(1, false), midnight, WallpaperSurface.LOCK_PAPER)
+            val frame = renderer.renderBitmap(360, 800, scene(1), midnight, WallpaperSurface.LOCK_PAPER)
             frame.recycle()
             assertTrue(renderer.lastDepthSolution == null)
         }
     }
 
-    private fun scene(id: Int, dark: Boolean): WallpaperScene {
-        return scene("folds/2028/${id.toString().padStart(3, '0')}", dark)
+    private fun scene(id: Int): WallpaperScene {
+        return scene("folds/2028/${id.toString().padStart(3, '0')}")
     }
 
     private fun packagedFoldFolders(): List<String> {
@@ -191,8 +192,8 @@ class WallpaperRendererTest {
         val path = requireNotNull(properties.getProperty("android_resource_apk"))
         val apk = File(path).let { if (it.isAbsolute) it else File(System.getProperty("orihon.projectRoot"), "app/$path") }
         return ZipFile(apk).use { zip -> zip.entries().asSequence()
-            .map { it.name }.filter { it.startsWith("assets/") && it.endsWith("/subject_light.webp") }
-            .map { it.removePrefix("assets/").removeSuffix("/subject_light.webp") }.sorted().toList() }
+            .map { it.name }.filter { it.startsWith("assets/") && it.endsWith("/subject_${BuildConfig.PAPER_VARIANT}.webp") }
+            .map { it.removePrefix("assets/").removeSuffix("/subject_${BuildConfig.PAPER_VARIANT}.webp") }.sorted().toList() }
     }
 
     private fun candidateFoldFolders(root: File): List<String> {
@@ -209,10 +210,10 @@ class WallpaperRendererTest {
         return discovered
     }
 
-    private fun scene(folder: String, dark: Boolean, open: (String) -> InputStream = { context.assets.open(it) }): WallpaperScene {
+    private fun scene(folder: String, open: (String) -> InputStream = { context.assets.open(it) }): WallpaperScene {
         val id = folder.substringAfterLast('/').toInt()
         val meta = open("$folder/meta.json").bufferedReader().use { JSONObject(it.readText()) }
-        val variant = if (dark) "dark" else "light"
+        val variant = BuildConfig.PAPER_VARIANT
         val path = "$folder/subject_$variant.webp"
         val backdrop = if (meta.has("backdrop")) "$folder/backdrop_$variant.webp" else null
         if (backdrop != null) {
@@ -232,7 +233,7 @@ class WallpaperRendererTest {
             return SubjectAnchor(data.getDouble("x").toFloat(), data.getDouble("y").toFloat(), data.getDouble("scale").toFloat())
         }
         return WallpaperScene(path, id,
-            meta.getString("name"), meta.optString("field_note"), dark,
+            meta.getString("name"), meta.optString("field_note"), variant == "dark",
             clockAnchor = anchor("clock"), quietAnchor = anchor("quiet"), backdropAssetPath = backdrop)
     }
 }

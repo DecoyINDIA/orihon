@@ -253,22 +253,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_dark_60acc5",
-      "source": "Dark",
-      "translation": "ダーク",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_dark_from_19_00_to_07_00_d4556a",
-      "source": "Dark from 19:00 to 07:00 in your phone's timezone. No location access.",
-      "translation": "端末のタイムゾーンで19:00〜07:00はダーク表示になります。位置情報は使いません。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_date_and_numerals_03a350",
       "source": "Date and numerals",
       "translation": "日付と数字",
@@ -297,14 +281,6 @@
       "source": "Edition dates follow your phone’s timezone.",
       "translation": null,
       "status": "missing",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_evening_458c1f",
-      "source": "Evening",
-      "translation": "夜間",
-      "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
     },
@@ -424,22 +400,6 @@
       "key": "ui_left_58eb90",
       "source": "Left",
       "translation": "左",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_light_and_dark_596443",
-      "source": "Light and dark",
-      "translation": "ライトとダーク",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_light_dbcd5e",
-      "source": "Light",
-      "translation": "ライト",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -792,14 +752,6 @@
       "key": "ui_suggested_from_your_timezone_orihon_never_requests_2cca95",
       "source": "Suggested from your timezone. Orihon never requests your location.",
       "translation": "タイムゾーンをもとにした提案です。Orihonは位置情報を求めません。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_system_6725e7",
-      "source": "System",
-      "translation": "システム",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null

@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.unit.sp
+import com.orihon.app.BuildConfig
 import com.orihon.app.R
 
 val Kozo = Color(0xFFF2EDE4)
@@ -18,8 +19,8 @@ val DisplayFont = FontFamily(Font(R.font.fraunces_light_italic, FontWeight.Light
 val LabelFont = FontFamily(Font(R.font.instrument_sans, FontWeight.Normal), Font(R.font.instrument_medium, FontWeight.Medium))
 
 @Composable
-fun OrihonTheme(dark: Boolean, content: @Composable () -> Unit) {
-    val scheme = if (dark) darkColorScheme(
+fun OrihonTheme(content: @Composable () -> Unit) {
+    val scheme = if (BuildConfig.PAPER_VARIANT == "dark") darkColorScheme(
         primary = Bone, onPrimary = Ink, primaryContainer = Ink, onPrimaryContainer = Bone,
         inversePrimary = Ink,
         secondary = Bone, onSecondary = Ink, secondaryContainer = Ink, onSecondaryContainer = Bone,

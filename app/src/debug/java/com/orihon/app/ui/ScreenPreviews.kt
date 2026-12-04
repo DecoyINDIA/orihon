@@ -20,7 +20,7 @@ private val previewFoldIds = setOf(1, 35, 189)
 
 @Composable
 private fun PreviewPaper(content: @Composable () -> Unit) {
-    OrihonTheme(false) {
+    OrihonTheme() {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { content() }
     }
 }

@@ -3,7 +3,6 @@ package com.orihon.app.data
 import android.app.WallpaperManager
 import android.content.Context
 import android.content.SharedPreferences
-import android.content.res.Configuration
 import com.orihon.app.BuildConfig
 import com.orihon.app.platform.*
 import com.orihon.core.*
@@ -18,7 +17,6 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.util.UUID
 
-enum class PaperTheme { SYSTEM, LIGHT, DARK, EVENING }
 
 data class FoldContent(
     val fold: Fold,
@@ -34,14 +32,13 @@ data class FoldContent(
     val displayName: String = fold.name,
     val backdropVariants: Set<String> = emptySet(),
 ) {
-    fun assetPath(variant: String): String = "$assetDirectory/subject_$variant.webp"
-    fun backdropPath(variant: String): String? =
-        if (variant in backdropVariants) "$assetDirectory/backdrop_$variant.webp" else null
+    fun assetPath(): String = "$assetDirectory/subject_${BuildConfig.PAPER_VARIANT}.webp"
+    fun backdropPath(): String? =
+        if (BuildConfig.PAPER_VARIANT in backdropVariants) "$assetDirectory/backdrop_${BuildConfig.PAPER_VARIANT}.webp" else null
 }
 
 data class AppSettings(
     val hemisphere: Hemisphere,
-    val theme: PaperTheme = PaperTheme.SYSTEM,
     val rotation: RotationMode = RotationMode.ALMANAC,
     val edition: Int = 2028,
     val clock: ClockSettings = ClockSettings(),
@@ -85,9 +82,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
                 JSONObject(context.assets.open("folds/2028/${number.toString().padStart(3, '0')}/meta.json")
                     .bufferedReader().use { it.readText() })
             }.getOrNull() else null
-            val assetPresent = metadata != null && listOf("light", "dark").all { variant ->
-                runCatching { context.assets.open(assetPath(2028, number, variant)).use { it.read() >= 0 } }.getOrDefault(false)
-            }
+            val assetPresent = metadata != null && hasSubject("folds/2028/${number.toString().padStart(3, '0')}")
             val approved = metadata?.optBoolean("release_approved") == true
             fun anchor(kind: String, fallback: SubjectAnchor): SubjectAnchor {
                 val a = metadata?.optJSONObject("anchor")?.optJSONObject(kind) ?: return fallback
@@ -151,29 +146,26 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
     fun pageStatus(today: LocalDate = LocalDate.now()): PageStatus =
         if (isReference() || isArchivePinned(today)) PageStatus.READY else selection(today).status
 
-    fun dark(now: ZonedDateTime = ZonedDateTime.now()): Boolean = when (settings.value.theme) {
-        PaperTheme.LIGHT -> false
-        PaperTheme.DARK -> true
-        PaperTheme.EVENING -> now.hour >= 19 || now.hour < 7
-        PaperTheme.SYSTEM -> context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-    }
+    fun dark(): Boolean = BuildConfig.PAPER_VARIANT == "dark"
 
     fun previewScene(number: Int? = todayContent()?.fold?.number, now: ZonedDateTime = ZonedDateTime.now()): WallpaperScene =
         scene(number, now, settings.value.clock)
+
+    private fun hasSubject(directory: String): Boolean = runCatching {
+        context.assets.open("$directory/subject_${BuildConfig.PAPER_VARIANT}.webp").use { it.read() >= 0 }
+    }.getOrDefault(false)
 
     private fun scene(number: Int?, now: ZonedDateTime, clock: ClockSettings, token: String? = null,
                       editionYear: Int = displayYear(now.toLocalDate())): WallpaperScene {
         val entry = number?.let { contentForEdition(editionYear)[it] }
         val art = entry?.takeIf { it.artAvailable }
-        val dark = dark(now)
-        val variant = if (dark) "dark" else "light"
         return WallpaperScene(
-            subjectAssetPath = art?.assetPath(variant),
+            subjectAssetPath = art?.assetPath(),
             foldNo = entry?.fold?.number ?: 0, name = entry?.displayName.orEmpty(), fieldNote = entry?.note.orEmpty(),
-            dark = dark, clock = clock, clockAnchor = entry?.clockAnchor ?: SubjectAnchor(),
+            dark = dark(), clock = clock, clockAnchor = entry?.clockAnchor ?: SubjectAnchor(),
             quietAnchor = entry?.quietAnchor ?: SubjectAnchor(y = .42f), contentMissing = entry?.artAvailable != true,
             presentationToken = token,
-            backdropAssetPath = art?.backdropPath(variant),
+            backdropAssetPath = art?.backdropPath(),
         )
     }
 
@@ -355,7 +347,6 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
 
     fun completeOnboarding() = update { copy(onboarded = true) }
     fun hemisphere(value: Hemisphere) = update { copy(hemisphere = value) }
-    fun theme(value: PaperTheme) = update { copy(theme = value) }
     fun rotation(value: RotationMode) = update { copy(rotation = value) }
     fun clock(value: ClockSettings) = update { copy(clock = value.normalized()) }
     fun reference(number: Int?) {
@@ -478,9 +469,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
                 JSONObject(context.assets.open("$directory/meta.json").bufferedReader().use { it.readText() })
             }.getOrNull() else null
             val available = approved && meta?.optBoolean("release_approved", false) == true && meta?.optInt("edition", 0) == PreludeSchedule.YEAR &&
-                listOf("light", "dark").all { variant -> runCatching {
-                    context.assets.open("$directory/subject_$variant.webp").use { it.read() >= 0 }
-                }.getOrDefault(false) }
+                hasSubject(directory)
             fun anchor(kind: String, fallback: SubjectAnchor): SubjectAnchor {
                 val value = meta?.optJSONObject("anchor")?.optJSONObject(kind) ?: return fallback
                 return SubjectAnchor(value.optDouble("x", .5).toFloat(), value.optDouble("y", fallback.y.toDouble()).toFloat(), value.optDouble("scale", .88).toFloat())
@@ -561,7 +550,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
         return runCatching {
             val o = JSONObject(prefs.getString("settings", null) ?: return defaults)
             val c = o.optJSONObject("clock") ?: JSONObject()
-            defaults.copy(hemisphere = o.enum("hemisphere", defaults.hemisphere), theme = o.enum("theme", defaults.theme),
+            defaults.copy(hemisphere = o.enum("hemisphere", defaults.hemisphere),
                 rotation = o.enum("rotation", defaults.rotation), onboarded = o.optBoolean("onboarded"),
                 referenceNumber = if (BuildConfig.REFERENCE_CONTENT) o.optInt("reference", 0).takeIf { it in editionAvailableIds } else null,
                 clock = ClockSettings(layout = c.enum("layout", defaults.clock.layout), face = c.enum("face", ClockFace.FRAUNCES_LIGHT),
@@ -573,7 +562,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
         }.getOrDefault(defaults)
     }
 
-    private fun encodeSettings(s: AppSettings): JSONObject = JSONObject().put("hemisphere", s.hemisphere).put("theme", s.theme)
+    private fun encodeSettings(s: AppSettings): JSONObject = JSONObject().put("hemisphere", s.hemisphere)
         .put("rotation", s.rotation).put("onboarded", s.onboarded).put("reference", s.referenceNumber ?: 0)
         .put("clock", JSONObject().put("layout", s.clock.layout).put("face", s.clock.face).put("depth", s.clock.depth)
             .put("alignment", s.clock.alignment).put("size", s.clock.sizeScale).put("vertical", s.clock.verticalFraction)
@@ -581,6 +570,5 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
             .put("hourFormat", s.clock.hourFormat).put("latinDigits", s.clock.latinDigits).put("label", s.clock.label).put("colour", s.clock.colour))
 
     companion object {
-        fun assetPath(edition: Int, number: Int, variant: String) = "folds/$edition/${number.toString().padStart(3, '0')}/subject_$variant.webp"
     }
 }

@@ -32,13 +32,10 @@
     <string name="ui_couldn_t_save_this_page_cd6e6d" formatted="false">Couldn\'t save this page</string>
     <string name="ui_couldn_t_set_the_wallpaper_your_phone_f84fc9" formatted="false">Couldn\'t set the wallpaper. Your phone may need permission in Settings → Wallpaper.</string>
     <string name="ui_crane_cf5445" formatted="false">Crane</string>
-    <string name="ui_dark_60acc5" formatted="false">Dark</string>
-    <string name="ui_dark_from_19_00_to_07_00_d4556a" formatted="false">Dark from 19:00 to 07:00 in your phone\'s timezone. No location access.</string>
     <string name="ui_date_and_numerals_03a350" formatted="false">Date and numerals</string>
     <string name="ui_date_only_3280b0" formatted="false">Date only</string>
     <string name="ui_depth_f1dbc3" formatted="false">Depth</string>
     <string name="ui_edition_dates_follow_your_phone_s_timezone_240b2c" formatted="false">Edition dates follow your phone’s timezone.</string>
-    <string name="ui_evening_458c1f" formatted="false">Evening</string>
     <string name="ui_every_downloaded_fold_has_had_its_turn_b1107a" formatted="false">Every downloaded fold has had its turn. Your last fold stays.</string>
     <string name="ui_explore_orihon_first_cd4daf" formatted="false">Explore Orihon first</string>
     <string name="ui_face_304afc" formatted="false">Face</string>
@@ -59,8 +56,6 @@
     <string name="ui_iso_6dc87b" formatted="false" translatable="false">ISO</string>
     <string name="ui_layout_a51190" formatted="false">Layout</string>
     <string name="ui_left_58eb90" formatted="false">Left</string>
-    <string name="ui_light_and_dark_596443" formatted="false">Light and dark</string>
-    <string name="ui_light_dbcd5e" formatted="false">Light</string>
     <string name="ui_lock_screen_paper_only_66b56c" formatted="false">Lock screen · paper only</string>
     <string name="ui_long_d1d87c" formatted="false">Long</string>
     <string name="ui_lotus_a1fa80" formatted="false">Lotus</string>
@@ -107,7 +102,6 @@
     <string name="ui_southern_hemisphere_123ced" formatted="false">Southern hemisphere</string>
     <string name="ui_stacked_c2fed7" formatted="false">Stacked</string>
     <string name="ui_suggested_from_your_timezone_orihon_never_requests_2cca95" formatted="false">Suggested from your timezone. Orihon never requests your location.</string>
-    <string name="ui_system_6725e7" formatted="false">System</string>
     <string name="ui_system_time_d34649" formatted="false">System time</string>
     <string name="ui_the_artwork_credit_is_being_prepared_d8fc6b" formatted="false">The artwork credit is being prepared.</string>
     <string name="ui_the_date_changed_your_last_fold_stays_a14619" formatted="false">The date changed. Your last fold stays until the calendar catches up.</string>

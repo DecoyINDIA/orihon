@@ -134,7 +134,7 @@ fun OrihonApp(repository: OrihonRepository) {
         }
     }
 
-    val darkTheme = repository.dark(now)
+    val darkTheme = repository.dark()
     SideEffect {
         (context as? Activity)?.let { activity ->
             WindowCompat.getInsetsController(activity.window, activity.window.decorView).apply {
@@ -143,7 +143,7 @@ fun OrihonApp(repository: OrihonRepository) {
             }
         }
     }
-    OrihonTheme(darkTheme) {
+    OrihonTheme() {
         if (!settings.onboarded && !setupStarted) {
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {}
             Welcome(repository, now, onStart = { setupStarted = true }, onSkip = { repository.completeOnboarding() })
@@ -207,7 +207,7 @@ fun OrihonApp(repository: OrihonRepository) {
                     Eyebrow(entry.fold.id)
                     Column(Modifier.clearAndSetSemantics { contentDescription = entry.accessibilityLabel() }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(entry.displayName, style = MaterialTheme.typography.headlineMedium)
-                        FoldThumbnail(entry, repository.dark(now), Modifier.fillMaxWidth().height(260.dp), accessible = false)
+                        FoldThumbnail(entry, Modifier.fillMaxWidth().height(260.dp), accessible = false)
                         Text(entry.note.ifBlank { uiResources.getString(R.string.ui_this_page_is_waiting_for_its_field_16a7eb) })
                     }
                     if (!entry.artAvailable) Text(uiResources.getString(R.string.ui_a_new_page_is_waiting_in_an_d2e714), style = MaterialTheme.typography.bodySmall)
