@@ -4,11 +4,25 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import java.io.ByteArrayInputStream
 import java.io.InputStream
+import org.json.JSONObject
 import javax.crypto.Cipher
 import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.SecretKeySpec
 
 private val artMagic = "ORIHON01".toByteArray(Charsets.US_ASCII)
+
+internal fun JSONObject.subjectBounds(variant: String): SubjectBounds? {
+    val bounds = optJSONObject("variants")?.optJSONObject(variant)?.optJSONArray("occlusion_mask_bbox")
+        ?: optJSONObject("occlusion_mask_bbox")?.optJSONArray(variant)
+        ?: optJSONArray("occlusion_mask_bbox") ?: return null
+    val left = bounds.optDouble(0).toFloat()
+    val top = bounds.optDouble(1).toFloat()
+    val right = bounds.optDouble(2).toFloat()
+    val bottom = bounds.optDouble(3).toFloat()
+    if (left !in 0f..1f || top !in 0f..1f || right !in 0f..1f || bottom !in 0f..1f ||
+        right - left < .05f || bottom - top < .05f || (right - left) * (bottom - top) >= .995f) return null
+    return SubjectBounds(left, top, right, bottom)
+}
 
 internal fun decodeArt(path: String, open: (String) -> InputStream, keyHex: String): Bitmap? =
     runCatching { openSubject(open(path), keyHex).use { BitmapFactory.decodeStream(it) } }.getOrNull()

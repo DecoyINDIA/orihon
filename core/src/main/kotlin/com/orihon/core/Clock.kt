@@ -12,7 +12,7 @@ enum class ClockLayout { STACKED, INLINE, DATE_ONLY, NONE }
 enum class ClockFace { FRAUNCES_LIGHT, FRAUNCES_SOFT, INSTRUMENT_MEDIUM, FRAUNCES_ITALIC, IBM_PLEX_MONO, BARLOW_CONDENSED }
 enum class ClockDepth { AUTO, BEHIND, IN_FRONT }
 enum class ClockAlignment { LEFT, CENTRE, RIGHT }
-enum class ClockDateFormat { LONG, SHORT, COMPACT, ISO }
+enum class ClockDateFormat { LONG, SHORT, COMPACT }
 enum class HourFormat { SYSTEM, H12, H24 }
 enum class FoldLabel { AUTO, SHOW, HIDE }
 enum class ClockColour { AUTO, SHU }
@@ -66,7 +66,6 @@ object ClockFormatter {
             ClockDateFormat.LONG -> "EEEE d MMMM"
             ClockDateFormat.SHORT -> "d MMM"
             ClockDateFormat.COMPACT -> "EEE d"
-            ClockDateFormat.ISO -> "uuuu-MM-dd"
         }
         val rawDate = now.format(DateTimeFormatter.ofPattern(datePattern, locale).withDecimalStyle(digits))
         return ClockText(

@@ -37,9 +37,11 @@ fun Welcome(repository: OrihonRepository, now: ZonedDateTime, onStart: () -> Uni
                 Text(stringResource(R.string.ui_a_year_folded_686d24), style = MaterialTheme.typography.headlineLarge)
                 Text(stringResource(R.string.ui_welcome_intro))
                 if (!scene.contentMissing) {
-                    Box(Modifier.fillMaxWidth().paper(Kozo, PaperLevel.STACK, folded = true).padding(12.dp)) {
+                    BoxWithConstraints(Modifier.fillMaxWidth()) {
+                        val height = minOf(maxWidth * .70f, 224.dp)
                         PaperPreview(scene.copy(clock = scene.clock.copy(layout = ClockLayout.NONE, label = FoldLabel.HIDE)),
-                            now, Modifier.fillMaxWidth().height(224.dp), animateLastCrease = true)
+                            now, Modifier.fillMaxWidth().height(height), animateLastCrease = true,
+                            renderHeight = (720 * height.value / maxWidth.value).toInt().coerceAtLeast(1))
                     }
                 }
                 if (repository.isReference() && !BuildConfig.ARTWORK_REVIEW) {

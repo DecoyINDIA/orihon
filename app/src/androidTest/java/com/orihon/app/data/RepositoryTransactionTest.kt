@@ -7,6 +7,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.orihon.app.BuildConfig
 import com.orihon.app.platform.WallpaperSurface
+import com.orihon.app.platform.SubjectFraming
+import com.orihon.core.ClockDateFormat
 import com.orihon.core.ClockFace
 import com.orihon.core.ClockLayout
 import com.orihon.core.ClockSettings
@@ -87,6 +89,34 @@ class RepositoryTransactionTest {
         assertFalse(prefs.contains("pending_page"))
     }
 
+    @Test fun pickerDraftSurvivesFramingChangeAndNeverCommitsFromAnExistingEngine() {
+        assertTrue(repository.stagePage(forPicker = true))
+        val framing = SubjectFraming(.09f, 1.15f)
+        assertTrue(repository.framing(framing))
+        val recreated = OrihonRepository(context)
+        val now = ZonedDateTime.now()
+        val preview = recreated.wallpaperScene(now, WallpaperSurface.PREVIEW)
+        val live = recreated.wallpaperScene(now, WallpaperSurface.HOME)
+        assertEquals(framing, preview.framing)
+        assertEquals(framing, live.framing)
+        assertNotNull(preview.presentationToken)
+        assertNotEquals(preview.presentationToken, live.presentationToken)
+        recreated.onWallpaperScenePresented(preview)
+        assertTrue(prefs.contains("pending_page"))
+        assertEquals(0, prefs.getInt("reference_active", 0))
+        assertTrue(recreated.framing(SubjectFraming()))
+        assertEquals(SubjectFraming(), OrihonRepository(context).previewScene().framing)
+    }
+
+    @Test fun removedIsoDateRestoresLongWithoutResettingOtherClockChoices() {
+        assertTrue(prefs.edit().putString("settings", """{"clock":{"dateFormat":"ISO","layout":"STACKED","showDate":false,"face":"BARLOW_CONDENSED"}}""").commit())
+        val restored = OrihonRepository(context).settings.value.clock
+        assertEquals(ClockDateFormat.LONG, restored.dateFormat)
+        assertEquals(ClockLayout.STACKED, restored.layout)
+        assertEquals(ClockFace.BARLOW_CONDENSED, restored.face)
+        assertFalse(restored.showDate)
+    }
+
     @Test fun onlyMatchingPresentationTokenCommits() {
         assertTrue(repository.stagePage())
         val staged = repository.pendingScene()
@@ -119,6 +149,7 @@ class RepositoryTransactionTest {
     }
 
     @Test fun lockOnlyStaticSelectionDoesNotChangeExistingLivePage() {
+        assumeTrue(!BuildConfig.ARTWORK_REVIEW) // The art browser deliberately overrides the applied reference.
         assertTrue(repository.stagePage())
         assertTrue(repository.confirmPending(requireLiveWallpaper = false))
         repository.reference(35)

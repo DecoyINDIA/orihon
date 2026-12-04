@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="ui_subject_framing" translatable="false">Subject framing</string>
+    <string name="ui_subject_vertical" translatable="false">Vertical position %1$+d%%</string>
+    <string name="ui_subject_zoom" translatable="false">Subject zoom %1$d%%</string>
+    <string name="ui_reset_framing" translatable="false">Reset framing</string>
+    <string name="ui_framing_unavailable" translatable="false">This fold has no separate subject layer for framing.</string>
+    <string name="ui_frame_subject" translatable="false">Frame subject</string>
+    <string name="ui_preview_short" translatable="false">Preview</string>
     <!-- Generated proposal. Source migration is reviewed separately; do not edit keys casually. -->
     <string name="ui_12_hour_9ce198" formatted="false">12 hour</string>
     <string name="ui_24_hour_84f069" formatted="false">24 hour</string>
@@ -53,7 +60,6 @@
     <string name="ui_ink_bone_7d17e6" formatted="false">Ink / bone</string>
     <string name="ui_inline_99ed40" formatted="false">Inline</string>
     <string name="ui_instrument_sans_52e1d3" formatted="false" translatable="false">Instrument Sans</string>
-    <string name="ui_iso_6dc87b" formatted="false" translatable="false">ISO</string>
     <string name="ui_layout_a51190" formatted="false">Layout</string>
     <string name="ui_left_58eb90" formatted="false">Left</string>
     <string name="ui_lock_screen_paper_only_66b56c" formatted="false">Lock screen · paper only</string>

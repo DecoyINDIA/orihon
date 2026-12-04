@@ -85,7 +85,7 @@ private class PreviewPreferences : SharedPreferences {
 @Composable
 fun TodayPreview() {
     val repo = previewRepository()
-    PreviewPaper { TodayScreen(repo, previewTime, false, {}, {}, {}, {}) }
+    PreviewPaper { TodayScreen(repo, previewTime, false, {}, {}, {}) }
 }
 
 @Preview(name = "Year Book", widthDp = 390, heightDp = 844)

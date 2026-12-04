@@ -31,6 +31,7 @@ data class FoldContent(
     /** Display copy may be translated; Fold remains the canonical catalogue identity. */
     val displayName: String = fold.name,
     val backdropVariants: Set<String> = emptySet(),
+    val subjectBounds: SubjectBounds? = null,
 ) {
     fun assetPath(): String = "$assetDirectory/subject_${BuildConfig.PAPER_VARIANT}.webp"
     fun backdropPath(): String? =
@@ -44,6 +45,7 @@ data class AppSettings(
     val clock: ClockSettings = ClockSettings(),
     val onboarded: Boolean = false,
     val referenceNumber: Int? = null,
+    val framing: SubjectFraming = SubjectFraming(),
 )
 
 /** Selection is proposed first. Only a confirmed apply/present commits the active page and deck. */
@@ -94,7 +96,8 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
             FoldContent(fold, note, source, assetPresent && (BuildConfig.REFERENCE_CONTENT || approved),
                 metadata?.optString("art_status") ?: "missing",
                 anchor("clock", SubjectAnchor()), anchor("quiet", SubjectAnchor(y = .42f)),
-                metadata?.optString("designer").orEmpty(), backdropVariants = backdropVariants(metadata))
+                metadata?.optString("designer").orEmpty(), backdropVariants = backdropVariants(metadata),
+                subjectBounds = metadata?.subjectBounds(BuildConfig.PAPER_VARIANT))
         }
         editionContent = entries.associateBy { it.fold.number }
         catalogue = Catalogue.fromFolds(entries.map { it.fold })
@@ -148,7 +151,10 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
 
     fun dark(): Boolean = BuildConfig.PAPER_VARIANT == "dark"
 
-    fun previewScene(number: Int? = todayContent()?.fold?.number, now: ZonedDateTime = ZonedDateTime.now()): WallpaperScene =
+    fun previewScene(now: ZonedDateTime = ZonedDateTime.now()): WallpaperScene =
+        previewScene(todayContent(now.toLocalDate())?.fold?.number, now)
+
+    fun previewScene(number: Int?, now: ZonedDateTime): WallpaperScene =
         scene(number, now, settings.value.clock)
 
     private fun hasSubject(directory: String): Boolean = runCatching {
@@ -166,6 +172,8 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
             quietAnchor = entry?.quietAnchor ?: SubjectAnchor(y = .42f), contentMissing = entry?.artAvailable != true,
             presentationToken = token,
             backdropAssetPath = art?.backdropPath(),
+            subjectBounds = art?.subjectBounds,
+            framing = settings.value.framing,
         )
     }
 
@@ -175,7 +183,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
         val today = now.toLocalDate()
         val pending = validPending(today)
         if (surface == WallpaperSurface.PREVIEW) return if (pending != null) sceneForPending(pending, now) else previewScene(now = now)
-        if (pending?.liveEligible == true) return sceneForPending(pending, now)
+        if (pending?.presentOnLive == true) return sceneForPending(pending, now)
         if (BuildConfig.ARTWORK_REVIEW) return previewScene(now = now)
         val referenceActive = prefs.getInt("reference_active", 0).takeIf { BuildConfig.REFERENCE_CONTENT && it in editionAvailableIds }
         if (referenceActive != null) return scene(referenceActive, now, settings.value.clock, editionYear = settings.value.edition)
@@ -195,11 +203,11 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
         if (scene.contentMissing) return
         val today = LocalDate.now()
         val pending = validPending(today)
-        if (pending?.token == token && pending.liveEligible) {
+        if (pending?.token == token && pending.presentOnLive) {
             commitPending(pending)
             return
         }
-        if (pending?.liveEligible == true) return // A newer live request supersedes an in-flight automatic frame.
+        if (pending?.presentOnLive == true) return // A newer live request supersedes an in-flight automatic frame.
         val draft = frameDraft?.takeIf { it.token == token && it.date == today && it.context == contextKey(today) } ?: return
         val shown = draft.result.active ?: return
         if (shown.foldNumber != scene.foldNo) return
@@ -208,19 +216,19 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
 
     /** New picker/static operation: stage durable data; no active wallpaper or deck changes yet. */
     @Synchronized
-    fun stagePage(forStatic: Boolean = false): Boolean = stage(archiveNumber = null, forStatic = forStatic)
+    fun stagePage(forStatic: Boolean = false, forPicker: Boolean = false): Boolean = stage(null, forStatic, forPicker)
 
     /** Existing live wallpaper: the next successful visible render confirms the staged request. */
     @Synchronized
     fun turnPage(): Boolean = stagePage().also { if (it) OrihonWallpaperService.refresh(context) }
 
     @Synchronized
-    fun stageArchive(number: Int, forStatic: Boolean = false): Boolean = stage(archiveNumber = number, forStatic = forStatic)
+    fun stageArchive(number: Int, forStatic: Boolean = false, forPicker: Boolean = false): Boolean = stage(number, forStatic, forPicker)
 
     @Synchronized
     fun applyArchive(number: Int): Boolean = stageArchive(number).also { if (it) OrihonWallpaperService.refresh(context) }
 
-    private fun stage(archiveNumber: Int?, forStatic: Boolean): Boolean {
+    private fun stage(archiveNumber: Int?, forStatic: Boolean, forPicker: Boolean): Boolean {
         val today = LocalDate.now()
         if (!prefs.contains("shuffle_seed") && !commitSafely(prefs.edit().putLong("shuffle_seed", installationSeed))) return false
         val reference = if (isReference()) settings.value.referenceNumber else null
@@ -243,7 +251,8 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
             if (active == null || active.foldNumber !in availableIds || result.needsUpdate ||
                 result.status in setOf(PageStatus.EDITION_NOT_STARTED, PageStatus.EDITION_ENDED, PageStatus.CLOCK_ROLLED_BACK)) return false
         }
-        val pending = PendingPage(UUID.randomUUID().toString(), today, settingsKey(), reference, result, archive, liveEligible = !forStatic)
+        val pending = PendingPage(UUID.randomUUID().toString(), today, settingsKey(), reference, result, archive,
+            liveEligible = !forStatic, picker = forPicker)
         val saved = commitSafely(prefs.edit().putString("pending_page", encodePending(pending).toString()))
         if (saved) { frameDraft = null; mutableRevision.value++ }
         return saved
@@ -258,7 +267,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
             settings.value.clock, pending.token,
             if (pending.referenceNumber != null) settings.value.edition else pending.selection?.active?.editionYear ?: displayYear(pending.date))
 
-    /** Pass false only after WallpaperManager.setBitmap has successfully returned. */
+    /** A successful picker result can confirm when the installed component is unqueryable. */
     @Synchronized
     fun confirmPending(requireLiveWallpaper: Boolean = true): Boolean {
         if (requireLiveWallpaper && !isOurLiveWallpaper()) return false
@@ -302,9 +311,8 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
         } else pending.selection?.let { persistSelection(it, pending.date, pending.archive, clearPending = true) } ?: false
     }
 
-    fun isOurLiveWallpaper(): Boolean = runCatching {
-        WallpaperManager.getInstance(context).wallpaperInfo?.packageName == context.packageName
-    }.getOrDefault(false)
+    fun isOurLiveWallpaper(): Boolean = WallpaperActions.isOrihonLive(context) ||
+        WallpaperActions.isOrihonLive(context, WallpaperManager.FLAG_LOCK)
 
     fun isArchivePinned(today: LocalDate = LocalDate.now()): Boolean =
         prefs.getString("archive_pin_date", null) == today.toString() && activePage()?.editionYear == displayYear(today)
@@ -350,6 +358,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
     fun hemisphere(value: Hemisphere) = update { copy(hemisphere = value) }
     fun rotation(value: RotationMode) = update { copy(rotation = value) }
     fun clock(value: ClockSettings) = update { copy(clock = value.normalized()) }
+    fun framing(value: SubjectFraming) = update(preservePending = true) { copy(framing = value.normalized()) }
     fun reference(number: Int?) {
         if (BuildConfig.REFERENCE_CONTENT && (number == null || number in editionAvailableIds)) update { copy(referenceNumber = number) }
     }
@@ -364,10 +373,12 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
     }
 
     @Synchronized
-    private fun update(transform: AppSettings.() -> AppSettings): Boolean {
+    private fun update(preservePending: Boolean = false, transform: AppSettings.() -> AppSettings): Boolean {
         val updated = transform(settings.value)
         if (updated == settings.value) return true
-        val saved = commitSafely(prefs.edit().putString("settings", encodeSettings(updated).toString()).remove("pending_page"))
+        val editor = prefs.edit().putString("settings", encodeSettings(updated).toString())
+        if (!preservePending) editor.remove("pending_page")
+        val saved = commitSafely(editor)
         if (saved) {
             mutableSettings.value = updated
             frameDraft = null
@@ -488,7 +499,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
             FoldContent(fold, row.optString("field_note").takeIf { source.startsWith("https://") }.orEmpty(), source,
                 available, meta?.optString("art_status").orEmpty(), anchor("clock", SubjectAnchor()),
                 anchor("quiet", SubjectAnchor(y = .42f)), meta?.optString("designer").orEmpty(), directory,
-                backdropVariants = backdropVariants(meta))
+                backdropVariants = backdropVariants(meta), subjectBounds = meta?.subjectBounds(BuildConfig.PAPER_VARIANT))
         }
         schedule to entries.associateBy { it.fold.number }
     }.getOrDefault(null to emptyMap())
@@ -500,7 +511,10 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
 
     private data class FrameDraft(val token: String, val key: String, val context: String, val date: LocalDate, val result: PageSelection)
     private data class PendingPage(val token: String, val date: LocalDate, val context: String,
-        val referenceNumber: Int?, val selection: PageSelection?, val archive: Boolean, val liveEligible: Boolean)
+        val referenceNumber: Int?, val selection: PageSelection?, val archive: Boolean, val liveEligible: Boolean,
+        val picker: Boolean) {
+        val presentOnLive: Boolean get() = liveEligible && !picker
+    }
 
     private fun settingsKey(): String = with(settings.value) { "$edition|$hemisphere|$rotation|${referenceNumber ?: 0}" }
     private fun contextKey(date: LocalDate) = "${settingsKey()}|$date"
@@ -520,7 +534,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
             (0 until used.length()).map { used.getInt(it) }.toSet(), o.optString("date").takeIf { it.isNotBlank() }?.let(LocalDate::parse), o.optInt("fold", 0).takeIf { it > 0 })
     }
     private fun encodePending(p: PendingPage): JSONObject = JSONObject().put("token", p.token).put("date", p.date.toString()).put("context", p.context)
-        .put("reference", p.referenceNumber ?: 0).put("archive", p.archive).put("live", p.liveEligible).also { json ->
+        .put("reference", p.referenceNumber ?: 0).put("archive", p.archive).put("live", p.liveEligible).put("picker", p.picker).also { json ->
             p.selection?.let { s ->
                 json.put("mode", s.mode.name).put("status", s.status.name).put("expected", s.expectedFoldNumber ?: 0)
                 s.active?.let { json.put("active", encodeActive(it)) }
@@ -532,7 +546,8 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
         val result = if (ref != null) null else PageSelection(o.optJSONObject("active")?.let(::decodeActive),
             o.optInt("expected", 0).takeIf { it > 0 }, RotationMode.valueOf(o.getString("mode")), PageStatus.valueOf(o.getString("status")),
             o.optJSONObject("shuffle")?.let(::decodeShuffle))
-        return PendingPage(o.getString("token"), LocalDate.parse(o.getString("date")), o.getString("context"), ref, result, o.optBoolean("archive"), o.optBoolean("live", true))
+        return PendingPage(o.getString("token"), LocalDate.parse(o.getString("date")), o.getString("context"), ref,
+            result, o.optBoolean("archive"), o.optBoolean("live", true), o.optBoolean("picker"))
     }
 
     /** commit() can fail after changing SharedPreferences' memory; restore the previous memory too. */
@@ -561,16 +576,19 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
         return runCatching {
             val o = JSONObject(prefs.getString("settings", null) ?: return defaults)
             val c = o.optJSONObject("clock") ?: JSONObject()
+            val f = o.optJSONObject("framing") ?: JSONObject()
             defaults.copy(hemisphere = o.enum("hemisphere", defaults.hemisphere),
                 rotation = o.enum("rotation", defaults.rotation), onboarded = o.optBoolean("onboarded"),
                 referenceNumber = if (BuildConfig.REFERENCE_CONTENT) {
                     o.optInt("reference", 0).takeIf { it in editionAvailableIds }
                         ?: defaults.referenceNumber.takeIf { BuildConfig.ARTWORK_REVIEW }
                 } else null,
+                framing = SubjectFraming(f.optDouble("verticalOffset", 0.0).toFloat(), f.optDouble("zoom", 1.0).toFloat()).normalized(),
                 clock = ClockSettings(layout = c.enum("layout", defaults.clock.layout), face = c.enum("face", ClockFace.FRAUNCES_LIGHT),
                     depth = c.enum("depth", ClockDepth.AUTO), alignment = c.enum("alignment", ClockAlignment.CENTRE),
                     sizeScale = c.optDouble("size", 1.0).toFloat(), verticalFraction = c.optDouble("vertical", .18).toFloat(),
                     occlusionBudget = c.optDouble("budget", .25).toFloat(), showDate = c.optBoolean("showDate", true),
+                    // Former ISO selections use the default Long format on upgrade.
                     dateFormat = c.enum("dateFormat", ClockDateFormat.LONG), hourFormat = c.enum("hourFormat", HourFormat.SYSTEM),
                     latinDigits = c.optBoolean("latinDigits"), label = c.enum("label", FoldLabel.AUTO), colour = c.enum("colour", ClockColour.AUTO)).normalized())
         }.getOrDefault(defaults)
@@ -578,6 +596,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
 
     private fun encodeSettings(s: AppSettings): JSONObject = JSONObject().put("hemisphere", s.hemisphere)
         .put("rotation", s.rotation).put("onboarded", s.onboarded).put("reference", s.referenceNumber ?: 0)
+        .put("framing", JSONObject().put("verticalOffset", s.framing.verticalOffset).put("zoom", s.framing.zoom))
         .put("clock", JSONObject().put("layout", s.clock.layout).put("face", s.clock.face).put("depth", s.clock.depth)
             .put("alignment", s.clock.alignment).put("size", s.clock.sizeScale).put("vertical", s.clock.verticalFraction)
             .put("budget", s.clock.occlusionBudget).put("showDate", s.clock.showDate).put("dateFormat", s.clock.dateFormat)

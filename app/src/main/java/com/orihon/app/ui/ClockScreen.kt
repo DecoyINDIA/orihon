@@ -1,6 +1,7 @@
 package com.orihon.app.ui
 
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 
 import com.orihon.app.R
 
@@ -21,6 +22,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import com.orihon.app.data.OrihonRepository
 import com.orihon.app.platform.WallpaperScene
+import com.orihon.app.platform.SubjectFraming
+import com.orihon.app.platform.WallpaperSurface
 import com.orihon.core.*
 import java.time.ZonedDateTime
 import kotlin.math.roundToInt
@@ -28,21 +31,32 @@ import kotlin.math.roundToInt
 @Composable
 fun ClockScreen(repository: OrihonRepository, now: ZonedDateTime) {
     val uiResources = LocalContext.current.resources
-    val clock = repository.settings.collectAsStateWithLifecycle().value.clock
-    val scene = repository.previewScene(now = now).copy(clock = clock)
+    val settings by repository.settings.collectAsStateWithLifecycle()
+    val revision by repository.revision.collectAsStateWithLifecycle()
+    val clock = settings.clock
+    var framing by remember(settings.framing) { mutableStateOf(settings.framing) }
+    val scene = remember(settings, revision, now.toLocalDate()) { repository.previewScene(now = now) }
+        .copy(clock = clock, framing = framing)
+    val controls = @Composable { modifier: Modifier ->
+        ClockControls(clock, repository::clock, modifier) {
+            FramingControls(scene, framing, { framing = it }) {
+                if (!repository.framing(framing)) framing = settings.framing
+            }
+        }
+    }
     val title = uiResources.getString(R.string.ui_clock_93ff92)
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val previewHeight = minOf(224.dp, maxHeight * .36f)
         if (maxWidth > maxHeight * 1.2f) {
             Row(Modifier.fillMaxSize().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 ClockPreview(scene, now, title, Modifier.weight(.38f).fillMaxHeight())
-                ClockControls(clock, repository::clock, Modifier.weight(1f).fillMaxHeight())
+                controls(Modifier.weight(1f).fillMaxHeight())
             }
         } else {
             Column(Modifier.fillMaxSize()) {
                 ClockPreview(scene, now, title, Modifier.fillMaxWidth().padding(horizontal = 12.dp)
                     .height(previewHeight))
-                ClockControls(clock, repository::clock, Modifier.weight(1f).padding(top = 8.dp))
+                controls(Modifier.weight(1f).padding(top = 8.dp))
             }
         }
     }
@@ -63,18 +77,21 @@ private fun ClockPreview(scene: WallpaperScene, now: ZonedDateTime, title: Strin
                 autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = style.fontSize))
         }
         BoxWithConstraints(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.CenterStart) {
-            val width = minOf(maxWidth, maxHeight * (9f / 16f))
-            PaperPreview(scene, now, Modifier.width(width).aspectRatio(9f / 16f),
-                renderWidth = 360, renderHeight = 640)
+            val ratio = wallpaperAspect()
+            val width = minOf(maxWidth, maxHeight * ratio)
+            PaperPreview(scene, now, Modifier.width(width).aspectRatio(ratio), surface = WallpaperSurface.HOME,
+                renderWidth = 360, renderHeight = (360 / ratio).roundToInt())
         }
     }
 }
 
 @Composable
-private fun ClockControls(clock: ClockSettings, change: (ClockSettings) -> Unit, modifier: Modifier) {
+private fun ClockControls(clock: ClockSettings, change: (ClockSettings) -> Unit, modifier: Modifier,
+                          framingControls: @Composable () -> Unit) {
     val uiResources = LocalContext.current.resources
     Column(modifier.fillMaxWidth().paper(Leaf, PaperLevel.STOCK).crease()
         .verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) {
+        framingControls()
         SettingSection(uiResources.getString(R.string.ui_layout_a51190)) {
             val layouts = listOf(
                 ClockLayout.INLINE to R.string.ui_inline_99ed40,
@@ -112,7 +129,7 @@ private fun ClockControls(clock: ClockSettings, change: (ClockSettings) -> Unit,
         }
         SettingSection(uiResources.getString(R.string.ui_date_and_numerals_03a350)) {
             SwitchRow(uiResources.getString(R.string.ui_show_the_date_92b307), checked = clock.showDate, onChange = { change(clock.copy(showDate = it)) })
-            ChoiceRow(listOf(uiResources.getString(R.string.ui_long_d1d87c), uiResources.getString(R.string.ui_short_f5d61e), uiResources.getString(R.string.ui_compact_994526), "ISO"), clock.dateFormat.ordinal,
+            ChoiceRow(listOf(uiResources.getString(R.string.ui_long_d1d87c), uiResources.getString(R.string.ui_short_f5d61e), uiResources.getString(R.string.ui_compact_994526)), clock.dateFormat.ordinal,
                 { change(clock.copy(dateFormat = ClockDateFormat.entries[it])) })
             ChoiceRow(listOf(uiResources.getString(R.string.ui_system_time_d34649), uiResources.getString(R.string.ui_12_hour_9ce198), uiResources.getString(R.string.ui_24_hour_84f069)), clock.hourFormat.ordinal,
                 { change(clock.copy(hourFormat = HourFormat.entries[it])) })
@@ -132,15 +149,36 @@ private fun ClockControls(clock: ClockSettings, change: (ClockSettings) -> Unit,
     }
 }
 
+@Composable
+private fun FramingControls(scene: WallpaperScene, framing: SubjectFraming, change: (SubjectFraming) -> Unit,
+                            save: () -> Unit) {
+    if (scene.subjectAssetPath == null) return
+    SettingSection(stringResource(R.string.ui_subject_framing)) {
+        if (scene.subjectBounds == null) {
+            Text(stringResource(R.string.ui_framing_unavailable), style = MaterialTheme.typography.bodySmall)
+        } else {
+            PaperSlider(stringResource(R.string.ui_subject_vertical, (framing.verticalOffset * 100).roundToInt()),
+                framing.verticalOffset, { change(framing.copy(verticalOffset = it)) }, -.20f.. .20f,
+                steps = 39, onFinished = save)
+            PaperSlider(stringResource(R.string.ui_subject_zoom, (framing.zoom * 100).roundToInt()),
+                framing.zoom, { change(framing.copy(zoom = it)) }, .65f..1.35f, steps = 13, onFinished = save)
+            PaperAction(onClick = { change(SubjectFraming()); save() }, enabled = framing != SubjectFraming(),
+                style = PaperActionStyle.LINK) { Text(stringResource(R.string.ui_reset_framing)) }
+        }
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PaperSlider(label: String, value: Float, onChange: (Float) -> Unit, range: ClosedFloatingPointRange<Float>, steps: Int = 0) {
+private fun PaperSlider(label: String, value: Float, onChange: (Float) -> Unit,
+                        range: ClosedFloatingPointRange<Float>, steps: Int = 0, onFinished: (() -> Unit)? = null) {
     val slider = remember(range, steps) { SliderState(value, steps, trackRange = range) }
     slider.value = value
     Column {
         Text(label)
         Slider(
             state = slider, onValueChange = onChange,
+            onValueChangeFinished = onFinished,
             modifier = Modifier.semantics { contentDescription = label },
             thumb = { Box(Modifier.size(18.dp, 24.dp).paper(Ink, PaperLevel.LEAF, folded = true, grain = false)) },
             track = { state ->

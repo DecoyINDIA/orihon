@@ -118,7 +118,7 @@ Catalogue assignments are defaults from a documented rule set (`source/build_cat
 - **Composition**: subject centred horizontally and fills 55–90% of the width; flowers with a leaf or pad may reach the full width. `meta.anchor` gives two placements:
   - **clock anchor**: the subject overlaps the Inline clock or lower Stacked line within the occlusion budget (§5.3).
   - **quiet anchor**: the subject is shifted down so the top 30% of the screen is empty. Used for "Lock: paper only" (§5.2), so the system clock sits over clean paper.
-  - The runtime picks the anchor; no re-render is needed.
+  - For artwork with a separate subject mask, the runtime fits the visible silhouette around 57.5% of the viewport height. It enlarges the silhouette where its proportions allow and keeps clear space above lock paper. The clock settings add subject position, centered zoom and a framing reset. Art with no verified subject bounds uses its authored placement.
 - **Each fold in this app ships in light paper.** The cutout route uses its own study, mask and paper plate.
 
 ### 4.2 Production **[REC]**, with an IP rule **[MUST]**
@@ -206,7 +206,7 @@ The depth clock uses light paper and defaults to Fraunces Light at 18% of the sc
 | Horizontal | Left / Centre / Right | Centre |
 | Depth | Behind subject / In front / Auto | Auto: behind, with occlusion budget |
 | Occlusion budget | 0–35% of any glyph's area hidden | 25% |
-| Date | On/off; formats: `TUESDAY 2 DECEMBER`, `2 DEC`, `Tue 2`, ISO | On |
+| Date | On/off; formats: `TUESDAY 2 DECEMBER`, `2 DEC`, `Tue 2` | On |
 | 24h / 12h | Follows system, can override | System |
 | Fold label | Bottom (lock) / Hidden (home, to clear the dock) | Auto |
 | Colour | Auto (ink/bone) / shu accent numerals | Auto |

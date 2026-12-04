@@ -62,7 +62,7 @@ fun YearBookScreen(repository: OrihonRepository, now: ZonedDateTime, onFold: (Fo
             items(pages, key = { it.key }) { page ->
                 val entry = page.fold?.let { repository.content[it.number] }
                 val hasArt = entry?.artAvailable == true
-                Column(Modifier.paper(if (hasArt) Leaf else Kozo, PaperLevel.LEAF, folded = !hasArt, grain = false)
+                Column(Modifier.paper(if (hasArt) Leaf else Kozo, PaperLevel.STOCK, grain = false).crease(strength = .55f)
                     .clickable(enabled = entry != null) { entry?.let(onFold) }
                     .semantics(mergeDescendants = true) {}.padding(10.dp)) {
                     Eyebrow(page.monthDay.dayOfMonth.toString().padStart(2, '0'))

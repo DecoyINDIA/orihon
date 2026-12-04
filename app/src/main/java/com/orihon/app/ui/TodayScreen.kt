@@ -1,6 +1,8 @@
 package com.orihon.app.ui
 
-import android.app.Activity
+import android.os.Build
+import android.util.DisplayMetrics
+import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -12,8 +14,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -21,15 +22,12 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.orihon.app.BuildConfig
 import com.orihon.app.R
 import com.orihon.app.data.OrihonRepository
 import com.orihon.app.platform.WallpaperScene
-import com.orihon.core.ClockLayout
+import com.orihon.app.platform.WallpaperSurface
 import com.orihon.core.FoldLabel
 import com.orihon.core.PageStatus
 import java.time.ZonedDateTime
@@ -38,7 +36,7 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun TodayScreen(
     repository: OrihonRepository, now: ZonedDateTime, busy: Boolean, onSet: () -> Unit,
-    onShare: () -> Unit, onYearBook: () -> Unit, onPreview: (WallpaperScene) -> Unit,
+    onShare: () -> Unit, onPreview: (WallpaperScene) -> Unit,
 ) {
     val settings by repository.settings.collectAsStateWithLifecycle()
     val revision by repository.revision.collectAsStateWithLifecycle()
@@ -46,40 +44,26 @@ fun TodayScreen(
     val entry = remember(settings, revision, localDate) { repository.todayContent(localDate) }
     val status = remember(settings, revision, localDate) { repository.pageStatus(localDate) }
     val date = repository.referenceDate() ?: localDate
-    val scene = repository.previewScene(entry?.fold?.number, now)
+    val scene = remember(entry, settings, localDate) { repository.previewScene(entry?.fold?.number, now) }
     var revealed by rememberSaveable(entry?.fold?.id, date.toString()) { mutableStateOf(false) }
-    val stock = remember(entry?.fold?.paperPrimary) {
-        val pigment = when (entry?.fold?.paperPrimary) {
-            "ai" -> Color(0xFF26415E)
-            "jade" -> Color(0xFF4E7C6B)
-            "kraft" -> Color(0xFFB98A55)
-            "gold" -> Color(0xFFC9A55A)
-            "sakura" -> Color(0xFFE7B8B2)
-            "beni" -> Color(0xFFA8432F)
-            "kuro" -> Ink
-            "washi" -> Washi
-            else -> Kozo
-        }
-        lerp(Leaf, pigment, .15f)
-    }
 
     Column(Modifier.fillMaxSize().paper(Kozo, PaperLevel.STOCK)) {
-        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 18.dp)) {
+        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally) {
             item {
                 Row(
-                    Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 8.dp),
+                    Modifier.widthIn(max = 520.dp).fillMaxWidth().padding(horizontal = 18.dp, vertical = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("orihon", Modifier.weight(1f), fontFamily = DisplayFont, fontSize = 30.sp)
-                    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
-                        Eyebrow(if (repository.isPrelude(localDate)) stringResource(R.string.ui_prelude_title)
-                            else stringResource(R.string.ui_edition, settings.edition))
+                    Text("orihon", fontFamily = DisplayFont, fontSize = 29.sp)
+                    val locale = LocalContext.current.resources.configuration.locales[0]
+                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
+                        Eyebrow(date.format(DateTimeFormatter.ofPattern("d MMMM", locale)))
+                        Text(if (repository.isPrelude(localDate)) stringResource(R.string.ui_prelude_title)
+                            else stringResource(R.string.ui_edition, settings.edition), style = MaterialTheme.typography.bodySmall)
                     }
                 }
-                val locale = LocalContext.current.resources.configuration.locales[0]
-                Eyebrow(date.format(DateTimeFormatter.ofPattern("EEEE d MMMM", locale)),
-                    Modifier.padding(start = 20.dp, end = 20.dp, bottom = 10.dp))
             }
             if (repository.isReference() && !BuildConfig.ARTWORK_REVIEW) item {
                 Text(stringResource(R.string.ui_composition_study_not_final_artwork_c9a42a),
@@ -100,20 +84,19 @@ fun TodayScreen(
             item {
                 if (entry?.artAvailable == true) {
                     val action = stringResource(if (revealed) R.string.ui_preview_artwork else R.string.ui_skip_unfold)
-                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        Box(Modifier.widthIn(max = 350.dp).fillMaxWidth().padding(horizontal = 16.dp)
-                            .paper(stock, PaperLevel.STACK, folded = true).padding(9.dp)) {
+                    BoxWithConstraints(Modifier.widthIn(max = 520.dp).fillMaxWidth()) {
+                        val height = minOf(maxWidth * .92f, 390.dp)
                             PaperPreview(
-                                scene.copy(clock = scene.clock.copy(label = FoldLabel.HIDE)), now.with(date),
-                                Modifier.fillMaxWidth().aspectRatio(.9f)
-                                    .semantics { contentDescription = action }
+                                scene.copy(clock = scene.clock.copy(label = FoldLabel.HIDE, showDate = false)), now,
+                                Modifier.fillMaxWidth().height(height)
+                                    .semantics { contentDescription = scene.name }
                                     .clickable(role = Role.Button, onClickLabel = action) {
                                         if (revealed) onPreview(scene) else revealed = true
                                     },
-                                accessible = false, animateLastCrease = !revealed, renderHeight = 800,
+                                accessible = false, animateLastCrease = !revealed,
+                                renderHeight = (720 * height.value / maxWidth.value).toInt().coerceAtLeast(1),
                                 onUnfolded = { revealed = true },
                             )
-                        }
                     }
                 } else {
                     val upcoming = now.year < settings.edition && !repository.isPrelude(localDate)
@@ -128,9 +111,10 @@ fun TodayScreen(
                 }
             }
             if (entry != null) item {
-                Column(Modifier.fillMaxWidth().padding(start = 27.dp, end = 16.dp, top = 9.dp)
-                    .paper(Leaf, folded = true).padding(horizontal = 16.dp, vertical = 12.dp),
+                Column(Modifier.widthIn(max = 520.dp).fillMaxWidth()
+                    .paper(Leaf, PaperLevel.STOCK).crease(strength = .55f).padding(horizontal = 18.dp, vertical = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Text(entry.displayName, style = MaterialTheme.typography.headlineMedium)
                     Eyebrow(stringResource(R.string.ui_fold_identity, entry.fold.id,
                         stringResource(when (entry.fold.family) {
                             "Bird" -> R.string.ui_family_bird
@@ -138,27 +122,18 @@ fun TodayScreen(
                             "Insect" -> R.string.ui_family_insect
                             else -> R.string.ui_family_flower
                         })))
-                    Text(entry.displayName, style = MaterialTheme.typography.headlineMedium)
                     Box(Modifier.width(36.dp).height(3.dp).background(Shu))
                     Text(entry.note.ifBlank { stringResource(R.string.ui_the_field_note_for_this_page_is_0a4987) },
                         style = MaterialTheme.typography.bodyMedium)
                 }
             }
             item {
-                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+                Column(Modifier.widthIn(max = 520.dp).fillMaxWidth().padding(horizontal = 12.dp)) {
                     if (entry?.artAvailable == true) {
-                        PaperAction(onClick = { onPreview(scene) }, modifier = Modifier.fillMaxWidth(), style = PaperActionStyle.LEAF) {
-                            PaperIcon(R.drawable.paper_expand)
-                            Text(stringResource(R.string.ui_preview_artwork))
-                        }
                         PaperAction(onShare, Modifier.fillMaxWidth(), enabled = !busy, style = PaperActionStyle.LINK) {
                             PaperIcon(R.drawable.paper_share)
                             Text(stringResource(if (busy) R.string.ui_preparing_your_page_4339de else R.string.ui_share_this_fold_cbce7c))
                         }
-                    }
-                    PaperAction(onYearBook, Modifier.fillMaxWidth(), style = PaperActionStyle.LINK) {
-                        PaperIcon(R.drawable.nav_year_book)
-                        Text(stringResource(R.string.ui_open_your_year_book_029e25))
                     }
                     if (BuildConfig.ARTWORK_REVIEW) {
                         Text(stringResource(R.string.artwork_review_hint), Modifier.padding(8.dp), style = MaterialTheme.typography.bodySmall)
@@ -170,38 +145,58 @@ fun TodayScreen(
                 }
             }
         }
-        Box(Modifier.fillMaxWidth().paper(Kozo, PaperLevel.STOCK).crease().padding(horizontal = 16.dp, vertical = 7.dp)) {
-            PaperAction(onSet, Modifier.fillMaxWidth().heightIn(min = 50.dp),
-                enabled = entry?.artAvailable == true && !busy && status == PageStatus.READY) {
-                PaperIcon(R.drawable.paper_apply)
-                Text(stringResource(R.string.ui_set_as_wallpaper_299fde))
+        Box(Modifier.fillMaxWidth().paper(Kozo, PaperLevel.STOCK).crease().padding(horizontal = 16.dp, vertical = 7.dp),
+            contentAlignment = Alignment.Center) {
+            Row(Modifier.widthIn(max = 520.dp).fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (entry?.artAvailable == true) {
+                    PaperAction(onClick = { onPreview(scene) }, modifier = Modifier.weight(1f), style = PaperActionStyle.LINK) {
+                        Text(stringResource(R.string.ui_preview_short))
+                    }
+                }
+                PaperAction(onSet, Modifier.weight(1.8f).heightIn(min = 50.dp),
+                    enabled = entry?.artAvailable == true && !busy && status == PageStatus.READY) {
+                    Text(stringResource(R.string.ui_set_as_wallpaper_299fde))
+                }
             }
         }
     }
 }
 
 @Composable
-internal fun ArtworkPreview(scene: WallpaperScene, now: ZonedDateTime, onClose: () -> Unit) {
+internal fun ArtworkPreview(scene: WallpaperScene, now: ZonedDateTime, onClose: () -> Unit,
+                            onFrame: () -> Unit, onApply: () -> Unit, canApply: Boolean) {
     BackHandler(onBack = onClose)
-    val window = (LocalContext.current as? Activity)?.window
-    DisposableEffect(window) {
-        val controller = window?.let { WindowCompat.getInsetsController(it, it.decorView) }
-        val previousBehavior = controller?.systemBarsBehavior
-        controller?.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-        controller?.hide(WindowInsetsCompat.Type.systemBars())
-        onDispose {
-            controller?.show(WindowInsetsCompat.Type.systemBars())
-            if (previousBehavior != null) controller.systemBarsBehavior = previousBehavior
+    Column(Modifier.fillMaxSize().paper(Kozo, PaperLevel.STOCK).safeDrawingPadding(),
+        horizontalAlignment = Alignment.CenterHorizontally) {
+        PaperAction(onClose, Modifier.align(Alignment.Start).padding(horizontal = 8.dp), style = PaperActionStyle.LINK) {
+            Text(stringResource(R.string.ui_close_7d9eb7))
+        }
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+            val ratio = wallpaperAspect()
+            val width = minOf(maxWidth, maxHeight * ratio)
+            PaperPreview(scene, now, Modifier.width(width).aspectRatio(ratio), surface = WallpaperSurface.HOME,
+                renderHeight = (720 / ratio).toInt())
+        }
+        Row(Modifier.widthIn(max = 520.dp).fillMaxWidth()
+            .paper(Leaf, PaperLevel.STOCK).crease().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (scene.subjectBounds != null) PaperAction(onFrame, Modifier.weight(1f), style = PaperActionStyle.LINK) {
+                Text(stringResource(R.string.ui_frame_subject))
+            }
+            PaperAction(onApply, Modifier.weight(1f), enabled = canApply) {
+                Text(stringResource(R.string.ui_set_as_wallpaper_299fde))
+            }
         }
     }
-    val close = stringResource(R.string.ui_close_7d9eb7)
-    BoxWithConstraints(Modifier.fillMaxSize().background(Kozo)) {
-        val renderHeight = (720 * (maxHeight.value / maxWidth.value)).toInt().coerceIn(320, 2200)
-        PaperPreview(
-            scene.copy(clock = scene.clock.copy(layout = ClockLayout.NONE, label = FoldLabel.HIDE, showDate = false)),
-            now, Modifier.fillMaxSize().semantics { contentDescription = scene.name }
-                .clickable(role = Role.Button, onClickLabel = close, onClick = onClose),
-            accessible = false, renderHeight = renderHeight,
-        )
-    }
+}
+
+@Suppress("DEPRECATION")
+@Composable
+internal fun wallpaperAspect(): Float {
+    val manager = LocalContext.current.getSystemService(WindowManager::class.java)
+    val configuration = LocalConfiguration.current
+    return remember(manager, configuration) {
+        if (Build.VERSION.SDK_INT >= 30) manager.maximumWindowMetrics.bounds.let { it.width().toFloat() / it.height() }
+        else DisplayMetrics().apply { manager.defaultDisplay.getRealMetrics(this) }.let { it.widthPixels.toFloat() / it.heightPixels }
+    }.coerceIn(.34f, 3f)
 }

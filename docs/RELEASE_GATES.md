@@ -7,6 +7,14 @@ shipping the complete almanac requires the evidence below. The canonical basis i
 CODEX_HANDOFF.md §14–15 and the original REVIEW_LOG.md. Current test results,
 artifact hashes and their limits are recorded in [Verification](VERIFICATION.md).
 
+The [Gallery Plate review](IMPLEMENTATION.md#gallery-plate-review) has a
+full Edition debug pack and a [new frog candidate](ARTWORK_REVIEW.md). It
+supersedes the procedural stand-in for private review. The production source,
+rights, art direction and editorial gates still apply to every fold. The
+[clock investigation](evidence/clock-lifecycle.md) reproduces and fixes a
+Home unlock failure on the Android 16 emulator. Repeat it on the reporting
+phone and OEM acceptance matrix before closing the device gate.
+
 | Gate | Evidence now | Required to close |
 |---|---|---|
 | Native engineering | Installable debug APK; calendar, repository, sharing, renderer and UI checks; CI on `main` | Retain a passing final build and configure publisher-owned signing for the production AAB |

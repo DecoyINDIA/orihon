@@ -5,6 +5,27 @@ Each completed task is validated, committed, and pushed separately. All work is
 traceable to [the canonical handoff](../CODEX_HANDOFF.md). Unverified external
 requirements remain open.
 
+## Gallery Plate review
+
+- [Three phone-size studies and the reference board](redesign/README.md) establish
+  a full-width artwork plate, editorial caption and single Apply action. The
+  full Home preview uses the device aspect ratio and links to the pinned Clock
+  editor. Welcome, Year Book and Settings use the same quieter paper hierarchy.
+- The [Edition artwork audit](ARTWORK_REVIEW.md) records asset identity, integrity
+  and editorial findings for all 366 folds. The review pack replaces the old
+  No. 060 stand-in with a layered candidate. The other 365 assets are retained.
+- Subject framing uses the visible mask to fit each silhouette around 57.5% of
+  screen height. Vertical position and centered zoom are saved together, with
+  a separate reset. Artwork with no usable mask keeps its authored framing.
+  The plate and clock geometry stay fixed during framing. The depth solver can
+  bring the clock forward when the edited mask would hide too much of a digit.
+- Saved ISO date selections fall back to Long. Other clock settings are read
+  as before. New picker drafts stay separate from the installed engine until
+  confirmation. Static Apply checks Android's returned wallpaper ID.
+- The [clock lifecycle investigation](evidence/clock-lifecycle.md) records the
+  reproduced defect, the surface selection and unlock broadcast fixes, and
+  the limit of emulator evidence.
+
 ## Phone review fixes
 
 - Welcome, Today, Year Book, Clock and Settings share the folded icon family,

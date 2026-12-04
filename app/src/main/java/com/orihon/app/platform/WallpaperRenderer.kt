@@ -33,6 +33,7 @@ import com.orihon.core.ClockPlacement
 import com.orihon.core.ClockSettings
 import com.orihon.core.ClockText
 import com.orihon.core.DepthSolution
+import com.orihon.core.DepthReason
 import com.orihon.core.DepthSolver
 import com.orihon.core.FoldLabel
 import java.io.InputStream
@@ -72,6 +73,10 @@ class WallpaperRenderer(
     internal var autoClockColour = INK
         private set
     private var art: Bitmap? = null
+    private var sourcePath: String? = null
+    private var sourceBitmap: Bitmap? = null
+    private var defaultMask: Pair<LayerKey, AlphaMask>? = null
+    private var defaultClock: Pair<ClockKey, DepthSolution>? = null
     private var subjectMask = AlphaMask(1, 1, byteArrayOf(0))
     private var cachedClockKey: ClockKey? = null
     private var cachedSolution: DepthSolution? = null
@@ -105,22 +110,31 @@ class WallpaperRenderer(
         val height = canvas.height
         if (width <= 0 || height <= 0) return
         val quiet = surface == WallpaperSurface.LOCK_PAPER
-        val anchor = if (quiet) scene.quietAnchor else scene.clockAnchor
+        val legacyAnchor = if (quiet) scene.quietAnchor else scene.clockAnchor
+        val source = loadSubject(scene.subjectAssetPath)
+        val bounds = scene.subjectBounds?.takeIf { source?.hasAlpha() == true }
+        val aspect = if (bounds != null && source != null) source.height.toFloat() / source.width * width / height else 1f
+        val framing = scene.framing.normalized()
+        val anchor = bounds?.place(legacyAnchor, aspect, quiet, framing) ?: legacyAnchor
+        val key = LayerKey(width, height, scene.subjectAssetPath, scene.dark, anchor)
+        val defaultKey = if (bounds != null && framing != SubjectFraming()) {
+            key.copy(anchor = bounds.place(legacyAnchor, aspect, quiet, SubjectFraming()))
+        } else key
         ensureBackground(BackgroundKey(width, height, scene.backdropAssetPath, scene.dark))
-        ensureLayers(LayerKey(width, height, scene.subjectAssetPath, scene.dark, anchor))
+        ensureLayers(key, source)
         val studyBackdrop = background
         if (studyBackdrop != null) canvas.drawBitmap(studyBackdrop, 0f, 0f, null)
         else canvas.drawColor(if (scene.dark) SUMI else KOZO)
         var config = scene.clock.normalized()
         val text = ClockFormatter.format(now.toLocalDateTime(), config, Locale.getDefault(), DateFormat.is24HourFormat(context))
         val hasClock = !quiet && config.layout != ClockLayout.NONE
-        var solution = if (hasClock) solveDepth(config, text, width, height) else null
+        var solution = if (hasClock) solveDepth(config, text, key, defaultKey, source) else null
         if (solution?.fitsViewport == false) {
             // Landscape launchers and unusually short preview surfaces can defeat stacked type.
             // Preserve a readable time with an explicit compact foreground fallback.
             config = config.copy(layout = ClockLayout.INLINE, sizeScale = .6f,
                 verticalFraction = .08f, depth = ClockDepth.IN_FRONT)
-            solution = solveDepth(config, text, width, height)
+            solution = solveDepth(config, text, key, defaultKey, source)
         }
         lastDepthSolution = solution
         if (hasClock && solution?.placement?.inFront == false) drawClock(canvas, config, text, solution.placement)
@@ -131,11 +145,27 @@ class WallpaperRenderer(
         if (showLabel && scene.name.isNotBlank()) drawFoldLabel(canvas, scene)
     }
 
-    private fun solveDepth(config: ClockSettings, text: ClockText, width: Int, height: Int): DepthSolution {
-        val key = ClockKey(layerKey, config, text.hours, text.minutes)
+    private fun solveDepth(config: ClockSettings, text: ClockText, layer: LayerKey,
+                           baseline: LayerKey, source: Bitmap?): DepthSolution {
+        val key = ClockKey(layer, config, text.hours, text.minutes)
         if (cachedClockKey == key) return requireNotNull(cachedSolution)
-        val solution = DepthSolver.resolve(config, width, height, context.resources.displayMetrics.density, subjectMask) { placement ->
-            glyphs(config, text, placement, width).filter { it.value != ":" }.map(::rasterizeGlyph)
+        fun glyphMasks(placement: ClockPlacement) = glyphs(config, text, placement, layer.width)
+            .filter { it.value != ":" }.map(::rasterizeGlyph)
+        val baselineKey = key.copy(layer = baseline)
+        val placement = defaultClock?.takeIf { it.first == baselineKey }?.second ?: run {
+            val mask = if (layer == baseline || source == null || config.depth == ClockDepth.IN_FRONT) subjectMask
+            else defaultMask?.takeIf { it.first == baseline }?.second ?: scaledSubject(source, baseline) { bitmap, left, top ->
+                alphaMask(bitmap, left, top).also { defaultMask = baseline to it }
+            }
+            DepthSolver.resolve(config, layer.width, layer.height, context.resources.displayMetrics.density, mask, ::glyphMasks)
+                .also { defaultClock = baselineKey to it }
+        }
+        // An edit may change which layer is in front, while the baseline clock geometry holds.
+        val solution = if (key == baselineKey || placement.placement.inFront) placement else {
+            val occlusion = glyphMasks(placement.placement).maxOfOrNull { it.occludedBy(subjectMask) } ?: 0.0
+            if (occlusion <= config.occlusionBudget + .000001) placement.copy(maxOcclusion = occlusion)
+            else placement.copy(placement = placement.placement.copy(inFront = true),
+                reason = DepthReason.FOREGROUND_FALLBACK, maxOcclusion = 0.0)
         }
         cachedClockKey = key
         cachedSolution = solution
@@ -178,7 +208,18 @@ class WallpaperRenderer(
         }
     }
 
-    private fun ensureLayers(key: LayerKey) {
+    private fun loadSubject(path: String?): Bitmap? {
+        if (sourcePath != path) {
+            sourceBitmap?.recycle()
+            sourcePath = path
+            sourceBitmap = path?.let { decodeArt(it, openAsset, BuildConfig.ART_KEY) }
+            defaultMask = null
+            defaultClock = null
+        }
+        return sourceBitmap
+    }
+
+    private fun ensureLayers(key: LayerKey, source: Bitmap?) {
         if (layerKey == key) return
         art?.recycle()
         art = null
@@ -187,26 +228,28 @@ class WallpaperRenderer(
         val w = key.width
         val h = key.height
         subjectMask = AlphaMask(1, 1, byteArrayOf(0))
-        val source = key.path?.let { decodeArt(it, openAsset, BuildConfig.ART_KEY) } ?: return
+        if (source == null) return
         art = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-        try {
-            val scaledWidth = (w * key.anchor.scale.coerceIn(.1f, 1.2f)).roundToInt().coerceAtLeast(1)
-            val scaledHeight = (source.height * scaledWidth.toFloat() / source.width).roundToInt().coerceAtLeast(1)
-            val scaled = Bitmap.createScaledBitmap(source, scaledWidth, scaledHeight, true)
-            try {
-                val left = (w * key.anchor.x - scaledWidth / 2f).roundToInt()
-                val top = (h * key.anchor.y).roundToInt()
-                subjectMask = alphaMask(scaled, left, top)
-                val c = Canvas(requireNotNull(art))
-                drawShadow(c, scaled, left, top, scaledHeight * .025f, scaledHeight * .03f,
-                    if (key.dark) .50f else .26f)
-                drawShadow(c, scaled, left, top, scaledHeight * .006f, scaledHeight * .005f,
-                    if (key.dark) .30f else .14f)
-                c.drawBitmap(scaled, left.toFloat(), top.toFloat(), null)
-            } finally {
-                if (scaled !== source) scaled.recycle()
-            }
-        } finally { source.recycle() }
+        scaledSubject(source, key) { scaled, left, top ->
+            subjectMask = alphaMask(scaled, left, top)
+            val c = Canvas(requireNotNull(art))
+            drawShadow(c, scaled, left, top, scaled.height * .025f, scaled.height * .03f,
+                if (key.dark) .50f else .26f)
+            drawShadow(c, scaled, left, top, scaled.height * .006f, scaled.height * .005f,
+                if (key.dark) .30f else .14f)
+            c.drawBitmap(scaled, left.toFloat(), top.toFloat(), null)
+        }
+    }
+
+    private inline fun <T> scaledSubject(source: Bitmap, key: LayerKey, use: (Bitmap, Int, Int) -> T): T {
+        val width = (key.width * key.anchor.scale.coerceIn(.1f, 1.65f)).roundToInt().coerceAtLeast(1)
+        val height = (source.height * width.toFloat() / source.width).roundToInt().coerceAtLeast(1)
+        val scaled = Bitmap.createScaledBitmap(source, width, height, true)
+        return try {
+            use(scaled, (key.width * key.anchor.x - width / 2f).roundToInt(), (key.height * key.anchor.y).roundToInt())
+        } finally {
+            if (scaled !== source) scaled.recycle()
+        }
     }
 
     private fun plateClockColour(plate: Bitmap, zone: Rect): Int {
@@ -371,6 +414,10 @@ class WallpaperRenderer(
         glyphRasters.evictAll()
         background?.recycle(); background = null
         art?.recycle(); art = null
+        sourceBitmap?.recycle(); sourceBitmap = null
+        sourcePath = null
+        defaultMask = null
+        defaultClock = null
         grain?.recycle(); grain = null
         backgroundKey = null
         layerKey = null

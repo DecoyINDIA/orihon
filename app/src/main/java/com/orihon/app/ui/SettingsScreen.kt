@@ -33,7 +33,7 @@ fun SettingsScreen(repository: OrihonRepository, reminders: ReminderScheduler, r
     var about by remember { mutableStateOf(false) }
     var privacy by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        PageHeader(uiResources.getString(R.string.ui_make_room_for_paper_56123f), uiResources.getString(R.string.ui_settings_74a883))
+        PageHeader(uiResources.getString(R.string.ui_settings_74a883))
         Column(Modifier.padding(horizontal = 24.dp, vertical = 8.dp)) {
             SettingSection(uiResources.getString(R.string.ui_your_almanac_fcd8c3)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -69,7 +69,6 @@ fun SettingsScreen(repository: OrihonRepository, reminders: ReminderScheduler, r
                 TextButton(onClick = { privacy = true }) { Text(uiResources.getString(R.string.ui_privacy_and_local_data_492ba6)) }
                 TextButton(onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/DecoyINDIA/orihon/issues"))) }) { Text(uiResources.getString(R.string.ui_help_and_support_3e3825)) }
                 Text(uiResources.getString(R.string.ui_app_version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodySmall)
-                TextButton(onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/DecoyINDIA"))) }) { Text("powered by solver", style = MaterialTheme.typography.bodySmall) }
             }
         }
     }
@@ -83,6 +82,7 @@ fun SettingsScreen(repository: OrihonRepository, reminders: ReminderScheduler, r
                 if (entry.noteSource.isNotBlank()) TextButton(onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(entry.noteSource))) }) { Text(uiResources.getString(R.string.ui_read_the_field_note_source_44ab4f)) }
             }
             Text(uiResources.getString(R.string.ui_edition_dates_follow_your_phone_s_timezone_240b2c), style = MaterialTheme.typography.bodySmall)
+            Text("powered by solver", style = MaterialTheme.typography.bodySmall)
         } }, confirmButton = { TextButton(onClick = { about = false }) { Text(uiResources.getString(R.string.ui_close_7d9eb7)) } })
     if (privacy) AlertDialog(onDismissRequest = { privacy = false }, title = { Text(uiResources.getString(R.string.ui_your_pages_stay_here_9a53dd), style = MaterialTheme.typography.headlineMedium) },
         text = { Text(uiResources.getString(R.string.ui_orihon_has_no_account_advertising_sdk_analytics_0ff6d4)) },

@@ -50,10 +50,10 @@ fun Eyebrow(text: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun PageHeader(title: String, subtitle: String, modifier: Modifier = Modifier) {
+fun PageHeader(title: String, subtitle: String? = null, modifier: Modifier = Modifier) {
     Column(modifier.padding(horizontal = 24.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Eyebrow(subtitle)
         Text(title, style = MaterialTheme.typography.headlineLarge)
+        if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(4.dp))
         Box(Modifier.width(36.dp).height(3.dp).background(Shu))
     }
@@ -188,7 +188,7 @@ fun ChoiceRow(choices: List<String>, selected: Int, onSelect: (Int) -> Unit, ena
         choices.forEachIndexed { index, text ->
             val active = index == selected
             Box(Modifier.heightIn(min = 48.dp)
-                .paper(if (active) Washi else Leaf, folded = active, grain = false)
+                .paper(if (active) Washi else Leaf, PaperLevel.STOCK, grain = false)
                 .selectable(active, enabled = enabled, role = Role.RadioButton, onClick = { onSelect(index) })
                 .padding(horizontal = 13.dp, vertical = 10.dp), contentAlignment = Alignment.Center) {
                 Text(text, color = if (enabled) Ink else Ink.copy(alpha = .65f), style = MaterialTheme.typography.labelLarge)

@@ -111,7 +111,9 @@ class WallpaperRendererTest {
                             solution.fitsViewport && solution.maxOcclusion in .0001..scene.clock.occlusionBudget.toDouble()
                         }
                     }
-                    if (!overlap || badFrames > 0) {
+                    // Framed cutouts preserve depth where the silhouette reaches the clock.
+                    // The lower composition deliberately leaves some folds clear at default clock height.
+                    if ((!overlap && scene.subjectBounds == null) || badFrames > 0) {
                         findings.put("$folder/$theme", JSONObject()
                             .put("missing_depth", !overlap).put("invalid_minutes", badFrames)
                             .put("first_invalid_minute", firstBadMinute ?: JSONObject.NULL)
@@ -142,6 +144,34 @@ class WallpaperRendererTest {
 
     private fun sha256(bytes: ByteArray): String = MessageDigest.getInstance("SHA-256").digest(bytes)
         .joinToString("") { "%02x".format(it) }
+
+    @Test fun subjectFramingKeepsPlateAndClockGeometryStationaryAndResetIsExact() {
+        val subject = scene(1)
+        assertNotNull(subject.subjectBounds)
+        val clock = ClockSettings(depth = ClockDepth.AUTO, verticalFraction = .38f)
+        val initial = subject.copy(clock = clock)
+        val width = 320
+        val height = 640
+        WallpaperRenderer(context).use { renderer ->
+            val frames = mutableListOf<Bitmap>()
+            try {
+                fun render(scene: WallpaperScene): Bitmap = renderer.renderBitmap(width, height, scene, midnight, WallpaperSurface.HOME)
+                    .also { frames.add(it) }
+                val original = render(initial)
+                val placement = requireNotNull(renderer.lastDepthSolution).placement
+                val combined = render(initial.copy(framing = SubjectFraming(-.12f, 1.2f)))
+                val adjusted = requireNotNull(renderer.lastDepthSolution)
+                assertEquals(placement.topPx, adjusted.placement.topPx, 0f)
+                assertEquals(placement.sizeScale, adjusted.placement.sizeScale, 0f)
+                assertTrue(adjusted.maxOcclusion <= clock.occlusionBudget + .000001)
+                assertEquals(original.getPixel(5, 5), combined.getPixel(5, 5))
+                assertTrue(!original.sameAs(combined))
+                assertTrue(original.sameAs(render(initial)))
+                val unsupported = initial.copy(subjectBounds = null)
+                assertTrue(render(unsupported).sameAs(render(unsupported.copy(framing = SubjectFraming(.15f, .7f)))))
+            } finally { frames.forEach(Bitmap::recycle) }
+        }
+    }
 
     @Test fun landscapeWithLargeLowForegroundClockFitsTheViewport() {
         WallpaperRenderer(context).use { renderer ->
@@ -234,6 +264,7 @@ class WallpaperRendererTest {
         }
         return WallpaperScene(path, id,
             meta.getString("name"), meta.optString("field_note"), variant == "dark",
-            clockAnchor = anchor("clock"), quietAnchor = anchor("quiet"), backdropAssetPath = backdrop)
+            clockAnchor = anchor("clock"), quietAnchor = anchor("quiet"), backdropAssetPath = backdrop,
+            subjectBounds = meta.subjectBounds(variant))
     }
 }

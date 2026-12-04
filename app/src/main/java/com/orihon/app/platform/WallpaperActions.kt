@@ -5,6 +5,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.os.Build
 import com.orihon.app.R
 
 data class WallpaperCapabilities(
@@ -17,6 +18,13 @@ data class WallpaperCapabilities(
 enum class StaticTarget { HOME, LOCK, BOTH }
 
 object WallpaperActions {
+    fun isOrihonLive(context: Context, destination: Int = WallpaperManager.FLAG_SYSTEM): Boolean = runCatching {
+        val manager = WallpaperManager.getInstance(context)
+        val info = if (Build.VERSION.SDK_INT >= 34) manager.getWallpaperInfo(destination)
+        else if (destination == WallpaperManager.FLAG_SYSTEM) manager.wallpaperInfo else null
+        info?.component == ComponentName(context, OrihonWallpaperService::class.java)
+    }.getOrDefault(false)
+
     fun capabilities(context: Context): WallpaperCapabilities {
         val manager = WallpaperManager.getInstance(context)
         val supported = manager.isWallpaperSupported
@@ -46,6 +54,6 @@ object WallpaperActions {
             StaticTarget.LOCK -> WallpaperManager.FLAG_LOCK
             StaticTarget.BOTH -> WallpaperManager.FLAG_SYSTEM or WallpaperManager.FLAG_LOCK
         }
-        manager.setBitmap(bitmap, null, true, flags)
+        check(manager.setBitmap(bitmap, null, true, flags) > 0) { "Android did not set the wallpaper." }
     }
 }

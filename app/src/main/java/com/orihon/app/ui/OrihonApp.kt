@@ -4,7 +4,6 @@ import com.orihon.app.R
 
 import android.Manifest
 import android.app.Activity
-import android.app.WallpaperManager
 import android.content.Intent
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -42,6 +41,7 @@ import com.orihon.core.FoldLabel
 import kotlinx.coroutines.*
 import java.time.LocalDate
 import java.time.ZonedDateTime
+import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -54,6 +54,7 @@ fun OrihonApp(repository: OrihonRepository) {
     var now by remember { mutableStateOf(ZonedDateTime.now()) }
     var artworkPreview by remember { mutableStateOf<WallpaperScene?>(null) }
     var showApply by rememberSaveable { mutableStateOf(false) }
+    var liveBeforePicker by rememberSaveable { mutableStateOf(false) }
     var setupStarted by rememberSaveable { mutableStateOf(false) }
     var openedFold by remember { mutableStateOf<FoldContent?>(null) }
     var busy by remember { mutableStateOf(false) }
@@ -62,6 +63,7 @@ fun OrihonApp(repository: OrihonRepository) {
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val reminders = remember { ReminderScheduler(context) }
+    val wallpaperRatio = wallpaperAspect()
 
     LaunchedEffect(owner) {
         owner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -94,9 +96,10 @@ fun OrihonApp(repository: OrihonRepository) {
             busy = false
         }
     }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-        val applied = runCatching { WallpaperManager.getInstance(context).wallpaperInfo?.packageName == context.packageName }.getOrDefault(false)
-        val saved = if (applied) repository.confirmPending() else { repository.cancelPending(); false }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        val applied = result.resultCode == Activity.RESULT_OK || (!liveBeforePicker && repository.isOurLiveWallpaper())
+        val saved = if (applied) repository.confirmPending(requireLiveWallpaper = result.resultCode != Activity.RESULT_OK)
+        else { repository.cancelPending(); false }
         message(if (saved) uiResources.getString(R.string.ui_orihon_is_your_live_wallpaper_5ed06f) else uiResources.getString(R.string.ui_wallpaper_settings_closed_you_can_set_the_48783e))
     }
     val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -106,14 +109,16 @@ fun OrihonApp(repository: OrihonRepository) {
         if (!granted) message(uiResources.getString(R.string.ui_reminders_are_off_you_can_enable_them_b9cdc9))
     }
     fun liveWallpaper(archive: Int? = null) {
-        val alreadyActive = runCatching { WallpaperManager.getInstance(context).wallpaperInfo?.packageName == context.packageName }.getOrDefault(false)
+        if (!WallpaperActions.capabilities(context).canSetWallpaper) return
+        val alreadyActive = WallpaperActions.isOrihonLive(context)
         val prepared = if (alreadyActive) {
             if (archive != null) repository.applyArchive(archive) else repository.turnPage()
         } else {
-            if (archive != null) repository.stageArchive(archive) else repository.stagePage()
+            if (archive != null) repository.stageArchive(archive, forPicker = true) else repository.stagePage(forPicker = true)
         }
         if (!prepared) { message(uiResources.getString(R.string.ui_a_new_page_is_waiting_in_an_d2e714)); return }
         if (alreadyActive) { message(uiResources.getString(R.string.ui_your_new_page_is_ready_on_the_d56246)); return }
+        liveBeforePicker = repository.isOurLiveWallpaper()
         runCatching { picker.launch(WallpaperActions.livePickerIntent(context)) }
             .onFailure { repository.cancelPending(); message(uiResources.getString(R.string.ui_couldn_t_open_wallpaper_settings_on_this_173df4)) }
     }
@@ -127,7 +132,7 @@ fun OrihonApp(repository: OrihonRepository) {
                         label = if (target == StaticTarget.LOCK) FoldLabel.SHOW else FoldLabel.HIDE))
                     check(scene.subjectAssetPath != null) { "Missing art" }
                     WallpaperRenderer(context).use { renderer ->
-                        val bitmap = renderer.renderBitmap(1440, 3200, scene, now,
+                        val bitmap = renderer.renderBitmap(1440, (1440 / wallpaperRatio).roundToInt(), scene, now,
                             if (target == StaticTarget.HOME) WallpaperSurface.HOME else WallpaperSurface.LOCK_PAPER)
                         try { WallpaperActions.setStatic(context, bitmap, target).getOrThrow() } finally { bitmap.recycle() }
                     }
@@ -153,7 +158,9 @@ fun OrihonApp(repository: OrihonRepository) {
     OrihonTheme() {
         val preview = artworkPreview
         if (preview != null) {
-            ArtworkPreview(preview, now, onClose = { artworkPreview = null })
+            ArtworkPreview(preview, now, onClose = { artworkPreview = null },
+                onFrame = { artworkPreview = null; tab = 2 }, onApply = { showApply = true },
+                canApply = !busy && repository.pageStatus(now.toLocalDate()) == com.orihon.core.PageStatus.READY)
         } else if (!settings.onboarded && !setupStarted) {
             Box(Modifier.fillMaxSize().paper(Kozo, PaperLevel.STOCK))
             Welcome(repository, now, onStart = { setupStarted = true }, onSkip = { repository.completeOnboarding() })
@@ -177,7 +184,7 @@ fun OrihonApp(repository: OrihonRepository) {
                 Box(Modifier.padding(padding).fillMaxSize().paper(Kozo, PaperLevel.STOCK)) {
                     when (tab) {
                         0 -> pages.SaveableStateProvider(0) {
-                            TodayScreen(repository, now, busy, onSet = { showApply = true }, onShare = { share(0) }, onYearBook = { tab = 1 },
+                            TodayScreen(repository, now, busy, onSet = { showApply = true }, onShare = { share(0) },
                             onPreview = { artworkPreview = it })
                         }
                         1 -> YearBookScreen(repository, now, onFold = { openedFold = it },
@@ -196,13 +203,14 @@ fun OrihonApp(repository: OrihonRepository) {
             }
         }
         if (showApply) PaperSheet(onDismissRequest = { if (!busy) showApply = false }) {
+            val capabilities = WallpaperActions.capabilities(context)
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text(uiResources.getString(R.string.ui_a_page_for_your_phone_aafef6), style = MaterialTheme.typography.headlineMedium)
-                Text(WallpaperActions.capabilities(context).explanation, style = MaterialTheme.typography.bodyMedium)
-                PaperAction(onClick = { showApply = false; liveWallpaper() }, enabled = !busy && WallpaperActions.capabilities(context).canSetWallpaper,
+                Text(capabilities.explanation, style = MaterialTheme.typography.bodyMedium)
+                PaperAction(onClick = { showApply = false; liveWallpaper() }, enabled = !busy && capabilities.canSetWallpaper,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(uiResources.getString(R.string.ui_home_screen_live_depth_clock_e460a9)) }
-                PaperAction(onClick = { staticWallpaper(StaticTarget.LOCK) }, style = PaperActionStyle.LEAF, enabled = !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(uiResources.getString(R.string.ui_lock_screen_paper_only_66b56c)) }
-                PaperAction(onClick = { staticWallpaper(StaticTarget.BOTH) }, style = PaperActionStyle.LINK, enabled = !busy, modifier = Modifier.fillMaxWidth()) { Text(uiResources.getString(R.string.ui_paper_only_on_both_screens_0fcc4d)) }
+                PaperAction(onClick = { staticWallpaper(StaticTarget.LOCK) }, style = PaperActionStyle.LEAF, enabled = !busy && capabilities.canSetWallpaper, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(uiResources.getString(R.string.ui_lock_screen_paper_only_66b56c)) }
+                PaperAction(onClick = { staticWallpaper(StaticTarget.BOTH) }, style = PaperActionStyle.LINK, enabled = !busy && capabilities.canSetWallpaper, modifier = Modifier.fillMaxWidth()) { Text(uiResources.getString(R.string.ui_paper_only_on_both_screens_0fcc4d)) }
                 Text(uiResources.getString(R.string.ui_your_phone_s_wallpaper_picker_controls_where_41669d), style = MaterialTheme.typography.bodySmall)
                 if (busy) Text(uiResources.getString(R.string.ui_preparing_your_page_4339de), style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(20.dp))
@@ -256,8 +264,7 @@ private fun BottomTabs(selectedTab: Int, onSelect: (Int) -> Unit) {
             val singleWord = title.none(Char::isWhitespace)
             Column(
                 modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 56.dp)
-                    .paper(if (selected) Leaf else Washi, if (selected) PaperLevel.LEAF else PaperLevel.STOCK,
-                        folded = selected, grain = false)
+                    .paper(if (selected) Leaf else Washi, PaperLevel.STOCK, grain = false)
                     .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(index) })
                     .padding(horizontal = 2.dp, vertical = 6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
