@@ -1,5 +1,11 @@
 # Preview screen renders
 
+For the current Inline wallpaper composition, see the
+[paired candidate contact sheet](../content/cutout-review/paired-sample.jpg)
+and the [200% edge sample](../content/cutout-review/paired-sample-edges-200.png).
+The full engineering gallery is generated under `build/cutout-review/edition/`.
+[Gallery workflow and visual triage](evidence/cutout-triage.md)
+
 The first four images render the actual debug Compose screen functions with Android
 Layoutlib at a 390 × 844 dp viewport. They were regenerated after the static-font
 and paper-palette corrections on 2 December 2026. Their source is commit

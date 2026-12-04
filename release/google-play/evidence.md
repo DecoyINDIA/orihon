@@ -13,6 +13,15 @@ Checked **2 December 2026**. This package describes the product category and the
 
 At the listing review snapshot (`d419d61`), the [wallpaper study manifest](../../assets/wallpapers/manifest.json) described a 365-subject plan omitting leap-day No. 060. It recorded 35 light/dark study pairs with both files marked `verified`. That is a study-file status. The [production content manifest](../../content/manifest.json) independently records 366 catalogue entries, zero approved Edition folds, zero approved Prelude folds and three reference IDs. The AI studies are outside the listing asset sources.
 
+## Current engineering evidence
+
+The cutout batch now covers 365 available Edition pairs and 31 separate Prelude
+exports. No. 060 remains missing. A clean checkout independently passed
+1,051,200 candidate clock checks and reproduced the content findings on 43
+Edition folds. Artwork approval, production clock proof, physical-device
+evidence and paid storefront verification remain open.
+[Independent verification](../../docs/evidence/cutout-independent-verification.md)
+
 ## Launch copy and graphics
 
 | Copy or asset | Evidence now | Release check |

@@ -7,6 +7,12 @@ presentation field note. `noteSource` always retains the original English
 editorial source URL. Artwork selection, ownership, calendar mapping and Shuffle
 never use a translated name as an identifier.
 
+The candidate artwork batch leaves the 366-entry Edition and 31-date Prelude
+translation scopes intact. Fold 060 still needs its two studies, and the
+separately exported Prelude candidates still need approval. Use the reviewed
+production window to determine which names and notes must ship.
+[Content production](CONTENT.md) · [Localization handoff](LOCALIZATION.md)
+
 ## Asset contract
 
 Actual reviewed files belong in:

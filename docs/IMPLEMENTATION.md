@@ -5,6 +5,18 @@ Each completed task is validated, committed, and pushed separately. All work is
 traceable to [the canonical handoff](../CODEX_HANDOFF.md). Unverified external
 requirements remain open.
 
+## Paired cutout and Inline clock update
+
+| Scope | Current status |
+|---|---|
+| Candidate content | 365 Edition pairs and 31 separate Prelude exports. Fold 060 still needs both studies. |
+| Renderer | Cover-fit study plates with shared grain, flat kozo/sumi fallback, separate theme masks and Inline default. |
+| Verification | 1,051,200 candidate clock checks passed twice, including from a clean checkout. Content validation flagged 43 Edition folds and visual triage recorded findings on 247. |
+| Release | Approved packs, production clock proof, native locale review and external acceptance remain pending. |
+
+[Content workflow](CONTENT.md) · [Independent verification](evidence/cutout-independent-verification.md) ·
+[Release gates](RELEASE_GATES.md)
+
 ## Paid-download update
 
 The upfront Google Play purchase replaces the Edition purchase and restore flow

@@ -6,6 +6,11 @@ Play payments or full accessibility. Fill a row only after observing it.
 
 ## Automated Android coverage
 
+The latest detached checkout passed all 16 instrumentation tests on an API 36
+emulator. The independent host sweep passed 1,051,200 default Inline clock
+checks across both variants of 365 Edition candidates.
+[Independent verification](evidence/cutout-independent-verification.md)
+
 The API 36 AOSP Automated Test Device runs the repository, sharing and Compose
 instrumentation tests. Exact final results and artifact hashes are recorded in
 [Verification](VERIFICATION.md). This checks real Android application behavior,
@@ -60,7 +65,7 @@ personal information from evidence before sharing it.
 - Render every shipped fold at all 1,440 minute values in both light and dark
   with Inline, the default layout, and the bundled fonts. Check alpha coverage
   per digit, viewport fit and the nudge/reduce/front fallback.
-  Three reference artworks do not satisfy the complete production-content gate.
+  Repeat this check with the actual approved production pack.
 - On a fresh install and after **Reset clock settings**, check that the time is
   on one horizontal line. At 100% size, check that **09:11** and **23:59** fit in
   both variants with Auto depth. Select **Stacked**, restart the app and confirm

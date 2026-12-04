@@ -9,6 +9,10 @@ Do not submit the composition-study preview or its design mockups as a finished
 Edition. The build's content, translation, device and paid-download gates remain the
 source of release readiness.
 
+The current candidate gallery and native clock results are available for
+engineering review. Production copy and screenshots still require the signed
+build and approved art. [Current verification](VERIFICATION.md#edition-candidate-batch)
+
 ## Future Edition copy
 
 **Name:** Orihon: Origami Wallpapers

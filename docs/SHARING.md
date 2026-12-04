@@ -14,8 +14,11 @@ context.startActivity(Intent.createChooser(intent, "Share this fold"))
 For a selected debug composition, pass `repository.referenceDate()` as `date`.
 The class verifies that the selected study, number and catalogue date agree. A
 normal daily/archive share rejects future dates, unavailable art and pages the
-user cannot open. Purchased Shuffle can share its selected artwork independent
+user cannot open. Shuffle can share its selected artwork independent
 of the Almanac's date mapping.
+
+Share cards use the selected theme's subject over the card palette. The study
+backdrop and live depth clock belong to the wallpaper composition.
 
 ## Card types
 

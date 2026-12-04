@@ -7,6 +7,10 @@ Orihon opens offline. It has no Orihon account or activation step.
 
 This handoff is for a future publisher session. Orihon has no Play Console
 listing. The 2 December 2026 work used public documentation and local builds.
+The subsequent cutout run measured the available launch images and grain at
+358,833,075 bytes before packaging. Paid storefront acceptance still needs a
+signed build with approved artwork and measured Play delivery.
+[Payload measurements](VERIFICATION.md#edition-candidate-batch)
 
 ## Pricing worksheet
 

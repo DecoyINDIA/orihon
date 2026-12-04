@@ -100,17 +100,17 @@ Catalogue assignments are defaults from a documented rule set (`source/build_cat
 - **One key light**, top-left (azimuth 315°, elevation ~45°). Facets facing the light: 0.95–1.08 value. Facets away: 0.55–0.75. Same for all 366.
 - **Shadow**: soft cast shadow offset down-right (~3% of subject height), plus a tight contact shadow. Opacity 0.26 light / 0.50 dark. The shadow **must fall across the clock** wherever they overlap. This is the depth signature.
 - **Paper**: each fold uses one `paper_primary` and at most one `paper_accent`, both from the paper tokens in §2.3 and as given in the CSV. `shu` is never a paper.
-- **Background**: plain kozo (light) or sumi (dark), with a faint fibre texture and a radial key-light falloff. No scenery. Ever.
+- **Background**: a smooth fitted paper plate from each variant's study on the cutout route. Reference and Blender assets fall back to flat kozo or sumi. The renderer uses one shared grain texture for plates. No scenery. Ever.
 - **Composition**: subject centred horizontally and fills 55–90% of the width; flowers with a leaf or pad may reach the full width. `meta.anchor` gives two placements:
-  - **clock anchor**: the subject's top edge sits inside the lower clock line, within the occlusion budget (§5.3).
+  - **clock anchor**: the subject overlaps the Inline clock or lower Stacked line within the occlusion budget (§5.3).
   - **quiet anchor**: the subject is shifted down so the top 30% of the screen is empty. Used for "Lock: paper only" (§5.2), so the system clock sits over clean paper.
   - The runtime picks the anchor; no re-render is needed.
-- **Every fold ships in light AND dark variants** with the same geometry. Dark lowers facet values by 14%.
+- **Every fold ships in light AND dark variants.** The Blender route shares geometry and lowers dark facet values by 14%. The cutout route uses each variant's own study, mask and paper plate.
 
 ### 4.2 Production **[REC]**, with an IP rule **[MUST]**
 - Pipeline: 3D folded-paper modelling (e.g. Blender) with a locked scene file (light, camera, paper shader, shadow catcher), exported as a layered asset: `subject.png` (alpha) + `shadow.png` (alpha) + `meta.json`.
 - **Rolling production**: launch with ≥90 approved folds ahead of the calendar, and keep a buffer of ≥90 days at all times. Track a weekly approval rate.
-- **Gate 0**: 10 test folds signed off for consistency before any volume production.
+- **Gate 0**: 10 test folds signed off for consistency before volume production. The engineering batch in the ignored build tree is candidate material for review.
 - **IP [MUST]**: each fold is (a) an original design, (b) a traditional public-domain base, or (c) licensed and credited. Keep a provenance log per fold (`provenance` field). Do not depict recognisable designs by named origami artists without a licence.
 - ~~AI image generation is **not** used for final artwork. It may be used for internal thumbnails only.~~
   **Amended 3 December 2026:** final subject art may come from the AI wallpaper studies through the cutout route in [docs/ART_CUTOUT_BRIEF.md](docs/ART_CUTOUT_BRIEF.md). Approval, rights and the IP rule above still apply to every fold.
@@ -118,14 +118,16 @@ Catalogue assignments are defaults from a documented rule set (`source/build_cat
 ### 4.3 Asset spec per fold **[MUST]**
 ```
 folds/<edition>/<NNN>/
-  subject_light.webp   1440px tall, alpha, lossy q≈90 (target ≤150 KB)
+  subject_light.webp   1440px tall, alpha
   subject_dark.webp
-  meta.json            { id, name, family, field_note, paper[], pose, anchor{x,y,scale}, occlusion_mask_bbox, provenance, designer }
+  backdrop_light.webp  study cutout route only, lossless RGB plate
+  backdrop_dark.webp   study cutout route only, lossless RGB plate
+  meta.json            shared anchors, variant mask bounds and plate records for study cutouts
 ```
-- Compose at runtime: background (procedural paper) → clock → shadow → subject.
+- Compose at runtime: paper backdrop → clock → shadow → subject.
   - The shadow is **generated at runtime** from the subject alpha (blur + offset per §4.1), so no shadow files ship.
   - This allows the depth clock at any position without re-rendering art.
-- Size budget: 732 subject files × ≤150 KB ≈ ≤110 MB per Edition [REC; verify after Gate 0].
+- The original ≤150 KB target per subject predates the lossless cutout contract. Rebudget from the measured subjects and plates, then measure the approved bundle and Play delivery. [Asset contract and batch evidence](docs/CONTENT.md#study-cutout-contract) · [Payload measurements](docs/VERIFICATION.md#edition-candidate-batch)
 - Delivery:
   - The launch build contains the Prelude plus ≥90 days ahead.
   - Later folds ship in **monthly app updates**, each adding a Play Asset Delivery pack that keeps the buffer at ≥90 days.

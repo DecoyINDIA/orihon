@@ -3,6 +3,10 @@
 Production release remains blocked by the
 [content, review and external acceptance requirements](RELEASE_GATES.md).
 
+The latest results are in [Paired cutout and Inline clock verification](#paired-cutout-and-inline-clock-verification)
+and the [independent clean-checkout report](evidence/cutout-independent-verification.md).
+The dated preview sections below preserve the results for their listed artifacts.
+
 ## Paid-download preview
 
 Checked **2 December 2026** on the debug reference build from

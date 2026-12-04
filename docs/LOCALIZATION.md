@@ -11,6 +11,11 @@ German, French, Japanese and Indonesian. Resource migration and draft completion
 do not establish language quality. Native review, visual review and RTL device
 exercises remain incomplete.
 
+The Inline clock is now first in the clock layout chooser. The source proposal
+was refreshed for that change. The independent checkout passed the eight
+localization tests, and the release validator still rejected the unreviewed
+launch locale material. [Independent verification](evidence/cutout-independent-verification.md)
+
 ## Prepared materials
 
 - `tools/i18n/ui_resource_proposal.json` records source snapshots and the English

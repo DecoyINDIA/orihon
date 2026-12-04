@@ -1,5 +1,10 @@
 # Art-encryption host verification, 3 December 2026
 
+This record covers the reference decoding benchmark. The paired cutout route
+adds backdrop plates alongside encrypted-or-plain subject files. The later
+clean-checkout app suite includes the authenticated art checks.
+[Current verification](cutout-independent-verification.md)
+
 On Windows with an Intel Core Ultra 7 255H and JDK 17, the Robolectric API 35
 native Android/Skia test decoded the 53,408-byte reference light WebP. It warmed
 up ten times, then alternated 30 plain and 30 encrypted runs. Median elapsed time

@@ -40,11 +40,11 @@ against the source hash.
 
 ## Output contract
 
-Each fold produces exactly what the runtime and `tools/content/validate_content.py`
-already require (see [Content production](CONTENT.md)):
+Each candidate uses the runtime asset contract. The offline tool writes to the
+ignored build tree. Approved assets are staged separately for release.
 
 ```
-content/production/folds/2028/NNN/
+build/cutout-candidates/folds/2028/NNN/
   subject_light.webp   lossless, RGBA, 1440 px high, cut out of the light study
   subject_dark.webp    lossless, RGBA, 1440 px high, cut out of the dark study
   backdrop_light.webp  lossless, RGB, smooth reconstructed backdrop (see Backdrops)
@@ -53,10 +53,9 @@ content/production/folds/2028/NNN/
                        per-variant occlusion_mask_bbox and a `backdrop` record
 ```
 
-The two subject alphas are **no longer required to be identical**. Update
-`validate_content.py`, the production clock sweep and their tests so that each
-variant is checked against its own mask. Keep one shared `anchor` per fold unless the
-sweep shows a variant needs its own; if so, allow a per-variant anchor in `meta.json`.
+The validator and clock sweep check each variant against its own mask. The
+current contract uses one shared `anchor` per fold. All 365 staged pairs passed
+the native sweep with shared anchors. [Content production](CONTENT.md)
 
 - **Canvas.** Square 1440 × 1440. Crop to the alpha bounding box, then fit the
   subject within 94% of the canvas, centred, aspect preserved. This matches the
@@ -73,9 +72,8 @@ sweep shows a variant needs its own; if so, allow a per-variant anchor in `meta.
 
 ## Pipeline
 
-Build one tool, `tools/content/cutout_studies.py`. It must be deterministic,
-resumable and run fully offline. **Art must never be uploaded to a third-party
-service.**
+`tools/content/cutout_studies.py` is deterministic, resumable and runs fully
+offline. **Art must never be uploaded to a third-party service.**
 
 1. **Matte.** Use a local segmentation or matting model, for example a BiRefNet-class
    background-removal model. Record the model name, version, weights SHA-256 and
@@ -106,9 +104,9 @@ service.**
 
 ## Backdrops
 
-The app currently paints flat kozo (white) or sumi (black) behind every fold. Use
-each study's own backdrop instead, because the owner prefers it. The light studies
-sit on pale tinted paper and the dark studies on deep coloured paper.
+The cutout route uses each study's own backdrop. The light studies sit on pale
+tinted paper and the dark studies on deep coloured paper. Folds without a plate
+use the flat kozo or sumi fallback.
 
 - **Clean plate.** The study's backdrop has the subject and its shadow in it, and
   the runtime anchors can move the subject, so the backdrop must be rebuilt without
@@ -116,16 +114,15 @@ sit on pale tinted paper and the dark studies on deep coloured paper.
   colour channel to the remaining backdrop pixels (this keeps the colour and the
   light falloff), and render it with no subject. This must be deterministic. **No
   generative inpainting.**
-- **Size.** Store each plate as a low-resolution lossless WebP, for example
-  270 × 600, and scale it with bilinear filtering at runtime. Paper grain comes from
-  **one shared grain texture** applied by the renderer, not from per-fold images.
-  Expect tens of kilobytes per plate. If the reviewer finds a plate flatter than the
-  study, raise the plate resolution for that fold and record the size.
+- **Size.** The current contract uses 270 × 600 lossless WebP plates with
+  bilinear filtering at runtime. The renderer applies **one shared grain texture**.
+  Edition plates have a measured median of 7,390 bytes. Record any proposed
+  resolution change for review against the asset contract.
 - **Cover fit.** The plate fills the screen. Crop the sides, never stretch.
 - **Fallback.** When a fold has no plate (reference and Gate 0 folds), keep flat
   kozo or sumi.
 - **Clock colour.** The renderer's Auto colour chooses ink or bone from the plate
-  luminance under the clock. Add a contrast check: each variant's plate and the
+  luminance under the clock. The validator checks that each variant's plate and the
   default clock colour reach at least 4.5:1 across the clock zone. Record the colour
   pair in `meta.json`.
 - **`meta.json` record.** Add `backdrop` with the plate hashes, the fit method, the
@@ -169,9 +166,8 @@ regeneration. Codex does not regenerate images.
 
 ## Gate 0 pilot
 
-Cut out ten studies chosen to stress the pipeline, and get them approved before any
-volume work. Then replace the Blender candidates in `content/gate0/manifest.json`
-with these ten, keeping the Blender records as history:
+The ten pilot studies stress the pipeline. Gate 0 sign-off is required before
+promotion to production. The Blender manifest remains the existing Gate 0 record.
 
 | No. | Subject | Stress |
 |---|---|---|
@@ -202,7 +198,7 @@ All ten fall inside the January 2028 window, so pilot work counts toward launch.
 
 - **Provenance in `meta.json`:**
   - `kind`: `"ai_study_cutout"`.
-  - `source`: the study path and its SHA-256.
+  - `sources.light` and `sources.dark`: each study path and its SHA-256.
   - `generator`: tool, model and version.
   - `generator_terms`: the URL and the date the terms were checked.
   - `cutout_model`: name, version and weights hash.
@@ -233,26 +229,12 @@ All ten fall inside the January 2028 window, so pilot work counts toward launch.
 Field notes (355 missing), translations, device and battery tests, Play Console
 setup and trademark. These remain open in [Release gates](RELEASE_GATES.md).
 
-## Codex task
+## Candidate delivery
 
-> Rework the pilot to match the amended docs/ART_CUTOUT_BRIEF.md. The ten pilot
-> folds already in `content/production` were built with the dark variant derived
-> from the light one, so regenerate them with a separate dark cutout and add the
-> backdrop plates. Move them out of `content/production` into a candidate folder if
-> the release validator or the asset pack could ever treat them as shippable. Then:
->
-> 1. Update `cutout_studies.py`, `validate_content.py`, the production clock sweep
->    and their tests for per-variant masks and for backdrops.
-> 2. Teach the renderer (`WallpaperRenderer.kt`) to draw the fold's backdrop plate
->    cover-fit with one shared grain texture, falling back to flat kozo or sumi.
->    Keep the Auto clock colour readable (4.5:1) on every plate.
-> 3. Change the default clock layout to Inline (`HH:MM` on one horizontal line), in
->    `core`, `OrihonRepository.kt` and any test fixtures. Keep Stacked as an option.
->    Check that `09:11` and `23:59` fit at 100% size, that Auto depth still holds,
->    and that the 1,440-minute sweep passes in both variants.
-> 4. Regenerate the review sheets (both variants on their own backdrops with the
->    inline clock). Update docs/CONTENT.md, docs/RELEASE_GATES.md and
->    docs/DEVICE_TESTS.md. Do not set any approval or rights field.
->
-> Verify, make one commit per numbered item, push each to main, and stop for review
-> before processing more folds.
+The paired pipeline, cover-fit renderer and Inline default are implemented.
+The prior light-derived pilot was moved out of production. The engineering run
+generated 365 Edition pairs and 31 separate Prelude exports. Content validation
+flagged 43 Edition folds, including three dark plates below 4.5:1. The native
+clock sweep passed 1,051,200 candidate checks, and visual triage recorded
+findings on 247 folds. Fold 060 and production approvals remain open.
+[Verification](VERIFICATION.md#edition-candidate-batch) · [Visual triage](evidence/cutout-triage.md)

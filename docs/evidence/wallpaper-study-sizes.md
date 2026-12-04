@@ -1,5 +1,9 @@
 # Wallpaper study conversion, 3 December 2026
 
+This measurement covers flattened studies and retains the original sizing
+experiment. The later paired cutout and Prelude payload measurements are the
+current inputs to pack budgeting. [Candidate payloads](../VERIFICATION.md#edition-candidate-batch)
+
 The local conversion of 730 RGB PNGs used Pillow 13.0.0 and libwebp 1.6.0,
 lossless method 6. Every output was decoded and compared byte-for-byte with its
 source pixels, at the source dimensions. The [manifest](wallpaper-studies-lossless-manifest.json)

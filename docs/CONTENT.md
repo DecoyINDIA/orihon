@@ -105,7 +105,8 @@ the failures and checks not performed; no image is ready for release.
 | `build/cutout-candidates/folds/2028/NNN/` | Ignored AI study cutout output for engineering review |
 | `content/production/folds/2028/NNN/` | Release inputs, subject to validation for each shipped fold |
 | `content/cutout-review/` | Candidate review sheets, edge crops and run record |
-| `content/production/prelude-2027/` | Explicit unapproved global December schedule; no artwork supplied |
+| `content/production/prelude-2027/` | Unapproved global December schedule |
+| `build/prelude-candidates/prelude-2027/` | 31 separately exported, unapproved December candidate pairs |
 
 ### Study cutout contract
 
@@ -248,7 +249,8 @@ northern December IDs 336–366; it preserves their names and labels.
 `hemisphere_policy: shared`, and a `folds` array with exactly one row per date.
 Each row contains `date`, `fold_no`, `fold_id`, `name`, `family`, `field_note` and
 `field_note_source`. Its schedule currently has `release_approved: false`.
-Missing field notes remain empty. No Prelude art folder or approval is supplied.
+Missing field notes remain empty. The 31 local Prelude candidate exports have
+their own metadata and hashes. Approval is pending for the schedule and artwork.
 
 Actual runtime assets belong in `prelude-2027/NNN/`, with the same subject,
 plate and metadata requirements as Edition assets. Their metadata uses `edition:

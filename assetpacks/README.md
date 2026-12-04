@@ -25,6 +25,14 @@ that proof can never unlock production packaging. These host renders do not
 replace the physical-device, lock-screen or battery gates. Native-review and
 packaging checks for the required launch locales also block a release build.
 
+The engineering sweep covered all 365 available paired Edition candidates.
+The ignored Edition and Prelude trees are review inputs. In the study cutout
+contract, each variant brings its own subject and plate, and a single grain
+texture ships with the app. The available launch images and grain total
+358,833,075 raw bytes. Pack overhead and Play download size need an approved
+bundle measurement. [Content contract](../docs/CONTENT.md#study-cutout-contract) ·
+[Payload measurements](../docs/VERIFICATION.md#edition-candidate-batch)
+
 Install-time packs are ready when installation completes. The existing renderer
 and catalogue reader access `folds/2028/NNN/...` through `Context.assets`; no
 asset-download SDK, account or runtime network request is needed. Test the final
@@ -61,9 +69,10 @@ pixel-for-pixel, including on resume. `complete` is true only after the entire
 run succeeds. Method 6 is used; no lossy fallback, metadata, resizing, alpha
 fabrication, or production staging is performed. Keep the output out of Git.
 
-These flat AI studies cannot satisfy the production subject-alpha, rights,
-metadata or approval requirements, and cannot be staged into this pack. Approved
-production assets must pass the existing validators and clock sweep first.
+The flattened lossless conversions are kept as size evidence. The separate
+[study cutout workflow](../docs/CONTENT.md#ai-study-cutout-workflow) produces
+subjects, plates and metadata for review. Approved production assets must pass
+the validators and production clock sweep before staging.
 
 
 ## Optional encryption

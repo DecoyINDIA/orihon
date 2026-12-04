@@ -52,6 +52,10 @@ applies the new wallpaper. A failed apply must not burn a Shuffle page.
 
 ## Depth and clock
 
+Fresh and reset settings default to Inline. Stacked remains available and
+explicitly saved layouts persist. The Android renderer passes the selected
+theme's subject mask to the same platform-independent solver.
+
 The renderer supplies each individual digit's rasterized alpha with its real font
 and placement. `DepthSolver` measures alpha coverage of each glyph, including
 anti-aliased edges, against the placed subject alpha. It never substitutes an

@@ -2,6 +2,10 @@
 
 **First launch priority.** Start with English for India. This is the conservative launch package for the first approved production build. The listing files are prepared for handoff. The [release gates](../../docs/RELEASE_GATES.md) still govern submission.
 
+The art pipeline has generated 365 Edition pairs and 31 Prelude exports for
+review. The signed build, art approvals, and physical-phone captures are still
+pending. [Current evidence](evidence.md#current-engineering-evidence)
+
 | Play field | File | Character count |
 | --- | --- | --- |
 | App name | [title.txt](en-IN/title.txt) | 26 / 30 |

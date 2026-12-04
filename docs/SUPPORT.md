@@ -3,6 +3,7 @@
 ## Set the paper
 
 Open Today and choose **Set as wallpaper**. Home screen uses the live depth clock.
+The clock starts on one line. Choose **Stacked** in Clock for a two-line layout.
 Lock screen paper-only leaves room for your phone's system clock. Your device's
 wallpaper picker decides which destinations it supports. Orihon cannot remove an
 OEM's system clock.
@@ -24,8 +25,8 @@ genuine opened days to your Year Book.
 
 The planned Prelude runs from 1–31 December 2027 with the same 31 introductory pages
 for both hemispheres. Seasonal hemisphere mapping starts on 1 January 2028.
-The current build contains its unapproved schedule only; it does not claim to
-include the Prelude artwork.
+The engineering preview shows the schedule. Candidate Prelude artwork is in
+local review, and the approved pages are pending.
 
 ## Reinstall Orihon
 

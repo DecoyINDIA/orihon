@@ -9,19 +9,19 @@ Kotlin · Jetpack Compose · offline core · no account · no advertising.
 
 The Android engineering preview is implemented and installable. It includes Today,
 Year Book, Clock and Settings; three-step skippable onboarding; live and static
-wallpaper flows; local history; deterministic Shuffle; signed Play receipt handling;
+wallpaper flows; local history; deterministic Shuffle;
 optional reminders; and offline fold, week and year share cards.
 
-**This is a preview, not a production release.** It contains three clearly labelled
-composition studies—Crane, Morpho and Lotus. Ten original paper-sculpture candidates
-are included in the repository for art review; no production artwork is approved.
-Eleven English field notes have recorded primary sources. Purchases are disabled
-in the reference build. The app is English; each of seven additional languages
-has 238 complete draft entries, with zero native approvals. Those languages are
-not packaged or offered in the app's language configuration.
+The debug APK contains three labelled references: Crane, Morpho and Lotus.
+The separate art review includes ten Blender candidates, 365 paired study
+cutouts and 31 unapproved Prelude exports. Fold 060 still needs both source
+studies. Eleven English field notes have recorded primary sources. Each of
+seven additional language ledgers has 185 drafts, six missing translations
+and zero native approvals. The preview packages English only.
 
 - [Verification and evidence](docs/VERIFICATION.md)
 - [Preview screen renders](docs/SCREENSHOTS.md)
+- [Paired candidate contact sheet](content/cutout-review/paired-sample.jpg) and [fold-by-fold triage](docs/evidence/cutout-triage.md)
 - [Implementation decisions](docs/IMPLEMENTATION.md)
 - [Production release gates](docs/RELEASE_GATES.md)
 - [Canonical product handoff](CODEX_HANDOFF.md) and [original review](REVIEW_LOG.md)
@@ -54,12 +54,12 @@ Study views use their catalogue dates and do not add opened days to the Year Boo
 All three subjects remain unapproved composition studies.
 
 Edition 2028 starts on 1 January 2028. The Prelude is scheduled for
-1–31 December 2027, with the same 31 pages in both hemispheres; its mapping is
-present, but its separately approved artwork is still missing. The real-date
+1–31 December 2027, with the same 31 pages in both hemispheres. Its local
+candidate exports still need separate approval. The real-date
 view shows the corresponding upcoming-content or update state while pages are
 unavailable.
 
-The home-screen live wallpaper renders a working clock behind the subject and
+The home-screen live wallpaper defaults to a one-line Inline clock and
 pauses when hidden. Static wallpaper is paper only. Lock-screen controls and
 support vary by phone; real OEM acceptance remains open.
 
@@ -98,8 +98,9 @@ calendars; sourced and reviewed field notes; native language review; real Play
 purchase/refund tests; physical-device wallpaper, accessibility, performance and
 battery evidence; and the publisher's naming, commercial and store decisions.
 
-The three reference masks passing a clock sweep do not establish coverage for the
-unproduced calendar. See [Release gates](docs/RELEASE_GATES.md) for the evidence
-required to close each item.
+The independent host sweep passed 1,051,200 clock checks across all 365
+available Edition pairs. The content validator flagged 43 folds, and visual
+triage recorded findings on 247 folds. Packaging requires approval and a
+fresh sweep of the actual production assets. [Release gates](docs/RELEASE_GATES.md)
 
 powered by solver · [Project maintainer](https://github.com/DecoyINDIA)

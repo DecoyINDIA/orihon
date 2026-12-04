@@ -21,14 +21,14 @@ artifact hashes and their limits are recorded in [Verification](VERIFICATION.md)
 
 ## Content production starts with review
 
-AI-generated wallpaper studies and a 365-subject planning manifest live in
+AI-generated wallpaper studies and their 365-subject manifest live in
 `assets/wallpapers/`. The user has authorized continuing the study library;
 these images are not approved production art. On 3 December 2026 the brief was
 amended to allow them as a source for final art through the
 [cutout route](ART_CUTOUT_BRIEF.md). The pipeline reconstructs a separate subject
 and paper plate from each theme study. Rights, foldability and production
 suitability remain unverified.
-The 365-image plan omits catalogue No. 060, the leap-day fold; the full Edition
+The 365-pair study library omits catalogue No. 060, the leap-day fold. The full Edition
 still requires all 366 subjects. The source generator, generator terms and designer
 remain unrecorded; no rights or art approval has been granted. Verify the current
 Google Play AI-generated-content policy at submission time.
@@ -79,15 +79,14 @@ redownload and refunds require a future Play release. Draft translations require
 native language review. The current preview is suitable for engineering and
 design review.
 
-## 3 December 2026: conversion and size work in progress
+## Pack size and delivery evidence
 
-The 730 supplied PNGs occupy 1,750,433,665 bytes. They are RGB flattened
-studies; fold 060 and all production alpha, approval and provenance remain
-missing. Lossless conversion is an engineering measurement, not production
-content. The conversion manifest is complete; actual bundle measurements are
-not yet complete. The release build was attempted and stopped at `verifyReleaseContent`:
-178 distinct Edition subjects are required, and production metadata is absent.
-No signed AAB or Play-delivered size has been verified.
+The candidate measurements cover 730 Edition subject WebPs, 730 Edition plate
+WebPs, 31 separate Prelude pairs and the shared grain tile. The available launch
+images and grain total 358,833,075 bytes. Fold 060 is missing from the January
+window. The release build stopped at `verifyReleaseContent` with 178 required
+Edition subjects. A signed AAB and Play-delivered sizes still need verification.
+[Measured candidate payloads](VERIFICATION.md#edition-candidate-batch)
 
 Google's [current size limits](https://support.google.com/googleplay/android-developer/answer/9859372?hl=en)
 (accessed 3 December 2026) are compressed download limits: 500 MB base,

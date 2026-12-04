@@ -20,6 +20,11 @@ Capture the first two frames from the signed production build before submission.
 
 ## Engineering captures
 
+The paired candidate gallery shows the current Inline composition in both
+themes. Use it for art triage. The production shot list still calls for a signed
+build, approved folds and a physical phone.
+[Candidate contact sheet](../../content/cutout-review/paired-sample.jpg)
+
 On 2 December 2026, the listing review installed the debug APK from [CI run 46857274224](https://github.com/DecoyINDIA/orihon/actions/runs/46857274224), revision `7dd355d2206f03e28579aa9577505ae13372724e`. The downloaded APK is 15,652,751 bytes, SHA-256 `f54819b759c294d38ca582415c712d3e55314c8744094536484dabcab517949f`. It is distinct from the locally tested APK hashed in the engineering verification ledger.
 
 The API 36 `sdk_gphone64_x86_64` emulator (`emulator-5556`, build `BE2A.250530.026.F3`) ran at 1,080 × 2,400 portrait with English app UI. The session selected the Crane composition study in Settings, opened [Today](preview-evidence/debug-today.png), used the [system live preview](preview-evidence/debug-system-preview.png) and applied it to the [actual launcher](preview-evidence/debug-home.png). Android reported the Orihon service bound for the home destination and the stock image service for lock. The original debug PNGs are for internal review. Production screenshots require approved art in a signed build and supported-device checks.
