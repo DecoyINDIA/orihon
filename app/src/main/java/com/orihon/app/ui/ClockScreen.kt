@@ -114,10 +114,10 @@ private fun ClockControls(clock: ClockSettings, change: (ClockSettings) -> Unit,
             Text(uiResources.getString(R.string.ui_fold_label_d3e3e2))
             ChoiceRow(listOf(uiResources.getString(R.string.ui_automatic_d461a4), uiResources.getString(R.string.ui_show_0df6f1), uiResources.getString(R.string.ui_hide_ac20a5)), clock.label.ordinal,
                 { change(clock.copy(label = FoldLabel.entries[it])) })
+            Text(uiResources.getString(R.string.ui_home_screen_labels_stay_clear_of_your_1ee05a), style = MaterialTheme.typography.bodySmall)
             Text(uiResources.getString(R.string.ui_numeral_colour_0b4120))
             ChoiceRow(listOf(uiResources.getString(R.string.ui_ink_bone_7d17e6), uiResources.getString(R.string.ui_vermilion_88f4d8)), clock.colour.ordinal,
                 { change(clock.copy(colour = ClockColour.entries[it])) })
-            Text(uiResources.getString(R.string.ui_home_screen_labels_stay_clear_of_your_1ee05a), style = MaterialTheme.typography.bodySmall)
         }
         PaperAction(onClick = { change(ClockSettings()) }, modifier = Modifier.fillMaxWidth(), style = PaperActionStyle.LEAF) { Text(uiResources.getString(R.string.ui_reset_clock_settings_0aff11)) }
     }

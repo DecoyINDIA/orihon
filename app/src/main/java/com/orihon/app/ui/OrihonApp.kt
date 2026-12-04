@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -26,6 +27,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -251,6 +253,7 @@ private fun BottomTabs(selectedTab: Int, onSelect: (Int) -> Unit) {
             val selected = selectedTab == index
             val color = if (selected) ink else ink.copy(alpha = .72f)
             val title = resources.getString(label)
+            val singleWord = title.none(Char::isWhitespace)
             Column(
                 modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 56.dp)
                     .paper(if (selected) Leaf else Washi, if (selected) PaperLevel.LEAF else PaperLevel.STOCK,
@@ -267,6 +270,8 @@ private fun BottomTabs(selectedTab: Int, onSelect: (Int) -> Unit) {
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
                     textAlign = TextAlign.Center,
+                    maxLines = if (singleWord) 1 else 2,
+                    autoSize = if (singleWord) TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 12.sp) else null,
                 )
             }
         }
