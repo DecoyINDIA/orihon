@@ -7,7 +7,7 @@ Production release remains blocked by the
 
 The private full Edition APK is `build/device-testing/orihon-0.1.0-artwork-review-2.apk`
 (`com.orihon.app.debug`, 322,152,028 bytes). Source commit
-[`9fd888b`](https://github.com/DecoyINDIA/orihon/commit/b30df30f0b233ac606e1a434cbcd741b92ca1595).
+[`b30df30`](https://github.com/DecoyINDIA/orihon/commit/b30df30f0b233ac606e1a434cbcd741b92ca1595).
 
 - SHA-256 `507836f668b778a5dff8e90d82ae9db130e5c46ff47cc88e6c1624157f6632fa`.
 - Android APK Signature Scheme v2 verified. The emulator's installed `base.apk`

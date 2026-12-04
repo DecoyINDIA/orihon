@@ -19,6 +19,10 @@ requirements remain open.
   and saved preferences carry forward.
 - Clock places the wallpaper in a fixed panel above the controls in portrait.
   Wide layouts put the preview beside the controls. Only the controls scroll.
+- The [review APK and emulator evidence](VERIFICATION.md#4-december-2026-phone-fixes-review-apk)
+  record the source commit, checksum, artwork comparison and results for all
+  four fixes. Physical-phone acceptance and non-Latin numeral rendering remain
+  unverified. The APK and screenshots are retained locally in the ignored build tree.
 
 ### Wallpaper setup and Apply audit
 
@@ -27,7 +31,7 @@ findings describe the existing flow and the changes needed before release.
 
 | Where | What repeats or diverges today |
 |---|---|
-| Welcome and setup (`Welcome.kt`, `Onboarding.kt`) | **Skip setup** appears on both screens. The wallpaper step also offers **Explore Orihon first**, which uses the same finish action as **Skip setup** on that screen. **Set today’s fold** finishes onboarding and opens Android’s live picker directly. A user who skips setup or cancels the picker can be asked to set the wallpaper again on Today. |
+| Welcome and setup (`Welcome.kt`, `Onboarding.kt`) | Welcome offers **Skip setup**. The wallpaper step offers **Explore Orihon first**, which completes setup, and **Set today’s fold**, which completes setup and opens Android’s live picker. A user who skips setup or cancels the picker can be asked to set the wallpaper again on Today. |
 | Today (`TodayScreen.kt`, `OrihonApp.kt`) | **Set as wallpaper** stays visible even when Orihon’s live wallpaper is active. It opens an app sheet with three choices that mix destinations with rendering modes. The live Home choice can then open Android’s picker, where a destination can be asked again. With Orihon already live, the same choice refreshes the page without reopening the picker. Lock and Both set a static image directly, and Both can replace the live wallpaper on Home. |
 | Year Book fold detail (`OrihonApp.kt`) | **Set this fold as wallpaper** uses the live route directly and bypasses Today’s destination sheet. Picking a past fold is a distinct action. It can use the same Apply flow if it preserves the selected fold. |
 | Settings (`SettingsScreen.kt`) | The hemisphere override remains here. Welcome opens wallpaper setup directly. |
