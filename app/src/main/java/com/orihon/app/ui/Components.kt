@@ -4,17 +4,22 @@ import com.orihon.app.BuildConfig
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.util.LruCache
 import android.animation.ValueAnimator
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.semantics.Role
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.TransformOrigin
@@ -131,6 +136,11 @@ private fun BoxScope.UnfoldImage(bitmap: Bitmap, animate: Boolean, onUnfolded: (
 
 fun FoldContent.accessibilityLabel(): String = listOf(displayName, note).filter { it.isNotBlank() }.joinToString(". ")
 
+private val thumbnails = object : LruCache<String, Bitmap>(6 * 1024 * 1024) {
+    override fun sizeOf(key: String, value: Bitmap): Int = value.allocationByteCount
+}
+private val thumbnailDecoder = Dispatchers.IO.limitedParallelism(2)
+
 @Composable
 fun FoldThumbnail(entry: FoldContent?, modifier: Modifier = Modifier, accessible: Boolean = true) {
     val context = LocalContext.current
@@ -139,14 +149,18 @@ fun FoldThumbnail(entry: FoldContent?, modifier: Modifier = Modifier, accessible
     val inspectionBitmap = if (inspecting) remember(path) { path?.let {
         openSubject(context.assets.open(it), BuildConfig.ART_KEY).use { input -> BitmapFactory.decodeStream(input, null, BitmapFactory.Options().apply { inSampleSize = 4 }) }
     } } else null
-    val bitmap by produceState<Bitmap?>(null, path) {
-        value = path?.let {
-            withContext(Dispatchers.IO) { runCatching {
-                openSubject(context.assets.open(it), BuildConfig.ART_KEY).use { input -> BitmapFactory.decodeStream(input, null, BitmapFactory.Options().apply { inSampleSize = 4 }) }
-            }.getOrNull() }
+    val bitmap by produceState<Bitmap?>(path?.let(thumbnails::get), path) {
+        if (!inspecting) value = path?.let { asset ->
+            withContext(thumbnailDecoder) {
+                thumbnails[asset] ?: runCatching {
+                    openSubject(context.assets.open(asset), BuildConfig.ART_KEY).use { input ->
+                        BitmapFactory.decodeStream(input, null, BitmapFactory.Options().apply { inSampleSize = 4 })
+                    }
+                }.getOrNull()?.also { thumbnails.put(asset, it) }
+            }
         }
     }
-    Box(modifier.background(if (BuildConfig.PAPER_VARIANT == "dark") Sumi else Kozo).clearAndSetSemantics {
+    Box(modifier.clearAndSetSemantics {
         if (accessible && entry != null) contentDescription = entry.accessibilityLabel()
     }) {
         (inspectionBitmap ?: bitmap)?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
@@ -164,11 +178,24 @@ fun SettingSection(title: String, content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-fun ChoiceRow(choices: List<String>, selected: Int, onSelect: (Int) -> Unit, enabled: Boolean = true) {
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        choices.forEachIndexed { i, text ->
-            FilterChip(selected = i == selected, onClick = { onSelect(i) }, label = { Text(text) }, enabled = enabled)
+fun ChoiceRow(choices: List<String>, selected: Int, onSelect: (Int) -> Unit, enabled: Boolean = true, wrap: Boolean = true) {
+    val content: @Composable () -> Unit = {
+        choices.forEachIndexed { index, text ->
+            val active = index == selected
+            Box(Modifier.heightIn(min = 48.dp)
+                .paper(if (active) Washi else Leaf, folded = active, grain = false)
+                .selectable(active, enabled = enabled, role = Role.RadioButton, onClick = { onSelect(index) })
+                .padding(horizontal = 13.dp, vertical = 10.dp), contentAlignment = Alignment.Center) {
+                Text(text, color = if (enabled) Ink else Ink.copy(alpha = .65f), style = MaterialTheme.typography.labelLarge)
+            }
         }
+    }
+    if (wrap) {
+        FlowRow(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)) { content() }
+    } else {
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)) { content() }
     }
 }
 

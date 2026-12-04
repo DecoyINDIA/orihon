@@ -26,8 +26,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -209,19 +207,28 @@ fun OrihonApp(repository: OrihonRepository) {
             }
         }
         openedFold?.let { entry ->
-            ModalBottomSheet(onDismissRequest = { openedFold = null }, containerColor = MaterialTheme.colorScheme.background) {
+            PaperSheet(onDismissRequest = { openedFold = null }) {
                 Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Eyebrow(entry.fold.id)
-                    Column(Modifier.clearAndSetSemantics { contentDescription = entry.accessibilityLabel() }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text(entry.displayName, style = MaterialTheme.typography.headlineMedium)
-                        FoldThumbnail(entry, Modifier.fillMaxWidth().height(260.dp), accessible = false)
-                        Text(entry.note.ifBlank { uiResources.getString(R.string.ui_this_page_is_waiting_for_its_field_16a7eb) })
+                    Text(entry.displayName, style = MaterialTheme.typography.headlineMedium)
+                    Box(Modifier.fillMaxWidth().paper(Kozo, PaperLevel.LEAF).padding(8.dp)) {
+                        FoldThumbnail(entry, Modifier.fillMaxWidth().height(178.dp), accessible = false)
                     }
+                    Text(entry.note.ifBlank { uiResources.getString(R.string.ui_this_page_is_waiting_for_its_field_16a7eb) },
+                        Modifier.fillMaxWidth().paper(Kozo, folded = true).padding(16.dp),
+                        style = MaterialTheme.typography.bodyMedium)
                     if (!entry.artAvailable) Text(uiResources.getString(R.string.ui_a_new_page_is_waiting_in_an_d2e714), style = MaterialTheme.typography.bodySmall)
-                    Button(onClick = { openedFold = null; liveWallpaper(entry.fold.number) },
-                        enabled = entry.artAvailable && !busy, modifier = Modifier.fillMaxWidth()) { Text(uiResources.getString(R.string.ui_set_this_fold_as_wallpaper_0023b1)) }
-                    OutlinedButton(onClick = { share(0, entry, entry.fold.dateIn(repository.displayYear(now.toLocalDate()),
-                        if (repository.isPrelude(now.toLocalDate())) com.orihon.core.Hemisphere.NORTH else settings.hemisphere)) }, enabled = entry.artAvailable && !busy, modifier = Modifier.fillMaxWidth()) { Text(uiResources.getString(R.string.ui_share_this_fold_cbce7c)) }
+                    PaperAction(onClick = { openedFold = null; liveWallpaper(entry.fold.number) },
+                        enabled = entry.artAvailable && !busy, modifier = Modifier.fillMaxWidth()) {
+                        PaperIcon(R.drawable.paper_apply)
+                        Text(uiResources.getString(R.string.ui_set_this_fold_as_wallpaper_0023b1))
+                    }
+                    PaperAction(onClick = { share(0, entry, entry.fold.dateIn(repository.displayYear(now.toLocalDate()),
+                        if (repository.isPrelude(now.toLocalDate())) com.orihon.core.Hemisphere.NORTH else settings.hemisphere)) },
+                        enabled = entry.artAvailable && !busy, modifier = Modifier.fillMaxWidth(), style = PaperActionStyle.LEAF) {
+                        PaperIcon(R.drawable.paper_share)
+                        Text(uiResources.getString(R.string.ui_share_this_fold_cbce7c))
+                    }
                     Spacer(Modifier.height(24.dp))
                 }
             }
