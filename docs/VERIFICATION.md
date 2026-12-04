@@ -43,6 +43,8 @@ installed `base.apk` returned the same hash.
   The earlier capture does not establish final 200% acceptance.
 - The companion instrumentation APK built and installed. Android's activity
   and UI automation commands stopped responding during the final-device run.
+  After reboot, Android logged that the instrumentation process failed to
+  complete startup and killed it before reporting the two targeted tests.
   There is no completed instrumentation report for the delivered build.
 
 The debug APK uses review navigation. The stock development target is still
