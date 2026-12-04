@@ -19,6 +19,14 @@ import com.orihon.core.CoreSchedule
 import java.time.Duration
 import java.time.ZonedDateTime
 
+internal fun wallpaperSurfaceFor(preview: Boolean, flags: Int, keyguardShowing: () -> Boolean): WallpaperSurface = when {
+    preview -> WallpaperSurface.PREVIEW
+    flags == WallpaperManager.FLAG_SYSTEM -> WallpaperSurface.HOME
+    flags == WallpaperManager.FLAG_LOCK -> WallpaperSurface.LOCK_PAPER
+    keyguardShowing() -> WallpaperSurface.LOCK_PAPER
+    else -> WallpaperSurface.HOME
+}
+
 /** No frame loop, wake lock, sensor, network call, or drawing while hidden. */
 class OrihonWallpaperService : WallpaperService() {
     override fun onCreateEngine(): Engine = PaperEngine()
@@ -30,9 +38,12 @@ class OrihonWallpaperService : WallpaperService() {
         @Volatile private var surfaceReady = false
         @Volatile private var visible = false
         @Volatile private var destroyed = false
-        @Volatile private var lockOnly = false
+        @Volatile private var destinationFlags = 0
         private var receiverRegistered = false
+        private val redraw = Runnable { renderFrame() }
         private val tick = Runnable { renderFrame() }
+        private val retry = Runnable { renderFrame(allowRetry = false) }
+        private val keyguard by lazy { getSystemService(KeyguardManager::class.java) }
         private val artworkGesture by lazy {
             GestureDetector(this@OrihonWallpaperService, object : GestureDetector.SimpleOnGestureListener() {
                 override fun onDown(event: MotionEvent) = true
@@ -45,7 +56,10 @@ class OrihonWallpaperService : WallpaperService() {
                 }
             }).apply { setIsLongpressEnabled(false) }
         }
-        private val changes = object : BroadcastReceiver() {
+        private val appChanges = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) { requestFrame() }
+        }
+        private val systemChanges = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) { requestFrame() }
         }
 
@@ -53,31 +67,34 @@ class OrihonWallpaperService : WallpaperService() {
             super.onCreate(holder)
             setOffsetNotificationsEnabled(false)
             setTouchEventsEnabled(BuildConfig.ARTWORK_REVIEW && !isPreview)
-            if (Build.VERSION.SDK_INT >= 34) lockOnly = wallpaperFlags == WallpaperManager.FLAG_LOCK
+            if (Build.VERSION.SDK_INT >= 34) destinationFlags = wallpaperFlags
             val filter = IntentFilter().apply {
-                addAction(ACTION_REFRESH)
                 addAction(Intent.ACTION_TIME_CHANGED)
                 addAction(Intent.ACTION_TIMEZONE_CHANGED)
                 addAction(Intent.ACTION_DATE_CHANGED)
                 addAction(Intent.ACTION_USER_PRESENT)
+                addAction(Intent.ACTION_SCREEN_ON)
                 addAction(Intent.ACTION_SCREEN_OFF)
                 addAction(Intent.ACTION_CONFIGURATION_CHANGED)
             }
-            ContextCompat.registerReceiver(this@OrihonWallpaperService, changes, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+            // These intents are protected broadcasts. SystemUI can run with a different UID.
+            ContextCompat.registerReceiver(this@OrihonWallpaperService, systemChanges, filter, ContextCompat.RECEIVER_EXPORTED)
+            ContextCompat.registerReceiver(this@OrihonWallpaperService, appChanges, IntentFilter(ACTION_REFRESH),
+                ContextCompat.RECEIVER_NOT_EXPORTED)
             receiverRegistered = true
         }
 
         override fun onTouchEvent(event: MotionEvent) {
-            if (BuildConfig.ARTWORK_REVIEW && !isPreview && visible && !lockOnly &&
-                getSystemService(KeyguardManager::class.java)?.isKeyguardLocked != true) {
+            if (BuildConfig.ARTWORK_REVIEW && !isPreview && visible &&
+                destinationFlags != WallpaperManager.FLAG_LOCK && keyguard?.isKeyguardLocked != true) {
                 artworkGesture.onTouchEvent(event)
             }
         }
 
         override fun onVisibilityChanged(isVisible: Boolean) {
             visible = isVisible
-            handler.removeCallbacks(tick)
             if (isVisible) requestFrame()
+            else cancelFrames()
         }
 
         override fun onSurfaceCreated(holder: SurfaceHolder) {
@@ -95,30 +112,35 @@ class OrihonWallpaperService : WallpaperService() {
         override fun onSurfaceRedrawNeeded(holder: SurfaceHolder) { requestFrame() }
 
         override fun onWallpaperFlagsChanged(which: Int) {
-            lockOnly = which == WallpaperManager.FLAG_LOCK
+            destinationFlags = which
             requestFrame()
         }
 
         override fun onSurfaceDestroyed(holder: SurfaceHolder) {
             surfaceReady = false
-            handler.removeCallbacks(tick)
+            cancelFrames()
             super.onSurfaceDestroyed(holder)
         }
 
         private fun requestFrame() {
-            handler.removeCallbacks(tick)
-            if (!destroyed && visible && surfaceReady) handler.post(tick)
+            handler.removeCallbacks(redraw)
+            if (!destroyed && visible && surfaceReady) handler.post(redraw)
         }
 
-        private fun renderFrame() {
+        private fun cancelFrames() {
+            handler.removeCallbacks(redraw)
+            handler.removeCallbacks(tick)
+            handler.removeCallbacks(retry)
+        }
+
+        private fun renderFrame(allowRetry: Boolean = true) {
+            handler.removeCallbacks(tick)
+            handler.removeCallbacks(retry)
             if (destroyed || !visible || !surfaceReady) return
             val now = ZonedDateTime.now()
-            val keyguard = getSystemService(KeyguardManager::class.java)
-            // OEM lock-clock hiding cannot be reliably queried. Paper-only is always the safe default.
-            val role = when {
-                isPreview -> WallpaperSurface.PREVIEW
-                lockOnly || keyguard?.isKeyguardLocked == true -> WallpaperSurface.LOCK_PAPER
-                else -> WallpaperSurface.HOME
+            // Keyguard describes the whole display, which can cover a separate Home engine during unlock.
+            val role = wallpaperSurfaceFor(isPreview, destinationFlags) {
+                keyguard?.isKeyguardLocked == true
             }
             val source = application as? WallpaperSceneSource ?: return
             val scene = source.sceneForWallpaper(now, role)
@@ -128,6 +150,7 @@ class OrihonWallpaperService : WallpaperService() {
             }
             var canvas: android.graphics.Canvas? = null
             var drawn = false
+            var posted = false
             try {
                 if (surfaceHolder.surface.isValid) {
                     canvas = surfaceHolder.lockCanvas()
@@ -142,15 +165,20 @@ class OrihonWallpaperService : WallpaperService() {
                 // A concurrent launcher transition will request a fresh surface.
             } finally {
                 canvas?.let {
-                    val posted = runCatching { surfaceHolder.unlockCanvasAndPost(it) }.isSuccess
+                    posted = runCatching { surfaceHolder.unlockCanvasAndPost(it) }.isSuccess
                     // Wallpaper-picker previews never consume a Shuffle page or mark a lived day.
                     if (posted && drawn && !isPreview) source.onWallpaperScenePresented(scene)
                 }
             }
             if (!destroyed && visible && surfaceReady) {
-                val instant = java.time.Instant.now()
-                val delay = Duration.between(instant, CoreSchedule.nextMinute(instant)).toMillis().coerceAtLeast(1)
-                handler.postDelayed(tick, delay)
+                if (allowRetry && !(drawn && posted)) {
+                    // Surface replacement may race the first visible frame. Retry once before the minute tick.
+                    handler.postDelayed(retry, 250)
+                } else {
+                    val instant = java.time.Instant.now()
+                    val delay = Duration.between(instant, CoreSchedule.nextMinute(instant)).toMillis().coerceAtLeast(1)
+                    handler.postDelayed(tick, delay)
+                }
             }
         }
 
@@ -159,7 +187,8 @@ class OrihonWallpaperService : WallpaperService() {
             visible = false
             handler.removeCallbacksAndMessages(null)
             if (receiverRegistered) {
-                unregisterReceiver(changes)
+                unregisterReceiver(systemChanges)
+                unregisterReceiver(appChanges)
                 receiverRegistered = false
             }
             handler.post { renderer?.close(); renderer = null; renderThread.quitSafely() }
