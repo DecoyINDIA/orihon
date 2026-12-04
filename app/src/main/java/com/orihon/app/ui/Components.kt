@@ -9,12 +9,12 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.TransformOrigin
@@ -54,53 +54,78 @@ fun PageHeader(title: String, subtitle: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun PaperPreview(scene: WallpaperScene, now: ZonedDateTime, modifier: Modifier = Modifier,
-                 surface: WallpaperSurface = WallpaperSurface.PREVIEW,
-                 accessible: Boolean = true, animateLastCrease: Boolean = false) {
+fun PaperPreview(
+    scene: WallpaperScene, now: ZonedDateTime, modifier: Modifier = Modifier,
+    surface: WallpaperSurface = WallpaperSurface.PREVIEW,
+    accessible: Boolean = true, animateLastCrease: Boolean = false,
+    renderHeight: Int = 1120, onUnfolded: () -> Unit = {},
+) {
     val context = LocalContext.current
     val inspecting = LocalInspectionMode.current
-    val inspectionBitmap = if (inspecting) remember(scene, now.toEpochSecond() / 60, surface) {
-        WallpaperRenderer(context).use { it.renderBitmap(720, 1120, scene, now, surface) }
+    val minute = if (scene.clock.layout == com.orihon.core.ClockLayout.NONE) 0 else now.toEpochSecond() / 60
+    val inspectionBitmap = if (inspecting) remember(scene, minute, surface, renderHeight) {
+        WallpaperRenderer(context).use { it.renderBitmap(720, renderHeight, scene, now, surface) }
     } else null
-    val bitmap by produceState<Bitmap?>(null, scene, now.toEpochSecond() / 60, surface) {
-        if (!inspecting) value = withContext(Dispatchers.Default) {
-            WallpaperRenderer(context).use { it.renderBitmap(720, 1120, scene, now, surface) }
+    val bitmap = key(scene.subjectAssetPath) {
+        val rendered by produceState<Bitmap?>(null, scene, minute, surface, renderHeight) {
+            if (!inspecting) value = withContext(Dispatchers.Default) {
+                WallpaperRenderer(context).use { it.renderBitmap(720, renderHeight, scene, now, surface) }
+            }
         }
+        rendered
     }
     val description = listOf(scene.name, scene.fieldNote).filter { it.isNotBlank() }.joinToString(". ")
-    Box(modifier.clip(RoundedCornerShape(4.dp)).background(if (scene.dark) Sumi else Kozo)
-        .clearAndSetSemantics { if (accessible) contentDescription = description }) {
-        (inspectionBitmap ?: bitmap)?.let { LastCreaseImage(it, animateLastCrease && !inspecting) }
+    val semantics = if (accessible) Modifier.semantics { contentDescription = description } else Modifier
+    Box(modifier.background(if (scene.dark) Sumi else Kozo).then(semantics)) {
+        (inspectionBitmap ?: bitmap)?.let {
+            key(scene.subjectAssetPath) { UnfoldImage(it, animateLastCrease && !inspecting, onUnfolded) }
+        }
     }
 }
 
-/** One closing paper plane, never a looping wallpaper animation. System motion-off is immediate. */
+/** The right leaf turns on the binding. The artwork joins into one image at rest. */
 @Composable
-private fun LastCreaseImage(bitmap: Bitmap, animate: Boolean) {
-    var completed by rememberSaveable { mutableStateOf(!animate || !ValueAnimator.areAnimatorsEnabled()) }
-    val progress = remember { Animatable(if (completed) 1f else 0f) }
-    LaunchedEffect(bitmap) {
-        if (!completed) {
-            if (ValueAnimator.areAnimatorsEnabled()) progress.animateTo(1f, tween(1000)) else progress.snapTo(1f)
+private fun BoxScope.UnfoldImage(bitmap: Bitmap, animate: Boolean, onUnfolded: () -> Unit) {
+    var completed by rememberSaveable { mutableStateOf(false) }
+    val progress = remember { Animatable(0f) }
+    val finish by rememberUpdatedState(onUnfolded)
+    val hasMotion = ValueAnimator.areAnimatorsEnabled()
+    LaunchedEffect(animate) {
+        if (animate && !completed) {
+            val duration = if (hasMotion) UnfoldMillis else PaperFadeMillis
+            progress.animateTo(1f, tween(duration, easing = FoldEase))
             completed = true
+            finish()
         }
     }
-    if (completed) {
-        Image(bitmap.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+    if (!animate || completed || !hasMotion) {
+        Image(bitmap.asImageBitmap(), null, Modifier.fillMaxSize().graphicsLayer {
+            alpha = if (!animate || completed) 1f else progress.value
+        }, contentScale = ContentScale.Fit)
     } else {
         val left = remember { GenericShape { size, _ ->
-            moveTo(0f, 0f); lineTo(size.width / 2, 0f); lineTo(size.width / 2, size.height); lineTo(0f, size.height); close()
+            addRect(androidx.compose.ui.geometry.Rect(0f, 0f, size.width / 2, size.height))
         } }
         val right = remember { GenericShape { size, _ ->
-            moveTo(size.width / 2, 0f); lineTo(size.width, 0f); lineTo(size.width, size.height); lineTo(size.width / 2, size.height); close()
+            addRect(androidx.compose.ui.geometry.Rect(size.width / 2, 0f, size.width, size.height))
         } }
-        Image(bitmap.asImageBitmap(), null, Modifier.fillMaxSize().clip(left), contentScale = ContentScale.Fit)
         Image(bitmap.asImageBitmap(), null, Modifier.fillMaxSize().graphicsLayer {
-            shape = right; clip = true
-            transformOrigin = TransformOrigin(.5f, .5f)
-            rotationY = -160f * (1f - progress.value)
-            cameraDistance = 16f * density
+            shape = left
+            clip = true
         }, contentScale = ContentScale.Fit)
+        Image(bitmap.asImageBitmap(), null, Modifier.fillMaxSize().graphicsLayer {
+            shape = right
+            clip = true
+            transformOrigin = TransformOrigin(.5f, .5f)
+            rotationY = 86f * (1f - progress.value)
+            cameraDistance = 28f * density
+        }.drawWithContent {
+            drawContent()
+            drawRect(Contact.copy(alpha = .4f * (1f - progress.value)))
+        }, contentScale = ContentScale.Fit)
+        Box(Modifier.align(Alignment.Center).fillMaxHeight().width(2.dp).graphicsLayer {
+            alpha = 1f - progress.value
+        }.crease(vertical = true))
     }
 }
 

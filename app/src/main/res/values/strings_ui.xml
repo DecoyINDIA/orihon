@@ -157,4 +157,6 @@
     <string name="ui_welcome_intro">Set folded paper as your wallpaper, with a live clock behind it on your home screen. Your wallpaper works offline.</string>
     <string name="ui_get_started">Get started</string>
     <string name="ui_skip_setup">Skip setup</string>
+    <string name="ui_preview_artwork">Preview artwork</string>
+    <string name="ui_skip_unfold">Skip unfolding</string>
 </resources>

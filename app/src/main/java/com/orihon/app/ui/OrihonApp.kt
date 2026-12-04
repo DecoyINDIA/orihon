@@ -19,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -56,11 +57,13 @@ fun OrihonApp(repository: OrihonRepository) {
     val settings by repository.settings.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var now by remember { mutableStateOf(ZonedDateTime.now()) }
+    var artworkPreview by remember { mutableStateOf<WallpaperScene?>(null) }
     var showApply by rememberSaveable { mutableStateOf(false) }
     var setupStarted by rememberSaveable { mutableStateOf(false) }
     var openedFold by remember { mutableStateOf<FoldContent?>(null) }
     var busy by remember { mutableStateOf(false) }
     var reminderRevision by remember { mutableIntStateOf(0) }
+    val pages = rememberSaveableStateHolder()
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val reminders = remember { ReminderScheduler(context) }
@@ -153,7 +156,10 @@ fun OrihonApp(repository: OrihonRepository) {
         }
     }
     OrihonTheme() {
-        if (!settings.onboarded && !setupStarted) {
+        val preview = artworkPreview
+        if (preview != null) {
+            ArtworkPreview(preview, now, onClose = { artworkPreview = null })
+        } else if (!settings.onboarded && !setupStarted) {
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {}
             Welcome(repository, now, onStart = { setupStarted = true }, onSkip = { repository.completeOnboarding() })
         } else if (!settings.onboarded) {
@@ -161,7 +167,12 @@ fun OrihonApp(repository: OrihonRepository) {
                 onSet = { if (repository.completeOnboarding()) liveWallpaper() })
         } else {
             Scaffold(containerColor = MaterialTheme.colorScheme.background,
-                snackbarHost = { SnackbarHost(snackbar) },
+                snackbarHost = {
+                    SnackbarHost(snackbar, Modifier.padding(12.dp)) { data ->
+                        Text(data.visuals.message, Modifier.paper(Leaf, PaperLevel.STACK, folded = true).padding(16.dp),
+                            color = Ink, style = MaterialTheme.typography.bodyMedium)
+                    }
+                },
                 bottomBar = {
                     Surface(tonalElevation = 0.dp) {
                         Column(Modifier.navigationBarsPadding()) {
@@ -172,7 +183,10 @@ fun OrihonApp(repository: OrihonRepository) {
                 }) { padding ->
                 Box(Modifier.padding(padding).fillMaxSize()) {
                     when (tab) {
-                        0 -> TodayScreen(repository, now, busy, onSet = { showApply = true }, onShare = { share(0) }, onYearBook = { tab = 1 })
+                        0 -> pages.SaveableStateProvider(0) {
+                            TodayScreen(repository, now, busy, onSet = { showApply = true }, onShare = { share(0) }, onYearBook = { tab = 1 },
+                            onPreview = { artworkPreview = it })
+                        }
                         1 -> YearBookScreen(repository, now, onFold = { openedFold = it },
                             onWeekly = { share(1) }, onYear = { share(2) })
                         2 -> ClockScreen(repository, now)
@@ -188,14 +202,14 @@ fun OrihonApp(repository: OrihonRepository) {
                 }
             }
         }
-        if (showApply) ModalBottomSheet(onDismissRequest = { if (!busy) showApply = false }, containerColor = MaterialTheme.colorScheme.background) {
+        if (showApply) PaperSheet(onDismissRequest = { if (!busy) showApply = false }) {
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text(uiResources.getString(R.string.ui_a_page_for_your_phone_aafef6), style = MaterialTheme.typography.headlineMedium)
                 Text(WallpaperActions.capabilities(context).explanation, style = MaterialTheme.typography.bodyMedium)
-                Button(onClick = { showApply = false; liveWallpaper() }, enabled = !busy && WallpaperActions.capabilities(context).canSetWallpaper,
+                PaperAction(onClick = { showApply = false; liveWallpaper() }, enabled = !busy && WallpaperActions.capabilities(context).canSetWallpaper,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(uiResources.getString(R.string.ui_home_screen_live_depth_clock_e460a9)) }
-                OutlinedButton(onClick = { staticWallpaper(StaticTarget.LOCK) }, enabled = !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(uiResources.getString(R.string.ui_lock_screen_paper_only_66b56c)) }
-                TextButton(onClick = { staticWallpaper(StaticTarget.BOTH) }, enabled = !busy, modifier = Modifier.fillMaxWidth()) { Text(uiResources.getString(R.string.ui_paper_only_on_both_screens_0fcc4d)) }
+                PaperAction(onClick = { staticWallpaper(StaticTarget.LOCK) }, style = PaperActionStyle.LEAF, enabled = !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(uiResources.getString(R.string.ui_lock_screen_paper_only_66b56c)) }
+                PaperAction(onClick = { staticWallpaper(StaticTarget.BOTH) }, style = PaperActionStyle.LINK, enabled = !busy, modifier = Modifier.fillMaxWidth()) { Text(uiResources.getString(R.string.ui_paper_only_on_both_screens_0fcc4d)) }
                 Text(uiResources.getString(R.string.ui_your_phone_s_wallpaper_picker_controls_where_41669d), style = MaterialTheme.typography.bodySmall)
                 if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
                 Spacer(Modifier.height(20.dp))
