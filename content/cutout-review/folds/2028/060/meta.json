@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "id": 60,
+  "fold_id": "No. 060",
+  "edition": 2028,
+  "name": "Red-eyed Tree Frog",
+  "family": "Animal",
+  "field_note": "Sticky toe pads let this nocturnal frog climb smooth leaves.",
+  "field_note_source": "https://www.sfzoo.org/animals-exhibits/a-to-z/red-eyed-tree-frog/",
+  "editorial_status": "source_checked",
+  "paper": [
+    "jade",
+    "beni"
+  ],
+  "pose": "at rest",
+  "anchor": {
+    "clock": {
+      "x": 0.5,
+      "y": 0.36,
+      "scale": 0.88
+    },
+    "quiet": {
+      "x": 0.5,
+      "y": 0.42,
+      "scale": 0.88
+    }
+  },
+  "anchor_semantics": "x is horizontal centre; y is subject canvas top; scale is width/screen width. All normalized.",
+  "occlusion_mask_bbox": {
+    "light": [
+      0.030556,
+      0.188194,
+      0.969444,
+      0.811806
+    ]
+  },
+  "canvas_normalization": {
+    "light": {
+      "scale": 0.9727011494252874,
+      "fit": "94% square envelope, Lanczos",
+      "source_bbox": [
+        30,
+        96,
+        1422,
+        1021
+      ]
+    }
+  },
+  "provenance": {
+    "kind": "ai_generated_standalone_alpha_candidate",
+    "sources": {
+      "light": {
+        "path": "content/cutout-review/sources/060-generated.png",
+        "sha256": "922d15522ab5bc306a33ac49417a5ec6c2c9ede2d7c960bb6adf8c679299f189"
+      }
+    },
+    "generator": {
+      "tool": "OpenAI image generation",
+      "model_version": null
+    },
+    "rights_status": "requires_owner_review",
+    "description": "New paper-sculpture image generated from text without a reference image. The native alpha was normalized and its soft edges decontaminated offline. The paper plate was created separately. Foldability is unverified."
+  },
+  "designer": "Orihon review candidate directed in Codex",
+  "art_status": "candidate",
+  "release_approved": false,
+  "approval": {
+    "reviewer": null,
+    "reviewed_on": null
+  },
+  "variants": {
+    "light": {
+      "sha256": "24f51a8ba6fa8fc573ce0f0a733853a3c22e733c584ac84e929fc9d1f8073f60",
+      "bytes": 819978,
+      "size": [
+        1440,
+        1440
+      ]
+    }
+  },
+  "backdrop": {
+    "light": {
+      "sha256": "03274e0c23b45f77ea25c4efa61829a0463fd7600979470730769d370ed57346",
+      "bytes": 2444,
+      "size": [
+        270,
+        600
+      ],
+      "fit_method": "quadratic_rgb",
+      "mean_rgb": [
+        236,
+        232,
+        212
+      ],
+      "edge_rgb": [
+        236,
+        232,
+        212
+      ],
+      "clock_rgb": [
+        42,
+        38,
+        34
+      ],
+      "clock_contrast_ratio": 11.86248
+    }
+  }
+}
