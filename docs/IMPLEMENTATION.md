@@ -14,6 +14,17 @@ The Inline clock defaults to Fraunces Light at 18% of the screen height. Content
 default to `--variant light`. [Split checks](../SPLIT_PLAN.md) record the current
 verification. The stock debug APK packages only the three light references.
 
+## Phone artwork review
+
+`orihon.artworkReviewDir` selects a local cutout pack for the artwork review
+debug build. The pack used for phone testing contains the 365 light subject
+layers and paper plates derived from the originals. The missing No. 060 is
+skipped. Today and the live wallpaper share one persisted selection. The
+Today button and Home double-tap advance it in catalogue order and wrap at
+the end without creating Year Book history. Android 16 emulator evidence
+is in [Verification](VERIFICATION.md#4-december-2026-artwork-review-apk).
+Physical launcher checks and production artwork approval remain open.
+
 ## Pre-split paired cutout and Inline clock update
 
 | Scope | Current status |
@@ -79,7 +90,7 @@ artifacts and test scope are recorded in [Verification](VERIFICATION.md).
 - Default to home-screen clock depth. Lock depth is unavailable until the OEM
   behavior and system-clock configuration are verified on a real device.
 
-The preview's Settings section is **Composition studies**, with **Crane**,
+The stock debug build's Settings section is **Composition studies**, with **Crane**,
 **Morpho** and **Lotus** choices. **Use today's real date** returns the app view
 to the calendar. Reference selections use the selected subject's catalogue date
 and leave genuine opened Year Book history untouched.

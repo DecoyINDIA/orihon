@@ -12,8 +12,10 @@ Year Book, Clock and Settings; three-step skippable onboarding; live and static
 wallpaper flows; local history; deterministic Shuffle;
 optional reminders; and offline fold, week and year share cards.
 
-The debug APK contains three labelled references: Crane, Morpho and Lotus.
-This repository holds 365 light originals, three reference compositions and ten Blender candidates. Fold 060 still needs its light original. The Edition and Prelude production packs are awaiting approval. Eleven English field notes have recorded primary sources. Each of
+The artwork review build uses cutouts and paper plates from the 365 light
+originals. Fold 060, the leap-day frog, still needs its light original. The
+Edition and Prelude production packs are awaiting approval. Eleven English
+field notes have recorded primary sources. Each of
 seven additional language ledgers has 179 drafts, six missing translations
 and zero native approvals. The preview packages English only.
 
@@ -32,6 +34,26 @@ Requirements: JDK 17, Android SDK platform 37.1 and Build Tools 36.0.0. The incl
 Gradle wrapper pins the build toolchain. The app supports Android 8.0 / API 26 and
 later, targeting API 36.
 
+### Review artwork on a phone
+
+With the staged light cutouts in `build/cutout-verified/folds/2028/`, build the
+artwork review variant locally.
+
+```sh
+./gradlew :app:assembleDebug -Porihon.artworkReviewDir=build/cutout-verified
+```
+
+Install the resulting `app/build/outputs/apk/debug/app-debug.apk` locally.
+In **Today**, tap **Next wallpaper**. With Orihon set as the live wallpaper
+on Home, you can also double-tap an empty spot. Both controls use the same
+selection, skip the missing No. 060, and wrap after No. 366. Generated APKs
+stay in ignored build directories.
+
+[Prepare the cutouts](docs/CONTENT.md#ai-study-cutout-workflow) ·
+[Phone test checklist](docs/DEVICE_TESTS.md#artwork-review-on-a-phone)
+
+### Run engineering checks
+
 ```sh
 python -m pip install -r tools/content/requirements.txt
 python tools/content/validate_content.py
@@ -41,11 +63,8 @@ python -m unittest discover -s tools/i18n -p 'test_*.py'
 ./gradlew :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
 ```
 
-Install `app/build/outputs/apk/debug/app-debug.apk`. Its application ID is
-`com.orihon.app.debug`. Successful GitHub Actions verification runs upload the
-preview APK and reports as workflow artifacts.
-
-The preview starts with Crane. Under **Settings → Composition studies**, choose
+The stock debug build (`com.orihon.app.debug`) uses three reference compositions
+for smoke tests. Under **Settings → Composition studies**, choose
 **Crane**, **Morpho** or **Lotus**. Clock controls are available while viewing a
 study. **Use today's real date** switches the app view back to the actual calendar.
 Study views use their catalogue dates and do not add opened days to the Year Book.

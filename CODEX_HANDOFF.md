@@ -12,6 +12,14 @@ This checkout defines Orihon, the light-paper build. The split plan controls
 app identity, paper artwork and verification. Older paired-art examples are
 pre-split records. Production art still requires documented approval.
 
+## Artwork review build
+
+For phone review, use the debug build that packages the light artwork cutouts
+and their paper plates. **Today → Next wallpaper** and a double-tap on empty
+Home space cycle through the available folds in catalogue order. The controls
+are scoped to artwork review. Keep generated APKs in the local build tree.
+[Phone test checklist](docs/DEVICE_TESTS.md#artwork-review-on-a-phone)
+
 ## 0. One-paragraph brief
 
 Orihon is a page-a-day origami almanac for Android. Each Edition contains 366 folded-paper creatures and flowers, one for each date, and everyone in the same hemisphere gets the same fold on the same day. The fold becomes the phone's wallpaper. Behind the paper sits a live clock: the paper overlaps the numerals and casts a shadow across them. There are no ads, no subscription and no account, and the app works fully offline. Line: **"A year, folded."**
