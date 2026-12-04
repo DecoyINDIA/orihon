@@ -25,21 +25,21 @@ import kotlin.math.roundToInt
 @Composable
 fun ClockScreen(repository: OrihonRepository, now: ZonedDateTime) {
     val uiResources = LocalContext.current.resources
-    val settings by repository.settings.collectAsStateWithLifecycle()
-    val scene = repository.previewScene(now = now)
+    val clock = repository.settings.collectAsStateWithLifecycle().value.clock
+    val scene = repository.previewScene(now = now).copy(clock = clock)
     val title = uiResources.getString(R.string.ui_clock_93ff92)
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val previewHeight = minOf(224.dp, maxHeight * .36f)
         if (maxWidth > maxHeight * 1.2f) {
             Row(Modifier.fillMaxSize().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 ClockPreview(scene, now, title, Modifier.weight(.38f).fillMaxHeight())
-                ClockControls(settings.clock, repository::clock, Modifier.weight(1f).fillMaxHeight())
+                ClockControls(clock, repository::clock, Modifier.weight(1f).fillMaxHeight())
             }
         } else {
             Column(Modifier.fillMaxSize()) {
                 ClockPreview(scene, now, title, Modifier.fillMaxWidth().padding(horizontal = 12.dp)
                     .height(previewHeight))
-                ClockControls(settings.clock, repository::clock, Modifier.weight(1f).padding(top = 8.dp))
+                ClockControls(clock, repository::clock, Modifier.weight(1f).padding(top = 8.dp))
             }
         }
     }
