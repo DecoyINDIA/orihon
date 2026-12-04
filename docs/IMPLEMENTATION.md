@@ -5,6 +5,39 @@ Each completed task is validated, committed, and pushed separately. All work is
 traceable to [the canonical handoff](../CODEX_HANDOFF.md). Unverified external
 requirements remain open.
 
+## Next session: clock customization and navigation feedback
+
+Recorded 4 December 2026 from the user's phone screenshot and feedback. These
+are requested changes, not implemented or verified outcomes.
+
+1. **Keep the clock preview visible.** On the Clock customization page, pin the
+   live wallpaper preview while the settings below it scroll independently. Size
+   the preview and options area proportionately so the preview and several
+   controls are visible together, including on smaller screens. Preserve the
+   wallpaper's proportions and live updates as settings change; check the full
+   scroll range, system insets, accessibility and larger text. Currently
+   `ClockScreen.kt` scrolls the header, 240 × 374 dp preview and controls as
+   one column. The supplied screenshot shows the preview disappearing as the
+   settings are scrolled.
+2. **Add bottom navigation icons.** Find relevant bottom-navigation examples on
+   Mobbin in the next session and use them to guide a cohesive, legible icon for
+   each of Today, Year Book, Clock and Settings. Retain clear labels and selected
+   state, and check touch targets and accessibility. The present navigation in
+   `OrihonApp.kt` has text labels and a selection line, but no icons. Mobbin
+   provides interface references; verify the source and licence of any icon
+   assets before use. No Mobbin references or icons have been selected yet.
+3. **Offer more clock font choices.** Review the existing four choices—Fraunces
+   Light, Fraunces Soft, Instrument Sans Medium and Fraunces Italic—and propose
+   additional distinct, readable clock fonts. The current choices are wired in
+   `ClockScreen.kt`, `core/Clock.kt` and `WallpaperRenderer.kt`. Keep fonts
+   bundled for offline use, verify licences and numeral coverage, preserve
+   saved selections, and check preview and wallpaper rendering. The canonical
+   handoff §2.4 specifies the existing four faces as a MUST; reconcile any
+   additions with the brand owner and update that brief when approved.
+
+Validate the eventual changes on representative screen sizes and record actual
+device evidence separately; the screenshot is feedback, not proof of a fix.
+
 ## Standalone light app
 
 The Android package is `com.orihon.app`. The Compose palette uses Kozo and Ink.
