@@ -43,10 +43,9 @@ On the home screen, the time sits behind folded paper. On the lock screen,
 paper-only mode leaves room for your phone's own clock. Available wallpaper
 placements depend on your device and its system picker.
 
-LIGHT AND DARK
+LIGHT PAPER
 
-Soft paper by day, ink-dark surroundings by night. Keep the appearance you prefer
-or follow your system theme.
+Each day opens on a soft paper backdrop with an ink-colored clock.
 
 YOUR YEAR BOOK
 
@@ -89,7 +88,7 @@ can hide an OEM lock clock, or that battery equivalence has been measured.
 | Screenshot 1 | Today with an approved fold | The available daily experience |
 | Screenshot 2 | Home-screen live wallpaper | Visible, readable clock depth on that tested device |
 | Screenshot 3 | Year Book | Real history, honest missed pages, no future previews |
-| Screenshot 4 | Light/dark views of the same approved geometry | Both variants ship |
+| Screenshot 4 | Light paper detail | Show an approved fold and its backdrop |
 | Screenshot 5 | Clock controls | The shown controls work on the tested device |
 
 The supplied artwork compositions and Gate 0 contact sheet are not real app

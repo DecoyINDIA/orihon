@@ -7,8 +7,6 @@ Capture the first two frames from the signed production build before submission.
 | 01-home.png | Folded paper on your home screen | Apply an approved launch fold through Orihon. Capture the actual launcher immediately after application on a supported physical phone. Use an uncluttered stock launcher page. Choose paper-only or the release-verified home default. | An origami wallpaper applied to an Android home screen. |
 | 02-preview.png | See the fold before you set it | Open the same fold in Today. Capture its preview and the Set as wallpaper action at a scroll position that shows both. If they remain separate on the reference phone, use the real system preview with its apply control and record that context. | The wallpaper preview with the control to set it on the phone. |
 | 03-depth-clock.png | The time, behind the paper | Optional. Select the live home mode normally and capture the actual home screen. Pick a naturally occurring minute with visible overlap and legible digits. Follow the production clock and device gates. | A folded shape overlaps part of Orihon’s clock on the Android home screen. |
-| 04-light.png | Light paper | Optional. Capture the approved fold in Light in Today or the live picker. Keep the same fold, framing and screen as the next shot. Verify both variants are delivered before using this pair. | An origami wallpaper against a light background. |
-| 05-dark.png | Dark paper | Optional. Switch to Dark using the real theme control and repeat the previous capture. | The same origami wallpaper against a dark background. |
 | 06-year-book.png | The folds you’ve opened | Optional. Capture genuine opened-page history accumulated through normal use on the test install. Use a release-confirmed Year Book state with approved art and future pages hidden as intended. | The Year Book shows opened folds and leaves future pages blank. |
 
 ## Capture and export
@@ -20,8 +18,7 @@ Capture the first two frames from the signed production build before submission.
 
 ## Engineering captures
 
-The paired candidate gallery shows the current Inline composition in both
-themes. Use it for art triage. The production shot list still calls for a signed
+The archived gallery shows the original paired Inline compositions. Capture all new screenshots from the standalone light app. Use it for art triage. The production shot list still calls for a signed
 build, approved folds and a physical phone.
 [Candidate contact sheet](../../content/cutout-review/paired-sample.jpg)
 

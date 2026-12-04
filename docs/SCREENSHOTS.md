@@ -1,4 +1,6 @@
-# Preview screen renders
+# Orihon light screen renders
+
+The captures below record the pre-split preview. Capture current screenshots with the light APK and Kozo/Ink interface. Settings now offers hemisphere, page order and reminders.
 
 For the current Inline wallpaper composition, see the
 [paired candidate contact sheet](../content/cutout-review/paired-sample.jpg)
@@ -48,7 +50,7 @@ horizontally; size, position and remaining controls continue below this viewport
 
 ## Settings
 
-The captured portion includes hemisphere, page order, theme and reminder controls.
+This pre-split capture includes the retired theme control.
 The Edition and composition-study sections are farther down the same screen.
 
 ![Settings screen](screenshots/settings.png)

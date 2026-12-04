@@ -5,7 +5,16 @@ Each completed task is validated, committed, and pushed separately. All work is
 traceable to [the canonical handoff](../CODEX_HANDOFF.md). Unverified external
 requirements remain open.
 
-## Paired cutout and Inline clock update
+## Standalone light app
+
+The Android package is `com.orihon.app`. The Compose palette uses Kozo and Ink.
+`BuildConfig.PAPER_VARIANT` selects the wallpaper, thumbnail and share artwork.
+The obsolete theme field is ignored on load and omitted from subsequent saves.
+The Inline clock defaults to Fraunces Light at 18% of the screen height. Content commands
+default to `--variant light`. [Split checks](../SPLIT_PLAN.md) record the current
+verification. The stock debug APK packages only the three light references.
+
+## Pre-split paired cutout and Inline clock update
 
 | Scope | Current status |
 |---|---|
