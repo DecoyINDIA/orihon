@@ -3,6 +3,40 @@
 Production release remains blocked by the
 [content, review and external acceptance requirements](RELEASE_GATES.md).
 
+## 4 December 2026 phone fixes review APK
+
+The private full Edition APK is `build/device-testing/orihon-0.1.0-artwork-review-2.apk`
+(`com.orihon.app.debug`, 322,151,963 bytes). Source commit
+[`9fd888b`](https://github.com/DecoyINDIA/orihon/commit/9fd888bf504b0ef6fd03acdb179b5131723c7560).
+
+- SHA-256 `70aa9151aeda05f111e3d8b10579f09cec93d9de6426626bea6763d75d932959`.
+- Android APK Signature Scheme v2 verified. The emulator's installed `base.apk`
+  returned the same SHA-256. The 366 subjects, 365 plates and 366 fold metadata
+  files match the previous full Edition review APK byte for byte.
+- The standard reference configuration passed all 57 core and 18 app JVM tests.
+  The three-fold reference sweep requires the stock reference assets. The
+  bundled full Edition APK was tested separately on Android.
+
+**Android 16 emulator, 320 × 640 dp portrait**
+
+| Fix | Result on the installed APK |
+|---|---|
+| Folded paper | Pass. Inspected Welcome, Today, Year Book, Clock and Settings for the shared folded icons, paper grain, creases and shadows. The full Edition subjects and plates passed the byte comparison above. |
+| Hemisphere | Pass. Fresh Sydney setup went straight from Welcome to wallpaper setup and saved South. Fresh UTC setup used North. Settings changed the almanac to North, which persisted after changing the zone to Auckland and relaunching. An in-place update with a prior-version settings fixture preserved South and completed onboarding. The APK declares no location permission. |
+| Clock fonts | Pass. IBM Plex Mono and Barlow Condensed rendered in the pinned preview and on the applied Home live wallpaper with no active network. The in-place update preserved Fraunces Italic from the prior-version fixture. |
+| Pinned preview | Pass at 100% and 200% system text size. Scrolled the controls to the bottom and changed Numeral colour to Vermilion. The preview kept its bounds and showed the change in the first captured frame, within half a second at both settings. Reset also updated the visible preview from the bottom of the panel. |
+
+Local screenshots for these checks are under `build/device-testing/phone-fixes/`.
+
+The two bundled font files contain distinct, nonempty glyphs for Latin digits
+0–9 and the colon. The [font source manifest](../app/src/main/res/raw/font_sources.txt)
+records the upstream SIL OFL 1.1 files and hashes. The new faces rely on Android's
+existing font fallback for localized non-Latin digits. Those combinations await
+visual verification.
+
+**Physical phone — unverified for all four fixes.** No physical Android device
+was connected. The artwork remains review material pending documented approval.
+
 ## 4 December 2026 full Edition review APK
 
 `build/device-testing/orihon-366-folds-review.apk` is a debug update for

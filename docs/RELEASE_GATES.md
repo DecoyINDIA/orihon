@@ -29,6 +29,12 @@ write failures, destination changes and offline live rotation. The Android 16
 emulator evidence covers Home live installation and rotation. Lock only and
 Both still need physical-device acceptance.
 
+The [phone fixes review APK](VERIFICATION.md#4-december-2026-phone-fixes-review-apk)
+passed the four review checks on an Android 16 emulator, including the last
+Clock control at 100% and 200% text and both bundled faces on the offline Home
+wallpaper. Physical-phone acceptance, non-Latin numeral rendering and art
+approval remain open.
+
 ## Content production starts with review
 
 AI-generated wallpaper studies and their 365-subject manifest live in
