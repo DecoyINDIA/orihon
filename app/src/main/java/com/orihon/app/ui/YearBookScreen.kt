@@ -86,9 +86,11 @@ fun YearBookScreen(repository: OrihonRepository, now: ZonedDateTime, onFold: (Fo
         }
         Row(Modifier.fillMaxWidth().paper(Kozo, PaperLevel.STOCK).crease().padding(horizontal = 8.dp)) {
             PaperAction(onWeekly, Modifier.weight(1f), style = PaperActionStyle.LINK) {
+                PaperIcon(R.drawable.paper_share)
                 Text(uiResources.getString(R.string.ui_share_this_week_035dd6))
             }
             PaperAction(onYear, Modifier.weight(1f), style = PaperActionStyle.LINK) {
+                PaperIcon(R.drawable.paper_share)
                 Text(uiResources.getString(R.string.ui_share_the_year_d3ff77))
             }
         }

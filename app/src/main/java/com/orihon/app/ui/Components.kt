@@ -12,6 +12,7 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.semantics.Role
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -63,21 +64,25 @@ fun PaperPreview(
     scene: WallpaperScene, now: ZonedDateTime, modifier: Modifier = Modifier,
     surface: WallpaperSurface = WallpaperSurface.PREVIEW,
     accessible: Boolean = true, animateLastCrease: Boolean = false,
-    renderHeight: Int = 1120, onUnfolded: () -> Unit = {},
+    renderWidth: Int = 720, renderHeight: Int = 1120, onUnfolded: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val inspecting = LocalInspectionMode.current
     val minute = if (scene.clock.layout == com.orihon.core.ClockLayout.NONE) 0 else now.toEpochSecond() / 60
-    val inspectionBitmap = if (inspecting) remember(scene, minute, surface, renderHeight) {
-        WallpaperRenderer(context).use { it.renderBitmap(720, renderHeight, scene, now, surface) }
+    val inspectionBitmap = if (inspecting) remember(scene, minute, surface, renderWidth, renderHeight) {
+        WallpaperRenderer(context).use { it.renderBitmap(renderWidth, renderHeight, scene, now, surface) }
     } else null
-    val bitmap = key(scene.subjectAssetPath) {
-        val rendered by produceState<Bitmap?>(null, scene, minute, surface, renderHeight) {
-            if (!inspecting) value = withContext(Dispatchers.Default) {
-                WallpaperRenderer(context).use { it.renderBitmap(720, renderHeight, scene, now, surface) }
+    val frame by rememberUpdatedState(Triple(scene, minute, surface))
+    val time by rememberUpdatedState(now)
+    val bitmap by produceState<Bitmap?>(null, context, scene.subjectAssetPath, renderWidth, renderHeight) {
+        if (!inspecting) WallpaperRenderer(context).use { renderer ->
+            snapshotFlow { frame }.collect { (currentScene, _, currentSurface) ->
+                val currentTime = time
+                value = withContext(Dispatchers.Default) {
+                    renderer.renderBitmap(renderWidth, renderHeight, currentScene, currentTime, currentSurface)
+                }
             }
         }
-        rendered
     }
     val description = listOf(scene.name, scene.fieldNote).filter { it.isNotBlank() }.joinToString(". ")
     val semantics = if (accessible) Modifier.semantics { contentDescription = description } else Modifier
@@ -173,7 +178,7 @@ fun SettingSection(title: String, content: @Composable ColumnScope.() -> Unit) {
         Eyebrow(title)
         content()
         Spacer(Modifier.height(4.dp))
-        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = .35f))
+        Box(Modifier.fillMaxWidth().height(2.dp).crease())
     }
 }
 
@@ -201,11 +206,17 @@ fun ChoiceRow(choices: List<String>, selected: Int, onSelect: (Int) -> Unit, ena
 
 @Composable
 fun SwitchRow(title: String, detail: String? = null, checked: Boolean, onChange: (Boolean) -> Unit, enabled: Boolean = true) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+        .toggleable(checked, enabled = enabled, role = Role.Switch, onValueChange = onChange)
+        .padding(vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(title, style = MaterialTheme.typography.bodyLarge)
             if (detail != null) Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Switch(checked = checked, onCheckedChange = onChange, enabled = enabled)
+        Box(Modifier.size(46.dp, 26.dp).paper(if (checked) Ink else Washi, PaperLevel.STOCK, grain = false)
+            .padding(3.dp), contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart) {
+            Box(Modifier.size(19.dp, 20.dp).paper(Leaf, folded = true, grain = false))
+        }
     }
 }

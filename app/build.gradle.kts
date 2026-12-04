@@ -66,7 +66,7 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
-            versionNameSuffix = if (artworkReviewDir == null) "-preview" else "-artwork-review"
+            versionNameSuffix = if (artworkReviewDir == null) "-preview" else "-artwork-review-2"
             buildConfigField("boolean", "REFERENCE_CONTENT", "true")
             buildConfigField("boolean", "ARTWORK_REVIEW", (artworkReviewDir != null).toString())
         }

@@ -33,11 +33,14 @@ fun Welcome(repository: OrihonRepository, now: ZonedDateTime, onStart: () -> Uni
         Column(Modifier.fillMaxWidth().heightIn(max = maximumHeight).padding(horizontal = 24.dp)) {
             Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                PaperIcon(R.drawable.nav_today)
                 Text(stringResource(R.string.ui_a_year_folded_686d24), style = MaterialTheme.typography.headlineLarge)
                 Text(stringResource(R.string.ui_welcome_intro))
                 if (!scene.contentMissing) {
-                    PaperPreview(scene.copy(clock = scene.clock.copy(layout = ClockLayout.NONE, label = FoldLabel.HIDE)),
-                        now, Modifier.fillMaxWidth().height(240.dp), animateLastCrease = true)
+                    Box(Modifier.fillMaxWidth().paper(Kozo, PaperLevel.STACK, folded = true).padding(12.dp)) {
+                        PaperPreview(scene.copy(clock = scene.clock.copy(layout = ClockLayout.NONE, label = FoldLabel.HIDE)),
+                            now, Modifier.fillMaxWidth().height(224.dp), animateLastCrease = true)
+                    }
                 }
                 if (repository.isReference() && !BuildConfig.ARTWORK_REVIEW) {
                     Text(stringResource(R.string.ui_this_preview_contains_three_composition_studies_final_d51202),

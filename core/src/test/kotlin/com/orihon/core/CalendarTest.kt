@@ -102,5 +102,9 @@ class CalendarTest {
         assertEquals(Hemisphere.SOUTH, Hemisphere.suggested(ZoneId.of("Australia/Sydney")))
         assertEquals(Hemisphere.SOUTH, Hemisphere.suggested(ZoneId.of("America/Sao_Paulo")))
         assertEquals(Hemisphere.NORTH, Hemisphere.suggested(ZoneId.of("Pacific/Honolulu")))
+        assertEquals(Hemisphere.SOUTH, Hemisphere.suggested(ZoneId.of("NZ")))
+        for (ambiguous in listOf("UTC", "+10:00", "Etc/GMT-10", "Africa/Nairobi", "America/Guayaquil", "Asia/Jakarta")) {
+            assertEquals(ambiguous, Hemisphere.NORTH, Hemisphere.suggested(ZoneId.of(ambiguous)))
+        }
     }
 }

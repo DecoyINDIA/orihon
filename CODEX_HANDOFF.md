@@ -89,7 +89,7 @@ Catalogue assignments are defaults from a documented rule set (`source/build_cat
 - **Fraunces** (SIL OFL): clock numerals, display, fold names (italic, light). Clock default weight 300, opsz max, tracking −3%.
 - **Instrument Sans** (SIL OFL): UI, labels. Labels use caps with +20% tracking at 11–13sp.
 - Bundle both fonts in the APK (offline-first). Variable versions preferred **[REC]**.
-- User-selectable clock faces: Fraunces Light, Fraunces Soft (SOFT axis 100), Instrument Sans Medium, Fraunces Italic. Fewer, better.
+- User-selectable clock faces: Fraunces Light, Fraunces Soft (SOFT axis 100), Instrument Sans Medium, Fraunces Italic, IBM Plex Mono Medium and Barlow Condensed Medium. The last two also use SIL OFL 1.1 and are bundled for offline use.
 
 ### 2.5 Marks **[MUST]**
 - **App icon**: a sheet of kami set as a diamond (origami's starting position) on sumi, its bottom corner folded up to show the coloured beni side. It reads as "paper, folded once": the first page turned. Files: `assets/icon_512.png` and `.svg`. Build the adaptive icon from the SVG (foreground = folded square, background = sumi). Provide a monochrome layer for themed icons.
@@ -164,7 +164,7 @@ folds/<edition>/<NNN>/
   - Same Edition and calendar year (1 Jan – 31 Dec). The Year Book spans the calendar year in both hemispheres.
   - The three anchors are pinned to the same dates in both: No. 001 on 1 Jan, the Leap Fold on 29 Feb, Arctic Tern on 31 Dec.
   - The other 363 folds are the Northern sequence rotated by half a year (`south_date` column).
-  - Hemisphere is chosen at onboarding and suggested from the timezone. No location permission.
+  - On first use, suggest a hemisphere from the device time-zone ID without location permission. Use North for ambiguous or unknown IDs. Keep the saved choice when the time zone changes. Settings offers both choices.
 - `field_note_draft` has 5 drafts (No. 001, 035, 060, 189, 366); 361 remain. `provenance` is empty [BLOCKER B5].
   - No note enters a build without a recorded primary source.
   - The CI check fails on an empty note or provenance for any fold inside the shipped window.
@@ -200,7 +200,7 @@ The depth clock uses light paper and defaults to Fraunces Light at 18% of the sc
 | Control | Range | Default |
 |---|---|---|
 | Layout | Stacked (HH over MM) / Inline (HH:MM) / Date only / None | **Inline** (amended 3 Dec 2026; was Stacked) |
-| Face | 4 faces (§2.4) | Fraunces Light |
+| Face | 6 faces (§2.4) | Fraunces Light |
 | Size | 60–140% | 100% |
 | Vertical position | Top band 8–45% of height, snapping to the safe zone | 18% |
 | Horizontal | Left / Centre / Right | Centre |
@@ -221,7 +221,7 @@ The depth clock uses light paper and defaults to Fraunces Light at 18% of the sc
 ### 6.1 Screens **[MUST]**
 1. **Today**: full-bleed fold with clock preview. Name, No., date, field note. Actions: Set as wallpaper · Share card · Year Book.
 2. **Year Book**: grid of folds lived so far (this Edition). Past days that were missed are shown as "creased" placeholders (available art can be opened). Future dates are blank pages with dates only.
-3. **Clock**: live preview on a device frame, with the §5.3 controls.
+3. **Clock**: a pinned live wallpaper preview and an independently scrolling panel for the §5.3 controls.
 4. **Settings**: Almanac / Shuffle, hemisphere, notification (one daily "Today's fold" at a chosen time, off by default), about/credits (designer credits per fold).
 
 ### 6.2 Welcome and optional setup **[MUST]**
@@ -229,8 +229,8 @@ The depth clock uses light paper and defaults to Fraunces Light at 18% of the sc
 1. First run opens a welcome sheet with **“A year, folded.”**, an introduction
    to the home-screen depth wallpaper and **Get started**. A bundled fold can
    animate its final crease. **Skip setup** goes directly to Today.
-2. Suggest the hemisphere from the device timezone and allow the user to change
-   it. **Continue** opens the wallpaper setup. The user can skip either step.
+2. **Get started** opens wallpaper setup. The device time-zone ID suggests
+   the initial almanac. The manual override is in Settings.
 3. Describe the wallpaper destinations supported by the device. The user can
    open the system picker or continue exploring. Save onboarding completion
    locally so normal relaunches open Today.

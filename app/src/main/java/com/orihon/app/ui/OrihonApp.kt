@@ -156,7 +156,7 @@ fun OrihonApp(repository: OrihonRepository) {
             Box(Modifier.fillMaxSize().paper(Kozo, PaperLevel.STOCK))
             Welcome(repository, now, onStart = { setupStarted = true }, onSkip = { repository.completeOnboarding() })
         } else if (!settings.onboarded) {
-            Onboarding(repository, now, onFinish = { repository.completeOnboarding() },
+            Onboarding(repository, now, onBack = { setupStarted = false }, onFinish = { repository.completeOnboarding() },
                 onSet = { if (repository.completeOnboarding()) liveWallpaper() })
         } else {
             Scaffold(containerColor = MaterialTheme.colorScheme.background,

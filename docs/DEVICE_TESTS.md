@@ -79,7 +79,7 @@ personal information from evidence before sharing it.
 
 1. Fresh install: verify **Get started**, **Continue** and **Skip setup** from
    the welcome and optional steps. Relaunch and check Today opens immediately.
-   Choose each hemisphere and verify its pinned dates.
+   Set each hemisphere in Settings and verify its pinned dates.
 2. Set a home live wallpaper through the system picker. Cancel the picker once;
    returning to Orihon must not falsely claim that wallpaper was applied.
 3. Set lock paper-only. Check with always-on display, screen-off/on, a secure

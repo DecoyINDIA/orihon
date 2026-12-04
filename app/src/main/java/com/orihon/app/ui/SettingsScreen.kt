@@ -10,6 +10,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -35,9 +36,12 @@ fun SettingsScreen(repository: OrihonRepository, reminders: ReminderScheduler, r
         PageHeader(uiResources.getString(R.string.ui_make_room_for_paper_56123f), uiResources.getString(R.string.ui_settings_74a883))
         Column(Modifier.padding(horizontal = 24.dp, vertical = 8.dp)) {
             SettingSection(uiResources.getString(R.string.ui_your_almanac_fcd8c3)) {
-                Text(uiResources.getString(R.string.ui_hemisphere_b787dd))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    PaperIcon(R.drawable.nav_settings)
+                    Text(uiResources.getString(R.string.ui_hemisphere_b787dd))
+                }
                 ChoiceRow(listOf(uiResources.getString(R.string.ui_north_43f853), uiResources.getString(R.string.ui_south_0dd2da)), settings.hemisphere.ordinal, { repository.hemisphere(Hemisphere.entries[it]) })
-                Text(uiResources.getString(R.string.ui_the_same_fold_on_the_same_day_8091d4), style = MaterialTheme.typography.bodySmall)
+                Text(uiResources.getString(R.string.ui_almanac_hemisphere_default), style = MaterialTheme.typography.bodySmall)
                 Text(uiResources.getString(R.string.ui_page_order_9a3fae))
                 ChoiceRow(listOf(uiResources.getString(R.string.ui_almanac_63556c), uiResources.getString(R.string.ui_shuffle_317cb3)), settings.rotation.ordinal, {
                     repository.rotation(RotationMode.entries[it])
@@ -46,7 +50,7 @@ fun SettingsScreen(repository: OrihonRepository, reminders: ReminderScheduler, r
             }
             SettingSection(uiResources.getString(R.string.ui_a_daily_reminder_4e96e9)) {
                 SwitchRow(uiResources.getString(R.string.ui_today_s_page_2d41c9), uiResources.getString(R.string.ui_one_reminder_a_day_at_the_time_04c364), reminder.enabled, onReminder)
-                OutlinedButton(onClick = {
+                PaperAction(style = PaperActionStyle.LEAF, onClick = {
                     TimePickerDialog(context, { _, hour, minute -> reminders.configure(reminder.enabled, hour, minute); onTimeChanged() },
                         reminder.hour, reminder.minute, android.text.format.DateFormat.is24HourFormat(context)).show()
                 }, modifier = Modifier.fillMaxWidth()) {

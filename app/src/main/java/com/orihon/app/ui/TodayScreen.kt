@@ -157,11 +157,13 @@ fun TodayScreen(
                         }
                     }
                     PaperAction(onYearBook, Modifier.fillMaxWidth(), style = PaperActionStyle.LINK) {
+                        PaperIcon(R.drawable.nav_year_book)
                         Text(stringResource(R.string.ui_open_your_year_book_029e25))
                     }
                     if (BuildConfig.ARTWORK_REVIEW) {
                         Text(stringResource(R.string.artwork_review_hint), Modifier.padding(8.dp), style = MaterialTheme.typography.bodySmall)
                         PaperAction({ repository.nextArtwork() }, Modifier.fillMaxWidth(), enabled = !busy, style = PaperActionStyle.LEAF) {
+                            PaperIcon(R.drawable.nav_today)
                             Text(stringResource(R.string.artwork_review_next))
                         }
                     }

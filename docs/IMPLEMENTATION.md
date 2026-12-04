@@ -5,53 +5,20 @@ Each completed task is validated, committed, and pushed separately. All work is
 traceable to [the canonical handoff](../CODEX_HANDOFF.md). Unverified external
 requirements remain open.
 
-## Next session: clock customization and navigation feedback
+## Phone review fixes
 
-Recorded 4 December 2026 from the user's phone screenshot and feedback. The
-clock preview and additional font choices are still open.
-
-1. **Keep the clock preview visible.** On the Clock customization page, pin the
-   live wallpaper preview while the settings below it scroll independently. Size
-   the preview and options area proportionately so the preview and several
-   controls are visible together, including on smaller screens. Preserve the
-   wallpaper's proportions and live updates as settings change; check the full
-   scroll range, system insets, accessibility and larger text. Currently
-   `ClockScreen.kt` scrolls the header, 240 × 374 dp preview and controls as
-   one column. The supplied screenshot shows the preview disappearing as the
-   settings are scrolled.
-2. **Bottom navigation icons implemented.** Today, Year Book, Clock and Settings
-   have original line icons above their labels. The existing ink selection
-   marker stays above the active tab, which exposes its selected state to
-   accessibility services. These Mobbin iOS references show labeled icons and a
-   distinct active tab. [5 Minute Journal](https://mobbin.com/screens/53d82095-a7b0-4fe0-b4d1-a13d8a5c2825) ·
-   [Wysa](https://mobbin.com/screens/540453e5-dd0e-4075-b8f8-6f1802582b72)
-3. **Offer more clock font choices.** Review the existing four choices—Fraunces
-   Light, Fraunces Soft, Instrument Sans Medium and Fraunces Italic—and propose
-   additional distinct, readable clock fonts. The current choices are wired in
-   `ClockScreen.kt`, `core/Clock.kt` and `WallpaperRenderer.kt`. Keep fonts
-   bundled for offline use, verify licences and numeral coverage, preserve
-   saved selections, and check preview and wallpaper rendering. The canonical
-   handoff §2.4 specifies the existing four faces as a MUST; reconcile any
-   additions with the brand owner and update that brief when approved.
-
-Validate the eventual changes on representative screen sizes and record actual
-device evidence separately; the screenshot is feedback, not proof of a fix.
-
-### Hemisphere setup feedback
-
-The user does not want to be asked to choose a Northern or Southern Hemisphere
-during setup. For the next session, investigate deriving the Almanac hemisphere
-automatically from the device time zone (for example, its time-zone ID), without
-location permission or a setup question. A UTC offset or abbreviation alone is
-not a reliable hemisphere indicator: time zones can share offsets across
-hemispheres, and a device time zone may not match the user's location. Decide and
-document a simple fallback for ambiguous or unavailable data, and check how time
-zone changes and existing saved choices should behave. Do not claim the inference
-is exact. Shuffle does not use the hemisphere's daily mapping.
-
-This is a requested change, not implemented. The canonical handoff currently
-requires a suggested and user-selectable hemisphere during onboarding (§6.2);
-reconcile that instruction with this newer user request when implementing it.
+- Welcome, Today, Year Book, Clock and Settings share the folded icon family,
+  grained paper surfaces, lit creases and offset shadows. Wallpaper subjects
+  and plates use the existing full Edition review pack.
+- First-run setup goes from Welcome directly to wallpaper setup. A recognized
+  Southern place ID suggests South. Equatorial, shared and unrecognized IDs
+  default to North. The choice is saved locally and remains editable in
+  Settings after travel, relaunch or an app update.
+- The two new offline clock faces are IBM Plex Mono Medium and Barlow Condensed
+  Medium. Preview and live wallpaper share the font mapping. Existing face IDs
+  and saved preferences carry forward.
+- Clock places the wallpaper in a fixed panel above the controls in portrait.
+  Wide layouts put the preview beside the controls. Only the controls scroll.
 
 ### Wallpaper setup and Apply audit
 
@@ -63,7 +30,7 @@ findings describe the existing flow and the changes needed before release.
 | Welcome and setup (`Welcome.kt`, `Onboarding.kt`) | **Skip setup** appears on both screens. The wallpaper step also offers **Explore Orihon first**, which uses the same finish action as **Skip setup** on that screen. **Set today’s fold** finishes onboarding and opens Android’s live picker directly. A user who skips setup or cancels the picker can be asked to set the wallpaper again on Today. |
 | Today (`TodayScreen.kt`, `OrihonApp.kt`) | **Set as wallpaper** stays visible even when Orihon’s live wallpaper is active. It opens an app sheet with three choices that mix destinations with rendering modes. The live Home choice can then open Android’s picker, where a destination can be asked again. With Orihon already live, the same choice refreshes the page without reopening the picker. Lock and Both set a static image directly, and Both can replace the live wallpaper on Home. |
 | Year Book fold detail (`OrihonApp.kt`) | **Set this fold as wallpaper** uses the live route directly and bypasses Today’s destination sheet. Picking a past fold is a distinct action. It can use the same Apply flow if it preserves the selected fold. |
-| Onboarding and Settings (`Onboarding.kt`, `SettingsScreen.kt`) | Both offer a hemisphere choice. The earlier feedback above calls for removing the setup question and deriving a default from the device time zone. |
+| Settings (`SettingsScreen.kt`) | The hemisphere override remains here. Welcome opens wallpaper setup directly. |
 | Today navigation (`TodayScreen.kt`, `OrihonApp.kt`) | **Open your Year Book** and the **Year Book** bottom tab open the same destination. Review whether the extra Today shortcut earns its space. The artwork review build’s **Next wallpaper** and Home double-tap are debug controls for cycling artwork, separate from Apply. |
 
 #### Apply correctness
@@ -156,7 +123,7 @@ Physical launcher checks and production artwork approval remain open.
 
 The upfront Google Play purchase replaces the Edition purchase and restore flow
 from tasks 03, 06 and 08. The first-run welcome reuses the old bottom sheet and
-leads to optional hemisphere and wallpaper setup. The existing local onboarding
+leads to optional wallpaper setup. The existing local onboarding
 flag survives an app update and normal relaunch. All installed content and
 features open offline. The [pricing worksheet and publisher checklist](PLAY_PAID_DOWNLOAD.md)
 cover the future store configuration.

@@ -62,6 +62,8 @@ class WallpaperRenderer(
         ClockFace.FRAUNCES_SOFT to context.resources.getFont(R.font.fraunces_soft),
         ClockFace.INSTRUMENT_MEDIUM to context.resources.getFont(R.font.instrument_medium),
         ClockFace.FRAUNCES_ITALIC to context.resources.getFont(R.font.fraunces_light_italic),
+        ClockFace.IBM_PLEX_MONO to context.resources.getFont(R.font.ibm_plex_mono_medium),
+        ClockFace.BARLOW_CONDENSED to context.resources.getFont(R.font.barlow_condensed_medium),
     )
     private var layerKey: LayerKey? = null
     private var backgroundKey: BackgroundKey? = null

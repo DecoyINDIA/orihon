@@ -11,26 +11,35 @@ enum class Hemisphere {
     NORTH, SOUTH;
 
     companion object {
-        /** A suggestion only. Some timezones span the equator; onboarding always allows a choice. */
-        fun suggested(zone: ZoneId): Hemisphere {
-            val id = zone.id
-            val southern = id.startsWith("Australia/") || id.startsWith("America/Argentina/") || id in setOf(
-                "Pacific/Auckland", "Pacific/Chatham", "Pacific/Fiji", "Pacific/Tongatapu", "Pacific/Noumea",
-                "Pacific/Tahiti", "Pacific/Gambier", "Pacific/Pitcairn", "Pacific/Apia", "Pacific/Pago_Pago",
-                "Pacific/Rarotonga", "Pacific/Galapagos", "Pacific/Marquesas", "Pacific/Port_Moresby",
-                "Pacific/Guadalcanal", "Pacific/Efate", "Indian/Mauritius", "Indian/Reunion", "Indian/Antananarivo",
-                "Indian/Mahe", "Indian/Christmas", "Indian/Cocos", "Indian/Comoro", "Indian/Mayotte",
-                "Africa/Johannesburg", "Africa/Windhoek", "Africa/Maseru", "Africa/Mbabane", "Africa/Maputo",
-                "Africa/Gaborone", "Africa/Harare", "Africa/Lusaka", "Africa/Lubumbashi", "Africa/Dar_es_Salaam",
-                "Africa/Kigali", "Africa/Bujumbura", "Africa/Blantyre", "Africa/Nairobi", "Africa/Luanda",
-                "America/Sao_Paulo", "America/Campo_Grande", "America/Cuiaba", "America/Bahia",
-                "America/Fortaleza", "America/Recife", "America/Maceio", "America/Araguaina", "America/Belem",
-                "America/Santarem", "America/Manaus", "America/Porto_Velho", "America/Rio_Branco",
-                "America/Santiago", "America/Punta_Arenas", "America/Lima", "America/La_Paz",
-                "America/Asuncion", "America/Montevideo", "America/Guayaquil", "Antarctica/McMurdo",
-            )
-            return if (southern) SOUTH else NORTH
+        // Use place IDs only. Shared, equatorial and unknown zones fall back to the North almanac.
+        fun suggested(zone: ZoneId): Hemisphere = when {
+            zone.id.startsWith("Australia/") || zone.id.startsWith("America/Argentina/") -> SOUTH
+            zone.id in southernZones -> SOUTH
+            else -> NORTH
         }
+
+        private val southernZones = setOf(
+            "NZ", "NZ-CHAT", "Brazil/East", "Brazil/Acre", "Chile/Continental", "Chile/EasterIsland",
+            "Pacific/Auckland", "Pacific/Chatham", "Pacific/Fiji", "Pacific/Tongatapu", "Pacific/Noumea",
+            "Pacific/Tahiti", "Pacific/Gambier", "Pacific/Pitcairn", "Pacific/Apia", "Pacific/Pago_Pago",
+            "Pacific/Rarotonga", "Pacific/Marquesas", "Pacific/Port_Moresby", "Pacific/Bougainville",
+            "Pacific/Guadalcanal", "Pacific/Efate", "Pacific/Easter", "Pacific/Norfolk", "Pacific/Niue",
+            "Pacific/Fakaofo", "Pacific/Wallis", "Pacific/Funafuti", "Indian/Mauritius", "Indian/Reunion",
+            "Indian/Antananarivo", "Indian/Mahe", "Indian/Christmas", "Indian/Cocos", "Indian/Comoro", "Indian/Mayotte",
+            "Africa/Johannesburg", "Africa/Windhoek", "Africa/Maseru", "Africa/Mbabane", "Africa/Maputo",
+            "Africa/Gaborone", "Africa/Harare", "Africa/Lusaka", "Africa/Lubumbashi", "Africa/Dar_es_Salaam",
+            "Africa/Kigali", "Africa/Bujumbura", "Africa/Blantyre", "Africa/Luanda",
+            "America/Sao_Paulo", "America/Campo_Grande", "America/Cuiaba", "America/Bahia",
+            "America/Fortaleza", "America/Recife", "America/Maceio", "America/Araguaina",
+            "America/Porto_Velho", "America/Rio_Branco",
+            "America/Santiago", "America/Punta_Arenas", "America/Coyhaique", "America/Lima", "America/La_Paz",
+            "America/Asuncion", "America/Montevideo", "Atlantic/Stanley",
+            "Antarctica/McMurdo", "Antarctica/Casey", "Antarctica/Davis", "Antarctica/DumontDUrville",
+            "Antarctica/Mawson", "Antarctica/Palmer", "Antarctica/Rothera", "Antarctica/Syowa",
+            "Antarctica/Troll", "Antarctica/Vostok", "Antarctica/Macquarie",
+            "America/Buenos_Aires", "America/Cordoba", "America/Mendoza", "America/Rosario",
+            "America/Jujuy", "America/Catamarca",
+        )
     }
 }
 

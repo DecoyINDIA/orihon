@@ -1,6 +1,7 @@
 package com.orihon.app.ui
 
 import android.graphics.Bitmap
+import android.os.Build
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -14,6 +15,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
@@ -68,9 +70,18 @@ internal fun Modifier.paper(
         lineTo(w - corner, corner)
         close()
     }
+    val softShadow = if (edge > 0f && Build.VERSION.SDK_INT >= 28) {
+        android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            color = tone.toArgb()
+            setShadowLayer(edge * 1.45f, edge * .48f, edge * .84f, Contact.copy(alpha = .33f).toArgb())
+        }
+    } else null
     onDrawBehind {
         if (edge > 0f) {
-            drawRect(Contact.copy(alpha = .19f), Offset(edge, edge + corner), Size(w, (h - corner).coerceAtLeast(0f)))
+            if (softShadow != null) drawIntoCanvas { canvas ->
+                canvas.nativeCanvas.drawPath(face.asAndroidPath(), softShadow)
+            }
+            drawLine(Contact.copy(alpha = .32f), Offset(w, corner + edge), Offset(w, h), edge * .65f)
             drawRect(CutEdge, Offset(1.dp.toPx(), h), Size(w, edge * .57f))
         }
         clipPath(face) {
@@ -82,7 +93,10 @@ internal fun Modifier.paper(
             }
         }
         if (folded) {
-            drawPath(flap, Washi)
+            drawPath(flap, Brush.linearGradient(
+                listOf(Leaf, Washi, CutEdge), start = Offset(w - corner, 0f), end = Offset(w, corner),
+            ))
+            if (grain) clipPath(flap) { drawRect(fibreBrush) }
             drawLine(Contact.copy(alpha = .31f), Offset(w - corner, corner), Offset(w, corner), 1.dp.toPx())
         }
     }

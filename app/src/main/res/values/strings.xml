@@ -8,4 +8,6 @@
   <string name="notification_channel_description">One optional reminder at your chosen time.</string>
   <string name="notification_title">Today’s page is ready.</string>
   <string name="notification_body">Open Orihon to see it.</string>
+    <string name="ui_almanac_hemisphere_default">Orihon suggests an almanac from your phone’s time zone at setup. You can change it here.</string>
+    <string name="ui_additional_clock_font_credits">IBM Plex Mono by IBM and Barlow Condensed by the Barlow Project Authors. Both use the SIL Open Font License 1.1.</string>
 </resources>
