@@ -5,17 +5,19 @@ OEM wallpaper behaviour, battery use and accessibility.
 
 ## Artwork review on a phone
 
-Install `build/device-testing/orihon-artwork-review.apk`. It uses the same
+Install `build/device-testing/orihon-366-folds-review.apk`. It uses the same
 debug package as the earlier phone preview. Open **Today** and tap **Next
 wallpaper** to advance in catalogue order. Set the home live wallpaper, then
 double-tap an empty spot on Home to advance there too. The two controls share
 the selected fold. **Next wallpaper** also works when a launcher intercepts
-the gesture. The selection wraps after No. 366 and skips No. 060, which has
-no source artwork.
+the gesture. The selection includes No. 060 and wraps after No. 366.
 
-Build the review APK from the local cutouts with
-`./gradlew :app:assembleDebug -Porihon.artworkReviewDir=build/cutout-verified`.
-It bundles the 365 light studies as candidate cutouts and paper plates.
+Build the review APK with
+`./gradlew :app:assembleDebug "-Porihon.artworkReviewDir=build/navigation-review/full-edition"`.
+This local pack stages the 365 candidate cutouts and plates from
+`build/cutout-verified`, plus the procedural Red-eyed Tree Frog's light subject
+and metadata from `build/cutout-f-verifier/content/gate0/folds/2028/060`.
+The frog uses Orihon's default paper backdrop. The APK is for artwork review.
 Daily rotation and release acceptance have their own tests below.
 
 ## First pass on a phone

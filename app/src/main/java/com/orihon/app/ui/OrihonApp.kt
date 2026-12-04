@@ -12,15 +12,24 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.core.view.WindowCompat
@@ -157,16 +166,7 @@ fun OrihonApp(repository: OrihonRepository) {
                     Surface(tonalElevation = 0.dp) {
                         Column(Modifier.navigationBarsPadding()) {
                             HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = .25f))
-                            Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 7.dp)) {
-                                listOf(uiResources.getString(R.string.ui_today_2b065c), uiResources.getString(R.string.ui_year_book_806c08), uiResources.getString(R.string.ui_clock_93ff92), uiResources.getString(R.string.ui_settings_74a883)).forEachIndexed { index, title ->
-                                    TextButton(onClick = { tab = index }, modifier = Modifier.weight(1f).heightIn(min = 52.dp)) {
-                                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                            Box(Modifier.width(16.dp).height(2.dp).background(if (tab == index) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.background))
-                                            Text(title, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
-                                        }
-                                    }
-                                }
-                            }
+                            BottomTabs(tab, onSelect = { tab = it })
                         }
                     }
                 }) { padding ->
@@ -217,6 +217,46 @@ fun OrihonApp(repository: OrihonRepository) {
                         if (repository.isPrelude(now.toLocalDate())) com.orihon.core.Hemisphere.NORTH else settings.hemisphere)) }, enabled = entry.artAvailable && !busy, modifier = Modifier.fillMaxWidth()) { Text(uiResources.getString(R.string.ui_share_this_fold_cbce7c)) }
                     Spacer(Modifier.height(24.dp))
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BottomTabs(selectedTab: Int, onSelect: (Int) -> Unit) {
+    val tabs = listOf(
+        R.string.ui_today_2b065c to R.drawable.nav_today,
+        R.string.ui_year_book_806c08 to R.drawable.nav_year_book,
+        R.string.ui_clock_93ff92 to R.drawable.nav_clock,
+        R.string.ui_settings_74a883 to R.drawable.nav_settings,
+    )
+    val resources = LocalContext.current.resources
+    val ink = MaterialTheme.colorScheme.onSurface
+    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).selectableGroup()) {
+        tabs.forEachIndexed { index, (label, icon) ->
+            val selected = selectedTab == index
+            val color = if (selected) ink else ink.copy(alpha = .72f)
+            val title = resources.getString(label)
+            Column(
+                modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 60.dp)
+                    .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(index) })
+                    .padding(vertical = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.Top),
+            ) {
+                Box(Modifier.size(width = 16.dp, height = 2.dp)
+                    .background(if (selected) ink else Color.Transparent))
+                Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(24.dp), tint = color)
+                Text(
+                    title,
+                    color = color,
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
+                    textAlign = TextAlign.Center,
+                    maxLines = if (title.any(Char::isWhitespace)) 2 else 1,
+                    overflow = TextOverflow.Ellipsis,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 12.sp),
+                )
             }
         }
     }

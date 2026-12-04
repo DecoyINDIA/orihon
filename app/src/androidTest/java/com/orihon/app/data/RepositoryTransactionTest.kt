@@ -40,7 +40,8 @@ class RepositoryTransactionTest {
     @Test fun artworkReviewCyclesThroughInstalledFoldsAndPersistsThePreview() {
         assumeTrue(BuildConfig.ARTWORK_REVIEW)
         val review = OrihonRepository(context, installedFoldIds = setOf(1, 59, 60, 61, 366))
-        for (expected in listOf(59, 61, 366, 1)) {
+        // Older packs omit the leap fold. The full review pack visits it between 059 and 061.
+        for (expected in listOf(59, 60, 61, 366, 1).filter { it != 60 || it in review.availableIds }) {
             review.nextArtwork()
             assertEquals(expected, review.todayContent()!!.fold.number)
             assertEquals(expected, review.wallpaperScene(ZonedDateTime.now(), WallpaperSurface.HOME).foldNo)

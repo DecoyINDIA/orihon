@@ -3,6 +3,22 @@
 Production release remains blocked by the
 [content, review and external acceptance requirements](RELEASE_GATES.md).
 
+## 4 December 2026 full Edition review APK
+
+`build/device-testing/orihon-366-folds-review.apk` is a debug update for
+`com.orihon.app.debug` (322,273,547 bytes). Its SHA-256 is
+`104371830beecc62b2418a53355d79190f0b6f0358a112cc462f5050512eab96`.
+Android's v2 APK signature verified. All 366 light subject hashes and the
+365 study plate hashes match the packaged candidate metadata. The existing
+procedural Red-eyed Tree Frog (No. 060) uses the default paper backdrop.
+
+The APK installed over the preceding artwork review build on an API 36
+emulator. Two targeted instrumentation tests passed. They cover switching all
+four tabs, selection after Activity recreation, and artwork-review cycling
+through No. 060, persistence and wraparound. The tab labels and icons were
+visually checked at 100% and 200% system font size on a 320 dp-wide emulator.
+Physical-device acceptance and production artwork approval remain open.
+
 ## 4 December 2026 artwork review APK
 
 `build/device-testing/orihon-artwork-review.apk` is a debug update for

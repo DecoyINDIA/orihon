@@ -7,8 +7,8 @@ requirements remain open.
 
 ## Next session: clock customization and navigation feedback
 
-Recorded 4 December 2026 from the user's phone screenshot and feedback. These
-are requested changes, not implemented or verified outcomes.
+Recorded 4 December 2026 from the user's phone screenshot and feedback. The
+clock preview and additional font choices are still open.
 
 1. **Keep the clock preview visible.** On the Clock customization page, pin the
    live wallpaper preview while the settings below it scroll independently. Size
@@ -19,13 +19,12 @@ are requested changes, not implemented or verified outcomes.
    `ClockScreen.kt` scrolls the header, 240 × 374 dp preview and controls as
    one column. The supplied screenshot shows the preview disappearing as the
    settings are scrolled.
-2. **Add bottom navigation icons.** Find relevant bottom-navigation examples on
-   Mobbin in the next session and use them to guide a cohesive, legible icon for
-   each of Today, Year Book, Clock and Settings. Retain clear labels and selected
-   state, and check touch targets and accessibility. The present navigation in
-   `OrihonApp.kt` has text labels and a selection line, but no icons. Mobbin
-   provides interface references; verify the source and licence of any icon
-   assets before use. No Mobbin references or icons have been selected yet.
+2. **Bottom navigation icons implemented.** Today, Year Book, Clock and Settings
+   have original line icons above their labels. The existing ink selection
+   marker stays above the active tab, which exposes its selected state to
+   accessibility services. These Mobbin iOS references show labeled icons and a
+   distinct active tab. [5 Minute Journal](https://mobbin.com/screens/53d82095-a7b0-4fe0-b4d1-a13d8a5c2825) ·
+   [Wysa](https://mobbin.com/screens/540453e5-dd0e-4075-b8f8-6f1802582b72)
 3. **Offer more clock font choices.** Review the existing four choices—Fraunces
    Light, Fraunces Soft, Instrument Sans Medium and Fraunces Italic—and propose
    additional distinct, readable clock fonts. The current choices are wired in
@@ -133,10 +132,10 @@ verification. The stock debug APK packages only the three light references.
 ## Phone artwork review
 
 `orihon.artworkReviewDir` selects a local cutout pack for the artwork review
-debug build. The pack used for phone testing contains the 365 light subject
-layers and paper plates derived from the originals. The missing No. 060 is
-skipped. Today and the live wallpaper share one persisted selection. The
-Today button and Home double-tap advance it in catalogue order and wrap at
+debug build. The full Edition pack contains 365 light study cutouts with their
+plates and the existing procedural No. 060 Red-eyed Tree Frog candidate with
+the plain paper backdrop. Today and the live wallpaper share one persisted
+selection. The Today button and Home double-tap advance it in catalogue order and wrap at
 the end without creating Year Book history. Android 16 emulator evidence
 is in [Verification](VERIFICATION.md#4-december-2026-artwork-review-apk).
 Physical launcher checks and production artwork approval remain open.

@@ -38,8 +38,10 @@ amended to allow them as a source for final art through the
 [cutout route](ART_CUTOUT_BRIEF.md). The pipeline reconstructs a separate subject
 and paper plate from each theme study. Rights, foldability and production
 suitability remain unverified.
-The 365-pair study library omits catalogue No. 060, the leap-day fold. The full Edition
-still requires all 366 subjects. The source generator, generator terms and designer
+The 365-pair study library omits catalogue No. 060, the leap-day fold. The debug
+review APK uses the existing procedural candidate to let reviewers see all 366
+subjects. The full Edition still requires approval for every shipped subject.
+The study source generator, generator terms and designer
 remain unrecorded; no rights or art approval has been granted. Verify the current
 Google Play AI-generated-content policy at submission time.
 
