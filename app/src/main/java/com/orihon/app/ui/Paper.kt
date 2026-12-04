@@ -14,6 +14,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -160,3 +161,9 @@ internal fun PaperSheet(
     }
 }
 
+
+/** Visible action labels supply semantics when a glyph accompanies text. */
+@Composable
+internal fun PaperIcon(icon: Int, description: String? = null, modifier: Modifier = Modifier, tint: Color = LocalContentColor.current) {
+    Icon(painterResource(icon), description, modifier.size(24.dp), tint)
+}

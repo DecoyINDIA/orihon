@@ -143,9 +143,11 @@ fun TodayScreen(
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
                     if (entry?.artAvailable == true) {
                         PaperAction(onClick = { onPreview(scene) }, modifier = Modifier.fillMaxWidth(), style = PaperActionStyle.LEAF) {
+                            PaperIcon(R.drawable.paper_expand)
                             Text(stringResource(R.string.ui_preview_artwork))
                         }
                         PaperAction(onShare, Modifier.fillMaxWidth(), enabled = !busy, style = PaperActionStyle.LINK) {
+                            PaperIcon(R.drawable.paper_share)
                             Text(stringResource(if (busy) R.string.ui_preparing_your_page_4339de else R.string.ui_share_this_fold_cbce7c))
                         }
                     }
@@ -164,6 +166,7 @@ fun TodayScreen(
         Box(Modifier.fillMaxWidth().paper(Kozo, PaperLevel.STOCK).crease().padding(horizontal = 16.dp, vertical = 7.dp)) {
             PaperAction(onSet, Modifier.fillMaxWidth().heightIn(min = 50.dp),
                 enabled = entry?.artAvailable == true && !busy && status == PageStatus.READY) {
+                PaperIcon(R.drawable.paper_apply)
                 Text(stringResource(R.string.ui_set_as_wallpaper_299fde))
             }
         }

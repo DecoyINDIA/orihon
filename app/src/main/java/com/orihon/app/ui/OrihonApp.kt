@@ -260,7 +260,7 @@ private fun BottomTabs(selectedTab: Int, onSelect: (Int) -> Unit) {
             ) {
                 Box(Modifier.size(width = 16.dp, height = 2.dp)
                     .background(if (selected) ink else Color.Transparent))
-                Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(24.dp), tint = color)
+                PaperIcon(icon, tint = color)
                 Text(
                     title,
                     color = color,
