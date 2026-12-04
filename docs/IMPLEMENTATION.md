@@ -38,6 +38,22 @@ are requested changes, not implemented or verified outcomes.
 Validate the eventual changes on representative screen sizes and record actual
 device evidence separately; the screenshot is feedback, not proof of a fix.
 
+### Hemisphere setup feedback
+
+The user does not want to be asked to choose a Northern or Southern Hemisphere
+during setup. For the next session, investigate deriving the Almanac hemisphere
+automatically from the device time zone (for example, its time-zone ID), without
+location permission or a setup question. A UTC offset or abbreviation alone is
+not a reliable hemisphere indicator: time zones can share offsets across
+hemispheres, and a device time zone may not match the user's location. Decide and
+document a simple fallback for ambiguous or unavailable data, and check how time
+zone changes and existing saved choices should behave. Do not claim the inference
+is exact. Shuffle does not use the hemisphere's daily mapping.
+
+This is a requested change, not implemented. The canonical handoff currently
+requires a suggested and user-selectable hemisphere during onboarding (§6.2);
+reconcile that instruction with this newer user request when implementing it.
+
 ## Standalone light app
 
 The Android package is `com.orihon.app`. The Compose palette uses Kozo and Ink.
