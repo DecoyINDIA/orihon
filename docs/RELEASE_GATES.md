@@ -21,6 +21,13 @@ artifact hashes and their limits are recorded in [Verification](VERIFICATION.md)
 | Name and commercial | [Preliminary primary-source research](COMMERCIAL_RESEARCH.md) records an Indian comparator price and a software-name collision lead | Founder and counsel naming and trademark decisions, name recall, keyword baseline and measurement of actual buyer response |
 | Store and publisher | [Google Play launch package](../release/google-play/README.md) is the first launch priority. English (India) copy and brand exports are prepared, and debug captures are retained as evidence | Approved artwork in the signed build and production phone captures, verified support contact/public policy, final Data safety/SDK review, developer-account requirements and approval before Console submission |
 
+The [wallpaper Apply audit](IMPLEMENTATION.md#wallpaper-setup-and-apply-audit)
+records repeated prompts and inconsistent destination choices. Before release,
+verify the simplified flow for first apply, cancellation, destination changes
+and automatic live rotation across the device matrix. Home live picker and
+rotation evidence from the emulator does not establish Lock only or Both
+behavior on physical devices.
+
 ## Content production starts with review
 
 AI-generated wallpaper studies and their 365-subject manifest live in

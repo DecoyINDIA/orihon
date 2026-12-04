@@ -54,6 +54,40 @@ This is a requested change, not implemented. The canonical handoff currently
 requires a suggested and user-selectable hemisphere during onboarding (§6.2);
 reconcile that instruction with this newer user request when implementing it.
 
+### Wallpaper setup and Apply audit
+
+Reviewed the Android UI, wallpaper service and repository. The findings below
+describe the current code. The simplified flow is a request for the next session.
+
+| Where | What repeats or diverges today |
+|---|---|
+| Welcome and setup (`Welcome.kt`, `Onboarding.kt`) | **Skip setup** appears on both screens. The wallpaper step also offers **Explore Orihon first**, which uses the same finish action as **Skip setup** on that screen. **Set today’s fold** finishes onboarding and opens Android’s live picker directly. A user who skips setup or cancels the picker can be asked to set the wallpaper again on Today. |
+| Today (`TodayScreen.kt`, `OrihonApp.kt`) | **Set as wallpaper** stays visible even when Orihon’s live wallpaper is active. It opens an app sheet with three choices that mix destinations with rendering modes. The live Home choice can then open Android’s picker, where a destination can be asked again. With Orihon already live, the same choice refreshes the page without reopening the picker. Lock and Both set a static image directly, and Both can replace the live wallpaper on Home. |
+| Year Book fold detail (`OrihonApp.kt`) | **Set this fold as wallpaper** uses the live route directly and bypasses Today’s destination sheet. Picking a past fold is a distinct action. It can use the same Apply flow if it preserves the selected fold. |
+| Onboarding and Settings (`Onboarding.kt`, `SettingsScreen.kt`) | Both offer a hemisphere choice. The earlier feedback above calls for removing the setup question and deriving a default from the device time zone. |
+| Today navigation (`TodayScreen.kt`, `OrihonApp.kt`) | **Open your Year Book** and the **Year Book** bottom tab open the same destination. Review whether the extra Today shortcut earns its space. The artwork review build’s **Next wallpaper** and Home double-tap are debug controls for cycling artwork, separate from Apply. |
+
+Use one **Apply** action when Orihon needs to be installed as wallpaper, when
+the user changes its destination, or when they explicitly choose a past fold.
+Reveal **Home only**, **Lock only** and **Both** after tapping Apply. Use one
+shared flow and give each destination choice a single owner. Android’s public
+[live wallpaper intent](https://developer.android.com/reference/android/app/WallpaperManager#ACTION_CHANGE_LIVE_WALLPAPER)
+opens a system preview for confirmation and takes the wallpaper component as
+input. Check the available destinations on supported devices before promising
+that all three can be applied directly. Keep the Home depth clock and the
+paper-only lock presentation where supported, with a clear indication if a
+route sets a static image that will stay on the same fold.
+
+Once Orihon’s live wallpaper is active, new available daily folds already
+render automatically on the live surface. Remove the routine Apply prompt from
+Today in that state and keep a single place to change the destination. Verify
+first apply, skipping setup, cancelling and retrying, each supported destination,
+and an offline day change. Check that Lock only preserves Home, Both provides the
+behavior its label promises, and archive selection or picker cancellation does
+not accidentally consume a Shuffle draw. Existing Android 16 emulator evidence
+covers the Home live picker and automatic rotation. See [Verification](VERIFICATION.md)
+and [Release gates](RELEASE_GATES.md).
+
 ## Standalone light app
 
 The Android package is `com.orihon.app`. The Compose palette uses Kozo and Ink.
