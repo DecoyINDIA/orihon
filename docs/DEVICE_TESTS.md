@@ -5,20 +5,17 @@ OEM wallpaper behaviour, battery use and accessibility.
 
 ## Artwork review on a phone
 
-Install `build/device-testing/orihon-366-folds-review.apk`. It uses the same
+Install `build/device-testing/orihon-0.1.0-gallery-review.apk`. It uses the same
 debug package as the earlier phone preview. Open **Today** and tap **Next
 wallpaper** to advance in catalogue order. Set the home live wallpaper, then
 double-tap an empty spot on Home to advance there too. The two controls share
 the selected fold. **Next wallpaper** also works when a launcher intercepts
 the gesture. The selection includes No. 060 and wraps after No. 366.
 
-Build the review APK with
-`./gradlew :app:assembleDebug "-Porihon.artworkReviewDir=build/navigation-review/full-edition"`.
-This local pack stages the 365 candidate cutouts and plates from
-`build/cutout-verified`, plus the procedural Red-eyed Tree Frog's light subject
-and metadata from `build/cutout-f-verifier/content/gate0/folds/2028/060`.
-The frog uses Orihon's default paper backdrop. The APK is for artwork review.
-Daily rotation and release acceptance have their own tests below.
+The [artwork audit](ARTWORK_REVIEW.md#assemble-the-private-artwork-review-apk)
+records how to rebuild the private review APK from the 365 verified local
+cutouts and the tracked Red-eyed Tree Frog candidate and plate. Daily rotation
+and release acceptance have their own tests below.
 
 ## First pass on a phone
 
@@ -153,3 +150,17 @@ Attach the filled matrix, raw measurements, screenshots, instrumented-test XML,
 content report, Play storefront results and exact signed artifact hash to the release.
 If any gate is pending, record its owner and next action. Do not replace missing
 measurements with a subjective score or a claim that an emulator proves every OEM.
+## Gallery Plate follow-through
+
+Use the [exact Gallery Plate review APK](VERIFICATION.md#4-december-2026-gallery-plate-review-apk).
+Start with Common Raven on Home and a separate Lock image to reproduce the
+surface split from the [clock investigation](evidence/clock-lifecycle.md).
+Lock and unlock repeatedly. Score a frame after the launcher visibly regains
+focus, and record whether the time is present before the next minute. Repeat
+with shared live Home and Lock surfaces where available. Include a restart,
+return from Settings and a local midnight change on the stock calendar build.
+
+On the same phone, compare Preview and applied Home with the same fold,
+clock and framing. Change vertical position and zoom separately and together,
+relaunch, then reset. At 200% text confirm both pinned Today actions are
+readable and the pinned Clock preview remains visible while controls scroll.

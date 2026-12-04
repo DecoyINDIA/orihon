@@ -61,3 +61,14 @@ recipient of System UI's `USER_PRESENT` on the fixed build.
 Physical OEM testing is a release gate. The emulator verifies one Android
 build and launcher. Manufacturers control wallpaper visibility, unlock
 transitions, and Lock wallpaper support.
+
+## Integrated Gallery Plate APK
+
+The [delivered APK](../VERIFICATION.md#4-december-2026-gallery-plate-review-apk)
+installed Orihon through the real picker on the Android 16 emulator. Android
+reported the dedicated Home engine and an independent static Lock surface.
+The repeated final-APK sequence was interrupted by the emulator stalling in
+the transition from Keyguard to launcher. Those intermediate frames were
+excluded from the result. The 20 settled passes above belong to the isolated
+clock-fix build. Final-APK repeat testing and the report on the original
+phone remain open.

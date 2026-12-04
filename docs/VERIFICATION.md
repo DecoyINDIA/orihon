@@ -37,6 +37,13 @@ installed `base.apk` returned the same hash.
   pinned preview. The preceding integrated build also exercised relaunch and
   reset in the UI. The host renderer regression checked exact reset, clock
   geometry and a stationary paper pixel at a controlled clock time.
+- The preceding integrated build ran at 200% text and kept the Clock preview
+  pinned while the controls scrolled. That inspection found a wrapped Preview
+  label on Today. The delivered source widens the action and uses one line.
+  The earlier capture does not establish final 200% acceptance.
+- The companion instrumentation APK built and installed. Android's activity
+  and UI automation commands stopped responding during the final-device run.
+  There is no completed instrumentation report for the delivered build.
 
 The debug APK uses review navigation. The stock development target is still
 available for calendar and state tests. The production content review, a
