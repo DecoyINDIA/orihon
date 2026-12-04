@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -150,8 +151,9 @@ fun TodayScreen(
             Row(Modifier.widthIn(max = 520.dp).fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (entry?.artAvailable == true) {
-                    PaperAction(onClick = { onPreview(scene) }, modifier = Modifier.weight(1f), style = PaperActionStyle.LINK) {
-                        Text(stringResource(R.string.ui_preview_short))
+                    PaperAction(onClick = { onPreview(scene) }, modifier = Modifier.weight(1.3f), style = PaperActionStyle.LINK) {
+                        Text(stringResource(R.string.ui_preview_short), maxLines = 1,
+                            autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = 14.sp))
                     }
                 }
                 PaperAction(onSet, Modifier.weight(1.8f).heightIn(min = 50.dp),

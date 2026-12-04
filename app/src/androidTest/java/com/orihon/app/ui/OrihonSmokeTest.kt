@@ -20,7 +20,6 @@ class OrihonSmokeTest {
         if (compose.onAllNodesWithText(text(R.string.ui_get_started)).fetchSemanticsNodes().isNotEmpty()) {
             compose.onNodeWithText(text(R.string.ui_a_year_folded_686d24)).assertIsDisplayed()
             click(R.string.ui_get_started)
-            click(R.string.ui_continue_31fbef)
             compose.onNodeWithText(text(R.string.ui_where_the_clock_lives_8723bf)).assertIsDisplayed()
             compose.onNode(hasText(text(R.string.ui_explore_orihon_first_cd4daf)) and hasClickAction())
                 .performScrollTo().assertIsDisplayed().performClick()
@@ -34,7 +33,7 @@ class OrihonSmokeTest {
         selectTab(R.string.ui_clock_93ff92, R.string.ui_year_book_806c08)
         selectTab(R.string.ui_settings_74a883, R.string.ui_clock_93ff92)
         compose.onNodeWithText("Restore purchases").assertDoesNotExist()
-        compose.onNodeWithText(text(R.string.ui_make_room_for_paper_56123f)).assertExists()
+        compose.onNodeWithText(text(R.string.ui_your_almanac_fcd8c3).uppercase()).assertExists()
         compose.activityRule.scenario.recreate()
         compose.onNodeWithText(text(R.string.ui_get_started)).assertDoesNotExist()
         action(R.string.ui_settings_74a883).assertIsSelected()
