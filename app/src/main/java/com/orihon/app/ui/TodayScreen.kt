@@ -72,8 +72,10 @@ fun TodayScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text("orihon", Modifier.weight(1f), fontFamily = DisplayFont, fontSize = 30.sp)
-                    Eyebrow(if (repository.isPrelude(localDate)) stringResource(R.string.ui_prelude_title)
-                        else stringResource(R.string.ui_edition, settings.edition), Modifier.weight(1f, fill = false))
+                    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
+                        Eyebrow(if (repository.isPrelude(localDate)) stringResource(R.string.ui_prelude_title)
+                            else stringResource(R.string.ui_edition, settings.edition))
+                    }
                 }
                 val locale = LocalContext.current.resources.configuration.locales[0]
                 Eyebrow(date.format(DateTimeFormatter.ofPattern("EEEE d MMMM", locale)),
@@ -98,17 +100,20 @@ fun TodayScreen(
             item {
                 if (entry?.artAvailable == true) {
                     val action = stringResource(if (revealed) R.string.ui_preview_artwork else R.string.ui_skip_unfold)
-                    Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp)
-                        .paper(stock, PaperLevel.STACK, folded = true).padding(9.dp)) {
-                        PaperPreview(
-                            scene.copy(clock = scene.clock.copy(label = FoldLabel.HIDE)), now.with(date),
-                            Modifier.fillMaxWidth().heightIn(max = 380.dp).aspectRatio(720f / 1120f)
-                                .semantics { contentDescription = action }
-                                .clickable(role = Role.Button, onClickLabel = action) {
-                                    if (revealed) onPreview(scene) else revealed = true
-                                },
-                            accessible = false, animateLastCrease = !revealed, onUnfolded = { revealed = true },
-                        )
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        Box(Modifier.widthIn(max = 350.dp).fillMaxWidth().padding(horizontal = 16.dp)
+                            .paper(stock, PaperLevel.STACK, folded = true).padding(9.dp)) {
+                            PaperPreview(
+                                scene.copy(clock = scene.clock.copy(label = FoldLabel.HIDE)), now.with(date),
+                                Modifier.fillMaxWidth().aspectRatio(.9f)
+                                    .semantics { contentDescription = action }
+                                    .clickable(role = Role.Button, onClickLabel = action) {
+                                        if (revealed) onPreview(scene) else revealed = true
+                                    },
+                                accessible = false, animateLastCrease = !revealed, renderHeight = 800,
+                                onUnfolded = { revealed = true },
+                            )
+                        }
                     }
                 } else {
                     val upcoming = now.year < settings.edition && !repository.isPrelude(localDate)

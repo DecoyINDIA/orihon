@@ -2,7 +2,11 @@ package com.orihon.app.ui
 
 import com.orihon.app.R
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -24,35 +28,42 @@ fun Onboarding(repository: OrihonRepository, now: ZonedDateTime, onFinish: () ->
     var page by rememberSaveable { mutableIntStateOf(0) }
     val settings by repository.settings.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    BackHandler(enabled = page > 0) { page = 0 }
+    Box(Modifier.fillMaxSize().paper(Kozo, PaperLevel.STOCK)) {
         Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Eyebrow(uiResources.getString(R.string.ui_onboarding_progress, page + 1, 2))
-                TextButton(onClick = onFinish) { Text(uiResources.getString(R.string.ui_skip_setup)) }
+                PaperAction(onClick = onFinish, style = PaperActionStyle.LINK) { Text(uiResources.getString(R.string.ui_skip_setup)) }
             }
             when (page) {
                 0 -> {
                     Text(uiResources.getString(R.string.ui_which_half_of_the_world_are_you_4b7bb6), style = MaterialTheme.typography.headlineLarge)
                     Text(uiResources.getString(R.string.ui_so_the_flowers_bloom_in_your_season_b6d9f0))
-                    Spacer(Modifier.height(36.dp))
-                    Hemisphere.entries.forEach { hemisphere ->
-                        OutlinedButton(onClick = { repository.hemisphere(hemisphere) }, modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
-                            colors = if (hemisphere == settings.hemisphere) ButtonDefaults.outlinedButtonColors(containerColor = MaterialTheme.colorScheme.surfaceVariant) else ButtonDefaults.outlinedButtonColors()) {
-                            Text(if (hemisphere == Hemisphere.NORTH) uiResources.getString(R.string.ui_northern_hemisphere_f42f97) else uiResources.getString(R.string.ui_southern_hemisphere_123ced))
+                    Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Hemisphere.entries.forEach { hemisphere ->
+                            val selected = hemisphere == settings.hemisphere
+                            Box(Modifier.fillMaxWidth().heightIn(min = 60.dp)
+                                .paper(if (selected) Washi else Leaf, folded = selected)
+                                .selectable(selected, role = Role.RadioButton, onClick = { repository.hemisphere(hemisphere) })
+                                .padding(16.dp), contentAlignment = Alignment.CenterStart) {
+                                Text(if (hemisphere == Hemisphere.NORTH) uiResources.getString(R.string.ui_northern_hemisphere_f42f97)
+                                    else uiResources.getString(R.string.ui_southern_hemisphere_123ced))
+                            }
                         }
                     }
                     Text(uiResources.getString(R.string.ui_suggested_from_your_timezone_orihon_never_requests_2cca95), style = MaterialTheme.typography.bodySmall)
-                    Spacer(Modifier.height(36.dp))
-                    Button(onClick = { page = 1 }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(uiResources.getString(R.string.ui_continue_31fbef)) }
+                    PaperAction(onClick = { page = 1 }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(uiResources.getString(R.string.ui_continue_31fbef)) }
                 }
                 else -> {
                     Text(uiResources.getString(R.string.ui_where_the_clock_lives_8723bf), style = MaterialTheme.typography.headlineLarge)
                     Text(WallpaperActions.capabilities(context).explanation)
-                    PaperPreview(repository.previewScene(now = now), now, Modifier.fillMaxWidth().height(360.dp))
-                    Button(onClick = onSet, enabled = repository.todayContent()?.artAvailable == true && WallpaperActions.capabilities(context).canSetWallpaper,
+                    Box(Modifier.fillMaxWidth().paper(Leaf, PaperLevel.STACK, folded = true).padding(8.dp)) {
+                        PaperPreview(repository.previewScene(now = now), now, Modifier.fillMaxWidth().height(254.dp))
+                    }
+                    PaperAction(onClick = onSet, enabled = repository.todayContent()?.artAvailable == true && WallpaperActions.capabilities(context).canSetWallpaper,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(uiResources.getString(R.string.ui_set_today_s_fold_1490be)) }
-                    TextButton(onClick = onFinish, modifier = Modifier.fillMaxWidth()) { Text(uiResources.getString(R.string.ui_explore_orihon_first_cd4daf)) }
+                    PaperAction(onClick = onFinish, style = PaperActionStyle.LINK, modifier = Modifier.fillMaxWidth()) { Text(uiResources.getString(R.string.ui_explore_orihon_first_cd4daf)) }
                 }
             }
         }

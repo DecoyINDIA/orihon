@@ -9,12 +9,10 @@ import android.content.Intent
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -22,15 +20,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.core.view.WindowCompat
@@ -160,7 +155,7 @@ fun OrihonApp(repository: OrihonRepository) {
         if (preview != null) {
             ArtworkPreview(preview, now, onClose = { artworkPreview = null })
         } else if (!settings.onboarded && !setupStarted) {
-            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {}
+            Box(Modifier.fillMaxSize().paper(Kozo, PaperLevel.STOCK))
             Welcome(repository, now, onStart = { setupStarted = true }, onSkip = { repository.completeOnboarding() })
         } else if (!settings.onboarded) {
             Onboarding(repository, now, onFinish = { repository.completeOnboarding() },
@@ -174,14 +169,12 @@ fun OrihonApp(repository: OrihonRepository) {
                     }
                 },
                 bottomBar = {
-                    Surface(tonalElevation = 0.dp) {
-                        Column(Modifier.navigationBarsPadding()) {
-                            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = .25f))
-                            BottomTabs(tab, onSelect = { tab = it })
-                        }
+                    Column(Modifier.fillMaxWidth().paper(Washi, PaperLevel.STOCK).crease()
+                        .navigationBarsPadding().padding(start = 4.dp, top = 4.dp, end = 4.dp)) {
+                        BottomTabs(tab, onSelect = { tab = it })
                     }
                 }) { padding ->
-                Box(Modifier.padding(padding).fillMaxSize()) {
+                Box(Modifier.padding(padding).fillMaxSize().paper(Kozo, PaperLevel.STOCK)) {
                     when (tab) {
                         0 -> pages.SaveableStateProvider(0) {
                             TodayScreen(repository, now, busy, onSet = { showApply = true }, onShare = { share(0) }, onYearBook = { tab = 1 },
@@ -211,7 +204,7 @@ fun OrihonApp(repository: OrihonRepository) {
                 PaperAction(onClick = { staticWallpaper(StaticTarget.LOCK) }, style = PaperActionStyle.LEAF, enabled = !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(uiResources.getString(R.string.ui_lock_screen_paper_only_66b56c)) }
                 PaperAction(onClick = { staticWallpaper(StaticTarget.BOTH) }, style = PaperActionStyle.LINK, enabled = !busy, modifier = Modifier.fillMaxWidth()) { Text(uiResources.getString(R.string.ui_paper_only_on_both_screens_0fcc4d)) }
                 Text(uiResources.getString(R.string.ui_your_phone_s_wallpaper_picker_controls_where_41669d), style = MaterialTheme.typography.bodySmall)
-                if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+                if (busy) Text(uiResources.getString(R.string.ui_preparing_your_page_4339de), style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(20.dp))
             }
         }
@@ -252,14 +245,14 @@ private fun BottomTabs(selectedTab: Int, onSelect: (Int) -> Unit) {
             val color = if (selected) ink else ink.copy(alpha = .72f)
             val title = resources.getString(label)
             Column(
-                modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 60.dp)
+                modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 56.dp)
+                    .paper(if (selected) Leaf else Washi, if (selected) PaperLevel.LEAF else PaperLevel.STOCK,
+                        folded = selected, grain = false)
                     .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(index) })
-                    .padding(vertical = 6.dp),
+                    .padding(horizontal = 4.dp, vertical = 6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.Top),
             ) {
-                Box(Modifier.size(width = 16.dp, height = 2.dp)
-                    .background(if (selected) ink else Color.Transparent))
                 PaperIcon(icon, tint = color)
                 Text(
                     title,
@@ -267,9 +260,6 @@ private fun BottomTabs(selectedTab: Int, onSelect: (Int) -> Unit) {
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
                     textAlign = TextAlign.Center,
-                    maxLines = if (title.any(Char::isWhitespace)) 2 else 1,
-                    overflow = TextOverflow.Ellipsis,
-                    autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 12.sp),
                 )
             }
         }

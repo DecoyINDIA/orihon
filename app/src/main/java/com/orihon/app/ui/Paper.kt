@@ -32,7 +32,7 @@ internal enum class PaperLevel { STOCK, LEAF, STACK }
 private val fibreBrush by lazy {
     val random = Random(71)
     val pixels = IntArray(64 * 64) {
-        val alpha = random.nextInt(0, 13) shl 24
+        val alpha = random.nextInt(0, 8) shl 24
         alpha or if (random.nextBoolean()) 0x00FFFFFF else 0x00453726
     }
     val tile = Bitmap.createBitmap(pixels, 64, 64, Bitmap.Config.ARGB_8888)
@@ -143,7 +143,7 @@ private fun CompositionLocalProviderForPaper(color: Color, content: @Composable 
 @Composable
 internal fun PaperSheet(
     onDismissRequest: () -> Unit,
-    sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    sheetState: SheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     ModalBottomSheet(

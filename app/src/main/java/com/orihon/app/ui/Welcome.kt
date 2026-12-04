@@ -23,14 +23,13 @@ import java.time.ZonedDateTime
 @Composable
 fun Welcome(repository: OrihonRepository, now: ZonedDateTime, onStart: () -> Unit, onSkip: () -> Boolean) {
     val maximumHeight = LocalConfiguration.current.screenHeightDp.dp * .85f
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded))
     val scope = rememberCoroutineScope()
     val scene = repository.previewScene(now = now)
     fun finishSetup() {
         if (!onSkip()) scope.launch { sheetState.show() }
     }
-    ModalBottomSheet(onDismissRequest = ::finishSetup, sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.background) {
+    PaperSheet(onDismissRequest = ::finishSetup, sheetState = sheetState) {
         Column(Modifier.fillMaxWidth().heightIn(max = maximumHeight).padding(horizontal = 24.dp)) {
             Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -46,11 +45,11 @@ fun Welcome(repository: OrihonRepository, now: ZonedDateTime, onStart: () -> Uni
                 }
             }
             Column(Modifier.fillMaxWidth().padding(vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Button(onClick = { scope.launch { sheetState.hide(); onStart() } },
+                PaperAction(onClick = { scope.launch { sheetState.hide(); onStart() } },
                     modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)) {
                     Text(stringResource(R.string.ui_get_started))
                 }
-                OutlinedButton(onClick = { scope.launch { sheetState.hide(); finishSetup() } },
+                PaperAction(onClick = { scope.launch { sheetState.hide(); finishSetup() } }, style = PaperActionStyle.LEAF,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)) {
                     Text(stringResource(R.string.ui_skip_setup))
                 }
