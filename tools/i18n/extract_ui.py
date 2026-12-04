@@ -179,10 +179,10 @@ def read_resources(folder, exclude=()):
 
 
 def update_drafts(proposal, folder):
-    seeds = json.loads((ROOT / "tools/i18n/seed_drafts.json").read_text())["translations"]
+    seeds = json.loads((ROOT / "tools/i18n/seed_drafts.json").read_text(encoding="utf-8"))["translations"]
     for locale in LOCALES:
         path = folder / f"{locale}.json"
-        previous = json.loads(path.read_text()) if path.exists() else {}
+        previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
         old = {r["key"]: r for r in previous.get("entries", [])}
         entries = []
         for record in translation_items(proposal):
@@ -208,8 +208,8 @@ def main():
     proposal_path = ROOT / "tools/i18n/ui_resource_proposal.json"
     # Keep resources already migrated into Kotlin. A second extraction must not
     # delete the very resources the first migration introduced.
-    previous = json.loads(proposal_path.read_text()) if proposal_path.exists() else {}
-    source_text = "\n".join(p.read_text() for p in files)
+    previous = json.loads(proposal_path.read_text(encoding="utf-8")) if proposal_path.exists() else {}
+    source_text = "\n".join(p.read_text(encoding="utf-8") for p in files)
     known = {r["key"] for r in proposal["entries"]}
     for old in previous.get("entries", []):
         if old["key"] not in known and f"R.string.{old['key']}" in source_text:
@@ -219,7 +219,7 @@ def main():
     # Reviewed positional strings and plurals are kept separately from the
     # extraction proposal and included in the same generated resource file.
     manual = ROOT / "tools/i18n/dynamic_resources.json"
-    proposal["manual_resources"] = json.loads(manual.read_text()) if manual.exists() else []
+    proposal["manual_resources"] = json.loads(manual.read_text(encoding="utf-8")) if manual.exists() else []
     proposal["external_resources"] = read_resources(ROOT / "app/src/main/res/values", exclude=("strings_ui.xml",))
     write_json(proposal_path, proposal)
     update_drafts(proposal, ROOT / "tools/i18n/drafts")

@@ -29,8 +29,8 @@ def reviewed(row):
 
 
 def catalogue_sources(root):
-    canonical = {(2028, r["fold_no"]): r for r in json.loads((root / "content/catalogue.json").read_text())}
-    prelude = json.loads((root / "content/production/prelude-2027/manifest.json").read_text())
+    canonical = {(2028, r["fold_no"]): r for r in json.loads((root / "content/catalogue.json").read_text(encoding="utf-8"))}
+    prelude = json.loads((root / "content/production/prelude-2027/manifest.json").read_text(encoding="utf-8"))
     canonical.update({(2027, r["fold_no"]): r for r in prelude["folds"]})
     required = set()
     for meta in (root / "content/production/folds").glob("*/*/meta.json"):
@@ -64,7 +64,7 @@ def catalogue_errors(locale, root):
     if not path.exists():
         return [f"{locale}: reviewed catalogue asset is not packaged"]
     try:
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         if type(data.get("schema_version")) is not int or data["schema_version"] != 1 or data.get("locale") != locale or not isinstance(data.get("entries"), list):
             return [f"{locale}: catalogue asset header is invalid"]
         canonical, required = catalogue_sources(root)
@@ -107,7 +107,7 @@ def catalogue_errors(locale, root):
 
 def validate(release=False, root=ROOT):
     errors = []
-    proposal = json.loads((root / "tools/i18n/ui_resource_proposal.json").read_text())
+    proposal = json.loads((root / "tools/i18n/ui_resource_proposal.json").read_text(encoding="utf-8"))
     items = translation_items(proposal)
     expected = {r["key"]:r for r in items}
     if len(items) != len(expected):
@@ -134,7 +134,7 @@ def validate(release=False, root=ROOT):
             errors.append(f"{relative}: UI source changed; refresh the translation proposal")
     summary = {}
     for locale in LOCALES:
-        data = json.loads((root / f"tools/i18n/drafts/{locale}.json").read_text())
+        data = json.loads((root / f"tools/i18n/drafts/{locale}.json").read_text(encoding="utf-8"))
         rows = {r["key"]:r for r in data["entries"]}
         if len(rows) != len(data["entries"]) or set(rows) != set(expected):
             errors.append(f"{locale}: resource set differs from English")
@@ -158,7 +158,7 @@ def validate(release=False, root=ROOT):
         if proposal["dynamic_migrations"]:
             errors.append("Dynamic UI strings still need reviewed resource/plural migration")
         review_path = root / "tools/i18n/english_review.json"
-        review = json.loads(review_path.read_text()) if review_path.exists() else {}
+        review = json.loads(review_path.read_text(encoding="utf-8")) if review_path.exists() else {}
         if not reviewed(review) or review.get("source_sha256") != base_digest:
             errors.append("English source copy needs current native review")
         if not required or review.get("catalogue_source_sha256") != catalogue_digest:

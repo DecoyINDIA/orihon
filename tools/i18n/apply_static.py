@@ -42,7 +42,7 @@ def prepare(proposal):
     outputs={}
     for relative,changes in edits.items():
         path=ROOT/relative
-        source=path.read_text()
+        source=path.read_text(encoding="utf-8")
         if hashlib.sha256(source.encode()).hexdigest()!=proposal["source_sha256"][relative]:
             raise ValueError(f"{relative}: source changed; refresh and review the proposal")
         function_body(source)
@@ -68,11 +68,11 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply",action="store_true")
     args=parser.parse_args()
-    proposal=json.loads((ROOT/"tools/i18n/ui_resource_proposal.json").read_text())
+    proposal=json.loads((ROOT/"tools/i18n/ui_resource_proposal.json").read_text(encoding="utf-8"))
     outputs=prepare(proposal)
     # All input files are validated before the first mutation.
     if args.apply:
-        for relative,source in outputs.items(): (ROOT/relative).write_text(source)
+        for relative,source in outputs.items(): (ROOT/relative).write_text(source, encoding="utf-8")
     print(json.dumps({"applied":args.apply,"files":list(outputs)},indent=2))
 
 
