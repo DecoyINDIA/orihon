@@ -3,9 +3,31 @@
 Production release remains blocked by the
 [content, review and external acceptance requirements](RELEASE_GATES.md).
 
-The latest results are in [Paired cutout and Inline clock verification](#paired-cutout-and-inline-clock-verification)
-and the [independent clean-checkout report](evidence/cutout-independent-verification.md).
-The dated preview sections below preserve the results for their listed artifacts.
+## 4 December 2026 phone-testing preview
+
+The light-only Orihon `0.1.0-preview` APK (`com.orihon.app.debug`) from
+`066e48d` is in `app/build/outputs/apk/debug/app-debug.apk` (14,455,233 bytes).
+Its SHA-256 is `3bee3164c758c476052d2161e4a974c8dc8902c7f35c93af267e3fb3f73df67f`.
+It matches the installed APK checked on the Android 16 emulator and the
+light APK recorded in the split verification. The debug signature was verified.
+
+- Gradle verification passed with JDK 17. The reports contain 57 core tests,
+  18 app JVM tests, 4,320 light reference clock checks and zero lint errors
+  (46 warnings).
+- Content and localization validation passed with 31 and 8 Python tests,
+  respectively. Localization validation passed on Windows with Python
+  UTF-8 mode disabled.
+- On the exact APK, the welcome sheet opened, **Skip setup** reached Today,
+  and the system picker applied the live wallpaper to Home. Android reported
+  the Orihon service active on Home and its separate static lock wallpaper.
+- All 16 Android instrumentation tests passed in 66.941 seconds on API 36.
+  The instrumentation target used the same sources with an isolated package
+  ID to protect the existing preview's saved data.
+- The three production preflights rejected the incomplete approved content,
+  clock coverage and reviewed locale packaging.
+
+Use the [phone smoke checklist](DEVICE_TESTS.md#first-pass-on-a-phone) to start
+physical-device testing. The matrix and battery measurements remain pending.
 
 ## Paid-download preview
 

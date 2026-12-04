@@ -1,14 +1,35 @@
 # Device acceptance workbook
 
-Status: **not executed on the real-device matrix**. A passing unit test or a
-composition render is not evidence for OEM wallpaper behaviour, battery use,
-Play payments or full accessibility. Fill a row only after observing it.
+Status: **physical-device results pending**. Use the matrix to record observed
+OEM wallpaper behaviour, battery use and accessibility.
+
+## First pass on a phone
+
+1. Install the debug APK (`com.orihon.app.debug`) on Android 8.0 or later.
+   With USB debugging enabled, run `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
+   An update keeps the previous preview's settings. Use a phone without the
+   preview installed for a first-run check. An older preview signed with a
+   different debug key cannot be updated in place. Use a fresh device if you
+   need to keep that preview's local data.
+2. Open Orihon and skip or complete setup. Start with Crane, then switch to
+   Morpho or Lotus under **Settings → Composition studies**.
+3. Open **Set as wallpaper**, cancel once, then apply the live wallpaper to Home.
+   Return to Home and watch the clock cross a minute. Apply **Lock screen · paper only**
+   and verify the system clock is the only clock on the lock screen.
+4. In airplane mode, change the clock layout, generate a share card, and reopen
+   Orihon after reboot. Record the model, Android build, launcher, app version,
+   expected and observed results, and any screenshot or log.
+
+The APK includes three English light-paper studies. Use them for wallpaper,
+clock, onboarding, accessibility and offline smoke tests. Full calendar
+rotation, a full Shuffle cycle and production archive coverage need a populated
+pack. Play checkout needs a storefront build.
 
 ## Automated Android coverage
 
-The latest detached checkout passed all 16 instrumentation tests on an API 36
-emulator. The independent host sweep passed 1,051,200 default Inline clock
-checks across both variants of 365 Edition candidates.
+Before the split, the detached checkout passed all 16 instrumentation tests on
+an API 36 emulator. The independent host sweep passed 1,051,200 default Inline
+clock checks across both variants of 365 Edition candidates.
 [Independent verification](evidence/cutout-independent-verification.md)
 
 The API 36 AOSP Automated Test Device runs the repository, sharing and Compose
@@ -54,7 +75,8 @@ personal information from evidence before sharing it.
    verify the correct page appears on next visibility; the implementation pauses
    rendering while hidden. Record any OEM delay rather than marking a pass.
 6. Change timezone across midnight, test DST gap/overlap, reboot, update the app,
-   rotate the device and change system light/dark. A missing future asset must
+   rotate the device and check the light paper stays readable when the phone
+   changes system theme. A missing future asset must
    preserve the last downloaded page and explain the update requirement.
 7. Test Shuffle through a full cycle and a calendar-year rollover with persisted
    state; include mode changes, hemisphere changes and a backwards clock change.
@@ -62,13 +84,13 @@ personal information from evidence before sharing it.
 
 ## Legibility, accessibility and speed
 
-- Render every shipped fold at all 1,440 minute values in both light and dark
+- Render every shipped light fold at all 1,440 minute values
   with Inline, the default layout, and the bundled fonts. Check alpha coverage
   per digit, viewport fit and the nudge/reduce/front fallback.
   Repeat this check with the actual approved production pack.
 - On a fresh install and after **Reset clock settings**, check that the time is
-  on one horizontal line. At 100% size, check that **09:11** and **23:59** fit in
-  both variants with Auto depth. Select **Stacked**, restart the app and confirm
+  on one horizontal line. At 100% size, check that **09:11** and **23:59** fit
+  with Auto depth. Select **Stacked**, restart the app and confirm
   that the selected layout persists.
 - Test Inline, Stacked, date-only and no-clock layouts, all faces, 60–140% size,
   extreme positions and budget values. Include landscape and unusually narrow
@@ -104,7 +126,7 @@ actual Google Play storefront. Record purchase, same-account reinstall, refund
 and regional buyer price separately from offline device testing.
 
 Generate all three share cards. Read their URIs in another receiving app, inspect
-1080×1350 output, long text, both themes, the absence of a clock, real history
+1080×1350 output, long text, the absence of a clock, real history
 counts, missing artwork and future placeholders and a week spanning 1 January. Debug references
 must remain visibly labelled and must not carry a real-product download link.
 
