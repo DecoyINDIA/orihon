@@ -7,6 +7,8 @@ requirements remain open.
 
 ## Gallery Plate review
 
+- The [exact APK, installed checksum and test evidence](VERIFICATION.md#4-december-2026-gallery-plate-review-apk)
+  accompany this implementation.
 - [Three phone-size studies and the reference board](redesign/README.md) establish
   a full-width artwork plate, editorial caption and single Apply action. The
   full Home preview uses the device aspect ratio and links to the pinned Clock

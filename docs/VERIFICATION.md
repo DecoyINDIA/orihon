@@ -3,6 +3,47 @@
 Production release remains blocked by the
 [content, review and external acceptance requirements](RELEASE_GATES.md).
 
+## 4 December 2026 Gallery Plate review APK
+
+The private installable `build/device-testing/orihon-0.1.0-gallery-review.apk`
+is `com.orihon.app.debug` (`0.1.0-artwork-review-3`, 323,288,867 bytes).
+It was built from source commit
+[`5f14a076cabf387c0ef595e54b4c07b4a54b4ea6`](https://github.com/DecoyINDIA/orihon/commit/5f14a076cabf387c0ef595e54b4c07b4a54b4ea6).
+The APK SHA-256 is
+`bc68649993726958765745bbc0c6935b6edbdf6261795bd49a18f69f4cedbc84`.
+Android APK Signature Scheme v2 passed verification. The Android 16 emulator's
+installed `base.apk` returned the same hash.
+
+- All 1,098 packaged review inputs matched staging. The 365 carried-over folds
+  retained their exact subjects, plates and metadata. No. 060 now has its own
+  [frog candidate and paper plate](ARTWORK_REVIEW.md). These are review assets.
+- 57 core and 21 app JVM tests passed. Native Skia checked all 1,440 minutes on
+  seven light folds, including Cyclamen, Magnificent Frigatebird, Common
+  Swallowtail, Red-eyed Tree Frog, Common Raven and English Lavender. The
+  10,080 renders passed viewport fit and occlusion checks. The checked
+  asset and renderer hashes are recorded in the
+  [sample report](evidence/gallery-candidate-clock.json).
+- The [design board and three 320 × 640 concepts](redesign/README.md) document
+  how Gallery Plate was chosen. The [clock lifecycle investigation](evidence/clock-lifecycle.md)
+  records the reproduced failure and the isolated comparison build.
+- Small-screen review used an Android 16 emulator at 320 × 640 dp. The
+  [before capture](redesign/baseline-today.png) and
+  [Gallery Plate capture](redesign/gallery-review/today-crane.png) use the same
+  crane. Preview and Apply stay available when the Today caption scrolls.
+- On the installed APK, the Android picker accepted a Home live installation
+  after a separate cancellation attempt left the previous wallpaper in place.
+  Android reported Orihon as the Home engine and a separate static Lock image.
+  Vertical and zoom inputs produced separate saved values and refreshed the
+  pinned preview. The preceding integrated build also exercised relaunch and
+  reset in the UI. The host renderer regression checked exact reset, clock
+  geometry and a stationary paper pixel at a controlled clock time.
+
+The debug APK uses review navigation. The stock development target is still
+available for calendar and state tests. The production content review, a
+production-mask clock sweep, physical phones, startup benchmarks and battery
+measurements remain open. Some emulator cold captures needed a longer wait for
+the first artwork frame. The local review APK is debug-signed.
+
 ## 4 December 2026 phone fixes review APK
 
 The private full Edition APK is `build/device-testing/orihon-0.1.0-artwork-review-2.apk`

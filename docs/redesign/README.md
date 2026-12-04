@@ -27,3 +27,16 @@ Each file is 320 × 640 pixels. The three frames were inspected at that size wit
 **Selected direction — Gallery Plate.** The first view balances the daily date, the clock and the sculpture at the size where each is under the most pressure. The clock's contrast and the crane's edges remain strong without a thick frame. The label is placed directly below the plate, with the red page marker on the label. Wide birds can use the full width and tall subjects have room to breathe. The exact wallpaper framing still belongs in the dedicated live preview, which uses the renderer's full aspect and keeps controls outside the wallpaper pixels.
 
 Carry the hierarchy across the app. Welcome leads with one fold and one invitation. Year Book reads as a series of plates with concise captions. A Field Note leads with the verified observation under the object label. Clock uses a pinned print with the editing controls below or beside it. Settings uses flat reading margins and section dividers. In all of them, paper edges mark real boundaries and the text can reflow independently of artwork.
+
+## Installed Android review
+
+The [verification record](../VERIFICATION.md#4-december-2026-gallery-plate-review-apk)
+identifies the APK used for the Android 16 emulator captures. Preview and
+Apply sit together on the fixed toolbar. The Home preview uses the target
+wallpaper aspect ratio inside the system bars so the complete artwork stays
+visible above the controls.
+
+[Before Today](baseline-today.png) · [Gallery Plate Today](gallery-review/today-crane.png) ·
+[Home preview](gallery-review/preview-crane.png) ·
+[Welcome](gallery-review/welcome.png) · [Wallpaper setup](gallery-review/wallpaper-setup.png) ·
+[Adjusted framing](gallery-review/clock-position-and-zoom.png)

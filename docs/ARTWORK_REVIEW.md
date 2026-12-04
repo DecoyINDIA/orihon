@@ -72,6 +72,13 @@ source material. Independent framing works on their derived cutouts. A
 flattened-only source needs a separately validated matte and clean plate before
 it can support the same control.
 
+At 1080 × 2400, the estimated median visible mask width grew from 64.9% to
+76.9% of the viewport. The framing uses the silhouette bounds and centers them
+at 57.5% of the viewport height on Home. Magnificent Frigatebird grew from
+78.8% to 90.8% wide, Cyclamen from 38.7% to 55.1%, and Common Raven from
+64.8% to 76.8%. The height limit holds English Lavender to 45.0% wide so
+the complete stem stays visible. These are mask measurements.
+
 No approved production fold was available. This review leaves the
 [rights, art acceptance and production content gates](RELEASE_GATES.md)
 open. Close them with a named reviewer, dated approvals and provenance,
