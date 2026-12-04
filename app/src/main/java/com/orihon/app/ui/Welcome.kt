@@ -1,5 +1,6 @@
 package com.orihon.app.ui
 
+import com.orihon.app.BuildConfig
 import com.orihon.app.R
 
 import androidx.compose.foundation.layout.*
@@ -39,7 +40,7 @@ fun Welcome(repository: OrihonRepository, now: ZonedDateTime, onStart: () -> Uni
                     PaperPreview(scene.copy(clock = scene.clock.copy(layout = ClockLayout.NONE, label = FoldLabel.HIDE)),
                         now, Modifier.fillMaxWidth().height(240.dp), animateLastCrease = true)
                 }
-                if (repository.isReference()) {
+                if (repository.isReference() && !BuildConfig.ARTWORK_REVIEW) {
                     Text(stringResource(R.string.ui_this_preview_contains_three_composition_studies_final_d51202),
                         style = MaterialTheme.typography.bodySmall)
                 }

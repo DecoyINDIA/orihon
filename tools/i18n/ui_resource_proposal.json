@@ -6,10 +6,10 @@
     "app/src/main/java/com/orihon/app/ui/Components.kt": "4afd55a29d2c94bf097317def56a0b30ff035bc8445e113e2a200fa35f51a92c",
     "app/src/main/java/com/orihon/app/ui/Onboarding.kt": "0ebcc79ff403b39e7352c7467deec49da5e8b09cb91031b3007cb904ede20bd0",
     "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "1cf780c8b638042bd01547f0f4ed915594e0ccc246bc0a072bfb31b94f34975e",
-    "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "52cfaea5cf43fc8a83bc0040fb11d6aa0fd44a4a5663cfe4a2e9fb88ca7a47ae",
+    "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "ac1ba79d81a4a5b53de278606b31c80d2472d0ecd165a716c456c420834e067c",
     "app/src/main/java/com/orihon/app/ui/Theme.kt": "7f6fb60800f90ed94dedad0b4bbaf32dda6dc0af5962d3d531fd3df3a7c5c55e",
-    "app/src/main/java/com/orihon/app/ui/TodayScreen.kt": "642b0a0fcb75e904755a9aadc3143d9bfe4428f8a691c4691d2ac0ea55e13c1f",
-    "app/src/main/java/com/orihon/app/ui/Welcome.kt": "1ca28f7c4864c6c303d367350613b714bfedcef9a1be436b88ec66574b2f6369",
+    "app/src/main/java/com/orihon/app/ui/TodayScreen.kt": "b72a06ca6b93af51c4f3ad2a24b424b2bce68bec1540f2e9b67874d4cc3f0507",
+    "app/src/main/java/com/orihon/app/ui/Welcome.kt": "242aa992784ab4b36e65d00b4da8ee7edc953860001ab7c84fbfe5015f078b66",
     "app/src/main/java/com/orihon/app/ui/YearBookScreen.kt": "5484059f279736e418f8fc92056ed34c1cc1b3261f81cc2fad11bb891cc59e15"
   },
   "notice": "Kotlin sources have not been changed. Review each call site's Compose/context API and translation meaning.",
@@ -527,9 +527,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/TodayScreen.kt",
-          "line": 39,
-          "start": 1844,
-          "end": 1852
+          "line": 40,
+          "start": 1878,
+          "end": 1886
         }
       ]
     },
@@ -582,9 +582,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt",
-          "line": 73,
-          "start": 5823,
-          "end": 5842
+          "line": 68,
+          "start": 5238,
+          "end": 5257
         }
       ]
     },
@@ -1096,6 +1096,24 @@
     }
   ],
   "external_resources": [
+    {
+      "type": "string",
+      "name": "artwork_review_title",
+      "translatable": false,
+      "text": "Artwork review"
+    },
+    {
+      "type": "string",
+      "name": "artwork_review_next",
+      "translatable": false,
+      "text": "Next wallpaper"
+    },
+    {
+      "type": "string",
+      "name": "artwork_review_hint",
+      "translatable": false,
+      "text": "Double-tap an empty spot on your home screen to advance the live wallpaper."
+    },
     {
       "type": "string",
       "name": "app_name",

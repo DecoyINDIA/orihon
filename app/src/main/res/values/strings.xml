@@ -1,4 +1,7 @@
 <resources>
+    <string name="artwork_review_title" translatable="false">Artwork review</string>
+    <string name="artwork_review_next" translatable="false">Next wallpaper</string>
+    <string name="artwork_review_hint" translatable="false">Double-tap an empty spot on your home screen to advance the live wallpaper.</string>
   <string name="app_name" translatable="false">Orihon</string>
   <string name="wallpaper_description">One folded-paper page, with a clock behind the paper.</string>
   <string name="notification_channel_name">Today’s fold</string>

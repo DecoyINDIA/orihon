@@ -176,6 +176,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
         val pending = validPending(today)
         if (surface == WallpaperSurface.PREVIEW) return if (pending != null) sceneForPending(pending, now) else previewScene(now = now)
         if (pending?.liveEligible == true) return sceneForPending(pending, now)
+        if (BuildConfig.ARTWORK_REVIEW) return previewScene(now = now)
         val referenceActive = prefs.getInt("reference_active", 0).takeIf { BuildConfig.REFERENCE_CONTENT && it in editionAvailableIds }
         if (referenceActive != null) return scene(referenceActive, now, settings.value.clock, editionYear = settings.value.edition)
         val result = selection(today)
@@ -351,6 +352,15 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
     fun clock(value: ClockSettings) = update { copy(clock = value.normalized()) }
     fun reference(number: Int?) {
         if (BuildConfig.REFERENCE_CONTENT && (number == null || number in editionAvailableIds)) update { copy(referenceNumber = number) }
+    }
+
+    fun nextArtwork() {
+        if (!BuildConfig.ARTWORK_REVIEW) return
+        update {
+            val current = referenceNumber ?: 0
+            val next = editionAvailableIds.filter { it > current }.minOrNull() ?: editionAvailableIds.minOrNull()
+            copy(referenceNumber = next)
+        }
     }
 
     @Synchronized
@@ -546,13 +556,17 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
         runCatching { enumValueOf<T>(optString(key)) }.getOrDefault(fallback)
 
     private fun readSettings(): AppSettings {
-        val defaults = AppSettings(Hemisphere.suggested(ZoneId.systemDefault()), referenceNumber = if (BuildConfig.REFERENCE_CONTENT) 1 else null)
+        val defaults = AppSettings(Hemisphere.suggested(ZoneId.systemDefault()),
+            referenceNumber = if (BuildConfig.REFERENCE_CONTENT) editionAvailableIds.minOrNull() else null)
         return runCatching {
             val o = JSONObject(prefs.getString("settings", null) ?: return defaults)
             val c = o.optJSONObject("clock") ?: JSONObject()
             defaults.copy(hemisphere = o.enum("hemisphere", defaults.hemisphere),
                 rotation = o.enum("rotation", defaults.rotation), onboarded = o.optBoolean("onboarded"),
-                referenceNumber = if (BuildConfig.REFERENCE_CONTENT) o.optInt("reference", 0).takeIf { it in editionAvailableIds } else null,
+                referenceNumber = if (BuildConfig.REFERENCE_CONTENT) {
+                    o.optInt("reference", 0).takeIf { it in editionAvailableIds }
+                        ?: defaults.referenceNumber.takeIf { BuildConfig.ARTWORK_REVIEW }
+                } else null,
                 clock = ClockSettings(layout = c.enum("layout", defaults.clock.layout), face = c.enum("face", ClockFace.FRAUNCES_LIGHT),
                     depth = c.enum("depth", ClockDepth.AUTO), alignment = c.enum("alignment", ClockAlignment.CENTRE),
                     sizeScale = c.optDouble("size", 1.0).toFloat(), verticalFraction = c.optDouble("vertical", .18).toFloat(),

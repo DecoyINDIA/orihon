@@ -16,4 +16,6 @@ class OrihonApplication : Application(), WallpaperSceneSource {
     override fun onWallpaperScenePresented(scene: WallpaperScene) {
         repository.onWallpaperScenePresented(scene)
     }
+
+    override fun nextArtwork() = repository.nextArtwork()
 }

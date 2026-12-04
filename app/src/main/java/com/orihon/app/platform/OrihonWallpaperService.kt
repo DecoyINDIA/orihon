@@ -10,8 +10,11 @@ import android.os.Build
 import android.os.Handler
 import android.os.HandlerThread
 import android.service.wallpaper.WallpaperService
+import android.view.GestureDetector
+import android.view.MotionEvent
 import android.view.SurfaceHolder
 import androidx.core.content.ContextCompat
+import com.orihon.app.BuildConfig
 import com.orihon.core.CoreSchedule
 import java.time.Duration
 import java.time.ZonedDateTime
@@ -30,6 +33,18 @@ class OrihonWallpaperService : WallpaperService() {
         @Volatile private var lockOnly = false
         private var receiverRegistered = false
         private val tick = Runnable { renderFrame() }
+        private val artworkGesture by lazy {
+            GestureDetector(this@OrihonWallpaperService, object : GestureDetector.SimpleOnGestureListener() {
+                override fun onDown(event: MotionEvent) = true
+
+                override fun onDoubleTap(event: MotionEvent): Boolean {
+                    handler.post {
+                        if (visible && !destroyed) (application as? WallpaperSceneSource)?.nextArtwork()
+                    }
+                    return true
+                }
+            }).apply { setIsLongpressEnabled(false) }
+        }
         private val changes = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) { requestFrame() }
         }
@@ -37,7 +52,7 @@ class OrihonWallpaperService : WallpaperService() {
         override fun onCreate(holder: SurfaceHolder) {
             super.onCreate(holder)
             setOffsetNotificationsEnabled(false)
-            setTouchEventsEnabled(false)
+            setTouchEventsEnabled(BuildConfig.ARTWORK_REVIEW && !isPreview)
             if (Build.VERSION.SDK_INT >= 34) lockOnly = wallpaperFlags == WallpaperManager.FLAG_LOCK
             val filter = IntentFilter().apply {
                 addAction(ACTION_REFRESH)
@@ -50,6 +65,13 @@ class OrihonWallpaperService : WallpaperService() {
             }
             ContextCompat.registerReceiver(this@OrihonWallpaperService, changes, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
             receiverRegistered = true
+        }
+
+        override fun onTouchEvent(event: MotionEvent) {
+            if (BuildConfig.ARTWORK_REVIEW && !isPreview && visible && !lockOnly &&
+                getSystemService(KeyguardManager::class.java)?.isKeyguardLocked != true) {
+                artworkGesture.onTouchEvent(event)
+            }
         }
 
         override fun onVisibilityChanged(isVisible: Boolean) {

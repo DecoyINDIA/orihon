@@ -3,6 +3,21 @@
 Status: **physical-device results pending**. Use the matrix to record observed
 OEM wallpaper behaviour, battery use and accessibility.
 
+## Artwork review on a phone
+
+Install `build/device-testing/orihon-artwork-review.apk`. It uses the same
+debug package as the earlier phone preview. Open **Today** and tap **Next
+wallpaper** to advance in catalogue order. Set the home live wallpaper, then
+double-tap an empty spot on Home to advance there too. The two controls share
+the selected fold. **Next wallpaper** also works when a launcher intercepts
+the gesture. The selection wraps after No. 366 and skips No. 060, which has
+no source artwork.
+
+Build the review APK from the local cutouts with
+`./gradlew :app:assembleDebug -Porihon.artworkReviewDir=build/cutout-verified`.
+It bundles the 365 light studies as candidate cutouts and paper plates.
+Daily rotation and release acceptance have their own tests below.
+
 ## First pass on a phone
 
 1. Install the debug APK (`com.orihon.app.debug`) on Android 8.0 or later.

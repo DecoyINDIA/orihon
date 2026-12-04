@@ -5,6 +5,7 @@ import android.content.ContextWrapper
 import android.content.SharedPreferences
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.orihon.app.BuildConfig
 import com.orihon.app.platform.WallpaperSurface
 import com.orihon.core.ClockFace
 import com.orihon.core.ClockLayout
@@ -15,6 +16,7 @@ import java.time.ZonedDateTime
 import java.util.UUID
 import org.junit.After
 import org.junit.Assert.*
+import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -34,6 +36,22 @@ class RepositoryTransactionTest {
     }
 
     @After fun tearDown() { context.cleanup() }
+
+    @Test fun artworkReviewCyclesThroughInstalledFoldsAndPersistsThePreview() {
+        assumeTrue(BuildConfig.ARTWORK_REVIEW)
+        val review = OrihonRepository(context, installedFoldIds = setOf(1, 59, 60, 61, 366))
+        for (expected in listOf(59, 61, 366, 1)) {
+            review.nextArtwork()
+            assertEquals(expected, review.todayContent()!!.fold.number)
+            assertEquals(expected, review.wallpaperScene(ZonedDateTime.now(), WallpaperSurface.HOME).foldNo)
+            assertTrue(review.livedHistory().isEmpty())
+        }
+        review.nextArtwork()
+        val recreated = OrihonRepository(context)
+        assertEquals(59, recreated.todayContent()!!.fold.number)
+        assertFalse(prefs.contains("active"))
+        assertFalse(prefs.contains("pending_page"))
+    }
 
     @Test fun openingTodayAndRenderingPreviewDoesNotApplyOrConsume() {
         assertEquals(1, repository.todayContent()!!.fold.number)

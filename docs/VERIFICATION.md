@@ -3,7 +3,23 @@
 Production release remains blocked by the
 [content, review and external acceptance requirements](RELEASE_GATES.md).
 
-## 4 December 2026 phone-testing preview
+## 4 December 2026 artwork review APK
+
+`build/device-testing/orihon-artwork-review.apk` is a debug update for
+`com.orihon.app.debug` (`0.1.0-artwork-review`, 321,685,194 bytes).
+SHA-256 is `644d16e4c3bf85283c0d0f311e36a7649cd478d38e3d959bb41f4d9853d82f31`.
+The Android debug signature passed verification. The 365 packaged subjects and
+365 plates matched their light candidate metadata, and each metadata record
+matched the SHA-256 of the corresponding original artwork.
+
+The API 36 Pixel launcher emulator accepted an in-place update with Orihon
+already set as the live wallpaper. **Next wallpaper** advanced No. 001 to
+No. 002. A double-tap on empty Home space advanced No. 002 to No. 003 and
+changed the rendered subject. The targeted instrumentation test passed and
+verified catalogue gaps, wraparound, persistence, and isolation from lived
+history. Physical launcher acceptance and art approval remain open.
+
+## 4 December 2026 reference phone-testing preview
 
 The light-only Orihon `0.1.0-preview` APK (`com.orihon.app.debug`) from
 `066e48d` is in `app/build/outputs/apk/debug/app-debug.apk` (14,455,233 bytes).

@@ -2,6 +2,7 @@ package com.orihon.app.ui
 
 import androidx.compose.ui.platform.LocalContext
 
+import com.orihon.app.BuildConfig
 import com.orihon.app.R
 
 import androidx.compose.foundation.background
@@ -41,7 +42,14 @@ fun TodayScreen(repository: OrihonRepository, now: ZonedDateTime, busy: Boolean,
                     else uiResources.getString(R.string.ui_edition, settings.edition))
             }
         }
-        if (repository.isReference()) item {
+        if (BuildConfig.ARTWORK_REVIEW) item {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp)) {
+                Text(uiResources.getString(R.string.artwork_review_hint), style = MaterialTheme.typography.bodySmall)
+                TextButton(onClick = { repository.nextArtwork() }, enabled = !busy) {
+                    Text(uiResources.getString(R.string.artwork_review_next))
+                }
+            }
+        } else if (repository.isReference()) item {
             Text(uiResources.getString(R.string.ui_composition_study_not_final_artwork_c9a42a), Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant).padding(horizontal = 24.dp, vertical = 10.dp),
                 style = MaterialTheme.typography.labelSmall)
         }
@@ -59,7 +67,11 @@ fun TodayScreen(repository: OrihonRepository, now: ZonedDateTime, busy: Boolean,
         item {
             Column(Modifier.padding(horizontal = 24.dp, vertical = 18.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                 Eyebrow(date.format(DateTimeFormatter.ofPattern("EEEE d MMMM")))
-                Text(if (repository.isReference()) uiResources.getString(R.string.ui_the_first_pages_b74d1b) else uiResources.getString(R.string.ui_one_fold_one_day_685bae), style = MaterialTheme.typography.headlineLarge)
+                Text(uiResources.getString(when {
+                    BuildConfig.ARTWORK_REVIEW -> R.string.artwork_review_title
+                    repository.isReference() -> R.string.ui_the_first_pages_b74d1b
+                    else -> R.string.ui_one_fold_one_day_685bae
+                }), style = MaterialTheme.typography.headlineLarge)
             }
         }
         item {
