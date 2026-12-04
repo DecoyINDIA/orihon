@@ -40,20 +40,6 @@
           ],
           "sha256": "aaf1f390c0fbd81d7c3b3c2a4ba86932dffc5a3a11c73c6acf64eaca5481155e",
           "bytes": 53408
-        },
-        "dark": {
-          "size": [
-            1440,
-            1440
-          ],
-          "occlusion_mask_bbox": [
-            0.028472,
-            0.120139,
-            0.971528,
-            0.880556
-          ],
-          "sha256": "57bb70836e3d5c6976faa382141eee14816fd6cc4920fbf6a6926aef91eb8b37",
-          "bytes": 51672
         }
       }
     },
@@ -75,20 +61,6 @@
           ],
           "sha256": "2debaf3ab1b076ce5c69969e2129481b12aacfd283cc52b83cc6cbfad6357193",
           "bytes": 54298
-        },
-        "dark": {
-          "size": [
-            1440,
-            1440
-          ],
-          "occlusion_mask_bbox": [
-            0.028472,
-            0.125,
-            0.971528,
-            0.875
-          ],
-          "sha256": "12fd4611d9d4a97d5352b1949745c4e26c484cd2781ff706efa6d3057a234f81",
-          "bytes": 52468
         }
       }
     },
@@ -110,20 +82,6 @@
           ],
           "sha256": "968adccb2f598403ebad9f5de88b582c87ca5e2ebd6169421d6656ce41840564",
           "bytes": 43382
-        },
-        "dark": {
-          "size": [
-            1440,
-            1440
-          ],
-          "occlusion_mask_bbox": [
-            0.029167,
-            0.197222,
-            0.970833,
-            0.802778
-          ],
-          "sha256": "303bfc0cdba6ee3dcd8b639865224737acc431c8eebd5a03967e408a40126e6a",
-          "bytes": 44008
         }
       }
     }

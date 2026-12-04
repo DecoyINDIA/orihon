@@ -55,20 +55,6 @@
       ],
       "sha256": "2debaf3ab1b076ce5c69969e2129481b12aacfd283cc52b83cc6cbfad6357193",
       "bytes": 54298
-    },
-    "dark": {
-      "size": [
-        1440,
-        1440
-      ],
-      "occlusion_mask_bbox": [
-        0.028472,
-        0.125,
-        0.971528,
-        0.875
-      ],
-      "sha256": "12fd4611d9d4a97d5352b1949745c4e26c484cd2781ff706efa6d3057a234f81",
-      "bytes": 52468
     }
   }
 }

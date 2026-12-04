@@ -54,14 +54,6 @@
         1440,
         1440
       ]
-    },
-    "dark": {
-      "sha256": "ea2b0a62daefe6aafbf122e7eee86c9833f17ab7c516089afa6ebdce45772f45",
-      "bytes": 52454,
-      "size": [
-        1440,
-        1440
-      ]
     }
   }
 }
