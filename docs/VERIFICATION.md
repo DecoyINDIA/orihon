@@ -3,6 +3,23 @@
 Production release remains blocked by the
 [content, review and external acceptance requirements](RELEASE_GATES.md).
 
+## 5 December 2026 current wallpaper and Settings APK
+
+`build/device-testing/orihon-0.1.0-artwork-review-5.apk` is `com.orihon.app.debug`
+(`0.1.0-artwork-review-5`, 322,716,141 bytes). Android APK Signature Scheme v2
+verification passed. SHA-256 is
+`e2137c2a7ef4eced091e422a4ff012faf44ca0dcbabb05276a674157bda7af85`.
+All 1,098 packaged fold files matched staging.
+
+- Artwork review displays one fitted preview of the selected wallpaper in Year
+  Book. It leaves the actual calendar closed until the real schedule begins.
+- Settings removes Hemisphere, North and South. The existing time-zone default
+  and saved almanac selection still determine the calendar.
+- The review APK and regression tests assembled successfully. The OnePlus
+  disconnected before the update, and the review APK was delivered as a file.
+- The standard reference build passed 59 core and 23 app JVM tests. Android
+  lint reported zero errors and 72 warnings. All eight locale tooling tests passed.
+
 ## 5 December 2026 Year Book review APK
 
 The local `build/device-testing/orihon-0.1.0-artwork-review-4.apk` is

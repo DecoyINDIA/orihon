@@ -39,8 +39,12 @@ your bundled wallpaper features offline. [Google Play reinstall help](https://su
 ## Year Book, Shuffle and deletion
 
 The Year Book opens with the first daily fold. It records the dates you opened,
-and only the current day's tile can show artwork. Shuffle remembers lived folds
-locally and starts a fresh order at the next calendar year.
+and only the current day's tile can show artwork. The artwork review build shows
+a single preview of its current wallpaper. Shuffle remembers lived folds locally
+and starts a fresh order at the next calendar year.
+
+Orihon selects your seasonal calendar from your phone's time zone on first use
+and retains that selection when you travel or update the app.
 
 Clearing app data or uninstalling deletes local settings, Year Book history and
 Shuffle progress. Reinstalling through Google Play starts with fresh local data.

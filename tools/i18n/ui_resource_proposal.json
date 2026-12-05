@@ -6,11 +6,11 @@
     "app/src/main/java/com/orihon/app/ui/Components.kt": "4b5190b6c69147dc37a2b0bb5c570ca8ac0a04a6858cb974d1cd87e152d3f626",
     "app/src/main/java/com/orihon/app/ui/Onboarding.kt": "cd08f2f321ba719db47c879d71ac81e41ef37c4d1caf26fb2dc8514af2a5c9e8",
     "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "72dedd4509168039987d4fb08e27da2492cf7a24e985adde3ecf9de569578c97",
-    "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "2c7175049d3a9109de62bdd3fc76f6e4a832ba2ace12565153dac5dd39700df9",
+    "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "4b9f9884e2f4b08ca7945d7d03118f5f0b623bd5b17d104b6b8b3caba5ae0e59",
     "app/src/main/java/com/orihon/app/ui/Theme.kt": "7f6fb60800f90ed94dedad0b4bbaf32dda6dc0af5962d3d531fd3df3a7c5c55e",
     "app/src/main/java/com/orihon/app/ui/TodayScreen.kt": "1c9cbc049b30461b9a9b4dd0919a58b1194eed0b030d638a525b3a5b4e1d538d",
     "app/src/main/java/com/orihon/app/ui/Welcome.kt": "e50ccf267af975dc224435ff0387a5fb05a57c187578adb1c3937c719119fbd2",
-    "app/src/main/java/com/orihon/app/ui/YearBookScreen.kt": "c35157d8682927f5873b921281118cbbf36cc645280a3171daf66bbfd9d105c9"
+    "app/src/main/java/com/orihon/app/ui/YearBookScreen.kt": "d46f5349a933bfb3aa1b8f4d2e62ceaeaead17097ab8f480a9f6efac8c740b74"
   },
   "notice": "Kotlin sources have not been changed. Review each call site's Compose/context API and translation meaning.",
   "entries": [

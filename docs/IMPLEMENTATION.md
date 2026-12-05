@@ -5,6 +5,14 @@ Each completed task is validated, committed, and pushed separately. All work is
 traceable to [the canonical handoff](../CODEX_HANDOFF.md). Unverified external
 requirements remain open.
 
+## Year Book and Settings review
+
+- Year Book shows the selected artwork as a single fitted wallpaper preview
+  during artwork review. The review preview is read-only, and the actual
+  daily calendar opens when the schedule begins. Past dates show status only.
+- Settings starts with page order. First-run time-zone detection and the saved
+  hemisphere continue to determine the almanac.
+
 ## Gallery Plate review
 
 - The [exact APK, installed checksum and test evidence](VERIFICATION.md#4-december-2026-gallery-plate-review-apk)

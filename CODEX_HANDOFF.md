@@ -164,7 +164,7 @@ folds/<edition>/<NNN>/
   - Same Edition and calendar year (1 Jan – 31 Dec). The Year Book spans the calendar year in both hemispheres.
   - The three anchors are pinned to the same dates in both: No. 001 on 1 Jan, the Leap Fold on 29 Feb, Arctic Tern on 31 Dec.
   - The other 363 folds are the Northern sequence rotated by half a year (`south_date` column).
-  - On first use, suggest a hemisphere from the device time-zone ID without location permission. Use North for ambiguous or unknown IDs. Keep the saved choice when the time zone changes. Settings offers both choices.
+  - On first use, select a hemisphere from the device time-zone ID without location permission. Use North for ambiguous or unknown IDs. Keep the saved hemisphere when the time zone changes.
 - `field_note_draft` has 5 drafts (No. 001, 035, 060, 189, 366); 361 remain. `provenance` is empty [BLOCKER B5].
   - No note enters a build without a recorded primary source.
   - The CI check fails on an empty note or provenance for any fold inside the shipped window.
@@ -221,17 +221,17 @@ The depth clock uses light paper and defaults to Fraunces Light at 18% of the sc
 
 ### 6.1 Screens **[MUST]**
 1. **Today**: full-bleed fold with clock preview. Name, No., date, field note. Actions: Set as wallpaper · Share card · Year Book.
-2. **Year Book**: a calendar of opened and missed pages. The first daily fold opens the book. Artwork studies never open it or advance its dates. Past and future pages keep their dates and status without showing a wallpaper. The current day can show a fitted thumbnail of its daily fold. The calendar tiles have no full-size preview or wallpaper action.
+2. **Year Book**: a calendar of opened and missed pages. The first daily fold opens the book. Artwork review shows one fitted preview of the current wallpaper without opening or advancing the calendar. In the calendar, only the current day can show a thumbnail of its daily fold. Calendar tiles have no full-size preview or wallpaper action.
 3. **Clock**: a pinned live wallpaper preview and an independently scrolling panel for the §5.3 controls.
-4. **Settings**: Almanac / Shuffle, hemisphere, notification (one daily "Today's fold" at a chosen time, off by default), about/credits (designer credits per fold).
+4. **Settings**: Almanac / Shuffle, notification (one daily "Today's fold" at a chosen time, off by default), about/credits (designer credits per fold).
 
 ### 6.2 Welcome and optional setup **[MUST]**
 
 1. First run opens a welcome sheet with **“A year, folded.”**, an introduction
    to the home-screen depth wallpaper and **Get started**. A bundled fold can
    animate its final crease. **Skip setup** goes directly to Today.
-2. **Get started** opens wallpaper setup. The device time-zone ID suggests
-   the initial almanac. The manual override is in Settings.
+2. **Get started** opens wallpaper setup. The device time-zone ID determines
+   the initial almanac.
 3. Describe the wallpaper destinations supported by the device. The user can
    open the system picker or continue exploring. Save onboarding completion
    locally so normal relaunches open Today.

@@ -36,12 +36,11 @@ already active, static write failures, destination changes and offline live
 rotation. The Android 16 emulator evidence covers Home live installation and
 rotation. Lock only and Both still need physical-device acceptance.
 
-The [Year Book review APK](VERIFICATION.md#5-december-2026-year-book-review-apk)
-passed the prelaunch screen check after an in-place update on the reporting
-OnePlus. Artwork review leaves the Year Book closed. Earlier calendar dates
-carry date and status only, and their enlarged wallpaper sheet was removed.
-An isolated OnePlus instrumentation run verified the first two Edition dates.
-Production Prelude and Edition transitions still need acceptance with approved art.
+The [current Year Book and Settings review APK](VERIFICATION.md#5-december-2026-current-wallpaper-and-settings-apk)
+restores one fitted preview of the selected wallpaper in artwork review and
+removes the Hemisphere controls. The [preceding OnePlus check](VERIFICATION.md#5-december-2026-year-book-review-apk)
+covered the prelaunch state and the first two simulated Edition dates. Production
+Prelude and Edition transitions still need acceptance with approved art.
 
 The [phone fixes review APK](VERIFICATION.md#4-december-2026-phone-fixes-review-apk)
 passed the four review checks on an Android 16 emulator, including the last

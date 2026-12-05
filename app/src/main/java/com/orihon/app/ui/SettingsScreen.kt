@@ -10,7 +10,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -18,7 +17,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.orihon.app.BuildConfig
 import com.orihon.app.data.OrihonRepository
 import com.orihon.app.platform.ReminderScheduler
-import com.orihon.core.Hemisphere
 import com.orihon.core.RotationMode
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -36,12 +34,6 @@ fun SettingsScreen(repository: OrihonRepository, reminders: ReminderScheduler, r
         PageHeader(uiResources.getString(R.string.ui_settings_74a883))
         Column(Modifier.padding(horizontal = 24.dp, vertical = 8.dp)) {
             SettingSection(uiResources.getString(R.string.ui_your_almanac_fcd8c3)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    PaperIcon(R.drawable.nav_settings)
-                    Text(uiResources.getString(R.string.ui_hemisphere_b787dd))
-                }
-                ChoiceRow(listOf(uiResources.getString(R.string.ui_north_43f853), uiResources.getString(R.string.ui_south_0dd2da)), settings.hemisphere.ordinal, { repository.hemisphere(Hemisphere.entries[it]) })
-                Text(uiResources.getString(R.string.ui_almanac_hemisphere_default), style = MaterialTheme.typography.bodySmall)
                 Text(uiResources.getString(R.string.ui_page_order_9a3fae))
                 ChoiceRow(listOf(uiResources.getString(R.string.ui_almanac_63556c), uiResources.getString(R.string.ui_shuffle_317cb3)), settings.rotation.ordinal, {
                     repository.rotation(RotationMode.entries[it])
