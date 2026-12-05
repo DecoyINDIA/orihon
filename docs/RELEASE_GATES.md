@@ -22,7 +22,7 @@ phone and OEM acceptance matrix before closing the device gate.
 | Launch content | Canonical 366-subject Edition; explicit shared 31-day Prelude schedule; production validator and install-time pack | Approved Prelude artwork plus the next 90 days for both hemispheres. The January 2028 window requires **178** distinct Edition subjects, not just Northern 001–090 |
 | Editorial | Eleven source-checked English notes; source ledger and identity checks | Complete and review every shipped note under 120 Unicode code points. The full Edition still has **355** missing notes |
 | Clock | Inline passed all 8,640 reference and 1,051,200 Edition candidate checks. Stacked reference depth and Inline fit at 09:11 and 23:59 are tested separately | Repeat with every actual production Edition and Prelude mask and retain a current asset/font/source-hashed production report; finish configuration and device checks |
-| Localization | Each of seven app-copy ledgers has **179 drafts and six entries awaiting translation**. Reviewed-only catalogue loader, 397-row source templates per language and actual-package release checks | Complete and review English and seven required translations, including the shipped catalogue. Package the reviewed resources and test their screens and RTL behavior |
+| Localization | Each of seven app-copy ledgers has **179 drafts and eleven entries awaiting translation**. Reviewed-only catalogue loader, 397-row source templates per language and actual-package release checks | Complete and review English and seven required translations, including the shipped catalogue. Package the reviewed resources and test their screens and RTL behavior |
 | Android devices | Light preview passed Android 16 emulator instrumentation and a Home wallpaper picker smoke test. The [artwork review APK](DEVICE_TESTS.md#artwork-review-on-a-phone) advanced through candidate folds via Today and Home on the API 36 Pixel launcher emulator | Pixel, Samsung, OnePlus/OPPO, vivo and Xiaomi acceptance for home/lock destinations, reboot, time/zone changes, accessibility and manufacturer restrictions |
 | Battery and performance | Visible-only minute rendering, no continuous hidden loop; no physical measurement claimed | Identified mid-range device: repeated 24-hour static-wallpaper comparison, startup and frame measurements against the brief |
 | Paid Play download | [Publisher checklist and regional pricing](PLAY_PAID_DOWNLOAD.md). The app opens all installed features offline and has no in-app checkout | Future paid listing and merchant setup. Check regional buyer price and tax previews, Play payment before install, same-account reinstall, updates and refund handling on a chargeable release |
@@ -60,6 +60,14 @@ the same column of digits visibly grew from 110% to 140%. Doto appeared in the
 picker and preview. The checks cover this phone, this artwork and Home rendering.
 The emulator instrumentation runner failed to attach, so the saved-face
 migration test did not report a result.
+
+Automatic Behind placement passed 59 core tests, 23 app JVM tests, and Android
+lint. Native Android graphics checked every minute on three reference folds
+and twelve candidate folds at 1080 × 2400. All 21,600 Inline frames fit the
+viewport and kept the clock behind the subject within the tested occlusion
+limit. The Damask Rose had a visible overlap at all 1,440 minute values.
+Stacked overlap and manual placement also passed native regressions. Production
+artwork and the new default on physical devices still need acceptance.
 
 ## Content production starts with review
 

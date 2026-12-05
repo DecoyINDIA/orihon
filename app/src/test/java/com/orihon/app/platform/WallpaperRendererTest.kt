@@ -56,6 +56,7 @@ class WallpaperRendererTest {
         if (scope == "reference") assertTrue("Reference coverage must be exactly the three supplied folds",
             folders == listOf("folds/2028/001", "folds/2028/035", "folds/2028/189"))
         assertEquals("Production proof requires the default Inline layout", ClockLayout.INLINE, ClockSettings().layout)
+        assertTrue("Production proof requires the default Behind placement", ClockSettings().usesArtworkPlacement)
         val open: (String) -> InputStream = if (candidateRoot == null) {
             { path -> context.assets.open(path) }
         } else {
@@ -67,6 +68,7 @@ class WallpaperRendererTest {
         var frames = 0
         val findings = JSONObject()
         val assets = JSONObject()
+        val overlapCounts = JSONObject()
         try {
             WallpaperRenderer(context, openAsset = open).use { renderer ->
                 for (folder in folders) {
@@ -89,7 +91,8 @@ class WallpaperRendererTest {
                         canvas.restoreToCount(checkpoint)
                         val solution = requireNotNull(renderer.lastDepthSolution)
                         maxOcclusion = maxOf(maxOcclusion, solution.maxOcclusion)
-                        if (!solution.fitsViewport || solution.maxOcclusion > scene.clock.occlusionBudget + .000001) {
+                        if (!solution.fitsViewport || solution.placement.inFront ||
+                            solution.maxOcclusion > scene.clock.occlusionBudget + .000001) {
                             badFrames++
                             if (firstBadMinute == null) firstBadMinute = minute
                         }
@@ -116,7 +119,8 @@ class WallpaperRendererTest {
                         }
                     }
                     // Framed cutouts preserve depth where the silhouette reaches the clock.
-                    // The lower composition deliberately leaves some folds clear at default clock height.
+                    // A clear time is valid if the clock column has no suitable edge.
+                    overlapCounts.put("$folder/$theme", overlappingFrames)
                     if ((!overlap && scene.subjectBounds == null) || badFrames > 0) {
                         findings.put("$folder/$theme", JSONObject()
                             .put("missing_depth", !overlap).put("invalid_minutes", badFrames)
@@ -140,7 +144,8 @@ class WallpaperRendererTest {
             .put("fold_paths", JSONArray(folders)).put("frames", frames).put("minutes_per_fold", 1440)
             .put("variants", JSONArray(listOf(BuildConfig.PAPER_VARIANT))).put("width", 1080).put("height", 2400)
             .put("sdk", 35).put("hour_format", "24").put("graphics", "Robolectric native Android/Skia")
-            .put("layout", "inline").put("findings", findings)
+            .put("layout", "inline").put("depth", "behind_artwork_fit").put("findings", findings)
+            .put("overlapping_frames_by_fold", overlapCounts)
             .put("asset_sha256", assets).put("source_sha256", sourceHashes)
         reportFile.apply { requireNotNull(parentFile).mkdirs(); writeText(report.toString(2)) }
         assertTrue("Clock fit, occlusion, or depth failures are recorded in $reportFile", findings.length() == 0)
@@ -197,7 +202,7 @@ class WallpaperRendererTest {
                     for (face in ClockFace.entries) for (layout in listOf(ClockLayout.INLINE, ClockLayout.STACKED)) {
                         for ((size, top) in listOf(1.1f to .18f, 1.4f to .18f, 1.4f to .45f)) {
                             val clock = ClockSettings(face = face, layout = layout, depth = ClockDepth.BEHIND,
-                                sizeScale = size, verticalFraction = top, hourFormat = HourFormat.H24)
+                                sizeScale = size, verticalFraction = top, hourFormat = HourFormat.H24, fitBehind = false)
                             renderer.draw(canvas, scene.copy(clock = clock), midnight.plusHours(20).plusMinutes(38),
                                 if (width == 360) WallpaperSurface.PREVIEW else WallpaperSurface.HOME)
                             val solution = requireNotNull(renderer.lastDepthSolution)
@@ -223,7 +228,7 @@ class WallpaperRendererTest {
         }
         val clock = ClockSettings(layout = ClockLayout.STACKED, face = ClockFace.BARLOW_CONDENSED,
             depth = ClockDepth.BEHIND, verticalFraction = .22f, sizeScale = 1.4f,
-            hourFormat = HourFormat.H12, showDate = false)
+            hourFormat = HourFormat.H12, showDate = false, fitBehind = false)
         val scene = WallpaperScene("subject.png", 1, "", "", false, clock,
             clockAnchor = SubjectAnchor(y = .4f, scale = 1f))
         WallpaperRenderer(context, openAsset = { bytes.inputStream() }).use { renderer ->
@@ -240,6 +245,11 @@ class WallpaperRendererTest {
                 for (y in 320 until 464) for (x in 0 until 360) assertEquals(Color.WHITE, behind.getPixel(x, y))
                 assertTrue((320 until 464).any { y -> (0 until 360).any { x -> front.getPixel(x, y) != Color.WHITE } })
                 assertTrue(behind.sameAs(draw(clock, hoursLater = 12)))
+                draw(clock.copy(fitBehind = true))
+                val fitted = requireNotNull(renderer.lastDepthSolution)
+                assertTrue(fitted.fitsViewport && !fitted.placement.inFront)
+                assertTrue(fitted.maxOcclusion in .02.. .22)
+                assertTrue(fitted.placement.topPx < overlap.placement.topPx)
             } finally { frames.forEach(Bitmap::recycle) }
         }
     }

@@ -586,12 +586,13 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
                 framing = SubjectFraming(f.optDouble("verticalOffset", 0.0).toFloat(), f.optDouble("zoom", 1.0).toFloat()).normalized(),
                 clock = ClockSettings(layout = c.enum("layout", defaults.clock.layout),
                     face = if (c.optString("face") == "FRAUNCES_ITALIC") ClockFace.DOTO else c.enum("face", defaults.clock.face),
-                    depth = c.enum("depth", ClockDepth.AUTO), alignment = c.enum("alignment", ClockAlignment.CENTRE),
+                    depth = c.enum("depth", defaults.clock.depth), alignment = c.enum("alignment", ClockAlignment.CENTRE),
                     sizeScale = c.optDouble("size", 1.0).toFloat(), verticalFraction = c.optDouble("vertical", .18).toFloat(),
                     occlusionBudget = c.optDouble("budget", .25).toFloat(), showDate = c.optBoolean("showDate", true),
                     // Former ISO selections use the default Long format on upgrade.
                     dateFormat = c.enum("dateFormat", ClockDateFormat.LONG), hourFormat = c.enum("hourFormat", HourFormat.SYSTEM),
-                    latinDigits = c.optBoolean("latinDigits"), label = c.enum("label", FoldLabel.AUTO), colour = c.enum("colour", ClockColour.AUTO)).normalized())
+                    latinDigits = c.optBoolean("latinDigits"), label = c.enum("label", FoldLabel.AUTO),
+                    colour = c.enum("colour", ClockColour.AUTO), fitBehind = c.optBoolean("fitBehind", defaults.clock.fitBehind)).normalized())
         }.getOrDefault(defaults)
     }
 
@@ -599,6 +600,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
         .put("rotation", s.rotation).put("onboarded", s.onboarded).put("reference", s.referenceNumber ?: 0)
         .put("framing", JSONObject().put("verticalOffset", s.framing.verticalOffset).put("zoom", s.framing.zoom))
         .put("clock", JSONObject().put("layout", s.clock.layout).put("face", s.clock.face).put("depth", s.clock.depth)
+            .put("fitBehind", s.clock.fitBehind)
             .put("alignment", s.clock.alignment).put("size", s.clock.sizeScale).put("vertical", s.clock.verticalFraction)
             .put("budget", s.clock.occlusionBudget).put("showDate", s.clock.showDate).put("dateFormat", s.clock.dateFormat)
             .put("hourFormat", s.clock.hourFormat).put("latinDigits", s.clock.latinDigits).put("label", s.clock.label).put("colour", s.clock.colour))

@@ -1021,6 +1021,14 @@
       "reviewed_on": null
     },
     {
+      "key": "ui_fit_clock_to_artwork",
+      "source": "Fit clock to artwork",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
       "key": "ui_onboarding_progress",
       "source": "%1$d of %2$d",
       "translation": "%2$d中%1$d",
@@ -1157,6 +1165,22 @@
       "reviewed_on": null
     },
     {
+      "key": "ui_preview_artwork",
+      "source": "Preview artwork",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_skip_unfold",
+      "source": "Skip unfolding",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
       "key": "wallpaper_description",
       "source": "One folded-paper page, with a clock behind the paper.",
       "translation": "紙の後ろに時計を置いた、一枚の折り紙のページ。",
@@ -1191,6 +1215,22 @@
     {
       "key": "notification_body",
       "source": "Open Orihon to see it.",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_almanac_hemisphere_default",
+      "source": "Orihon suggests an almanac from your phone’s time zone at setup. You can change it here.",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_additional_clock_font_credits",
+      "source": "IBM Plex Mono by IBM and Barlow Condensed by the Barlow Project Authors. Both use the SIL Open Font License 1.1.",
       "translation": null,
       "status": "missing",
       "native_reviewer": null,

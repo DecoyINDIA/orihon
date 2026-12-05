@@ -77,6 +77,7 @@ class WallpaperRenderer(
     private var sourceBitmap: Bitmap? = null
     private var defaultMask: Pair<LayerKey, AlphaMask>? = null
     private var defaultClock: Pair<ClockKey, DepthSolution>? = null
+    private var artworkClock: Pair<ClockKey, ClockPlacement>? = null
     private var subjectMask = AlphaMask(1, 1, byteArrayOf(0))
     private var cachedClockKey: ClockKey? = null
     private var cachedSolution: DepthSolution? = null
@@ -126,15 +127,21 @@ class WallpaperRenderer(
         if (studyBackdrop != null) canvas.drawBitmap(studyBackdrop, 0f, 0f, null)
         else canvas.drawColor(if (scene.dark) SUMI else KOZO)
         var config = scene.clock.normalized()
-        val text = ClockFormatter.format(now.toLocalDateTime(), config, Locale.getDefault(), DateFormat.is24HourFormat(context))
+        val localTime = now.toLocalDateTime()
+        val locale = Locale.getDefault()
+        val is24Hour = DateFormat.is24HourFormat(context)
+        val text = ClockFormatter.format(localTime, config, locale, is24Hour)
         val hasClock = !quiet && config.layout != ClockLayout.NONE
-        var solution = if (hasClock) solveDepth(config, text, key, defaultKey, source) else null
+        fun solve() = solveDepth(config, text, key, defaultKey, source, guide = {
+            ClockFormatter.format(localTime.withHour(8).withMinute(8), config, locale, is24Hour)
+        })
+        var solution = if (hasClock) solve() else null
         if (solution?.fitsViewport == false) {
             // Landscape launchers and unusually short preview surfaces can defeat stacked type.
             // Keep the selected layer when fitting a compact clock to a short surface.
             config = config.copy(layout = ClockLayout.INLINE, sizeScale = .6f,
                 verticalFraction = .08f)
-            solution = solveDepth(config, text, key, defaultKey, source)
+            solution = solve()
         }
         lastDepthSolution = solution
         if (hasClock && solution?.placement?.inFront == false) drawClock(canvas, config, text, solution.placement)
@@ -146,11 +153,24 @@ class WallpaperRenderer(
     }
 
     private fun solveDepth(config: ClockSettings, text: ClockText, layer: LayerKey,
-                           baseline: LayerKey, source: Bitmap?): DepthSolution {
+                           baseline: LayerKey, source: Bitmap?, guide: () -> ClockText): DepthSolution {
         val key = ClockKey(layer, config, text.hours, text.minutes)
         if (cachedClockKey == key) return requireNotNull(cachedSolution)
-        fun glyphMasks(placement: ClockPlacement) = glyphs(config, text, placement, layer.width, layer.height)
+        fun glyphMasks(placement: ClockPlacement, clockText: ClockText = text) =
+            glyphs(config, clockText, placement, layer.width, layer.height)
             .filter { it.value != ":" }.map(::rasterizeGlyph)
+        if (config.usesArtworkPlacement && source != null) {
+            val sample = guide()
+            val sampleKey = key.copy(hour = sample.hours, minute = sample.minutes)
+            val preferred = artworkClock?.takeIf { it.first == sampleKey }?.second ?: DepthSolver.fitBehind(
+                config, layer.width, layer.height, subjectMask, { glyphMasks(it, sample) },
+            ).placement.also { artworkClock = sampleKey to it }
+            return DepthSolver.fitBehind(config, layer.width, layer.height, subjectMask, { glyphMasks(it) }, preferred)
+                .also {
+                    cachedClockKey = key
+                    cachedSolution = it
+                }
+        }
         val baselineKey = if (config.depth == ClockDepth.AUTO) key.copy(layer = baseline) else key
         val placement = defaultClock?.takeIf { it.first == baselineKey }?.second ?: run {
             val mask = if (layer == baselineKey.layer || source == null) subjectMask
@@ -159,7 +179,7 @@ class WallpaperRenderer(
             }
             val metrics = context.resources.displayMetrics
             val density = metrics.density * layer.width / metrics.widthPixels.coerceAtLeast(1)
-            DepthSolver.resolve(config, layer.width, layer.height, density, mask, ::glyphMasks)
+            DepthSolver.resolve(config, layer.width, layer.height, density, mask) { glyphMasks(it) }
                 .also { defaultClock = baselineKey to it }
         }
         // An edit may change which layer is in front, while the baseline clock geometry holds.
@@ -217,6 +237,7 @@ class WallpaperRenderer(
             sourceBitmap = path?.let { decodeArt(it, openAsset, BuildConfig.ART_KEY) }
             defaultMask = null
             defaultClock = null
+            artworkClock = null
         }
         return sourceBitmap
     }
@@ -411,6 +432,7 @@ class WallpaperRenderer(
         sourcePath = null
         defaultMask = null
         defaultClock = null
+        artworkClock = null
         grain?.recycle(); grain = null
         backgroundKey = null
         layerKey = null

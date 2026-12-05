@@ -19,8 +19,10 @@ requirements remain open.
 - Subject framing uses the visible mask to fit each silhouette around 57.5% of
   screen height. Vertical position and centered zoom are saved together, with
   a separate reset. Artwork with no usable mask keeps its authored framing.
-  The plate and clock geometry stay fixed during framing. The depth solver can
-  bring the clock forward when the edited mask would hide too much of a digit.
+  The plate stays fixed during framing. Auto keeps its baseline clock geometry
+  and can bring digits forward for readability. Behind the paper is the
+  default and fits the clock to the current subject silhouette, including
+  framing changes. The optional manual setting restores direct vertical control.
 - Saved ISO date selections fall back to Long. Other clock settings are read
   as before. New picker drafts stay separate from the installed engine until
   confirmation. Static Apply checks Android's returned wallpaper ID.

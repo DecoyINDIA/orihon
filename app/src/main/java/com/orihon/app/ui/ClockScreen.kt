@@ -117,8 +117,15 @@ private fun ClockControls(clock: ClockSettings, change: (ClockSettings) -> Unit,
         SettingSection(uiResources.getString(R.string.ui_size_and_position_69abeb)) {
             PaperSlider(uiResources.getString(R.string.ui_size_percent, (clock.sizeScale * 100).roundToInt()),
                 clock.sizeScale, { preview(clock.copy(sizeScale = it)) }, .6f..1.4f, steps = 15, onFinished = save)
-            PaperSlider(uiResources.getString(R.string.ui_vertical_percent, (clock.verticalFraction * 100).roundToInt()),
-                clock.verticalFraction, { preview(clock.copy(verticalFraction = it)) }, .08f..0.45f, onFinished = save)
+            if (clock.depth == ClockDepth.BEHIND &&
+                (clock.layout == ClockLayout.INLINE || clock.layout == ClockLayout.STACKED)) {
+                SwitchRow(stringResource(R.string.ui_fit_clock_to_artwork),
+                    checked = clock.fitBehind, onChange = { change(clock.copy(fitBehind = it)) })
+            }
+            if (!clock.usesArtworkPlacement) {
+                PaperSlider(uiResources.getString(R.string.ui_vertical_percent, (clock.verticalFraction * 100).roundToInt()),
+                    clock.verticalFraction, { preview(clock.copy(verticalFraction = it)) }, .08f..0.45f, onFinished = save)
+            }
             ChoiceRow(listOf(uiResources.getString(R.string.ui_left_58eb90), uiResources.getString(R.string.ui_centre_45c193), uiResources.getString(R.string.ui_right_883361)), clock.alignment.ordinal,
                 { change(clock.copy(alignment = ClockAlignment.entries[it])) })
         }

@@ -41,7 +41,7 @@ class ClockTest {
 
     @Test fun `overlapping one small digit cannot be hidden by average area of larger digits`() {
         val subject = AlphaMask.opaqueRect(10, 10, 0, 180)
-        val result = DepthSolver.resolve(ClockSettings(), 1000, 1000, 1f, subject) { placement ->
+        val result = DepthSolver.resolve(ClockSettings(depth = ClockDepth.AUTO), 1000, 1000, 1f, subject) { placement ->
             listOf(AlphaMask.opaqueRect(10, 10, 0, placement.topPx.toInt()), AlphaMask.opaqueRect(100, 100, 100, placement.topPx.toInt()))
         }
         assertEquals(DepthReason.NUDGED_UP, result.reason)
@@ -51,7 +51,7 @@ class ClockTest {
 
     @Test fun `solver reduces size when nudging reaches the top limit`() {
         val subject = AlphaMask.opaqueRect(100, 1000)
-        val result = DepthSolver.resolve(ClockSettings(), 1000, 1000, 1f, subject) { placement ->
+        val result = DepthSolver.resolve(ClockSettings(depth = ClockDepth.AUTO), 1000, 1000, 1f, subject) { placement ->
             val x = if (placement.sizeScale > .75f) 0 else 150
             listOf(AlphaMask.opaqueRect(10, 10, x, placement.topPx.toInt()))
         }
@@ -62,7 +62,7 @@ class ClockTest {
 
     @Test fun `solver puts clock in front if all behind placements fail`() {
         val subject = AlphaMask.opaqueRect(1000, 1000)
-        val result = DepthSolver.resolve(ClockSettings(), 1000, 1000, 1f, subject) { placement ->
+        val result = DepthSolver.resolve(ClockSettings(depth = ClockDepth.AUTO), 1000, 1000, 1f, subject) { placement ->
             listOf(AlphaMask.opaqueRect(30, 30, 100, placement.topPx.toInt()))
         }
         assertEquals(DepthReason.FOREGROUND_FALLBACK, result.reason)
@@ -95,6 +95,41 @@ class ClockTest {
         assertEquals(1f, settings.sizeScale, 0f)
         assertEquals(.45f, settings.verticalFraction, 0f)
         assertEquals(0f, settings.occlusionBudget, 0f)
+    }
+
+    @Test fun `default placement follows the silhouette and limits overlap to the bottom`() {
+        val settings = ClockSettings()
+        assertEquals(ClockDepth.BEHIND, settings.depth)
+        assertTrue(settings.usesArtworkPlacement)
+        val glyphs: (ClockPlacement) -> List<AlphaMask> = { placement ->
+            listOf(AlphaMask.opaqueRect(10, 20, 40, placement.topPx.toInt()))
+        }
+        for (subjectTop in listOf(42, 57)) {
+            val subject = AlphaMask.opaqueRect(30, 30, 30, subjectTop)
+            val result = DepthSolver.fitBehind(settings, 100, 100, subject, glyphs)
+            assertEquals(subjectTop - 18f, result.placement.topPx, 0f)
+            assertEquals(.10, result.maxOcclusion, .000001)
+            assertFalse(result.placement.inFront)
+            val same = DepthSolver.fitBehind(settings, 100, 100, subject, glyphs, result.placement)
+            assertEquals(result.placement, same.placement)
+            assertEquals(1, same.attempts)
+        }
+    }
+
+    @Test fun `an unsafe guide is corrected and artwork outside the clock column leaves time clear`() {
+        val settings = ClockSettings()
+        val guide = ClockPlacement(38f, 1f)
+        val glyphs: (ClockPlacement) -> List<AlphaMask> = { placement ->
+            listOf(AlphaMask.opaqueRect(10, 20, 40, placement.topPx.toInt()))
+        }
+        val subject = AlphaMask.opaqueRect(30, 50, 30, 42)
+        val corrected = DepthSolver.fitBehind(settings, 100, 100, subject, glyphs, guide)
+        assertEquals(24f, corrected.placement.topPx, 0f)
+        assertFalse(corrected.placement.inFront)
+        val side = DepthSolver.fitBehind(settings, 100, 100, AlphaMask.opaqueRect(5, 70, 0, 12), glyphs)
+        assertEquals(18f, side.placement.topPx, 0f)
+        assertEquals(0.0, side.maxOcclusion, 0.0)
+        assertFalse(side.placement.inFront)
     }
 
     @Test fun `Arabic digits and explicit Latin override format correctly`() {

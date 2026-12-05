@@ -202,16 +202,17 @@ The depth clock uses light paper and defaults to Fraunces Light at 18% of the sc
 | Layout | Stacked (HH over MM) / Inline (HH:MM) / Date only / None | **Inline** (amended 3 Dec 2026; was Stacked) |
 | Face | 6 faces (§2.4) | Fraunces Light |
 | Size | 60–140% | 100% |
-| Vertical position | Top band 8–45% of height, snapping to the safe zone | 18% |
+| Vertical position | Top band 8–45% of height when set manually | Fit clock to artwork in Behind mode. Manual starting position is 18%. |
 | Horizontal | Left / Centre / Right | Centre |
-| Depth | Behind subject / In front / Auto | Auto: behind, with occlusion budget |
+| Depth | Behind the paper / In front / Auto | Behind the paper with Fit clock to artwork enabled |
 | Auto occlusion budget | 0–35% of any glyph's area hidden | 25% |
 | Date | On/off; formats: `TUESDAY 2 DECEMBER`, `2 DEC`, `Tue 2` | On |
 | 24h / 12h | Follows system, can override. Wallpaper displays numerals without a separate AM/PM label. | System |
 | Colour | Auto (ink/bone) / shu accent numerals | Auto |
 
 - **Auto depth** [MUST]: if the subject's mask would hide more than the occlusion budget of any digit, nudge the clock up (in 8dp steps), then reduce size, then switch to "in front". The time must always remain readable at a glance. Test this with all 1440 minute values × 366 folds in a headless render (§14).
-- **Behind the paper** and **In front** keep the chosen layer. The size and position sliders preview the requested placement as you drag, within the available viewport.
+- **Behind the paper** fits the clock vertically to the current subject and keeps the digits behind it. The fit aims to cover about 10% of a digit at its bottom edge, with a 22% limit for any digit in a fitted overlap. It prefers a clear placement when the subject cannot give a readable overlap. The placement is reused as time advances when the next digits still fit. Turn off **Fit clock to artwork** to position a Behind clock manually.
+- The size and manual position sliders preview the requested placement as you drag, within the available viewport.
 - Localization: numerals follow locale digits when the locale uses non-Latin digits, with a toggle for Latin **[REC]**. Date uses `java.time` localized formats.
 
 ---

@@ -19,6 +19,12 @@
   },
   {
     "type": "string",
+    "name": "ui_fit_clock_to_artwork",
+    "text": "Fit clock to artwork",
+    "translatable": true
+  },
+  {
+    "type": "string",
     "name": "ui_onboarding_progress",
     "text": "%1$d of %2$d",
     "translatable": true
@@ -116,5 +122,59 @@
     "name": "ui_skip_setup",
     "text": "Skip setup",
     "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_subject_framing",
+    "translatable": false,
+    "text": "Subject framing"
+  },
+  {
+    "type": "string",
+    "name": "ui_subject_vertical",
+    "translatable": false,
+    "text": "Vertical position %1$+d%%"
+  },
+  {
+    "type": "string",
+    "name": "ui_subject_zoom",
+    "translatable": false,
+    "text": "Subject zoom %1$d%%"
+  },
+  {
+    "type": "string",
+    "name": "ui_reset_framing",
+    "translatable": false,
+    "text": "Reset framing"
+  },
+  {
+    "type": "string",
+    "name": "ui_framing_unavailable",
+    "translatable": false,
+    "text": "This fold has no separate subject layer for framing."
+  },
+  {
+    "type": "string",
+    "name": "ui_frame_subject",
+    "translatable": false,
+    "text": "Frame subject"
+  },
+  {
+    "type": "string",
+    "name": "ui_preview_short",
+    "translatable": false,
+    "text": "Preview"
+  },
+  {
+    "type": "string",
+    "name": "ui_preview_artwork",
+    "translatable": true,
+    "text": "Preview artwork"
+  },
+  {
+    "type": "string",
+    "name": "ui_skip_unfold",
+    "translatable": true,
+    "text": "Skip unfolding"
   }
 ]

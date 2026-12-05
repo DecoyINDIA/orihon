@@ -2,15 +2,15 @@
   "schema_version": 1,
   "mode": "proposal_only",
   "source_sha256": {
-    "app/src/main/java/com/orihon/app/ui/ClockScreen.kt": "6d1d11666a1cca0aaf3009664496cdfb2e09629b9f587f995b5844b4c08389af",
-    "app/src/main/java/com/orihon/app/ui/Components.kt": "4afd55a29d2c94bf097317def56a0b30ff035bc8445e113e2a200fa35f51a92c",
-    "app/src/main/java/com/orihon/app/ui/Onboarding.kt": "0ebcc79ff403b39e7352c7467deec49da5e8b09cb91031b3007cb904ede20bd0",
-    "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "1cf780c8b638042bd01547f0f4ed915594e0ccc246bc0a072bfb31b94f34975e",
-    "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "ac1ba79d81a4a5b53de278606b31c80d2472d0ecd165a716c456c420834e067c",
+    "app/src/main/java/com/orihon/app/ui/ClockScreen.kt": "307644f8329971e3be83b376fd2b5856c846232ecaae70dfe45316923f2b6dfd",
+    "app/src/main/java/com/orihon/app/ui/Components.kt": "4b5190b6c69147dc37a2b0bb5c570ca8ac0a04a6858cb974d1cd87e152d3f626",
+    "app/src/main/java/com/orihon/app/ui/Onboarding.kt": "cd08f2f321ba719db47c879d71ac81e41ef37c4d1caf26fb2dc8514af2a5c9e8",
+    "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "c26fe05accb7191bbecc02bf98cd19e206609db368aaae996bebee185d8ba0b0",
+    "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "2c7175049d3a9109de62bdd3fc76f6e4a832ba2ace12565153dac5dd39700df9",
     "app/src/main/java/com/orihon/app/ui/Theme.kt": "7f6fb60800f90ed94dedad0b4bbaf32dda6dc0af5962d3d531fd3df3a7c5c55e",
-    "app/src/main/java/com/orihon/app/ui/TodayScreen.kt": "b72a06ca6b93af51c4f3ad2a24b424b2bce68bec1540f2e9b67874d4cc3f0507",
-    "app/src/main/java/com/orihon/app/ui/Welcome.kt": "242aa992784ab4b36e65d00b4da8ee7edc953860001ab7c84fbfe5015f078b66",
-    "app/src/main/java/com/orihon/app/ui/YearBookScreen.kt": "5484059f279736e418f8fc92056ed34c1cc1b3261f81cc2fad11bb891cc59e15"
+    "app/src/main/java/com/orihon/app/ui/TodayScreen.kt": "1dcc1e28fcff09d06629b0df521e1da10f1b9a802670a4b47860435ea39091b1",
+    "app/src/main/java/com/orihon/app/ui/Welcome.kt": "e50ccf267af975dc224435ff0387a5fb05a57c187578adb1c3937c719119fbd2",
+    "app/src/main/java/com/orihon/app/ui/YearBookScreen.kt": "325375efc33a9395f5b8cd721dc99f9beaef3f5ffdd3d85e0118ba5babe03a00"
   },
   "notice": "Kotlin sources have not been changed. Review each call site's Compose/context API and translation meaning.",
   "entries": [
@@ -399,19 +399,6 @@
           "line": 45,
           "start": 2161,
           "end": 2178
-        }
-      ]
-    },
-    {
-      "key": "ui_iso_6dc87b",
-      "source": "ISO",
-      "translatable": false,
-      "locations": [
-        {
-          "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 65,
-          "start": 4368,
-          "end": 4373
         }
       ]
     },
@@ -996,6 +983,12 @@
     },
     {
       "type": "string",
+      "name": "ui_fit_clock_to_artwork",
+      "text": "Fit clock to artwork",
+      "translatable": true
+    },
+    {
+      "type": "string",
       "name": "ui_onboarding_progress",
       "text": "%1$d of %2$d",
       "translatable": true
@@ -1093,6 +1086,60 @@
       "name": "ui_skip_setup",
       "text": "Skip setup",
       "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_subject_framing",
+      "translatable": false,
+      "text": "Subject framing"
+    },
+    {
+      "type": "string",
+      "name": "ui_subject_vertical",
+      "translatable": false,
+      "text": "Vertical position %1$+d%%"
+    },
+    {
+      "type": "string",
+      "name": "ui_subject_zoom",
+      "translatable": false,
+      "text": "Subject zoom %1$d%%"
+    },
+    {
+      "type": "string",
+      "name": "ui_reset_framing",
+      "translatable": false,
+      "text": "Reset framing"
+    },
+    {
+      "type": "string",
+      "name": "ui_framing_unavailable",
+      "translatable": false,
+      "text": "This fold has no separate subject layer for framing."
+    },
+    {
+      "type": "string",
+      "name": "ui_frame_subject",
+      "translatable": false,
+      "text": "Frame subject"
+    },
+    {
+      "type": "string",
+      "name": "ui_preview_short",
+      "translatable": false,
+      "text": "Preview"
+    },
+    {
+      "type": "string",
+      "name": "ui_preview_artwork",
+      "translatable": true,
+      "text": "Preview artwork"
+    },
+    {
+      "type": "string",
+      "name": "ui_skip_unfold",
+      "translatable": true,
+      "text": "Skip unfolding"
     }
   ],
   "external_resources": [
@@ -1149,6 +1196,18 @@
       "name": "notification_body",
       "translatable": true,
       "text": "Open Orihon to see it."
+    },
+    {
+      "type": "string",
+      "name": "ui_almanac_hemisphere_default",
+      "translatable": true,
+      "text": "Orihon suggests an almanac from your phone’s time zone at setup. You can change it here."
+    },
+    {
+      "type": "string",
+      "name": "ui_additional_clock_font_credits",
+      "translatable": true,
+      "text": "IBM Plex Mono by IBM and Barlow Condensed by the Barlow Project Authors. Both use the SIL Open Font License 1.1."
     },
     {
       "type": "string",

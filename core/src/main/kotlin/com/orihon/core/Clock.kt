@@ -6,6 +6,9 @@ import java.time.format.DecimalStyle
 import java.util.Locale
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.abs
+import kotlin.math.ceil
+import kotlin.math.roundToInt
 
 /** Values are persisted by enum name so adding a new face never shifts saved settings. */
 enum class ClockLayout { STACKED, INLINE, DATE_ONLY, NONE }
@@ -20,7 +23,7 @@ enum class ClockColour { AUTO, SHU }
 data class ClockSettings(
     val layout: ClockLayout = ClockLayout.INLINE,
     val face: ClockFace = ClockFace.FRAUNCES_LIGHT,
-    val depth: ClockDepth = ClockDepth.AUTO,
+    val depth: ClockDepth = ClockDepth.BEHIND,
     val alignment: ClockAlignment = ClockAlignment.CENTRE,
     val sizeScale: Float = 1f,
     val verticalFraction: Float = .18f,
@@ -31,7 +34,12 @@ data class ClockSettings(
     val latinDigits: Boolean = false,
     val label: FoldLabel = FoldLabel.AUTO,
     val colour: ClockColour = ClockColour.AUTO,
+    val fitBehind: Boolean = true,
 ) {
+    val usesArtworkPlacement: Boolean
+        get() = depth == ClockDepth.BEHIND && fitBehind &&
+            (layout == ClockLayout.INLINE || layout == ClockLayout.STACKED)
+
     /** Sanitize restored data before using it in graphics code. */
     fun normalized() = copy(
         sizeScale = if (sizeScale.isFinite()) sizeScale.coerceIn(.6f, 1.4f) else 1f,
@@ -111,11 +119,11 @@ class AlphaMask private constructor(
     val alphaArea: Long get() = raster.alphaArea
 
     /** Fraction of this glyph's alpha area hidden by the subject, never a union bounding box. */
-    fun occludedBy(subject: AlphaMask): Double {
+    fun occludedBy(subject: AlphaMask, endRow: Int = height): Double {
         val startX = max(originX, subject.originX)
         val endX = min(originX + width, subject.originX + subject.width)
         val startY = max(originY, subject.originY)
-        val endY = min(originY + height, subject.originY + subject.height)
+        val endY = min(originY + endRow, subject.originY + subject.height)
         if (startX >= endX || startY >= endY) return 0.0
         val area = alphaArea
         if (area == 0L) return 0.0
@@ -152,7 +160,7 @@ class AlphaMask private constructor(
 }
 
 data class ClockPlacement(val topPx: Float, val sizeScale: Float, val inFront: Boolean = false)
-enum class DepthReason { REQUESTED, NUDGED_UP, REDUCED_SIZE, FOREGROUND_FALLBACK }
+enum class DepthReason { REQUESTED, ARTWORK_FIT, NUDGED_UP, REDUCED_SIZE, FOREGROUND_FALLBACK }
 data class DepthSolution(
     val placement: ClockPlacement,
     val reason: DepthReason,
@@ -162,6 +170,70 @@ data class DepthSolution(
 )
 
 object DepthSolver {
+    /**
+     * Prefer a shallow overlap at the bottom of the glyphs. A clear placement is valid when
+     * the artwork cannot produce that overlap, for example on the far side of the screen.
+     */
+    fun fitBehind(
+        settings: ClockSettings,
+        viewportWidth: Int,
+        viewportHeight: Int,
+        subject: AlphaMask,
+        rasterizeGlyphs: (ClockPlacement) -> List<AlphaMask>,
+        preferred: ClockPlacement? = null,
+    ): DepthSolution {
+        val requested = viewportHeight * settings.verticalFraction
+        val first = ceil(viewportHeight * .08f).toInt()
+        val last = (viewportHeight * .45f).toInt().coerceAtLeast(first)
+        val step = (viewportHeight * .005f).roundToInt().coerceAtLeast(1)
+        var attempts = 0
+        fun inspect(placement: ClockPlacement, glyphs: List<AlphaMask>): Pair<DepthSolution, Boolean> {
+            attempts++
+            val fits = glyphs.all { it.fitsInside(viewportWidth, viewportHeight) }
+            val covered = glyphs.maxOfOrNull { it.occludedBy(subject) } ?: 0.0
+            val lowerEdgeOnly = covered <= .22 && glyphs.all {
+                it.occludedBy(subject, (it.height * .72f).roundToInt()) <= .01
+            }
+            return DepthSolution(placement, DepthReason.ARTWORK_FIT, covered, attempts, fits) to lowerEdgeOnly
+        }
+
+        if (preferred != null) {
+            val (result, lowerEdgeOnly) = inspect(preferred, rasterizeGlyphs(preferred))
+            if (result.fitsViewport && lowerEdgeOnly) return result
+        }
+        var leastCovered: DepthSolution? = null
+        var scale = settings.sizeScale
+        while (true) {
+            val initial = ClockPlacement(first.toFloat(), scale)
+            val glyphs = rasterizeGlyphs(initial)
+            var bestFit: DepthSolution? = null
+            var overlapError = Double.POSITIVE_INFINITY
+            var distance = Float.POSITIVE_INFINITY
+            for (top in (first..last step step) + listOf(last, requested.roundToInt().coerceIn(first, last))) {
+                val placement = initial.copy(topPx = top.toFloat())
+                val translated = glyphs.map { it.withOrigin(it.originX, it.originY + top - first) }
+                val (result, lowerEdgeOnly) = inspect(placement, translated)
+                if (!result.fitsViewport) continue
+                if (result.maxOcclusion < (leastCovered?.maxOcclusion ?: Double.POSITIVE_INFINITY)) {
+                    leastCovered = result
+                }
+                if (!lowerEdgeOnly) continue
+                val error = abs(.10 - result.maxOcclusion)
+                val offset = abs(requested - top)
+                if (error < overlapError || (error == overlapError && offset < distance)) {
+                    bestFit = result
+                    overlapError = error
+                    distance = offset
+                }
+            }
+            if (bestFit != null) return bestFit.copy(attempts = attempts)
+            if (scale <= .6f) break
+            scale = max(.6f, scale - .1f)
+        }
+        return leastCovered?.copy(attempts = attempts)
+            ?: DepthSolution(ClockPlacement(first.toFloat(), .6f), DepthReason.ARTWORK_FIT, 0.0, attempts, fitsViewport = false)
+    }
+
     /**
      * The Android adapter rasterizes each digit independently with the real bundled typeface.
      * Auto manages occlusion. Explicit depth choices keep their layer and only adjust to fit.
