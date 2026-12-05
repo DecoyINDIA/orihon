@@ -3,6 +3,28 @@
 Production release remains blocked by the
 [content, review and external acceptance requirements](RELEASE_GATES.md).
 
+## 5 December 2026 Year Book review APK
+
+The local `build/device-testing/orihon-0.1.0-artwork-review-4.apk` is
+`com.orihon.app.debug` (`0.1.0-artwork-review-4`, 322,716,141 bytes).
+APK Signature Scheme v2 passed and the installed OnePlus `base.apk` matched
+SHA-256 `bd43655003477931c1ed879b1861f20f87c34f8d11d50e1aeab46942b69ea914`.
+All 1,098 subject, plate, and metadata files matched the staged review pack.
+
+- On the reporting OnePlus CPH2649, the previous APK showed earlier June
+  subjects under Edition 2028 with zero opened pages. Tapping a card opened
+  the larger fold sheet and its wallpaper action.
+- The in-place update preserved the exact saved preferences and the Orihon
+  wallpaper assignment. Today displayed **Artwork review** and the Year Book
+  displayed **Your Year Book opens with the first daily fold.** The local check
+  is captured in `build/device-testing/oneplus-year-book-review-4.png`.
+- The standard reference build passed 59 core and 23 app JVM tests. Android
+  lint reported zero errors and 71 warnings. The full review app and companion
+  instrumentation APK both assembled successfully. Locale validation and
+  all eight locale tooling tests passed. The two new strings await translation.
+- The Android 16 emulator failed to start the targeted instrumentation process.
+  The OnePlus screen check above used the installed review APK directly.
+
 ## 4 December 2026 Gallery Plate review APK
 
 The private installable `build/device-testing/orihon-0.1.0-gallery-review.apk`

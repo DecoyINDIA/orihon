@@ -36,7 +36,7 @@ and release acceptance have their own tests below.
 
 The APK includes three English light-paper studies. Use them for wallpaper,
 clock, onboarding, accessibility and offline smoke tests. Full calendar
-rotation, a full Shuffle cycle and production archive coverage need a populated
+rotation, a full Shuffle cycle and production Year Book coverage need a populated
 pack. Play checkout needs a storefront build.
 
 ## Automated Android coverage
@@ -128,7 +128,7 @@ inspection alone. The required measured acceptance result is still pending.
 ## Offline use, reminders, Play distribution and sharing
 
 Install all required content, then launch in airplane mode. Check Today,
-live and static paper, clock controls, the past-date archive, Shuffle and local
+live and static paper, clock controls, the Year Book, Shuffle and local
 share generation. Try a missed content update.
 
 Reminders start off. Test denial, opt-in, chosen time, Doze delay, disabling,

@@ -38,10 +38,9 @@ your bundled wallpaper features offline. [Google Play reinstall help](https://su
 
 ## Year Book, Shuffle and deletion
 
-Future Almanac pages remain hidden. The Year Book includes pages you opened
-and the available past-date archive. Shuffle remembers lived folds locally so a
-page does not repeat in the same calendar year. At the next calendar year it can
-begin a new order.
+The Year Book opens with the first daily fold. It records the dates you opened,
+and only the current day's tile can show artwork. Shuffle remembers lived folds
+locally and starts a fresh order at the next calendar year.
 
 Clearing app data or uninstalling deletes local settings, Year Book history and
 Shuffle progress. Reinstalling through Google Play starts with fresh local data.

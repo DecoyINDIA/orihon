@@ -84,12 +84,12 @@ support vary by phone; real OEM acceptance remains open.
 Edition 2028 has 366 canonical identities, with separate hemisphere calendars.
 Crane stays on 1 January and Arctic Tern on 31 December; Leap Fold is reserved for
 29 February. Buy Orihon once through Google Play and use automatic rotation,
-clock customization, the available past-date archive and Shuffle after install.
+clock customization, the Year Book and Shuffle after install.
 The first run offers optional setup. Installed wallpaper features work offline.
 
 Shuffle persists an order per Edition and calendar year and excludes previously
-lived subjects. An explicit archive revisit or return to the shared Almanac can
-intentionally revisit a subject. See the
+lived subjects. Returning to the shared Almanac can intentionally revisit a
+subject. See the
 [paid-download checklist and regional prices](docs/PLAY_PAID_DOWNLOAD.md).
 
 [Split verification](SPLIT_PLAN.md) records clean-clone checks for both apps.

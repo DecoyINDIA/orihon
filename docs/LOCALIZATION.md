@@ -2,8 +2,8 @@
 
 The build currently presents English UI and catalogue text. All user-visible app,
 runtime, reminder and share-card strings use Android resources. Each of the
-seven additional launch languages has a 191-entry ledger. Each has 185 drafts,
-six strings awaiting translation and zero native-reviewed entries. The APK
+seven additional launch languages has a 192-entry ledger. Each has 179 drafts,
+thirteen strings awaiting translation and zero native-reviewed entries. The APK
 currently includes English: `locales_config.xml` currently declares English only.
 
 The mandated launch languages are English, Hindi, Spanish, Brazilian Portuguese,
@@ -31,7 +31,7 @@ launch locale material. [Independent verification](evidence/cutout-independent-v
   where appropriate. Internal exception messages, paths and format identifiers
   are not product translations.
 - `tools/i18n/drafts/{locale}.json` contains a translation ledger for each of the
-  seven additional locales. Each has 191 entries including individual plural
+  seven additional locales. Each has 192 entries including individual plural
   forms. Updated copy awaits translation where the English source changed.
   Reviewer and review-date fields remain null and `publishable` remains false.
 - `tools/i18n/seed_drafts.json` stores the small draft glossary. It is a starting

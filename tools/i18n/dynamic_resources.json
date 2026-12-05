@@ -176,5 +176,17 @@
     "name": "ui_skip_unfold",
     "translatable": true,
     "text": "Skip unfolding"
+  },
+  {
+    "type": "string",
+    "name": "ui_year_book_waiting",
+    "translatable": true,
+    "text": "Your Year Book opens with the first daily fold."
+  },
+  {
+    "type": "string",
+    "name": "ui_year_book_page_opened",
+    "translatable": true,
+    "text": "Opened"
   }
 ]

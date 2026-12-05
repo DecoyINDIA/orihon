@@ -92,7 +92,7 @@ fun TodayPreview() {
 @Composable
 fun YearBookPreview() {
     val repo = previewRepository()
-    PreviewPaper { YearBookScreen(repo, previewTime, {}, {}, {}) }
+    PreviewPaper { YearBookScreen(repo, previewTime, {}, {}) }
 }
 
 @Preview(name = "Clock", widthDp = 390, heightDp = 844)

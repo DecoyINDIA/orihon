@@ -61,8 +61,11 @@ fun TodayScreen(
                     val locale = LocalConfiguration.current.locales[0]
                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
                         Eyebrow(date.format(DateTimeFormatter.ofPattern("d MMMM", locale)))
-                        Text(if (repository.isPrelude(localDate)) stringResource(R.string.ui_prelude_title)
-                            else stringResource(R.string.ui_edition, settings.edition), style = MaterialTheme.typography.bodySmall)
+                        Text(when {
+                            repository.isReference() -> stringResource(R.string.artwork_review_title)
+                            repository.isPrelude(localDate) -> stringResource(R.string.ui_prelude_title)
+                            else -> stringResource(R.string.ui_edition, settings.edition)
+                        }, style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }

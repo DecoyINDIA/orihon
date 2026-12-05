@@ -221,7 +221,7 @@ The depth clock uses light paper and defaults to Fraunces Light at 18% of the sc
 
 ### 6.1 Screens **[MUST]**
 1. **Today**: full-bleed fold with clock preview. Name, No., date, field note. Actions: Set as wallpaper · Share card · Year Book.
-2. **Year Book**: grid of folds lived so far (this Edition). Past days that were missed are shown as "creased" placeholders (available art can be opened). Future dates are blank pages with dates only.
+2. **Year Book**: a calendar of opened and missed pages. The first daily fold opens the book. Artwork studies never open it or advance its dates. Past and future pages keep their dates and status without showing a wallpaper. The current day can show a fitted thumbnail of its daily fold. The calendar tiles have no full-size preview or wallpaper action.
 3. **Clock**: a pinned live wallpaper preview and an independently scrolling panel for the §5.3 controls.
 4. **Settings**: Almanac / Shuffle, hemisphere, notification (one daily "Today's fold" at a chosen time, off by default), about/credits (designer credits per fold).
 
@@ -243,7 +243,7 @@ The depth clock uses light paper and defaults to Fraunces Light at 18% of the sc
 - **One paid Google Play download.** Google handles payment before installation
   and eligible reinstalls for the purchase account. All shipped features work
   after installation, including automatic rotation, clock customization, the
-  available archive and Shuffle. There is no Orihon account or online activation.
+  Year Book and Shuffle. There is no Orihon account or online activation.
 - Later pages arrive in normal app updates as editorial production allows.
   The 31 global Prelude pages are part of the paid download when available.
   Edition 2028 starts on 1 January 2028. The installed Edition remains usable

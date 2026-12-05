@@ -1523,6 +1523,22 @@
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
+    },
+    {
+      "key": "ui_year_book_waiting",
+      "source": "Your Year Book opens with the first daily fold.",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_year_book_page_opened",
+      "source": "Opened",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
     }
   ],
   "catalogue_translation_status": "missing",

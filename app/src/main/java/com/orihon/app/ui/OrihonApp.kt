@@ -32,14 +32,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
-import com.orihon.app.data.FoldContent
 import com.orihon.app.data.OrihonRepository
 import com.orihon.app.platform.*
 import com.orihon.app.sharing.ShareCards
 import com.orihon.core.ClockLayout
 import com.orihon.core.FoldLabel
 import kotlinx.coroutines.*
-import java.time.LocalDate
 import java.time.ZonedDateTime
 import kotlin.math.roundToInt
 
@@ -56,7 +54,6 @@ fun OrihonApp(repository: OrihonRepository) {
     var showApply by rememberSaveable { mutableStateOf(false) }
     var liveBeforePicker by rememberSaveable { mutableStateOf(false) }
     var setupStarted by rememberSaveable { mutableStateOf(false) }
-    var openedFold by remember { mutableStateOf<FoldContent?>(null) }
     var busy by remember { mutableStateOf(false) }
     var reminderRevision by remember { mutableIntStateOf(0) }
     val pages = rememberSaveableStateHolder()
@@ -78,17 +75,18 @@ fun OrihonApp(repository: OrihonRepository) {
         if (tab == 0 && settings.onboarded) repository.recordOpened(now.toLocalDate())
     }
     fun message(text: String) { scope.launch { snackbar.showSnackbar(text) } }
-    fun share(kind: Int, entry: FoldContent? = repository.todayContent(), archiveDate: LocalDate? = null) {
+    fun share(kind: Int) {
         if (busy) return
+        val date = now.toLocalDate()
         scope.launch {
             busy = true
             runCatching {
                 withContext(Dispatchers.IO) {
                     val cards = ShareCards(context)
                     when (kind) {
-                        1 -> cards.weekly(repository, now.toLocalDate())
-                        2 -> cards.year(repository, repository.displayYear(now.toLocalDate()))
-                        else -> cards.fold(repository, requireNotNull(entry), repository.referenceDate() ?: archiveDate ?: now.toLocalDate())
+                        1 -> cards.weekly(repository, date)
+                        2 -> cards.year(repository, repository.displayYear(date))
+                        else -> cards.fold(repository, requireNotNull(repository.todayContent(date)), repository.referenceDate() ?: date)
                     }
                 }
             }.onSuccess { context.startActivity(Intent.createChooser(it, uiResources.getString(R.string.ui_share_a_page_5a5319))) }
@@ -108,14 +106,10 @@ fun OrihonApp(repository: OrihonRepository) {
         reminderRevision++
         if (!granted) message(uiResources.getString(R.string.ui_reminders_are_off_you_can_enable_them_b9cdc9))
     }
-    fun liveWallpaper(archive: Int? = null) {
+    fun liveWallpaper() {
         if (!WallpaperActions.capabilities(context).canSetWallpaper) return
         val alreadyActive = WallpaperActions.isOrihonLive(context)
-        val prepared = if (alreadyActive) {
-            if (archive != null) repository.applyArchive(archive) else repository.turnPage()
-        } else {
-            if (archive != null) repository.stageArchive(archive, forPicker = true) else repository.stagePage(forPicker = true)
-        }
+        val prepared = if (alreadyActive) repository.turnPage() else repository.stagePage(forPicker = true)
         if (!prepared) { message(uiResources.getString(R.string.ui_a_new_page_is_waiting_in_an_d2e714)); return }
         if (alreadyActive) { message(uiResources.getString(R.string.ui_your_new_page_is_ready_on_the_d56246)); return }
         liveBeforePicker = repository.isOurLiveWallpaper()
@@ -187,8 +181,7 @@ fun OrihonApp(repository: OrihonRepository) {
                             TodayScreen(repository, now, busy, onSet = { showApply = true }, onShare = { share(0) },
                             onPreview = { artworkPreview = it })
                         }
-                        1 -> YearBookScreen(repository, now, onFold = { openedFold = it },
-                            onWeekly = { share(1) }, onYear = { share(2) })
+                        1 -> YearBookScreen(repository, now, onWeekly = { share(1) }, onYear = { share(2) })
                         2 -> ClockScreen(repository, now)
                         3 -> SettingsScreen(repository, reminders, reminderRevision,
                             onReminder = { enabled ->
@@ -214,33 +207,6 @@ fun OrihonApp(repository: OrihonRepository) {
                 Text(uiResources.getString(R.string.ui_your_phone_s_wallpaper_picker_controls_where_41669d), style = MaterialTheme.typography.bodySmall)
                 if (busy) Text(uiResources.getString(R.string.ui_preparing_your_page_4339de), style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(20.dp))
-            }
-        }
-        openedFold?.let { entry ->
-            PaperSheet(onDismissRequest = { openedFold = null }) {
-                Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Eyebrow(entry.fold.id)
-                    Text(entry.displayName, style = MaterialTheme.typography.headlineMedium)
-                    Box(Modifier.fillMaxWidth().paper(Kozo, PaperLevel.LEAF).padding(8.dp)) {
-                        FoldThumbnail(entry, Modifier.fillMaxWidth().height(178.dp), accessible = false)
-                    }
-                    Text(entry.note.ifBlank { uiResources.getString(R.string.ui_this_page_is_waiting_for_its_field_16a7eb) },
-                        Modifier.fillMaxWidth().paper(Kozo, folded = true).padding(16.dp),
-                        style = MaterialTheme.typography.bodyMedium)
-                    if (!entry.artAvailable) Text(uiResources.getString(R.string.ui_a_new_page_is_waiting_in_an_d2e714), style = MaterialTheme.typography.bodySmall)
-                    PaperAction(onClick = { openedFold = null; liveWallpaper(entry.fold.number) },
-                        enabled = entry.artAvailable && !busy, modifier = Modifier.fillMaxWidth()) {
-                        PaperIcon(R.drawable.paper_apply)
-                        Text(uiResources.getString(R.string.ui_set_this_fold_as_wallpaper_0023b1))
-                    }
-                    PaperAction(onClick = { share(0, entry, entry.fold.dateIn(repository.displayYear(now.toLocalDate()),
-                        if (repository.isPrelude(now.toLocalDate())) com.orihon.core.Hemisphere.NORTH else settings.hemisphere)) },
-                        enabled = entry.artAvailable && !busy, modifier = Modifier.fillMaxWidth(), style = PaperActionStyle.LEAF) {
-                        PaperIcon(R.drawable.paper_share)
-                        Text(uiResources.getString(R.string.ui_share_this_fold_cbce7c))
-                    }
-                    Spacer(Modifier.height(24.dp))
-                }
             }
         }
     }

@@ -22,7 +22,7 @@ phone and OEM acceptance matrix before closing the device gate.
 | Launch content | Canonical 366-subject Edition; explicit shared 31-day Prelude schedule; production validator and install-time pack | Approved Prelude artwork plus the next 90 days for both hemispheres. The January 2028 window requires **178** distinct Edition subjects, not just Northern 001–090 |
 | Editorial | Eleven source-checked English notes; source ledger and identity checks | Complete and review every shipped note under 120 Unicode code points. The full Edition still has **355** missing notes |
 | Clock | Inline passed all 8,640 reference and 1,051,200 Edition candidate checks. Stacked reference depth and Inline fit at 09:11 and 23:59 are tested separately | Repeat with every actual production Edition and Prelude mask and retain a current asset/font/source-hashed production report; finish configuration and device checks |
-| Localization | Each of seven app-copy ledgers has **179 drafts and eleven entries awaiting translation**. Reviewed-only catalogue loader, 397-row source templates per language and actual-package release checks | Complete and review English and seven required translations, including the shipped catalogue. Package the reviewed resources and test their screens and RTL behavior |
+| Localization | Each of seven app-copy ledgers has **179 drafts and thirteen entries awaiting translation**. Reviewed-only catalogue loader, 397-row source templates per language and actual-package release checks | Complete and review English and seven required translations, including the shipped catalogue. Package the reviewed resources and test their screens and RTL behavior |
 | Android devices | Light preview passed Android 16 emulator instrumentation and a Home wallpaper picker smoke test. The [artwork review APK](DEVICE_TESTS.md#artwork-review-on-a-phone) advanced through candidate folds via Today and Home on the API 36 Pixel launcher emulator | Pixel, Samsung, OnePlus/OPPO, vivo and Xiaomi acceptance for home/lock destinations, reboot, time/zone changes, accessibility and manufacturer restrictions |
 | Battery and performance | Visible-only minute rendering, no continuous hidden loop; no physical measurement claimed | Identified mid-range device: repeated 24-hour static-wallpaper comparison, startup and frame measurements against the brief |
 | Paid Play download | [Publisher checklist and regional pricing](PLAY_PAID_DOWNLOAD.md). The app opens all installed features offline and has no in-app checkout | Future paid listing and merchant setup. Check regional buyer price and tax previews, Play payment before install, same-account reinstall, updates and refund handling on a chargeable release |
@@ -32,10 +32,15 @@ phone and OEM acceptance matrix before closing the device gate.
 The [wallpaper Apply audit](IMPLEMENTATION.md#wallpaper-setup-and-apply-audit)
 records repeated prompts, Home-only live confirmation and a discarded static
 failure result. Before release, verify first apply, cancellation with Orihon
-already active, archive selection without consuming a Shuffle draw, static
-write failures, destination changes and offline live rotation. The Android 16
-emulator evidence covers Home live installation and rotation. Lock only and
-Both still need physical-device acceptance.
+already active, static write failures, destination changes and offline live
+rotation. The Android 16 emulator evidence covers Home live installation and
+rotation. Lock only and Both still need physical-device acceptance.
+
+The [Year Book review APK](VERIFICATION.md#5-december-2026-year-book-review-apk)
+passed the prelaunch screen check after an in-place update on the reporting
+OnePlus. Artwork review leaves the Year Book closed. Earlier calendar dates
+carry date and status only, and their enlarged wallpaper sheet was removed.
+Production Prelude and Edition transitions still need acceptance with approved art.
 
 The [phone fixes review APK](VERIFICATION.md#4-december-2026-phone-fixes-review-apk)
 passed the four review checks on an Android 16 emulator, including the last

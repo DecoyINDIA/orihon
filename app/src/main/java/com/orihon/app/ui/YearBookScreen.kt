@@ -5,7 +5,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 
 import com.orihon.app.R
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.*
 import androidx.compose.material3.*
@@ -18,8 +17,8 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.orihon.app.data.FoldContent
 import com.orihon.app.data.OrihonRepository
+import com.orihon.core.PageStatus
 import com.orihon.core.YearBookStatus
 import java.time.Month
 import java.time.ZonedDateTime
@@ -27,46 +26,55 @@ import java.time.format.TextStyle
 import kotlinx.coroutines.launch
 
 @Composable
-fun YearBookScreen(repository: OrihonRepository, now: ZonedDateTime, onFold: (FoldContent) -> Unit,
-                   onWeekly: () -> Unit, onYear: () -> Unit) {
+fun YearBookScreen(repository: OrihonRepository, now: ZonedDateTime, onWeekly: () -> Unit, onYear: () -> Unit) {
     val uiResources = LocalContext.current.resources
     val locale = LocalConfiguration.current.locales[0]
-    var month by rememberSaveable { mutableIntStateOf((repository.referenceDate() ?: now.toLocalDate()).monthValue) }
-    val settings by repository.settings.collectAsStateWithLifecycle()
+    val settings = repository.settings.collectAsStateWithLifecycle().value
+    val today = now.toLocalDate()
+    val prelude = repository.isPrelude(today)
+    val title = uiResources.getString(R.string.ui_your_year_book_f3f4c6)
+    if (repository.isReference() || (!prelude && today.year < settings.edition)) {
+        PageHeader(title, uiResources.getString(R.string.ui_year_book_waiting))
+        return
+    }
+
+    var month by rememberSaveable(prelude) { mutableIntStateOf(today.monthValue) }
     val revision by repository.revision.collectAsStateWithLifecycle()
-    val pages = remember(settings, revision, month, now.toLocalDate()) { repository.yearBook(now.toLocalDate()).filter { it.monthDay.monthValue == month } }
-    val grid = rememberLazyGridState()
+    val pages = remember(settings, revision, month, today) {
+        repository.yearBook(today).filter { it.monthDay.monthValue == month }
+    }
+    val todayFold = remember(settings, revision, today, locale) {
+        if (!repository.isArchivePinned(today) && repository.pageStatus(today) == PageStatus.READY) {
+            repository.todayContent(today)?.takeIf { it.artAvailable }
+        } else null
+    }
+    val grid = key(prelude) { rememberLazyGridState() }
     val scope = rememberCoroutineScope()
     val tileWidth = if (LocalConfiguration.current.fontScale >= 1.5f) 134.dp else 112.dp
-    val displayYear = repository.displayYear(now.toLocalDate())
+    val displayYear = repository.displayYear(today)
     val count = repository.openedDayCount(displayYear)
-    val period = if (repository.isPrelude(now.toLocalDate())) uiResources.getString(R.string.ui_prelude_title)
+    val period = if (prelude) uiResources.getString(R.string.ui_prelude_title)
         else uiResources.getString(R.string.ui_edition, displayYear)
 
     Column(Modifier.fillMaxSize()) {
-        PageHeader(uiResources.getString(R.string.ui_your_year_book_f3f4c6),
-            uiResources.getQuantityString(R.plurals.ui_period_book_opened, count, period, count))
-        Box(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
-            ChoiceRow(Month.entries.map { it.getDisplayName(TextStyle.SHORT, locale) }, month - 1, {
-                month = it + 1
-                scope.launch { grid.scrollToItem(0) }
-            }, wrap = false)
+        PageHeader(title, uiResources.getQuantityString(R.plurals.ui_period_book_opened, count, period, count))
+        if (!prelude) {
+            Box(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+                ChoiceRow(Month.entries.map { it.getDisplayName(TextStyle.SHORT, locale) }, month - 1, {
+                    month = it + 1
+                    scope.launch { grid.scrollToItem(0) }
+                }, wrap = false)
+            }
         }
         LazyVerticalGrid(GridCells.Adaptive(tileWidth), Modifier.weight(1f), state = grid,
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            item(span = { GridItemSpan(maxLineSpan) }) {
-                Text(uiResources.getString(R.string.ui_the_pages_you_lived_with_tomorrow_stays_a0aa63),
-                    Modifier.padding(vertical = 4.dp), style = MaterialTheme.typography.bodyMedium)
-            }
             items(pages, key = { it.key }) { page ->
-                val entry = page.fold?.let { repository.content[it.number] }
-                val hasArt = entry?.artAvailable == true
-                Column(Modifier.paper(if (hasArt) Leaf else Kozo, PaperLevel.STOCK, grain = false).crease(strength = .55f)
-                    .clickable(enabled = entry != null) { entry?.let(onFold) }
+                val entry = todayFold.takeIf { page.date == today }
+                Column(Modifier.paper(if (entry != null) Leaf else Kozo, PaperLevel.STOCK, grain = false).crease(strength = .55f)
                     .semantics(mergeDescendants = true) {}.padding(10.dp)) {
                     Eyebrow(page.monthDay.dayOfMonth.toString().padStart(2, '0'))
-                    if (hasArt) {
+                    if (entry != null) {
                         FoldThumbnail(entry, Modifier.fillMaxWidth().aspectRatio(1.35f), accessible = false)
                     } else {
                         Box(Modifier.fillMaxWidth().aspectRatio(1.35f).padding(horizontal = 14.dp),
@@ -74,12 +82,13 @@ fun YearBookScreen(repository: OrihonRepository, now: ZonedDateTime, onFold: (Fo
                             Box(Modifier.fillMaxWidth().height(2.dp).crease(strength = .42f))
                         }
                     }
-                    Text(when (page.status) {
-                        YearBookStatus.FUTURE -> uiResources.getString(R.string.ui_unopened_971826)
-                        YearBookStatus.AWAITING_LEAP_DAY -> uiResources.getString(R.string.ui_awaiting_29_february_c6ac33)
-                        YearBookStatus.MISSED -> entry?.displayName ?: uiResources.getString(R.string.ui_a_missed_page_c6bb6c)
-                        else -> entry?.displayName ?: uiResources.getString(R.string.ui_a_page_to_come_984dad)
-                    }, modifier = if (entry != null) Modifier.clearAndSetSemantics { contentDescription = entry.accessibilityLabel() } else Modifier,
+                    Text(entry?.displayName ?: uiResources.getString(when (page.status) {
+                        YearBookStatus.OPENED -> R.string.ui_year_book_page_opened
+                        YearBookStatus.TODAY -> R.string.ui_today_s_page_2d41c9
+                        YearBookStatus.MISSED -> R.string.ui_a_missed_page_c6bb6c
+                        YearBookStatus.FUTURE -> R.string.ui_unopened_971826
+                        YearBookStatus.AWAITING_LEAP_DAY -> R.string.ui_awaiting_29_february_c6ac33
+                    }), modifier = if (entry != null) Modifier.clearAndSetSemantics { contentDescription = entry.accessibilityLabel() } else Modifier,
                         style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Start)
                 }
             }
