@@ -62,7 +62,7 @@ class WallpaperRenderer(
         ClockFace.FRAUNCES_LIGHT to context.resources.getFont(R.font.fraunces_light),
         ClockFace.FRAUNCES_SOFT to context.resources.getFont(R.font.fraunces_soft),
         ClockFace.INSTRUMENT_MEDIUM to context.resources.getFont(R.font.instrument_medium),
-        ClockFace.FRAUNCES_ITALIC to context.resources.getFont(R.font.fraunces_light_italic),
+        ClockFace.DOTO to context.resources.getFont(R.font.doto),
         ClockFace.IBM_PLEX_MONO to context.resources.getFont(R.font.ibm_plex_mono_medium),
         ClockFace.BARLOW_CONDENSED to context.resources.getFont(R.font.barlow_condensed_medium),
     )
@@ -131,16 +131,16 @@ class WallpaperRenderer(
         var solution = if (hasClock) solveDepth(config, text, key, defaultKey, source) else null
         if (solution?.fitsViewport == false) {
             // Landscape launchers and unusually short preview surfaces can defeat stacked type.
-            // Preserve a readable time with an explicit compact foreground fallback.
+            // Keep the selected layer when fitting a compact clock to a short surface.
             config = config.copy(layout = ClockLayout.INLINE, sizeScale = .6f,
-                verticalFraction = .08f, depth = ClockDepth.IN_FRONT)
+                verticalFraction = .08f)
             solution = solveDepth(config, text, key, defaultKey, source)
         }
         lastDepthSolution = solution
         if (hasClock && solution?.placement?.inFront == false) drawClock(canvas, config, text, solution.placement)
         art?.let { canvas.drawBitmap(it, 0f, 0f, null) }
         if (hasClock && solution?.placement?.inFront == true) drawClock(canvas, config, text, solution.placement)
-        if (hasClock && solution != null) drawSmallClockLabels(canvas, config, text, solution.placement)
+        if (hasClock && solution != null) drawDate(canvas, config, text, solution.placement)
         val showLabel = surface != WallpaperSurface.HOME && config.label != FoldLabel.HIDE
         if (showLabel && scene.name.isNotBlank()) drawFoldLabel(canvas, scene)
     }
@@ -149,15 +149,17 @@ class WallpaperRenderer(
                            baseline: LayerKey, source: Bitmap?): DepthSolution {
         val key = ClockKey(layer, config, text.hours, text.minutes)
         if (cachedClockKey == key) return requireNotNull(cachedSolution)
-        fun glyphMasks(placement: ClockPlacement) = glyphs(config, text, placement, layer.width)
+        fun glyphMasks(placement: ClockPlacement) = glyphs(config, text, placement, layer.width, layer.height)
             .filter { it.value != ":" }.map(::rasterizeGlyph)
-        val baselineKey = key.copy(layer = baseline)
+        val baselineKey = if (config.depth == ClockDepth.AUTO) key.copy(layer = baseline) else key
         val placement = defaultClock?.takeIf { it.first == baselineKey }?.second ?: run {
-            val mask = if (layer == baseline || source == null || config.depth == ClockDepth.IN_FRONT) subjectMask
+            val mask = if (layer == baselineKey.layer || source == null) subjectMask
             else defaultMask?.takeIf { it.first == baseline }?.second ?: scaledSubject(source, baseline) { bitmap, left, top ->
                 alphaMask(bitmap, left, top).also { defaultMask = baseline to it }
             }
-            DepthSolver.resolve(config, layer.width, layer.height, context.resources.displayMetrics.density, mask, ::glyphMasks)
+            val metrics = context.resources.displayMetrics
+            val density = metrics.density * layer.width / metrics.widthPixels.coerceAtLeast(1)
+            DepthSolver.resolve(config, layer.width, layer.height, density, mask, ::glyphMasks)
                 .also { defaultClock = baselineKey to it }
         }
         // An edit may change which layer is in front, while the baseline clock geometry holds.
@@ -281,13 +283,15 @@ class WallpaperRenderer(
     private data class Glyph(val value: String, val x: Float, val baseline: Float, val size: Float, val face: Typeface)
     private data class GlyphRasterKey(val value: String, val localX: Float, val localBaseline: Float, val size: Float, val face: Typeface)
 
-    private fun glyphs(config: ClockSettings, text: ClockText, placement: ClockPlacement, width: Int): List<Glyph> {
+    private fun glyphs(config: ClockSettings, text: ClockText, placement: ClockPlacement, width: Int, height: Int): List<Glyph> {
         if (config.layout == ClockLayout.NONE || config.layout == ClockLayout.DATE_ONLY) return emptyList()
         val face = requireNotNull(faces[config.face])
-        val size = width * (if (config.layout == ClockLayout.STACKED) .30f else .21f) * placement.sizeScale
+        val stacked = config.layout == ClockLayout.STACKED
+        val baseSize = if (stacked) min(width * .30f, height * .195f) else min(width * .21f, height * .30f)
+        val size = baseSize * placement.sizeScale
         val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = face; textSize = size }
         val tracking = -size * .03f
-        val lines = if (config.layout == ClockLayout.STACKED) listOf(text.hours, text.minutes) else listOf(text.inline)
+        val lines = if (stacked) listOf(text.hours, text.minutes) else listOf(text.inline)
         return lines.flatMapIndexed { row, line ->
             val characters = line.map { it.toString() }
             val totalWidth = characters.sumOf { p.measureText(it).toDouble() }.toFloat() + tracking * (characters.size - 1)
@@ -328,16 +332,15 @@ class WallpaperRenderer(
         paint.shader = null
         paint.alpha = 255
         paint.color = if (config.colour == ClockColour.SHU) SHU else autoClockColour
-        glyphs(config, text, placement, canvas.width).forEach { glyph ->
+        glyphs(config, text, placement, canvas.width, canvas.height).forEach { glyph ->
             paint.typeface = glyph.face
             paint.textSize = glyph.size
             canvas.drawText(glyph.value, glyph.x, glyph.baseline, paint)
         }
     }
 
-    /** Date and AM/PM remain foreground text, independent of the decorative occlusion layer. */
-    private fun drawSmallClockLabels(canvas: Canvas, config: ClockSettings, text: ClockText, placement: ClockPlacement) {
-        if (config.layout == ClockLayout.NONE) return
+    private fun drawDate(canvas: Canvas, config: ClockSettings, text: ClockText, placement: ClockPlacement) {
+        if (!config.showDate && config.layout != ClockLayout.DATE_ONLY) return
         val w = canvas.width.toFloat()
         labelPaint.typeface = context.resources.getFont(R.font.instrument_sans)
         labelPaint.color = autoClockColour
@@ -348,23 +351,13 @@ class WallpaperRenderer(
         }
         val x = when (config.alignment) { ClockAlignment.LEFT -> w * .08f; ClockAlignment.CENTRE -> w * .5f; ClockAlignment.RIGHT -> w * .92f }
         labelPaint.textSize = min(w * .025f, canvas.height * .06f)
-        if (config.showDate || config.layout == ClockLayout.DATE_ONLY) {
-            val measured = labelPaint.measureText(text.date)
-            if (measured > w * .84f) labelPaint.textSize *= w * .84f / measured
-            val proposed = if (config.layout == ClockLayout.DATE_ONLY) placement.topPx else placement.topPx - w * .035f
-            val pad = min(w * .02f, canvas.height * .04f)
-            val baseline = proposed.coerceIn(-labelPaint.fontMetrics.ascent + pad,
-                canvas.height - labelPaint.fontMetrics.descent - pad)
-            drawDirectionalLabel(canvas, text.date, x, baseline)
-        }
-        val period = text.period
-        if (period != null && config.layout != ClockLayout.DATE_ONLY) {
-            val size = w * (if (config.layout == ClockLayout.STACKED) .30f else .21f) * placement.sizeScale
-            val rows = if (config.layout == ClockLayout.STACKED) 2 else 1
-            val periodBaseline = (placement.topPx + size * (if (rows == 2) 2.15f else 1.25f))
-                .coerceAtMost(canvas.height - w * .03f)
-            canvas.drawText(period, x, periodBaseline, labelPaint)
-        }
+        val measured = labelPaint.measureText(text.date)
+        if (measured > w * .84f) labelPaint.textSize *= w * .84f / measured
+        val proposed = if (config.layout == ClockLayout.DATE_ONLY) placement.topPx else placement.topPx - w * .035f
+        val pad = min(w * .02f, canvas.height * .04f)
+        val baseline = proposed.coerceIn(-labelPaint.fontMetrics.ascent + pad,
+            canvas.height - labelPaint.fontMetrics.descent - pad)
+        drawDirectionalLabel(canvas, text.date, x, baseline)
     }
 
     /** StaticLayout applies bidi ordering to Arabic/Hebrew dates; raw Canvas.drawText does not. */

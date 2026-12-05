@@ -89,7 +89,7 @@ Catalogue assignments are defaults from a documented rule set (`source/build_cat
 - **Fraunces** (SIL OFL): clock numerals, display, fold names (italic, light). Clock default weight 300, opsz max, tracking −3%.
 - **Instrument Sans** (SIL OFL): UI, labels. Labels use caps with +20% tracking at 11–13sp.
 - Bundle both fonts in the APK (offline-first). Variable versions preferred **[REC]**.
-- User-selectable clock faces: Fraunces Light, Fraunces Soft (SOFT axis 100), Instrument Sans Medium, Fraunces Italic, IBM Plex Mono Medium and Barlow Condensed Medium. The last two also use SIL OFL 1.1 and are bundled for offline use.
+- User-selectable clock faces: Fraunces Light, Fraunces Soft (SOFT axis 100), Instrument Sans Medium, Doto, IBM Plex Mono Medium and Barlow Condensed Medium. Doto, IBM Plex Mono and Barlow Condensed use SIL OFL 1.1 and are bundled for offline use.
 
 ### 2.5 Marks **[MUST]**
 - **App icon**: a sheet of kami set as a diamond (origami's starting position) on sumi, its bottom corner folded up to show the coloured beni side. It reads as "paper, folded once": the first page turned. Files: `assets/icon_512.png` and `.svg`. Build the adaptive icon from the SVG (foreground = folded square, background = sumi). Provide a monochrome layer for themed icons.
@@ -205,13 +205,13 @@ The depth clock uses light paper and defaults to Fraunces Light at 18% of the sc
 | Vertical position | Top band 8–45% of height, snapping to the safe zone | 18% |
 | Horizontal | Left / Centre / Right | Centre |
 | Depth | Behind subject / In front / Auto | Auto: behind, with occlusion budget |
-| Occlusion budget | 0–35% of any glyph's area hidden | 25% |
+| Auto occlusion budget | 0–35% of any glyph's area hidden | 25% |
 | Date | On/off; formats: `TUESDAY 2 DECEMBER`, `2 DEC`, `Tue 2` | On |
-| 24h / 12h | Follows system, can override | System |
-| Fold label | Bottom (lock) / Hidden (home, to clear the dock) | Auto |
+| 24h / 12h | Follows system, can override. Wallpaper displays numerals without a separate AM/PM label. | System |
 | Colour | Auto (ink/bone) / shu accent numerals | Auto |
 
 - **Auto depth** [MUST]: if the subject's mask would hide more than the occlusion budget of any digit, nudge the clock up (in 8dp steps), then reduce size, then switch to "in front". The time must always remain readable at a glance. Test this with all 1440 minute values × 366 folds in a headless render (§14).
+- **Behind the paper** and **In front** keep the chosen layer. The size and position sliders preview the requested placement as you drag, within the available viewport.
 - Localization: numerals follow locale digits when the locale uses non-Latin digits, with a toggle for Latin **[REC]**. Date uses `java.time` localized formats.
 
 ---

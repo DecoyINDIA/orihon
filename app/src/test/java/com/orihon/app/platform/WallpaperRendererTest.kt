@@ -5,9 +5,12 @@ import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
+import android.graphics.Color
 import com.orihon.core.ClockDepth
+import com.orihon.core.ClockFace
 import com.orihon.core.ClockLayout
 import com.orihon.core.ClockSettings
+import com.orihon.core.HourFormat
 import org.json.JSONObject
 import org.json.JSONArray
 import org.junit.Assert.assertEquals
@@ -22,6 +25,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.time.LocalDate
 import java.time.ZoneOffset
 import java.io.File
+import java.io.ByteArrayOutputStream
 import java.io.InputStream
 import java.security.MessageDigest
 import java.util.Properties
@@ -180,6 +184,63 @@ class WallpaperRendererTest {
                 midnight.plusHours(23).plusMinutes(59), WallpaperSurface.HOME)
             frame.recycle()
             assertTrue(requireNotNull(renderer.lastDepthSolution).fitsViewport)
+        }
+    }
+
+    @Test fun manualClockUsesFullSizeAndPositionRangeInPreviewAndOnHome() {
+        val scene = scene(1)
+        WallpaperRenderer(context).use { renderer ->
+            for ((width, height) in listOf(360 to 800, 1080 to 2400)) {
+                val frame = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+                try {
+                    val canvas = Canvas(frame)
+                    for (face in ClockFace.entries) for (layout in listOf(ClockLayout.INLINE, ClockLayout.STACKED)) {
+                        for ((size, top) in listOf(1.1f to .18f, 1.4f to .18f, 1.4f to .45f)) {
+                            val clock = ClockSettings(face = face, layout = layout, depth = ClockDepth.BEHIND,
+                                sizeScale = size, verticalFraction = top, hourFormat = HourFormat.H24)
+                            renderer.draw(canvas, scene.copy(clock = clock), midnight.plusHours(20).plusMinutes(38),
+                                if (width == 360) WallpaperSurface.PREVIEW else WallpaperSurface.HOME)
+                            val solution = requireNotNull(renderer.lastDepthSolution)
+                            val label = "$width: $face $layout at $size and $top"
+                            assertTrue(label, solution.fitsViewport && !solution.placement.inFront)
+                            assertEquals(label, size, solution.placement.sizeScale, 0f)
+                            assertEquals(label, height * top, solution.placement.topPx, 0f)
+                        }
+                    }
+                } finally { frame.recycle() }
+            }
+        }
+    }
+
+    @Test fun behindSubjectMasksClockAndTwelveHourWallpaperHasNoPeriodLabel() {
+        val bytes = ByteArrayOutputStream().use { output ->
+            val subject = Bitmap.createBitmap(100, 40, Bitmap.Config.ARGB_8888)
+            try {
+                subject.eraseColor(Color.WHITE)
+                subject.compress(Bitmap.CompressFormat.PNG, 100, output)
+                output.toByteArray()
+            } finally { subject.recycle() }
+        }
+        val clock = ClockSettings(layout = ClockLayout.STACKED, face = ClockFace.BARLOW_CONDENSED,
+            depth = ClockDepth.BEHIND, verticalFraction = .22f, sizeScale = 1.4f,
+            hourFormat = HourFormat.H12, showDate = false)
+        val scene = WallpaperScene("subject.png", 1, "", "", false, clock,
+            clockAnchor = SubjectAnchor(y = .4f, scale = 1f))
+        WallpaperRenderer(context, openAsset = { bytes.inputStream() }).use { renderer ->
+            val time = midnight.plusHours(5).plusMinutes(12)
+            val frames = mutableListOf<Bitmap>()
+            try {
+                fun draw(config: ClockSettings, hoursLater: Long = 0) =
+                    renderer.renderBitmap(360, 800, scene.copy(clock = config), time.plusHours(hoursLater),
+                        WallpaperSurface.HOME).also(frames::add)
+                val behind = draw(clock)
+                val overlap = requireNotNull(renderer.lastDepthSolution)
+                assertTrue(overlap.maxOcclusion > clock.occlusionBudget)
+                val front = draw(clock.copy(depth = ClockDepth.IN_FRONT))
+                for (y in 320 until 464) for (x in 0 until 360) assertEquals(Color.WHITE, behind.getPixel(x, y))
+                assertTrue((320 until 464).any { y -> (0 until 360).any { x -> front.getPixel(x, y) != Color.WHITE } })
+                assertTrue(behind.sameAs(draw(clock, hoursLater = 12)))
+            } finally { frames.forEach(Bitmap::recycle) }
         }
     }
 

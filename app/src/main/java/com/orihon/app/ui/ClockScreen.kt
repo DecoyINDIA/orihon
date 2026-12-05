@@ -33,12 +33,13 @@ fun ClockScreen(repository: OrihonRepository, now: ZonedDateTime) {
     val uiResources = LocalContext.current.resources
     val settings by repository.settings.collectAsStateWithLifecycle()
     val revision by repository.revision.collectAsStateWithLifecycle()
-    val clock = settings.clock
+    var clock by remember(settings.clock) { mutableStateOf(settings.clock) }
     var framing by remember(settings.framing) { mutableStateOf(settings.framing) }
     val scene = remember(settings, revision, now.toLocalDate()) { repository.previewScene(now = now) }
         .copy(clock = clock, framing = framing)
     val controls = @Composable { modifier: Modifier ->
-        ClockControls(clock, repository::clock, modifier) {
+        ClockControls(clock, { if (repository.clock(it)) clock = it }, { clock = it },
+            { if (!repository.clock(clock)) clock = settings.clock }, modifier) {
             FramingControls(scene, framing, { framing = it }) {
                 if (!repository.framing(framing)) framing = settings.framing
             }
@@ -86,7 +87,8 @@ private fun ClockPreview(scene: WallpaperScene, now: ZonedDateTime, title: Strin
 }
 
 @Composable
-private fun ClockControls(clock: ClockSettings, change: (ClockSettings) -> Unit, modifier: Modifier,
+private fun ClockControls(clock: ClockSettings, change: (ClockSettings) -> Unit,
+                          preview: (ClockSettings) -> Unit, save: () -> Unit, modifier: Modifier,
                           framingControls: @Composable () -> Unit) {
     val uiResources = LocalContext.current.resources
     Column(modifier.fillMaxWidth().paper(Leaf, PaperLevel.STOCK).crease()
@@ -107,25 +109,29 @@ private fun ClockControls(clock: ClockSettings, change: (ClockSettings) -> Unit,
         }
         SettingSection(uiResources.getString(R.string.ui_face_304afc)) {
             ChoiceRow(listOf(
-                "Fraunces Light", "Fraunces Soft", "Instrument Sans Medium", "Fraunces Italic",
+                "Fraunces Light", "Fraunces Soft", "Instrument Sans Medium", "Doto",
                 "IBM Plex Mono", "Barlow Condensed",
             ), clock.face.ordinal,
                 { change(clock.copy(face = ClockFace.entries[it])) })
         }
         SettingSection(uiResources.getString(R.string.ui_size_and_position_69abeb)) {
             PaperSlider(uiResources.getString(R.string.ui_size_percent, (clock.sizeScale * 100).roundToInt()),
-                clock.sizeScale, { change(clock.copy(sizeScale = it)) }, .6f..1.4f, steps = 15)
+                clock.sizeScale, { preview(clock.copy(sizeScale = it)) }, .6f..1.4f, steps = 15, onFinished = save)
             PaperSlider(uiResources.getString(R.string.ui_vertical_percent, (clock.verticalFraction * 100).roundToInt()),
-                clock.verticalFraction, { change(clock.copy(verticalFraction = it)) }, .08f..0.45f)
+                clock.verticalFraction, { preview(clock.copy(verticalFraction = it)) }, .08f..0.45f, onFinished = save)
             ChoiceRow(listOf(uiResources.getString(R.string.ui_left_58eb90), uiResources.getString(R.string.ui_centre_45c193), uiResources.getString(R.string.ui_right_883361)), clock.alignment.ordinal,
                 { change(clock.copy(alignment = ClockAlignment.entries[it])) })
         }
         SettingSection(uiResources.getString(R.string.ui_depth_f1dbc3)) {
             ChoiceRow(listOf(uiResources.getString(R.string.ui_auto_028624), uiResources.getString(R.string.ui_behind_the_paper_aa02a5), uiResources.getString(R.string.ui_in_front_8a5b9b)), clock.depth.ordinal,
                 { change(clock.copy(depth = ClockDepth.entries[it])) })
-            PaperSlider(uiResources.getString(R.string.ui_occlusion_percent, (clock.occlusionBudget * 100).roundToInt()),
-                clock.occlusionBudget, { change(clock.copy(occlusionBudget = it)) }, 0f..0.35f, steps = 6)
-            Text(uiResources.getString(R.string.ui_auto_moves_the_clock_up_reduces_its_b49b12), style = MaterialTheme.typography.bodySmall)
+            if (clock.depth == ClockDepth.AUTO) {
+                PaperSlider(uiResources.getString(R.string.ui_occlusion_percent, (clock.occlusionBudget * 100).roundToInt()),
+                    clock.occlusionBudget, { preview(clock.copy(occlusionBudget = it)) }, 0f..0.35f,
+                    steps = 6, onFinished = save)
+                Text(uiResources.getString(R.string.ui_auto_moves_the_clock_up_reduces_its_b49b12),
+                    style = MaterialTheme.typography.bodySmall)
+            }
         }
         SettingSection(uiResources.getString(R.string.ui_date_and_numerals_03a350)) {
             SwitchRow(uiResources.getString(R.string.ui_show_the_date_92b307), checked = clock.showDate, onChange = { change(clock.copy(showDate = it)) })
@@ -137,10 +143,6 @@ private fun ClockControls(clock: ClockSettings, change: (ClockSettings) -> Unit,
                 { change(clock.copy(latinDigits = it)) })
         }
         SettingSection(uiResources.getString(R.string.ui_finishing_touches_93a32b)) {
-            Text(uiResources.getString(R.string.ui_fold_label_d3e3e2))
-            ChoiceRow(listOf(uiResources.getString(R.string.ui_automatic_d461a4), uiResources.getString(R.string.ui_show_0df6f1), uiResources.getString(R.string.ui_hide_ac20a5)), clock.label.ordinal,
-                { change(clock.copy(label = FoldLabel.entries[it])) })
-            Text(uiResources.getString(R.string.ui_home_screen_labels_stay_clear_of_your_1ee05a), style = MaterialTheme.typography.bodySmall)
             Text(uiResources.getString(R.string.ui_numeral_colour_0b4120))
             ChoiceRow(listOf(uiResources.getString(R.string.ui_ink_bone_7d17e6), uiResources.getString(R.string.ui_vermilion_88f4d8)), clock.colour.ordinal,
                 { change(clock.copy(colour = ClockColour.entries[it])) })

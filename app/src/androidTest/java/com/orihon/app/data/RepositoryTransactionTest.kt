@@ -117,6 +117,11 @@ class RepositoryTransactionTest {
         assertFalse(restored.showDate)
     }
 
+    @Test fun removedItalicClockFaceMigratesToDoto() {
+        assertTrue(prefs.edit().putString("settings", """{"clock":{"face":"FRAUNCES_ITALIC"}}""").commit())
+        assertEquals(ClockFace.DOTO, OrihonRepository(context).settings.value.clock.face)
+    }
+
     @Test fun onlyMatchingPresentationTokenCommits() {
         assertTrue(repository.stagePage())
         val staged = repository.pendingScene()
@@ -164,7 +169,7 @@ class RepositoryTransactionTest {
     @Test fun installedWallpaperRotatesWithLocalDatesAndStoredSettings() {
         repository.reference(null)
         repository.hemisphere(Hemisphere.NORTH)
-        repository.clock(ClockSettings(face = ClockFace.FRAUNCES_ITALIC))
+        repository.clock(ClockSettings(face = ClockFace.DOTO))
         val first = ZonedDateTime.parse("2028-01-01T12:00:00Z")
         val second = first.plusDays(34)
         assertEquals(1, repository.wallpaperScene(first, WallpaperSurface.HOME).foldNo)
@@ -174,7 +179,7 @@ class RepositoryTransactionTest {
         assertEquals(RotationMode.SHUFFLE, recreated.effectiveMode(second.toLocalDate()))
         val scene = recreated.wallpaperScene(second, WallpaperSurface.HOME)
         assertTrue(scene.foldNo in recreated.availableIds)
-        assertEquals(ClockFace.FRAUNCES_ITALIC, scene.clock.face)
+        assertEquals(ClockFace.DOTO, scene.clock.face)
     }
 
     @Test fun defaultLayoutIsInlineAndAnExplicitStackedChoiceSurvivesRecreation() {

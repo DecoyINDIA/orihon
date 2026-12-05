@@ -58,7 +58,7 @@ fun TodayScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text("orihon", fontFamily = DisplayFont, fontSize = 29.sp)
-                    val locale = LocalContext.current.resources.configuration.locales[0]
+                    val locale = LocalConfiguration.current.locales[0]
                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
                         Eyebrow(date.format(DateTimeFormatter.ofPattern("d MMMM", locale)))
                         Text(if (repository.isPrelude(localDate)) stringResource(R.string.ui_prelude_title)

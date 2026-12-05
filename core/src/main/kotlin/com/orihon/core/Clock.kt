@@ -9,7 +9,7 @@ import kotlin.math.min
 
 /** Values are persisted by enum name so adding a new face never shifts saved settings. */
 enum class ClockLayout { STACKED, INLINE, DATE_ONLY, NONE }
-enum class ClockFace { FRAUNCES_LIGHT, FRAUNCES_SOFT, INSTRUMENT_MEDIUM, FRAUNCES_ITALIC, IBM_PLEX_MONO, BARLOW_CONDENSED }
+enum class ClockFace { FRAUNCES_LIGHT, FRAUNCES_SOFT, INSTRUMENT_MEDIUM, DOTO, IBM_PLEX_MONO, BARLOW_CONDENSED }
 enum class ClockDepth { AUTO, BEHIND, IN_FRONT }
 enum class ClockAlignment { LEFT, CENTRE, RIGHT }
 enum class ClockDateFormat { LONG, SHORT, COMPACT }
@@ -164,7 +164,7 @@ data class DepthSolution(
 object DepthSolver {
     /**
      * The Android adapter rasterizes each digit independently with the real bundled typeface.
-     * Both AUTO and BEHIND honor legibility; a requested overlap cannot hide an unreadable digit.
+     * Auto manages occlusion. Explicit depth choices keep their layer and only adjust to fit.
      * No image, font, Android, or UI dependencies are needed for this decision.
      */
     fun resolve(
@@ -191,7 +191,8 @@ object DepthSolver {
                 glyphs.all { it.fitsInside(viewportWidth, viewportHeight) },
             )
         }
-        fun DepthSolution.isSafe() = fitsViewport && maxOcclusion <= config.occlusionBudget + .000001
+        fun DepthSolution.isSafe() =
+            fitsViewport && (config.depth != ClockDepth.AUTO || maxOcclusion <= config.occlusionBudget + .000001)
         var result = inspect(original, DepthReason.REQUESTED)
         if (result.isSafe()) return result
 
@@ -211,9 +212,11 @@ object DepthSolver {
         }
         // Foreground restores the chosen composition when it fits. If it does not, keep the
         // smallest placement and expose fitsViewport=false rather than claim a pass.
-        val foreground = inspect(original.copy(inFront = true), DepthReason.FOREGROUND_FALLBACK)
-        return if (foreground.fitsViewport) foreground else inspect(
-            ClockPlacement(minimumTop, .6f, true), DepthReason.FOREGROUND_FALLBACK,
-        )
+        if (config.depth == ClockDepth.AUTO) {
+            val foreground = inspect(original.copy(inFront = true), DepthReason.FOREGROUND_FALLBACK)
+            if (foreground.fitsViewport) return foreground
+            return inspect(ClockPlacement(minimumTop, .6f, true), DepthReason.FOREGROUND_FALLBACK)
+        }
+        return result
     }
 }

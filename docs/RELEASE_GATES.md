@@ -43,6 +43,24 @@ Clock control at 100% and 200% text and both bundled faces on the offline Home
 wallpaper. Physical-phone acceptance, non-Latin numeral rendering and art
 approval remain open.
 
+The clock controls update passed 57 core and 23 app JVM tests. Native Android
+graphics checked 4,320 default Auto frames across the three light reference
+folds and 1,440 on the Damask Rose review cutout. The new renderer regressions
+verify actual subject coverage, omission of the AM/PM label, and the requested
+size and position for all six bundled faces
+in both time layouts at preview and wallpaper resolutions. These checks cover
+engineering fixtures. The production-mask sweep and the OEM matrix remain open.
+
+On the reporting OnePlus CPH2649 (Android 17), the previous review build drew
+the clock over the Damask Rose despite a saved Behind setting. An in-place
+review APK update kept the existing wallpaper assignment and app data. The
+phone showed the rose covering the stacked digits on Home and in the Clock
+preview. The preview moved when the vertical slider moved from 45% to 10%, and
+the same column of digits visibly grew from 110% to 140%. Doto appeared in the
+picker and preview. The checks cover this phone, this artwork and Home rendering.
+The emulator instrumentation runner failed to attach, so the saved-face
+migration test did not report a result.
+
 ## Content production starts with review
 
 AI-generated wallpaper studies and their 365-subject manifest live in

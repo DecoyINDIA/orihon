@@ -584,7 +584,8 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
                         ?: defaults.referenceNumber.takeIf { BuildConfig.ARTWORK_REVIEW }
                 } else null,
                 framing = SubjectFraming(f.optDouble("verticalOffset", 0.0).toFloat(), f.optDouble("zoom", 1.0).toFloat()).normalized(),
-                clock = ClockSettings(layout = c.enum("layout", defaults.clock.layout), face = c.enum("face", ClockFace.FRAUNCES_LIGHT),
+                clock = ClockSettings(layout = c.enum("layout", defaults.clock.layout),
+                    face = if (c.optString("face") == "FRAUNCES_ITALIC") ClockFace.DOTO else c.enum("face", defaults.clock.face),
                     depth = c.enum("depth", ClockDepth.AUTO), alignment = c.enum("alignment", ClockAlignment.CENTRE),
                     sizeScale = c.optDouble("size", 1.0).toFloat(), verticalFraction = c.optDouble("vertical", .18).toFloat(),
                     occlusionBudget = c.optDouble("budget", .25).toFloat(), showDate = c.optBoolean("showDate", true),
