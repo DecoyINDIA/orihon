@@ -40,6 +40,7 @@ The [Year Book review APK](VERIFICATION.md#5-december-2026-year-book-review-apk)
 passed the prelaunch screen check after an in-place update on the reporting
 OnePlus. Artwork review leaves the Year Book closed. Earlier calendar dates
 carry date and status only, and their enlarged wallpaper sheet was removed.
+An isolated OnePlus instrumentation run verified the first two Edition dates.
 Production Prelude and Edition transitions still need acceptance with approved art.
 
 The [phone fixes review APK](VERIFICATION.md#4-december-2026-phone-fixes-review-apk)

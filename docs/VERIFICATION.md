@@ -23,7 +23,11 @@ All 1,098 subject, plate, and metadata files matched the staged review pack.
   instrumentation APK both assembled successfully. Locale validation and
   all eight locale tooling tests passed. The two new strings await translation.
 - The Android 16 emulator failed to start the targeted instrumentation process.
-  The OnePlus screen check above used the installed review APK directly.
+  The same Year Book test passed in 1.531 seconds on the OnePlus using an
+  isolated reference package. It checked review mode, the real prelaunch
+  state, the first active day, and the transition to the following day. The
+  previous day's artwork and tile action were absent after the date advanced.
+  The isolated app and test packages were removed after the run.
 
 ## 4 December 2026 Gallery Plate review APK
 
