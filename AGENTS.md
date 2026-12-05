@@ -5,6 +5,8 @@ The handoff is the canonical product brief. Preserve user changes and history.
 
 - Work in small coherent tasks. Verify each task, commit it, then push to `main`.
 - Coordinate commits through one integrator when agents share the checkout.
+- Treat preview builds with the same care and product presentation standards as
+  production builds; review controls must not introduce misleading UI.
 - Keep core calendar/shuffle/entitlement logic independent of Android.
 - Never mark reference or unapproved candidate art production-ready.
 - Never invent sources, licences, native-speaker reviews, real-device results,
