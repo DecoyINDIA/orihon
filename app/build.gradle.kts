@@ -1,3 +1,5 @@
+import javax.inject.Inject
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
@@ -7,12 +9,36 @@ val validateProductionArt = providers.gradleProperty("orihon.validateProductionA
     .map { it.toBooleanStrict() }.orElse(false)
 val candidateArtDir = providers.gradleProperty("orihon.candidateArtDir")
 val artworkReviewDir = providers.gradleProperty("orihon.artworkReviewDir").orNull?.let { rootProject.file(it) }
+val websiteApk = providers.gradleProperty("orihon.websiteApk").map { it.toBooleanStrict() }.orElse(false).get()
+val websiteKeystore = rootProject.file(".signing/website.p12")
+val websitePassword = rootProject.file(".signing/website.password")
+require(!websiteApk || (artworkReviewDir != null && websiteKeystore.isFile && websitePassword.isFile)) {
+    "The website APK requires the full artwork review pack and the local website signing key. See docs/WEBSITE_DOWNLOAD.md."
+}
 val candidateClockFolds = providers.gradleProperty("orihon.candidateClockFolds").orElse("")
 require(!validateProductionArt.get() || !candidateArtDir.isPresent) {
     "The candidate clock sweep and production clock sweep require separate runs."
 }
 require(artworkReviewDir == null || !validateProductionArt.get()) {
     "Artwork review and production validation require separate builds."
+}
+
+abstract class StageArtworkReview @Inject constructor(private val files: FileSystemOperations) : DefaultTask() {
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val sourceDirectory: DirectoryProperty
+
+    @get:OutputDirectory
+    abstract val outputDirectory: DirectoryProperty
+
+    @TaskAction
+    fun stage() {
+        files.sync {
+            from(sourceDirectory)
+            include("folds/2028/*/subject_light.webp", "folds/2028/*/backdrop_light.webp", "folds/2028/*/meta.json")
+            into(outputDirectory)
+        }
+    }
 }
 
 val prepareArtworkReview = artworkReviewDir?.let { directory ->
@@ -22,11 +48,9 @@ val prepareArtworkReview = artworkReviewDir?.let { directory ->
     }
     val missing = files.firstOrNull { !it.isFile || it.length() == 0L }
     require(missing == null) { "Artwork review requires all 366 subjects, paper plates and metadata. Missing: $missing" }
-    tasks.register<Sync>("prepareArtworkReview") {
-        from(directory) {
-            include("folds/2028/*/subject_light.webp", "folds/2028/*/backdrop_light.webp", "folds/2028/*/meta.json")
-        }
-        into(layout.buildDirectory.dir("generated/artworkReviewAssets"))
+    tasks.register<StageArtworkReview>("prepareArtworkReview") {
+        sourceDirectory.set(directory)
+        outputDirectory.set(layout.buildDirectory.dir("generated/artworkReviewAssets"))
     }
 }
 val encryptArt = providers.gradleProperty("orihon.encryptArt").map { it.toBooleanStrict() }.orElse(false)
@@ -65,6 +89,15 @@ android {
             keyPassword = signingValues[3]
         }
     }
+    if (websiteApk) {
+        signingConfigs.create("website") {
+            storeFile = websiteKeystore
+            storeType = "PKCS12"
+            storePassword = websitePassword.readText().trim()
+            keyPassword = storePassword
+            keyAlias = "orihon-website"
+        }
+    }
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
@@ -78,14 +111,18 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
+        create("website") {
+            applicationIdSuffix = ".website"
+            isDebuggable = false
+            signingConfig = signingConfigs.findByName("website")
+            buildConfigField("boolean", "ARTWORK_REVIEW", "true")
+        }
     }
     sourceSets {
-        getByName("debug").assets.directories.add(
-            when {
-                validateProductionArt.get() -> rootProject.file("content/production")
-                artworkReviewDir != null -> layout.buildDirectory.dir("generated/artworkReviewAssets").get().asFile
-                else -> rootProject.file("content/reference")
-            }.path)
+        if (artworkReviewDir == null) {
+            val debugArt = if (validateProductionArt.get()) "content/production" else "content/reference"
+            getByName("debug").assets.directories.add(rootProject.file(debugArt).path)
+        }
         getByName("main").assets.directories.add(layout.buildDirectory.dir("generated/catalogueAssets").get().asFile.path)
     }
     compileOptions {
@@ -96,6 +133,17 @@ android {
     lint { abortOnError = true; checkReleaseBuilds = true }
     testOptions { unitTests.isIncludeAndroidResources = true }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+}
+
+androidComponents.beforeVariants(androidComponents.selector().withBuildType("website")) {
+    it.enable = websiteApk
+}
+if (prepareArtworkReview != null) {
+    androidComponents.onVariants { variant ->
+        if (variant.buildType == "debug" || variant.buildType == "website") {
+            variant.sources.assets?.addGeneratedSourceDirectory(prepareArtworkReview, StageArtworkReview::outputDirectory)
+        }
+    }
 }
 
 tasks.withType<Test>().configureEach {
@@ -129,9 +177,6 @@ val prepareCatalogue = tasks.register<Copy>("prepareCatalogue") {
     into(layout.buildDirectory.dir("generated/catalogueAssets"))
 }
 tasks.named("preBuild").configure { dependsOn(prepareCatalogue) }
-if (prepareArtworkReview != null) {
-    tasks.matching { it.name == "mergeDebugAssets" }.configureEach { dependsOn(prepareArtworkReview) }
-}
 
 // Production packaging cannot accidentally contain the design reference or incomplete calendar.
 val verifyReleaseContent = tasks.register<Exec>("verifyReleaseContent") {

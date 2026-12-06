@@ -4,6 +4,7 @@
 **/build/
 local.properties
 .toolchain/
+/.signing/
 .idea/
 *.iml
 *.jks

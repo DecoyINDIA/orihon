@@ -26,6 +26,12 @@ for both hemispheres when installed. The regular almanac uses your seasonal cale
 
 ## Reinstall Orihon
 
+For the website edition, use the [Orihon download on Xolver](https://xolver.in/products/orihon/#install).
+Install a newer website APK over your current website edition to keep your local
+settings and history. The planned Google Play edition uses its own app identity.
+
+For the planned Google Play edition:
+
 Use the same Google account that bought Orihon to download it again from Google
 Play on a compatible device. The store handles payment, purchase history and
 refunds. On a fresh install, you can complete or skip the welcome setup and use

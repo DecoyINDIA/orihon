@@ -7,6 +7,11 @@ production interface. Shipping the complete almanac requires the evidence below.
 CODEX_HANDOFF.md §14–15 and the original REVIEW_LOG.md. Current test results,
 artifact hashes and their limits are recorded in [Verification](VERIFICATION.md).
 
+The [Xolver website APK](WEBSITE_DOWNLOAD.md) distributes the candidate Edition
+with a separate application ID and local signing key. The publisher requested
+direct posting without a preview stage or new device testing. The website APK
+does not satisfy the production or Play release gates below.
+
 The Year Book starts on the local installation date. The private artwork APK
 packages the 366 candidate folds and follows the same daily schedule on Today,
 Year Book, Settings and wallpaper. Reference scenes are available to
