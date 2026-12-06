@@ -150,6 +150,9 @@ private fun ClockControls(clock: ClockSettings, change: (ClockSettings) -> Unit,
                 { change(clock.copy(latinDigits = it)) })
         }
         SettingSection(uiResources.getString(R.string.ui_finishing_touches_93a32b)) {
+            Text(uiResources.getString(R.string.ui_numeral_colour_0b4120))
+            ChoiceRow(listOf(uiResources.getString(R.string.ui_ink_bone_7d17e6), uiResources.getString(R.string.ui_vermilion_88f4d8)), clock.colour.ordinal,
+                { change(clock.copy(colour = ClockColour.entries[it])) })
         }
         PaperAction(onClick = { change(ClockSettings()) }, modifier = Modifier.fillMaxWidth(), style = PaperActionStyle.LEAF) { Text(uiResources.getString(R.string.ui_reset_clock_settings_0aff11)) }
     }

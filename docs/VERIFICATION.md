@@ -3,6 +3,18 @@
 Production release remains blocked by the
 [content, review and external acceptance requirements](RELEASE_GATES.md).
 
+## 6 December 2026 clock and paper texture follow-up
+
+An isolated Android 16 emulator showed the corrected Rice Paper texture, the
+restored ink clock and the crane composition. Today, Year Book, Clock and
+Settings opened; switching the clock layout changed its preview. The Android
+wallpaper picker applied the live wallpaper to Home, where the crane and clock
+were visible. The app build and JVM checks passed, including a regression for
+the original ink and vermilion clock colours. An earlier texture implementation
+crashed on Android and was corrected before these captures. The UI text and
+artwork remain low contrast, and physical-device acceptance is still open.
+[Emulator details and captures](PALETTE_REVIEW.md#6-december-emulator-follow-up).
+
 ## 6 December 2026 palette and logo review
 
 At commit `0bb4777`, the stock debug APK assembled with JDK 17; 23 app and

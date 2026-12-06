@@ -7,7 +7,9 @@ requirements remain open.
 
 ## Rice Paper and Lilac Mist review
 
-[Scope, asset mapping, verification and open review work](PALETTE_REVIEW.md).
+[Scope, asset mapping, emulator captures, verification and open review work](PALETTE_REVIEW.md).
+The owner subsequently requested the original clock colours and a more visible
+Rice Paper texture; both were restored in the follow-up build.
 
 - Existing paper surfaces, creases, controls, wallpaper rendering and thumbnails
   use Rice Paper and Lilac Mist. The renderer maps existing artwork at draw time,

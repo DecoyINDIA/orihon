@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
+import com.orihon.core.ClockColour
 import com.orihon.core.ClockDepth
 import com.orihon.core.ClockFace
 import com.orihon.core.ClockLayout
@@ -38,6 +39,22 @@ import java.util.zip.ZipFile
 class WallpaperRendererTest {
     private val context get() = RuntimeEnvironment.getApplication()
     private val midnight = LocalDate.of(2028, 1, 1).atStartOfDay(ZoneOffset.UTC)
+
+    @Test fun wallpaperClockRetainsOriginalInkAndVermilionColours() {
+        WallpaperRenderer(context).use { renderer ->
+            for ((choice, expected) in listOf(ClockColour.AUTO to Color.rgb(42, 38, 34),
+                ClockColour.SHU to Color.rgb(200, 68, 47))) {
+                val clock = ClockSettings(layout = ClockLayout.INLINE, colour = choice, showDate = false)
+                val scene = WallpaperScene(null, 1, "", "", false, clock)
+                val frame = renderer.renderBitmap(360, 800, scene, midnight, WallpaperSurface.HOME)
+                try {
+                    val pixels = IntArray(frame.width * frame.height)
+                    frame.getPixels(pixels, 0, frame.width, 0, 0, frame.width, frame.height)
+                    assertTrue("Clock colour $choice is missing", pixels.any { it == expected })
+                } finally { frame.recycle() }
+            }
+        }
+    }
 
     @Test fun everyMinuteAcrossAllPackagedFoldsAndBothThemesPreservesDigitBudget() {
         val production = System.getProperty("orihon.validateProductionArt", "false").toBoolean()

@@ -24,7 +24,7 @@ import kotlin.math.abs
 @Config(sdk = [35], application = Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class BackdropRendererTest {
-    @Test fun backdropIsCoverFittedCachedAndChoosesInkOrBoneFromPixels() {
+    @Test fun backdropIsCoverFittedCachedAndUsesInkOnPaper() {
         val pale = Color.rgb(210, 194, 170)
         val deep = Color.rgb(55, 45, 70)
         val dark = BuildConfig.PAPER_VARIANT == "dark"
@@ -52,13 +52,13 @@ class BackdropRendererTest {
                 } finally { frame.recycle() }
             }
             assertPlate(scene, minute, paperColour(deep), hasGrain = false)
-            assertEquals(WallpaperRenderer.BONE, renderer.autoClockColour)
+            assertEquals(WallpaperRenderer.INK, renderer.autoClockColour)
             assertPlate(scene, minute.plusMinutes(1), paperColour(deep), hasGrain = false)
             assertEquals(listOf("primary"), opened)
             assertPlate(scene.copy(backdropAssetPath = "alternate"), minute, paperColour(pale), hasGrain = false)
             assertEquals(WallpaperRenderer.INK, renderer.autoClockColour)
             val fallback = if (dark) WallpaperRenderer.SUMI else WallpaperRenderer.KOZO
-            val clockColour = if (dark) WallpaperRenderer.BONE else WallpaperRenderer.INK
+            val clockColour = WallpaperRenderer.INK
             assertPlate(scene.copy(backdropAssetPath = "missing"), minute, fallback, hasGrain = false)
             assertEquals(clockColour, renderer.autoClockColour)
             assertPlate(scene.copy(backdropAssetPath = null), minute, fallback, hasGrain = false)

@@ -44,7 +44,6 @@ import kotlin.math.floor
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
-import kotlin.math.pow
 import kotlin.math.roundToInt
 
 /** Software-canvas compositor shared by the live engine, preview, static export and tests.
@@ -74,6 +73,7 @@ class WallpaperRenderer(
     private var backgroundKey: BackgroundKey? = null
     private var background: Bitmap? = null
     private var grain: Bitmap? = null
+    private var paperGrainPaint: Paint? = null
     internal var autoClockColour = INK
         private set
     private var art: Bitmap? = null
@@ -130,6 +130,12 @@ class WallpaperRenderer(
         val studyBackdrop = background
         if (studyBackdrop != null) canvas.drawBitmap(studyBackdrop, 0f, 0f, paperPaint)
         else canvas.drawColor(if (scene.dark) SUMI else KOZO)
+        val texturePaint = paperGrainPaint ?: Paint().apply {
+            val texture = grain ?: BitmapFactory.decodeResource(context.resources, R.drawable.paper_grain).also { grain = it }
+            shader = BitmapShader(texture, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT)
+            colorFilter = PorterDuffColorFilter(ACCENT, PorterDuff.Mode.SRC_IN)
+        }.also { paperGrainPaint = it }
+        canvas.drawPaint(texturePaint)
         var config = scene.clock.normalized()
         val localTime = now.toLocalDateTime()
         val locale = Locale.getDefault()
@@ -203,20 +209,13 @@ class WallpaperRenderer(
         background?.recycle()
         background = null
         backgroundKey = key
-        autoClockColour = if (key.dark) BONE else INK
+        autoClockColour = INK
         val plate = key.path?.let { decodeArt(it, openAsset, BuildConfig.ART_KEY) } ?: return
         try {
             val scale = max(key.width.toFloat() / plate.width, key.height.toFloat() / plate.height)
             val left = (key.width - plate.width * scale) / 2f
             val top = (key.height - plate.height * scale) / 2f
             val destination = RectF(left, top, left + plate.width * scale, top + plate.height * scale)
-            val visibleClockZone = Rect(
-                (floor(-left / scale).toInt() - 1).coerceAtLeast(0),
-                (floor(-top / scale).toInt() - 1).coerceAtLeast(0),
-                (ceil((key.width - left) / scale).toInt() + 1).coerceAtMost(plate.width),
-                (ceil((key.height * .55f - top) / scale).toInt() + 1).coerceAtMost(plate.height),
-            )
-            autoClockColour = plateClockColour(plate, visibleClockZone)
             val texture = grain ?: BitmapFactory.decodeResource(context.resources, R.drawable.paper_grain).also { grain = it }
             val grainPaint = Paint().apply {
                 shader = BitmapShader(texture, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT)
@@ -277,21 +276,6 @@ class WallpaperRenderer(
         } finally {
             if (scaled !== source) scaled.recycle()
         }
-    }
-
-    private fun plateClockColour(plate: Bitmap, zone: Rect): Int {
-        val pixels = IntArray(zone.width() * zone.height())
-        plate.getPixels(pixels, 0, zone.width(), zone.left, zone.top, zone.width(), zone.height())
-        val ink = luminance(INK)
-        val bone = luminance(BONE)
-        var minInk = Double.POSITIVE_INFINITY
-        var minBone = Double.POSITIVE_INFINITY
-        for (pixel in pixels) {
-            val light = luminance(pixel)
-            minInk = min(minInk, (max(ink, light) + .05) / (min(ink, light) + .05))
-            minBone = min(minBone, (max(bone, light) + .05) / (min(bone, light) + .05))
-        }
-        return if (minInk >= minBone) INK else BONE
     }
 
     private fun drawShadow(canvas: Canvas, subject: Bitmap, left: Int, top: Int, blur: Float, offset: Float, opacity: Float) {
@@ -406,7 +390,7 @@ class WallpaperRenderer(
     private fun drawFoldLabel(canvas: Canvas, scene: WallpaperScene) {
         val w = canvas.width.toFloat()
         val y = canvas.height * .88f
-        labelPaint.color = if (scene.dark) BONE else INK
+        labelPaint.color = ACCENT
         labelPaint.textAlign = Paint.Align.CENTER
         labelPaint.typeface = context.resources.getFont(R.font.instrument_sans)
         labelPaint.textSize = w * .022f
@@ -417,7 +401,7 @@ class WallpaperRenderer(
         val name = android.text.TextUtils.ellipsize(scene.name, android.text.TextPaint(labelPaint), w * .88f,
             android.text.TextUtils.TruncateAt.END).toString()
         canvas.drawText(name, w * .5f, y + w * .07f, labelPaint)
-        paint.color = SHU
+        paint.color = ACCENT
         // A shu clock already owns the screen's single accent.
         if (scene.clock.colour != ClockColour.SHU) canvas.drawRect(w * .5f - w / 20f, y + w * .105f, w * .5f + w / 20f, y + w * .113f, paint)
     }
@@ -437,6 +421,7 @@ class WallpaperRenderer(
         defaultMask = null
         defaultClock = null
         artworkClock = null
+        paperGrainPaint = null
         grain?.recycle(); grain = null
         backgroundKey = null
         layerKey = null
@@ -451,9 +436,10 @@ class WallpaperRenderer(
     companion object {
         const val KOZO = -0xA0D17 // #F5F2E9
         const val SUMI = -0x263618 // #D9C9E8
-        const val INK = -0x263618 // #D9C9E8
-        const val BONE = -0x263618 // #D9C9E8
-        const val SHU = -0x263618 // #D9C9E8
+        const val INK = -0xD5D9DE // #2A2622
+        const val BONE = -0x171E2C // #E8E1D4
+        const val SHU = -0x37BBD1 // #C8442F
+        const val ACCENT = -0x263618 // #D9C9E8
 
         // Map source luminance into the two paper colours while preserving alpha and folds.
         val PAPER_MATRIX = floatArrayOf(
@@ -463,12 +449,5 @@ class WallpaperRenderer(
             0f, 0f, 0f, 1f, 0f,
         )
 
-        private val linear = DoubleArray(256) {
-            val srgb = it / 255.0
-            if (srgb <= .04045) srgb / 12.92 else ((srgb + .055) / 1.055).pow(2.4)
-        }
-
-        private fun luminance(colour: Int): Double =
-            .2126 * linear[Color.red(colour)] + .7152 * linear[Color.green(colour)] + .0722 * linear[Color.blue(colour)]
     }
 }

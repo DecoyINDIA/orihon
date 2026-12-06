@@ -34,10 +34,21 @@ internal enum class PaperLevel { STOCK, LEAF, STACK }
 private val fibreBrush by lazy {
     val random = Random(71)
     val pixels = IntArray(64 * 64) {
-        val alpha = random.nextInt(0, 8) shl 24
+        val alpha = random.nextInt(0, 48) shl 24
         alpha or if (random.nextBoolean()) 0x00F5F2E9 else 0x00D9C9E8
     }
-    val tile = Bitmap.createBitmap(pixels, 64, 64, Bitmap.Config.ARGB_8888)
+    val tile = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)
+    tile.setPixels(pixels, 0, 64, 0, 0, 64, 64)
+    val canvas = android.graphics.Canvas(tile)
+    val fibre = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+        color = Washi.copy(alpha = .20f).toArgb()
+        strokeWidth = .6f
+    }
+    repeat(80) {
+        val x = random.nextFloat() * 64f
+        val y = random.nextFloat() * 64f
+        canvas.drawLine(x, y, x + random.nextFloat() * 5f - 2.5f, y + random.nextFloat() * 10f + 2f, fibre)
+    }
     ShaderBrush(ImageShader(tile.asImageBitmap(), TileMode.Repeated, TileMode.Repeated))
 }
 

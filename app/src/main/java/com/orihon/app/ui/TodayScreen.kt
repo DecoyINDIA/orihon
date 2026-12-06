@@ -72,7 +72,7 @@ fun TodayScreen(
             if (repository.isReference() && !BuildConfig.ARTWORK_REVIEW) item {
                 Text(stringResource(R.string.ui_composition_study_not_final_artwork_c9a42a),
                     Modifier.fillMaxWidth().paper(Washi, PaperLevel.STOCK).padding(horizontal = 20.dp, vertical = 8.dp),
-                    style = MaterialTheme.typography.bodySmall)
+                    style = MaterialTheme.typography.bodySmall, color = Kozo)
             }
             val notice = when (status) {
                 PageStatus.SHUFFLE_EXHAUSTED -> R.string.ui_every_downloaded_fold_has_had_its_turn_b1107a

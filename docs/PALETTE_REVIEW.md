@@ -5,7 +5,9 @@ This record describes the identity and palette update implemented in commit
 and origami geometry be preserved, with an intended 90% Rice Paper and 10%
 Lilac Mist composition, a subtle washi texture, and the supplied unicorn image
 used as the logo. When asked about legibility, the owner explicitly chose the
-two specified colours for text and controls as well.
+two specified colours for interface text and controls. The owner subsequently
+requested that the original clock colour remain unchanged and that the Rice
+Paper texture be visible.
 
 This is an engineering review treatment. The 90/10 visual balance has not been
 measured across screens or the artwork collection. Shading, antialiasing,
@@ -19,16 +21,16 @@ art was generated or approved by this change.
 | --- | --- | --- |
 | Rice Paper | `#F5F2E9` | Principal light surface and wallpaper fallback. |
 | Lilac Mist | `#D9C9E8` | Accent, control and text colour; also the other endpoint of the artwork treatment. |
-| Texture | Rice Paper and Lilac Mist | Compose paper surfaces use a deterministic, low-opacity 64 × 64 repeated fibre tile. Study plates use the existing shared grain asset before colour mapping. |
+| Texture | Rice Paper and Lilac Mist | Compose paper surfaces use a deterministic, low-opacity 64 × 64 repeated fibre tile. Wallpaper backgrounds use the shared grain asset after colour mapping. |
 
 The existing [theme](../app/src/main/java/com/orihon/app/ui/Theme.kt) retains
 legacy token names, but their values now point to the review colours. The
 [paper components](../app/src/main/java/com/orihon/app/ui/Paper.kt) retain the
 existing edges, shadows and folded corners. Fraunces and Instrument Sans, page
-layouts and the existing navigation geometry remain in place. The old numeral
-colour picker was removed because its two previous options no longer produce
-separate visible colours. Saved colour values are still read; existing `AUTO`
-and `SHU` values both render in Lilac Mist.
+layouts and the existing navigation geometry remain in place. The original numeral colour picker is restored: `AUTO` uses the original ink
+colour on the light, palette-mapped background, and `SHU` uses the original
+vermilion. Existing saved values continue to work. The paper fibre treatment
+was strengthened after the owner observed that it was not visible.
 
 The palette is intentionally low contrast. The two specified endpoints have
 a WCAG relative-luminance contrast ratio of approximately **1.39:1**, below
@@ -83,12 +85,36 @@ store acceptance remain open.
   not visual approval of the full collection.
 - The first Gradle attempt used Java 21 and failed on the project's Java/Kotlin
   target mismatch; rerunning with JDK 17 succeeded.
-- The stock APK installed on an emulator, but the Android system process became
-  unresponsive during the attempted screen capture. No app-screen visual
-  acceptance, real-device review or new instrumentation result was obtained.
+- The first emulator review was blocked by an unresponsive Android system. A
+  subsequent isolated Android 16 emulator review produced the captures below;
+  no physical-device review or new instrumentation result is claimed.
 - The locally built `app/build/outputs/apk/debug/app-debug.apk` had SHA-256
   `3cd30f616d445720fdf9f006485d7894d7f05f1d26322b238f753c775fa2512b`
-  at this check. Build artifacts are local and can be replaced by later builds.
+  at the original check. It predates the clock and texture correction. Build
+  artifacts are local and can be replaced by later builds.
+
+## 6 December emulator follow-up
+
+A clean `sdk_gphone64_x86_64` Android 16 emulator (1080 × 1920, 420 dpi,
+`BE2A.250530.026.F3`) ran the corrected stock debug build. Its APK SHA-256 was
+`703f57f7469e78a4f39ab3407ec782a108c721a8de2614201c9f656f1decc8e8`.
+The build contains the three reference composition studies, not the full
+artwork review pack. The app opened, navigation across the four tabs worked,
+and selecting Inline and Stacked changed the preview. Android's picker applied
+the live wallpaper to Home; the emulator showed the crane and original ink
+clock. The first attempt on the earlier build briefly showed a clock without a
+visible crane; the corrected build's later Home capture showed both. This is a
+limited smoke test, not a root-cause finding or a physical-device acceptance.
+
+- [Today](evidence/palette-review/today.png) · [Clock](evidence/palette-review/clock.png)
+- [Settings](evidence/palette-review/settings.png) · [Home wallpaper](evidence/palette-review/home.png)
+
+The paper texture and dark clock are visible in the captures. Lilac UI text and
+the pale folded artwork still have low contrast against Rice Paper. The stock
+build assembled, 59 core JVM tests passed, and the app JVM tests include a
+regression check for the original clock colours. A first texture implementation
+crashed on Android because its bitmap was immutable; it was corrected and the
+subsequent build opened normally. No physical phone was connected.
 
 ## Remaining review
 

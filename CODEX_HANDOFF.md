@@ -15,8 +15,11 @@ fold geometry. The supplied logo retains its own photographed paper shading;
 wallpaper and thumbnail colours are mapped to the new paper palette at render
 time without altering source art or its approval status.
 
-The owner explicitly chose the two-colour treatment for text despite its low
-contrast. The two colours achieve approximately 1.4:1, below the handoff's
+The owner later requested the original clock colour be retained and the Rice
+Paper texture be made visible. Clock numerals retain their original ink and
+optional vermilion settings; the rest of the review interface keeps the
+two-colour treatment. The owner explicitly chose that treatment for UI text
+despite its low contrast. The two colours achieve approximately 1.4:1, below the handoff's
 WCAG AA requirement. Accessibility acceptance remains open; see release gates.
 
 ## Standalone app amendment
