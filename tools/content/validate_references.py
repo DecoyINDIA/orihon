@@ -61,22 +61,6 @@ def validate_references(root: Path = ROOT) -> list[str]:
             if key in record and canonical[key] != record[key]:
                 errors.append(f"{label}: {key} disagrees with the authoritative catalogue")
 
-    picker = data.get("reference_picker")
-    if picker:
-        source = (root / picker["file"]).read_text()
-        expected = [references[label] for label in picker["labels"]]
-        expected_numbers = [item["fold_no"] for item in expected]
-        expected_keys = [item["resource"] for item in expected]
-        binding = re.search(r"ChoiceRow\(\s*listOf\(((?:\s*uiResources\.getString\(R\.string\.\w+\)\s*,?)+)\),\s*listOf\(([\d,\s]+)\)\.indexOf", source)
-        action = re.search(r"repository\.reference\(listOf\(([\d,\s]+)\)\[it\]\)", source)
-        if binding is None or action is None:
-            errors.append("Reference picker binding changed; review and update its identity check")
-        else:
-            parse_numbers = lambda value: [int(item.strip()) for item in value.split(",")]
-            keys = re.findall(r"R\.string\.(\w+)", binding.group(1))
-            if keys != expected_keys or parse_numbers(binding.group(2)) != expected_numbers or parse_numbers(action.group(1)) != expected_numbers:
-                errors.append("Reference picker resource order or selected fold numbers disagree with the ledger")
-
     scanned = set()
     for pattern in data["literal_number_scan"]:
         for path in root.glob(pattern):

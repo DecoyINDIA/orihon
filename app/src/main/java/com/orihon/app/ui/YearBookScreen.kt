@@ -7,8 +7,6 @@ import com.orihon.app.R
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -20,7 +18,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.orihon.app.data.OrihonRepository
-import com.orihon.app.platform.WallpaperSurface
 import com.orihon.core.PageStatus
 import com.orihon.core.YearBookStatus
 import java.time.Month
@@ -62,11 +59,14 @@ fun YearBookScreen(repository: OrihonRepository, now: ZonedDateTime, onWeekly: (
     Column(Modifier.fillMaxSize()) {
         PageHeader(title, uiResources.getQuantityString(R.plurals.ui_period_book_opened, count, period, count))
         if (!prelude) {
-            Box(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
-                ChoiceRow(Month.entries.map { it.getDisplayName(TextStyle.SHORT, locale) }, month - 1, {
-                    month = it + 1
+            Box(Modifier.padding(horizontal = 24.dp)) {
+                SettingsChoice(
+                    uiResources.getString(R.string.ui_month),
+                    Month.entries, Month.of(month), { it.getDisplayName(TextStyle.FULL, locale) },
+                ) {
+                    month = it.value
                     scope.launch { grid.scrollToItem(0) }
-                }, wrap = false)
+                }
             }
         }
         LazyVerticalGrid(GridCells.Adaptive(tileWidth), Modifier.weight(1f), state = grid,

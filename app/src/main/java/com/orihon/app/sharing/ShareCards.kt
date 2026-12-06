@@ -17,7 +17,6 @@ import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import androidx.core.content.FileProvider
-import com.orihon.app.BuildConfig
 import com.orihon.app.R
 import com.orihon.app.data.FoldContent
 import com.orihon.app.data.OrihonRepository

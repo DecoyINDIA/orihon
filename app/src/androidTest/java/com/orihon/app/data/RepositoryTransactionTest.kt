@@ -63,8 +63,9 @@ class RepositoryTransactionTest {
         assertTrue(repository.confirmPending(requireLiveWallpaper = false)) // Simulated successful static adapter result.
         assertEquals(1, prefs.getInt("reference_active", 0))
         repository.reference(35)
-        assertTrue(repository.stagePage())
+        assertTrue(repository.stagePage(forPicker = true))
         assertEquals(35, repository.pendingScene().foldNo)
+        assertEquals(1, repository.wallpaperScene(ZonedDateTime.now(), WallpaperSurface.HOME).foldNo)
         assertEquals(1, prefs.getInt("reference_active", 0))
         assertTrue(repository.cancelPending())
         assertEquals(1, prefs.getInt("reference_active", 0))

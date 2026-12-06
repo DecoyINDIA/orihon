@@ -2,22 +2,18 @@
 
 **A year, folded.**
 
-Orihon is the standalone light-paper Android almanac, with a live clock behind the paper. The current review uses Rice Paper and Lilac Mist.
+Orihon is the standalone light-paper Android almanac, with a live clock behind the paper. The interface uses Rice Paper, Lilac Mist and ink.
 Kotlin · Jetpack Compose · offline core · no account · no advertising.
 
 ## Current build
 
-The Android engineering preview is implemented and installable. It includes Today,
-Year Book, Clock and Settings; three-step skippable onboarding; live and static
-wallpaper flows; local history; deterministic Shuffle;
-optional reminders; and offline fold, week and year share cards.
+The installable Android build has three destinations: Today, Year Book and
+Settings. The combined Settings tab keeps the live clock preview in view while
+you customize it. It also includes page order, reminders and About.
 
-The artwork review build uses cutouts and paper plates from the 365 light
-originals. Fold 060, the leap-day frog, still needs its light original. The
-Edition and Prelude production packs are awaiting approval. Eleven English
-field notes have recorded primary sources. Each of
-seven additional language ledgers has 179 drafts, six missing translations
-and zero native approvals. The preview packages English only.
+The Edition and Prelude production packs are awaiting approval. Eleven English
+field notes have recorded primary sources. The build includes English UI text.
+See the release gates for artwork, translations and physical-device acceptance.
 
 - [Rice Paper and Lilac Mist review](docs/PALETTE_REVIEW.md)
 - [Verification and evidence](docs/VERIFICATION.md)
@@ -35,24 +31,6 @@ Requirements: JDK 17, Android SDK platform 37.1 and Build Tools 36.0.0. The incl
 Gradle wrapper pins the build toolchain. The app supports Android 8.0 / API 26 and
 later, targeting API 36.
 
-### Review artwork on a phone
-
-With the staged light cutouts in `build/cutout-verified/folds/2028/`, build the
-artwork review variant locally.
-
-```sh
-./gradlew :app:assembleDebug -Porihon.artworkReviewDir=build/cutout-verified
-```
-
-Install the resulting `app/build/outputs/apk/debug/app-debug.apk` locally.
-In **Today**, tap **Next wallpaper**. With Orihon set as the live wallpaper
-on Home, you can also double-tap an empty spot. Both controls use the same
-selection, skip the missing No. 060, and wrap after No. 366. Generated APKs
-stay in ignored build directories.
-
-[Prepare the cutouts](docs/CONTENT.md#ai-study-cutout-workflow) ·
-[Phone test checklist](docs/DEVICE_TESTS.md#artwork-review-on-a-phone)
-
 ### Run engineering checks
 
 ```sh
@@ -64,12 +42,9 @@ python -m unittest discover -s tools/i18n -p 'test_*.py'
 ./gradlew :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
 ```
 
-The stock debug build (`com.orihon.app.debug`) uses three reference compositions
-for smoke tests. Under **Settings → Composition studies**, choose
-**Crane**, **Morpho** or **Lotus**. Clock controls are available while viewing a
-study. **Use today's real date** switches the app view back to the actual calendar.
-Study views use their catalogue dates and do not add opened days to the Year Book.
-All three subjects remain unapproved composition studies.
+The debug APK follows the same calendar as the planned release. Instrumentation
+can explicitly use three light-paper composition fixtures. The candidate packs
+remain available for offline artwork checks and clock sweeps.
 
 Edition 2028 starts on 1 January 2028. The Prelude is scheduled for
 1–31 December 2027, with the same 31 pages in both hemispheres. Its local

@@ -1,6 +1,7 @@
 package com.orihon.app.sharing
 
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -8,6 +9,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.orihon.app.data.OrihonRepository
 import java.time.LocalDate
+import java.util.UUID
+import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
@@ -17,13 +20,18 @@ import org.junit.runner.RunWith
 class ShareCardsTest {
     private lateinit var context: Context
     private lateinit var repository: OrihonRepository
+    private lateinit var prefsName: String
 
     @Before fun prepare() {
         context = InstrumentationRegistry.getInstrumentation().targetContext
-        context.getSharedPreferences("orihon_state_v1", Context.MODE_PRIVATE).edit().clear().commit()
-        context.getSharedPreferences("orihon_verified_receipts_v1", Context.MODE_PRIVATE).edit().clear().commit()
-        repository = OrihonRepository(context, allowReferenceFixtures = true)
+        prefsName = "share_cards_test_${UUID.randomUUID()}"
+        val isolated = object : ContextWrapper(context) {
+            override fun getSharedPreferences(name: String, mode: Int) = context.getSharedPreferences(prefsName, mode)
+        }
+        repository = OrihonRepository(isolated, allowReferenceFixtures = true)
     }
+
+    @After fun cleanup() { context.deleteSharedPreferences(prefsName) }
 
     @Test fun shareIsReadablePngWithNarrowReadGrantAndNoPreviewStoreLink() {
         assertTrue(repository.usesReferenceFixtures)

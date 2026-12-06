@@ -20,6 +20,7 @@ fun Onboarding(repository: OrihonRepository, now: ZonedDateTime, onBack: () -> U
     val context = LocalContext.current
     val uiResources = context.resources
     val capabilities = WallpaperActions.capabilities(context)
+    val scene = repository.previewScene(now = now)
     BackHandler(onBack = onBack)
     Column(
         Modifier.fillMaxSize().paper(Kozo, PaperLevel.STOCK).safeDrawingPadding()
@@ -28,15 +29,15 @@ fun Onboarding(repository: OrihonRepository, now: ZonedDateTime, onBack: () -> U
     ) {
         Text(uiResources.getString(R.string.ui_where_the_clock_lives_8723bf), style = MaterialTheme.typography.headlineLarge)
         Text(capabilities.explanation)
-        Box(Modifier.fillMaxWidth().paper(Leaf, PaperLevel.STACK, folded = true).padding(12.dp)) {
-            PaperPreview(repository.previewScene(now = now), now, Modifier.fillMaxWidth().height(240.dp))
+        if (!scene.contentMissing && capabilities.canSetWallpaper) {
+            PaperAction(onClick = onSet, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                PaperIcon(R.drawable.paper_apply)
+                Text(uiResources.getString(R.string.ui_set_today_s_fold_1490be))
+            }
         }
-        PaperAction(onClick = onSet, enabled = repository.todayContent()?.artAvailable == true && capabilities.canSetWallpaper,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            PaperIcon(R.drawable.paper_apply)
-            Text(uiResources.getString(R.string.ui_set_today_s_fold_1490be))
-        }
-        PaperAction(onClick = onFinish, style = PaperActionStyle.LINK, modifier = Modifier.fillMaxWidth()) {
+        PaperAction(onClick = onFinish,
+            style = if (!scene.contentMissing && capabilities.canSetWallpaper) PaperActionStyle.LINK else PaperActionStyle.INK,
+            modifier = Modifier.fillMaxWidth()) {
             Text(uiResources.getString(R.string.ui_explore_orihon_first_cd4daf))
         }
     }

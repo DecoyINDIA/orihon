@@ -11,8 +11,9 @@ import com.orihon.app.R
 
 val Kozo = Color(0xFFF0EAD6)
 val Washi = Color(0xFFD9C9E8)
-val Sumi = Color(0xFFD9C9E8)
-val Ink = Color(0xFFD9C9E8)
+val Sumi = Color(0xFF16130F)
+val Ink = Color(0xFF2A2622)
+val MutedInk = Color(0xFF5F534B)
 val Bone = Color(0xFFF0EAD6)
 val Shu = Color(0xFFD9C9E8)
 val DisplayFont = FontFamily(Font(R.font.fraunces_light_italic, FontWeight.Light, FontStyle.Italic), Font(R.font.fraunces_light, FontWeight.Light))
@@ -45,7 +46,7 @@ fun OrihonTheme(content: @Composable () -> Unit) {
         surface = Kozo, onSurface = Ink, surfaceVariant = Washi, onSurfaceVariant = Ink,
         surfaceTint = Color.Transparent, inverseSurface = Ink, inverseOnSurface = Bone,
         error = Ink, onError = Kozo, errorContainer = Washi, onErrorContainer = Ink,
-        outline = Ink.copy(alpha = .3f), outlineVariant = Ink.copy(alpha = .2f), scrim = Sumi,
+        outline = MutedInk, outlineVariant = Ink.copy(alpha = .2f), scrim = Sumi,
         surfaceBright = Kozo, surfaceDim = Washi,
         surfaceContainerLowest = Kozo, surfaceContainerLow = Kozo, surfaceContainer = Kozo,
         surfaceContainerHigh = Washi, surfaceContainerHighest = Washi,

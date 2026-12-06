@@ -2,8 +2,8 @@
 
 The release proof validates only light paper. Treat paired totals below as pre-split evidence.
 
-**Production release is not approved.** The native Android preview is implemented;
-shipping the complete almanac requires the evidence below. The canonical basis is
+**Production release is not approved.** The installable Android build has the
+production interface. Shipping the complete almanac requires the evidence below. The canonical basis is
 CODEX_HANDOFF.md §14–15 and the original REVIEW_LOG.md. Current test results,
 artifact hashes and their limits are recorded in [Verification](VERIFICATION.md).
 
@@ -20,12 +20,16 @@ rights, art direction and editorial gates still apply to every fold. The
 Home unlock failure on the Android 16 emulator. Repeat it on the reporting
 phone and OEM acceptance matrix before closing the device gate.
 
-The requested Rice Paper and Lilac Mist UI text treatment has about 1.30:1
-contrast, below WCAG AA. It is an explicit review preference and an open
-production accessibility gate. The supplied logo and palette treatment also
-need review in launcher masks and on physical devices. The original ink clock
-has been restored; the [emulator follow-up](PALETTE_REVIEW.md#6-december-emulator-follow-up)
-does not close the remaining UI contrast or device gates.
+Ink text measures 12.47:1 on Rice Paper and 9.63:1 on Lilac Mist. Secondary
+text measures 6.17:1 and 4.77:1 on the same base colours. These token pairs
+exceed the 4.5:1 normal text threshold. Launcher masks, TalkBack and the
+physical-device accessibility matrix still need review.
+
+On 6 December 2026, `:app:bundleRelease --continue` stopped at content and
+locale validation. The 90-day horizon from 1 January 2028 requires 178 distinct
+Edition folds and the 31 separate Prelude pages. The production clock gate runs
+after content validation, using the approved assets. The app targets API 36,
+which meets the [current Google Play requirement](https://support.google.com/googleplay/android-developer/answer/11926878).
 
 | Gate | Evidence now | Required to close |
 |---|---|---|
@@ -34,19 +38,21 @@ does not close the remaining UI contrast or device gates.
 | Launch content | Canonical 366-subject Edition; explicit shared 31-day Prelude schedule; production validator and install-time pack | Approved Prelude artwork plus the next 90 days for both hemispheres. The January 2028 window requires **178** distinct Edition subjects, not just Northern 001–090 |
 | Editorial | Eleven source-checked English notes; source ledger and identity checks | Complete and review every shipped note under 120 Unicode code points. The full Edition still has **355** missing notes |
 | Clock | Inline passed all 8,640 reference and 1,051,200 Edition candidate checks. Stacked reference depth and Inline fit at 09:11 and 23:59 are tested separately | Repeat with every actual production Edition and Prelude mask and retain a current asset/font/source-hashed production report; finish configuration and device checks |
-| Localization | Each of seven app-copy ledgers has **179 drafts and thirteen entries awaiting translation**. Reviewed-only catalogue loader, 397-row source templates per language and actual-package release checks | Complete and review English and seven required translations, including the shipped catalogue. Package the reviewed resources and test their screens and RTL behavior |
-| Android devices | Light preview passed Android 16 emulator instrumentation and a Home wallpaper picker smoke test. The [artwork review APK](DEVICE_TESTS.md#artwork-review-on-a-phone) advanced through candidate folds via Today and Home on the API 36 Pixel launcher emulator | Pixel, Samsung, OnePlus/OPPO, vivo and Xiaomi acceptance for home/lock destinations, reboot, time/zone changes, accessibility and manufacturer restrictions |
+| Localization | Each of seven app-copy ledgers has **121 drafts and 43 entries awaiting translation**. Reviewed-only catalogue loader, 397-row source templates per language and actual-package release checks | Complete and review English and seven required translations, including the shipped catalogue. Package the reviewed resources and test their screens and RTL behavior |
+| Android devices | Earlier light builds passed Android 16 emulator instrumentation and a Home wallpaper picker smoke test. The former [artwork review APK](ARTWORK_REVIEW.md) advanced through candidate folds via Today and Home on the API 36 Pixel launcher emulator | Pixel, Samsung, OnePlus/OPPO, vivo and Xiaomi acceptance for home/lock destinations, reboot, time/zone changes, accessibility and manufacturer restrictions |
 | Battery and performance | Visible-only minute rendering, no continuous hidden loop; no physical measurement claimed | Identified mid-range device: repeated 24-hour static-wallpaper comparison, startup and frame measurements against the brief |
 | Paid Play download | [Publisher checklist and regional pricing](PLAY_PAID_DOWNLOAD.md). The app opens all installed features offline and has no in-app checkout | Future paid listing and merchant setup. Check regional buyer price and tax previews, Play payment before install, same-account reinstall, updates and refund handling on a chargeable release |
 | Name and commercial | [Preliminary primary-source research](COMMERCIAL_RESEARCH.md) records an Indian comparator price and a software-name collision lead | Founder and counsel naming and trademark decisions, name recall, keyword baseline and measurement of actual buyer response |
 | Store and publisher | [Google Play launch package](../release/google-play/README.md) is the first launch priority. English (India) copy and brand exports are prepared, and debug captures are retained as evidence | Approved artwork in the signed build and production phone captures, verified support contact/public policy, final Data safety/SDK review, developer-account requirements and approval before Console submission |
 
 The [wallpaper Apply audit](IMPLEMENTATION.md#wallpaper-setup-and-apply-audit)
-records repeated prompts, Home-only live confirmation and a discarded static
-failure result. Before release, verify first apply, cancellation with Orihon
-already active, static write failures, destination changes and offline live
-rotation. The Android 16 emulator evidence covers Home live installation and
-rotation. Lock only and Both still need physical-device acceptance.
+records the earlier behavior. Today now hides Apply when Orihon live wallpaper
+is detected. Settings can reopen the picker, and cancellation leaves the staged
+page uncommitted. Android write failures and local history save failures have
+distinct messages. Verify first apply, cancellation, static write failures,
+destination changes and offline rotation with approved artwork across the
+device matrix. A device that does not expose its wallpaper status retains the
+Apply action.
 
 The [current Year Book and Settings review APK](VERIFICATION.md#5-december-2026-current-wallpaper-and-settings-apk)
 restores one fitted preview of the selected wallpaper in artwork review and

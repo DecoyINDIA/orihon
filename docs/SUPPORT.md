@@ -2,11 +2,14 @@
 
 ## Set the paper
 
-Open Today and choose **Set as wallpaper**. Home screen uses the live depth clock.
-The clock starts on one line. Choose **Stacked** in Clock for a two-line layout.
-Lock screen paper-only leaves room for your phone's system clock. Your device's
-wallpaper picker decides which destinations it supports. Orihon cannot remove an
-OEM's system clock.
+Open Today and choose **Set as wallpaper** when the daily fold is available.
+After applying Orihon as your live wallpaper, open **Settings → Change wallpaper**
+to choose another destination. Your phone’s picker handles live destinations.
+Orihon shows the live clock on Home and leaves room for the system clock on Lock.
+
+The clock starts on one line. To use two lines, open **Settings → Clock layout**
+and choose **Stacked**. The preview updates as you edit. Further adjustments are
+under **Advanced clock options**.
 
 A static wallpaper is paper-only: a painted time would stop advancing. Choose
 the live home wallpaper when you want the working clock.
@@ -18,15 +21,8 @@ has not been downloaded through an
 app update, Orihon keeps the last available page and tells you an update is
 needed. Core wallpaper use stays offline once the required content is installed.
 
-In the development preview, the three composition studies are deliberately
-labelled. They do not mean the full Edition has shipped or been approved. The
-2028 Edition begins on 1 January 2028; changing the preview study does not add
-genuine opened days to your Year Book.
-
 The planned Prelude runs from 1–31 December 2027 with the same 31 introductory pages
 for both hemispheres. Seasonal hemisphere mapping starts on 1 January 2028.
-The engineering preview shows the schedule. Candidate Prelude artwork is in
-local review, and the approved pages are pending.
 
 ## Reinstall Orihon
 
@@ -39,8 +35,7 @@ your bundled wallpaper features offline. [Google Play reinstall help](https://su
 ## Year Book, Shuffle and deletion
 
 The Year Book opens with the first daily fold. It records the dates you opened,
-and only the current day's tile can show artwork. The artwork review build shows
-a single preview of its current wallpaper. Shuffle remembers lived folds locally
+and the current day's tile can show artwork. Shuffle remembers lived folds locally
 and starts a fresh order at the next calendar year.
 
 Orihon selects your seasonal calendar from your phone's time zone on first use
@@ -53,19 +48,17 @@ Android cloud backup is disabled in this build. See the
 
 ## Reminders and battery
 
-Reminders are optional and off initially. Android battery saving can delay a
-reminder. Turning reminders off does not stop the wallpaper. The live engine
-draws only when visible and updates its clock once per minute. Real-device battery
-results remain a release test; this preview does not claim a measured battery
-advantage.
+Enable **A daily reminder** in Settings to choose a time. Android battery saving
+can delay a reminder. The live wallpaper draws when visible and updates its
+clock once per minute.
 
 ## Report a problem
 
 Use the [Orihon issue tracker](https://github.com/DecoyINDIA/orihon/issues).
 Include the app version, phone model, Android version, launcher, what you tapped,
 what you expected and what happened. For visual problems, add a screenshot after
-removing personal notifications or other private content. Say whether you were
-using Today, a composition study, Almanac or Shuffle and whether the problem
+removing personal notifications or other private content. Include which screen
+was open, whether you were using Almanac or Shuffle and whether the problem
 occurred offline.
 
 Never include payment details, complete signed receipts, purchase tokens or other
@@ -73,4 +66,4 @@ people's data. A public tracker is suitable for ordinary bugs, not private accou
 information. A verified publisher support email must be configured in the Play
 listing before production launch; the repository does not invent one.
 
-powered by solver · [Project maintainer](https://github.com/DecoyINDIA)
+Product design with Codex · powered by solver · [Project maintainer](https://github.com/DecoyINDIA)

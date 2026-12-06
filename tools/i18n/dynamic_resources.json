@@ -13,26 +13,8 @@
   },
   {
     "type": "string",
-    "name": "ui_occlusion_percent",
-    "text": "Maximum covered per numeral · %1$d%%",
-    "translatable": true
-  },
-  {
-    "type": "string",
     "name": "ui_fit_clock_to_artwork",
     "text": "Fit clock to artwork",
-    "translatable": true
-  },
-  {
-    "type": "string",
-    "name": "ui_onboarding_progress",
-    "text": "%1$d of %2$d",
-    "translatable": true
-  },
-  {
-    "type": "string",
-    "name": "ui_reminder_time",
-    "text": "Reminder time · %1$s",
     "translatable": true
   },
   {
@@ -126,56 +108,32 @@
   {
     "type": "string",
     "name": "ui_subject_framing",
-    "translatable": false,
+    "translatable": true,
     "text": "Subject framing"
   },
   {
     "type": "string",
     "name": "ui_subject_vertical",
-    "translatable": false,
+    "translatable": true,
     "text": "Vertical position %1$+d%%"
   },
   {
     "type": "string",
     "name": "ui_subject_zoom",
-    "translatable": false,
+    "translatable": true,
     "text": "Subject zoom %1$d%%"
   },
   {
     "type": "string",
     "name": "ui_reset_framing",
-    "translatable": false,
+    "translatable": true,
     "text": "Reset framing"
-  },
-  {
-    "type": "string",
-    "name": "ui_framing_unavailable",
-    "translatable": false,
-    "text": "This fold has no separate subject layer for framing."
-  },
-  {
-    "type": "string",
-    "name": "ui_frame_subject",
-    "translatable": false,
-    "text": "Frame subject"
-  },
-  {
-    "type": "string",
-    "name": "ui_preview_short",
-    "translatable": false,
-    "text": "Preview"
   },
   {
     "type": "string",
     "name": "ui_preview_artwork",
     "translatable": true,
     "text": "Preview artwork"
-  },
-  {
-    "type": "string",
-    "name": "ui_skip_unfold",
-    "translatable": true,
-    "text": "Skip unfolding"
   },
   {
     "type": "string",
@@ -188,5 +146,143 @@
     "name": "ui_year_book_page_opened",
     "translatable": true,
     "text": "Opened"
+  },
+  {
+    "type": "string",
+    "name": "ui_wallpaper_clock",
+    "text": "Wallpaper clock",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_clock_layout",
+    "text": "Clock layout",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_single_line",
+    "text": "Single line",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_typeface",
+    "text": "Typeface",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_advanced_clock",
+    "text": "Advanced clock options",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_date_format",
+    "text": "Date format",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_time_format",
+    "text": "Time format",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_clock_alignment",
+    "text": "Alignment",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_ink_colour",
+    "text": "Ink",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_change_wallpaper",
+    "text": "Change wallpaper",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_customize_clock",
+    "text": "Customize clock",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_reminder_at",
+    "text": "Reminder time",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_about_orihon",
+    "text": "About Orihon",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_credits",
+    "text": "Credits",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_design_credit",
+    "text": "Product design with Codex",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_solver_credit",
+    "text": "powered by solver",
+    "translatable": false
+  },
+  {
+    "type": "string",
+    "name": "ui_expanded",
+    "text": "Expanded",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_collapsed",
+    "text": "Collapsed",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_link_unavailable",
+    "text": "Couldn’t open the link on this phone.",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_live_wallpaper",
+    "text": "Live wallpaper",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_live_wallpaper_destinations",
+    "text": "Your phone chooses where to place the wallpaper. Orihon shows the live clock on Home and paper on the lock screen.",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_wallpaper_page_save_failed",
+    "text": "Wallpaper set. Orihon couldn’t save the page.",
+    "translatable": true
+  },
+  {
+    "type": "string",
+    "name": "ui_month",
+    "text": "Month",
+    "translatable": true
   }
 ]

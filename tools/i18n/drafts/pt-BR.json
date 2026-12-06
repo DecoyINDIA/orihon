@@ -45,14 +45,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_a_page_for_your_phone_aafef6",
-      "source": "A page for your phone.",
-      "translation": "Uma página para o seu celular.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_a_year_folded_686d24",
       "source": "A year, folded.",
       "translation": "Um ano em dobraduras.",
@@ -64,22 +56,6 @@
       "key": "ui_a_year_is_taking_shape_82a2b8",
       "source": "A year is taking shape.",
       "translation": "Um ano está tomando forma.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_about_4efca0",
-      "source": "About",
-      "translation": "Sobre",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_about_orihon_and_artwork_credits_6816d1",
-      "source": "About Orihon and artwork credits",
-      "translation": "Sobre o Orihon e os créditos das ilustrações",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -109,14 +85,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_auto_moves_the_clock_up_reduces_its_b49b12",
-      "source": "Auto moves the clock up, reduces its size, then brings it forward if any numeral is too hidden.",
-      "translation": "Se algum algarismo ficar muito encoberto, o modo automático sobe o relógio, reduz seu tamanho e, se necessário, o traz para a frente.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_awaiting_29_february_c6ac33",
       "source": "Awaiting 29 February",
       "translation": "À espera de 29 de fevereiro",
@@ -133,14 +101,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_battery_saving_may_delay_reminders_turning_notification_d8e16f",
-      "source": "Battery saving may delay reminders. Turning notifications off keeps the wallpaper working.",
-      "translation": "A economia de bateria pode atrasar os lembretes. Desativar as notificações não impede o funcionamento do papel de parede.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_behind_the_paper_aa02a5",
       "source": "Behind the paper",
       "translation": "Atrás do papel",
@@ -152,14 +112,6 @@
       "key": "ui_centre_45c193",
       "source": "Centre",
       "translation": "Centro",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_clock_93ff92",
-      "source": "Clock",
-      "translation": "Relógio",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -197,14 +149,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_couldn_t_save_this_page_cd6e6d",
-      "source": "Couldn't save this page",
-      "translation": "Não foi possível salvar esta página",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_couldn_t_set_the_wallpaper_your_phone_f84fc9",
       "source": "Couldn't set the wallpaper. Your phone may need permission in Settings → Wallpaper.",
       "translation": "Não foi possível definir o papel de parede. Seu celular pode precisar de permissão em Configurações → Papel de parede.",
@@ -217,14 +161,6 @@
       "source": "d MMMM",
       "translation": null,
       "status": "missing",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_date_and_numerals_03a350",
-      "source": "Date and numerals",
-      "translation": "Data e algarismos",
-      "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
     },
@@ -261,14 +197,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_edition_dates_follow_your_phone_s_timezone_240b2c",
-      "source": "Edition dates follow your phone’s timezone.",
-      "translation": null,
-      "status": "missing",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_every_downloaded_fold_has_had_its_turn_b1107a",
       "source": "Every downloaded fold has had its turn. Your last fold stays.",
       "translation": "Todas as dobraduras baixadas já tiveram sua vez. A última permanece.",
@@ -285,33 +213,9 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_face_304afc",
-      "source": "Face",
-      "translation": "Mostrador",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_finishing_touches_93a32b",
-      "source": "Finishing touches",
-      "translation": "Toques finais",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_help_and_support_3e3825",
       "source": "Help and support",
       "translation": "Ajuda e suporte",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_home_screen_live_depth_clock_e460a9",
-      "source": "Home screen · live depth clock",
-      "translation": "Tela inicial · relógio com profundidade em tempo real",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -333,34 +237,10 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_ink_bone_7d17e6",
-      "source": "Ink / bone",
-      "translation": "Tinta / osso",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_inline_99ed40",
-      "source": "Inline",
-      "translation": "Em uma linha",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_instrument_sans_medium_18e3c6",
       "source": "Instrument Sans Medium",
       "translation": null,
       "status": "missing",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_layout_a51190",
-      "source": "Layout",
-      "translation": "Disposição",
-      "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
     },
@@ -413,14 +293,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_one_reminder_a_day_at_the_time_04c364",
-      "source": "One reminder a day, at the time you choose.",
-      "translation": "Um lembrete por dia, no horário que você escolher.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_orihon_has_no_account_advertising_sdk_analytics_0ff6d4",
       "source": "Orihon works offline and has no app account. Your settings, opened pages and Shuffle history stay on this phone. Sharing sends the card and text you choose to the app you select. Android app backup is disabled. Uninstalling removes Orihon’s local data.",
       "translation": null,
@@ -440,14 +312,6 @@
       "key": "ui_orihon_is_your_live_wallpaper_5ed06f",
       "source": "Orihon is your live wallpaper.",
       "translation": "O Orihon é seu papel de parede animado.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_otherwise_numerals_follow_your_language_037e02",
-      "source": "Otherwise numerals follow your language.",
-      "translation": "Caso contrário, os algarismos seguem o seu idioma.",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -605,14 +469,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_size_and_position_69abeb",
-      "source": "Size and position",
-      "translation": "Tamanho e posição",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_stacked_c2fed7",
       "source": "Stacked",
       "translation": "Uma linha sobre a outra",
@@ -629,25 +485,9 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_the_artwork_credit_is_being_prepared_d8fc6b",
-      "source": "The artwork credit is being prepared.",
-      "translation": "Os créditos desta ilustração estão sendo preparados.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_the_date_changed_your_last_fold_stays_a14619",
       "source": "The date changed. Your last fold stays until the calendar catches up.",
       "translation": "A data mudou. A última dobradura permanece até o calendário chegar àquela data novamente.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_the_field_note_for_this_page_is_0a4987",
-      "source": "The field note for this page is being prepared.",
-      "translation": "A nota de campo desta página está sendo preparada.",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -717,14 +557,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_wallpaper_settings_closed_you_can_set_the_48783e",
-      "source": "Wallpaper settings closed. You can set the page again anytime.",
-      "translation": "As configurações de papel de parede foram fechadas. Você pode definir a página novamente quando quiser.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_where_the_clock_lives_8723bf",
       "source": "Where the clock lives.",
       "translation": "Onde o relógio mora.",
@@ -757,30 +589,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_your_new_page_is_ready_on_the_d56246",
-      "source": "Your new page is ready on the home screen.",
-      "translation": "Sua nova página está pronta na tela inicial.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_your_pages_stay_here_9a53dd",
-      "source": "Your pages stay here.",
-      "translation": "Suas páginas ficam aqui.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_your_phone_s_wallpaper_picker_controls_where_41669d",
-      "source": "Your phone’s wallpaper picker controls where a live wallpaper is applied. Orihon hides its clock while your phone is locked.",
-      "translation": "O seletor de papel de parede do seu celular controla onde um papel de parede animado é aplicado. O Orihon oculta seu relógio enquanto o celular está bloqueado.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_your_year_book_f3f4c6",
       "source": "Your Year Book.",
       "translation": "Seu Livro do Ano.",
@@ -805,34 +613,10 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_occlusion_percent",
-      "source": "Maximum covered per numeral · %1$d%%",
-      "translation": "Área máxima coberta por algarismo · %1$d%%",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_fit_clock_to_artwork",
       "source": "Fit clock to artwork",
       "translation": null,
       "status": "missing",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_onboarding_progress",
-      "source": "%1$d of %2$d",
-      "translation": "%1$d de %2$d",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_reminder_time",
-      "source": "Reminder time · %1$s",
-      "translation": "Horário do lembrete · %1$s",
-      "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
     },
@@ -957,16 +741,40 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_preview_artwork",
-      "source": "Preview artwork",
+      "key": "ui_subject_framing",
+      "source": "Subject framing",
       "translation": null,
       "status": "missing",
       "native_reviewer": null,
       "reviewed_on": null
     },
     {
-      "key": "ui_skip_unfold",
-      "source": "Skip unfolding",
+      "key": "ui_subject_vertical",
+      "source": "Vertical position %1$+d%%",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_subject_zoom",
+      "source": "Subject zoom %1$d%%",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_reset_framing",
+      "source": "Reset framing",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_preview_artwork",
+      "source": "Preview artwork",
       "translation": null,
       "status": "missing",
       "native_reviewer": null,
@@ -983,6 +791,182 @@
     {
       "key": "ui_year_book_page_opened",
       "source": "Opened",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_wallpaper_clock",
+      "source": "Wallpaper clock",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_clock_layout",
+      "source": "Clock layout",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_single_line",
+      "source": "Single line",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_typeface",
+      "source": "Typeface",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_advanced_clock",
+      "source": "Advanced clock options",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_date_format",
+      "source": "Date format",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_time_format",
+      "source": "Time format",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_clock_alignment",
+      "source": "Alignment",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_ink_colour",
+      "source": "Ink",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_change_wallpaper",
+      "source": "Change wallpaper",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_customize_clock",
+      "source": "Customize clock",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_reminder_at",
+      "source": "Reminder time",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_about_orihon",
+      "source": "About Orihon",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_credits",
+      "source": "Credits",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_design_credit",
+      "source": "Product design with Codex",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_expanded",
+      "source": "Expanded",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_collapsed",
+      "source": "Collapsed",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_link_unavailable",
+      "source": "Couldn’t open the link on this phone.",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_live_wallpaper",
+      "source": "Live wallpaper",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_live_wallpaper_destinations",
+      "source": "Your phone chooses where to place the wallpaper. Orihon shows the live clock on Home and paper on the lock screen.",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_wallpaper_page_save_failed",
+      "source": "Wallpaper set. Orihon couldn’t save the page.",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_month",
+      "source": "Month",
       "translation": null,
       "status": "missing",
       "native_reviewer": null,

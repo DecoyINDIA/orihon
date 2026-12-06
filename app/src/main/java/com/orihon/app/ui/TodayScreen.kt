@@ -8,7 +8,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -35,7 +34,7 @@ import java.time.format.DateTimeFormatter
 
 @Composable
 fun TodayScreen(
-    repository: OrihonRepository, now: ZonedDateTime, busy: Boolean, onSet: () -> Unit,
+    repository: OrihonRepository, now: ZonedDateTime, busy: Boolean, canInstall: Boolean, onSet: () -> Unit,
     onShare: () -> Unit, onPreview: (WallpaperScene) -> Unit,
 ) {
     val settings by repository.settings.collectAsStateWithLifecycle()
@@ -43,9 +42,8 @@ fun TodayScreen(
     val localDate = now.toLocalDate()
     val entry = remember(settings, revision, localDate) { repository.todayContent(localDate) }
     val status = remember(settings, revision, localDate) { repository.pageStatus(localDate) }
-    val date = repository.referenceDate() ?: localDate
     val scene = remember(entry, settings, localDate) { repository.previewScene(entry?.fold?.number, now) }
-    var revealed by rememberSaveable(entry?.fold?.id, date.toString()) { mutableStateOf(false) }
+    var revealed by rememberSaveable(entry?.fold?.id, localDate.toString()) { mutableStateOf(false) }
 
     Column(Modifier.fillMaxSize().paper(Kozo, PaperLevel.STOCK)) {
         LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 12.dp),
@@ -57,14 +55,12 @@ fun TodayScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text("orihon", fontFamily = DisplayFont, fontSize = 29.sp)
-                    if (!repository.isReference()) {
-                        val locale = LocalConfiguration.current.locales[0]
-                        Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
-                            Eyebrow(date.format(DateTimeFormatter.ofPattern("d MMMM", locale)))
-                            Text(if (repository.isPrelude(localDate)) stringResource(R.string.ui_prelude_title)
-                                else stringResource(R.string.ui_edition, settings.edition),
-                                style = MaterialTheme.typography.bodySmall)
-                        }
+                    val locale = LocalConfiguration.current.locales[0]
+                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
+                        Eyebrow(localDate.format(DateTimeFormatter.ofPattern("d MMMM", locale)))
+                        Text(if (repository.isPrelude(localDate)) stringResource(R.string.ui_prelude_title)
+                            else stringResource(R.string.ui_edition, settings.edition),
+                            style = MaterialTheme.typography.bodySmall, color = MutedInk)
                     }
                 }
             }
@@ -81,24 +77,32 @@ fun TodayScreen(
             }
             item {
                 if (entry?.artAvailable == true) {
-                    val action = stringResource(if (revealed) R.string.ui_preview_artwork else R.string.ui_skip_unfold)
+                    val action = stringResource(R.string.ui_preview_artwork)
                     BoxWithConstraints(Modifier.widthIn(max = 520.dp).fillMaxWidth()) {
                         val height = minOf(maxWidth * .92f, 390.dp)
+                        val renderHeight = (720 * height.value / maxWidth.value).toInt().coerceAtLeast(1)
+                        Box(Modifier.fillMaxWidth().height(height)
+                            .semantics { contentDescription = scene.name }
+                            .clickable(role = Role.Button, onClickLabel = action) {
+                                revealed = true
+                                onPreview(scene)
+                            }) {
                             PaperPreview(
                                 scene.copy(clock = scene.clock.copy(label = FoldLabel.HIDE, showDate = false)), now,
-                                Modifier.fillMaxWidth().height(height)
-                                    .semantics { contentDescription = scene.name }
-                                    .clickable(role = Role.Button, onClickLabel = action) {
-                                        if (revealed) onPreview(scene) else revealed = true
-                                    },
+                                Modifier.fillMaxSize(),
                                 accessible = false, animateLastCrease = !revealed,
-                                renderHeight = (720 * height.value / maxWidth.value).toInt().coerceAtLeast(1),
+                                renderHeight = renderHeight,
                                 onUnfolded = { revealed = true },
                             )
+                            Box(Modifier.align(Alignment.BottomEnd).padding(12.dp).size(36.dp)
+                                .paper(Kozo, PaperLevel.STOCK, grain = false), contentAlignment = Alignment.Center) {
+                                PaperIcon(R.drawable.paper_expand, tint = Ink)
+                            }
+                        }
                     }
                 } else {
                     val upcoming = now.year < settings.edition && !repository.isPrelude(localDate)
-                    Column(Modifier.padding(horizontal = 16.dp).fillMaxWidth().paper(Leaf, folded = true).padding(24.dp),
+                    Column(Modifier.widthIn(max = 520.dp).fillMaxWidth().padding(horizontal = 24.dp, vertical = 28.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(stringResource(if (upcoming) R.string.ui_a_year_is_taking_shape_82a2b8 else R.string.ui_a_new_page_is_waiting_in_an_d2e714),
                             style = MaterialTheme.typography.headlineMedium)
@@ -121,8 +125,9 @@ fun TodayScreen(
                             else -> R.string.ui_family_flower
                         })))
                     Box(Modifier.width(36.dp).height(3.dp).background(Shu))
-                    Text(entry.note.ifBlank { stringResource(R.string.ui_the_field_note_for_this_page_is_0a4987) },
-                        style = MaterialTheme.typography.bodyMedium)
+                    if (entry.note.isNotBlank()) {
+                        Text(entry.note, style = MaterialTheme.typography.bodyMedium)
+                    }
                 }
             }
             item {
@@ -136,18 +141,10 @@ fun TodayScreen(
                 }
             }
         }
-        Box(Modifier.fillMaxWidth().paper(Kozo, PaperLevel.STOCK).crease().padding(horizontal = 16.dp, vertical = 7.dp),
-            contentAlignment = Alignment.Center) {
-            Row(Modifier.widthIn(max = 520.dp).fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (entry?.artAvailable == true) {
-                    PaperAction(onClick = { onPreview(scene) }, modifier = Modifier.weight(1.3f), style = PaperActionStyle.LINK) {
-                        Text(stringResource(R.string.ui_preview_short), maxLines = 1,
-                            autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = 14.sp))
-                    }
-                }
-                PaperAction(onSet, Modifier.weight(1.8f).heightIn(min = 50.dp),
-                    enabled = entry?.artAvailable == true && !busy && status == PageStatus.READY) {
+        if (canInstall) {
+            Box(Modifier.fillMaxWidth().paper(Kozo, PaperLevel.STOCK).crease().padding(horizontal = 16.dp, vertical = 8.dp),
+                contentAlignment = Alignment.Center) {
+                PaperAction(onSet, Modifier.widthIn(max = 520.dp).fillMaxWidth(), enabled = !busy) {
                     Text(stringResource(R.string.ui_set_as_wallpaper_299fde))
                 }
             }
@@ -157,27 +154,24 @@ fun TodayScreen(
 
 @Composable
 internal fun ArtworkPreview(scene: WallpaperScene, now: ZonedDateTime, onClose: () -> Unit,
-                            onFrame: () -> Unit, onApply: () -> Unit, canApply: Boolean) {
+                            onCustomize: () -> Unit) {
     BackHandler(onBack = onClose)
     Column(Modifier.fillMaxSize().paper(Kozo, PaperLevel.STOCK).safeDrawingPadding(),
         horizontalAlignment = Alignment.CenterHorizontally) {
-        PaperAction(onClose, Modifier.align(Alignment.Start).padding(horizontal = 8.dp), style = PaperActionStyle.LINK) {
-            Text(stringResource(R.string.ui_close_7d9eb7))
+        Row(Modifier.widthIn(max = 520.dp).fillMaxWidth().padding(horizontal = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween) {
+            PaperAction(onClose, Modifier.weight(1f), style = PaperActionStyle.LINK) {
+                Text(stringResource(R.string.ui_close_7d9eb7))
+            }
+            PaperAction(onCustomize, Modifier.weight(1f), style = PaperActionStyle.LINK) {
+                Text(stringResource(R.string.ui_customize_clock))
+            }
         }
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             val ratio = wallpaperAspect()
             val width = minOf(maxWidth, maxHeight * ratio)
             PaperPreview(scene, now, Modifier.width(width).aspectRatio(ratio), surface = WallpaperSurface.HOME,
                 renderHeight = (720 / ratio).toInt())
-        }
-        Row(Modifier.widthIn(max = 520.dp).fillMaxWidth()
-            .paper(Leaf, PaperLevel.STOCK).crease().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (scene.subjectBounds != null) PaperAction(onFrame, Modifier.weight(1f), style = PaperActionStyle.LINK) {
-                Text(stringResource(R.string.ui_frame_subject))
-            }
-            PaperAction(onApply, Modifier.weight(1f), enabled = canApply) {
-                Text(stringResource(R.string.ui_set_as_wallpaper_299fde))
-            }
         }
     }
 }

@@ -2,7 +2,7 @@
     <style name="Theme.Orihon.Base" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:fontFamily">@font/instrument_sans</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:colorAccent">#D9C9E8</item>
+        <item name="android:colorAccent">#2A2622</item>
         <item name="android:windowActionModeOverlay">true</item>
         <item name="android:windowBackground">#F0EAD6</item>
     </style>

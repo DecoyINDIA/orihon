@@ -1,6 +1,6 @@
 # CODEX_HANDOFF.md — Orihon
 
-Version 1.4 · 2 Dec 2026 (paid-download decision; original reviews in REVIEW_LOG.md) · Canonical. If any other file disagrees with this one, this one wins.
+Version 1.5 · 6 Dec 2026 (production interface; original reviews in REVIEW_LOG.md) · Canonical. If any other file disagrees with this one, this one wins.
 
 **Key:** **[MUST]** = mandatory brand or commercial requirement. Do not change it without sign-off from the brand owner. **[REC]** = implementation recommendation. Codex may improve it if the MUST rules still hold. **[BLOCKER]** = unresolved; see §15.
 
@@ -15,12 +15,10 @@ fold geometry. The supplied logo retains its own photographed paper shading;
 wallpaper and thumbnail colours are mapped to the new paper palette at render
 time without altering source art or its approval status.
 
-The owner later requested the original clock colour be retained and the Rice
-Paper texture be made visible. Clock numerals retain their original ink and
-optional vermilion settings; the rest of the review interface keeps the
-two-colour treatment. The owner explicitly chose that treatment for UI text
-despite its low contrast. The two colours achieve approximately 1.30:1, below the handoff's
-WCAG AA requirement. Accessibility acceptance remains open; see release gates.
+The original clock colours and visible Rice Paper texture carry into the
+production interface. Rice Paper and Lilac Mist form the surfaces, with ink
+for text and controls. UI contrast and physical-device accessibility evidence
+are tracked in the release gates.
 
 ## Standalone app amendment
 
@@ -219,7 +217,7 @@ The depth clock uses light paper and defaults to Fraunces Light at 18% of the sc
 | Vertical position | Top band 8–45% of height when set manually | Fit clock to artwork in Behind mode. Manual starting position is 18%. |
 | Horizontal | Left / Centre / Right | Centre |
 | Depth | Behind the paper / In front / Auto | Behind the paper with Fit clock to artwork enabled |
-| Auto occlusion budget | 0–35% of any glyph's area hidden | 25% |
+| Auto occlusion budget | Automatic, with previously saved preferences retained | 25% |
 | Date | On/off; formats: `TUESDAY 2 DECEMBER`, `2 DEC`, `Tue 2` | On |
 | 24h / 12h | Follows system, can override. Wallpaper displays numerals without a separate AM/PM label. | System |
 | Colour | Auto (ink/bone) / shu accent numerals | Auto |
@@ -234,10 +232,9 @@ The depth clock uses light paper and defaults to Fraunces Light at 18% of the sc
 ## 6. App structure and flows
 
 ### 6.1 Screens **[MUST]**
-1. **Today**: full-bleed fold with clock preview. Name, No., date, field note. Actions: Set as wallpaper · Share card · Year Book.
+1. **Today**: full-bleed fold with name, No., date and field note. Tap the artwork for a full wallpaper view. Share the fold or set it as wallpaper. Once the live wallpaper is detected, change its destination from Settings.
 2. **Year Book**: a calendar of opened and missed pages. The first daily fold opens the book. In the calendar, only the current day can show a thumbnail of its daily fold. Calendar tiles have no full-size preview or wallpaper action.
-3. **Clock**: a pinned live wallpaper preview and an independently scrolling panel for the §5.3 controls.
-4. **Settings**: Almanac / Shuffle, notification (one daily "Today's fold" at a chosen time, off by default), about/credits (designer credits per fold).
+3. **Settings**: a pinned wallpaper clock preview, layout, typeface and date, with advanced clock and framing options on demand. Page order, the optional daily reminder, wallpaper destinations and About live here. About includes privacy, support, fold credits, a product-design credit for Codex and “powered by solver”.
 
 ### 6.2 Welcome and optional setup **[MUST]**
 

@@ -5,6 +5,20 @@ Each completed task is validated, committed, and pushed separately. All work is
 traceable to [the canonical handoff](../CODEX_HANDOFF.md). Unverified external
 requirements remain open.
 
+## Production interface
+
+- Today, Year Book and Settings are the three tabs. Settings keeps the wallpaper
+  clock in view while layout, typeface, date and Almanac controls scroll.
+  Advanced controls are contextual. Auto handles its occlusion budget without
+  a separate slider. Saved clock and framing values carry forward.
+- Today has one wallpaper application action while available art is ready and
+  Orihon live wallpaper is not detected. Settings can reopen the Android picker
+  after installation. The picker owns live destinations. Its draft stays
+  separate from the current live selection until confirmation. A static apply
+  reports an Android write failure separately from a local history write failure.
+- Reminders expose a time only when enabled. About combines credits, privacy
+  and support. Ink text and controls sit on Rice Paper and Lilac Mist.
+
 ## Artwork verification without review controls
 
 - Today and Year Book follow the daily schedule in the normal app. Earlier
@@ -229,7 +243,7 @@ artifacts and test scope are recorded in [Verification](VERIFICATION.md).
 - Shuffle is a persistent permutation per Edition and calendar year. A fold cannot
   repeat in the same year; the next year may start a fresh permutation. This follows
   the user's no-repeat requirement and keeps purchased Editions useful permanently.
-- Debug builds can preview the supplied art. Release validation requires approved
+- Instrumentation can use the supplied art. Release validation requires approved
   content, fact sources, rights records, and the forward offline window.
 - Default to home-screen clock depth. Lock depth is unavailable until the OEM
   behavior and system-clock configuration are verified on a real device.

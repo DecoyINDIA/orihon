@@ -3,41 +3,25 @@
 Status: **physical-device results pending**. Use the matrix to record observed
 OEM wallpaper behaviour, battery use and accessibility.
 
-## Artwork review on a phone
-
-Install `build/device-testing/orihon-0.1.0-gallery-review.apk`. It uses the same
-debug package as the earlier phone preview. Open **Today** and tap **Next
-wallpaper** to advance in catalogue order. Set the home live wallpaper, then
-double-tap an empty spot on Home to advance there too. The two controls share
-the selected fold. **Next wallpaper** also works when a launcher intercepts
-the gesture. The selection includes No. 060 and wraps after No. 366.
-
-The [artwork audit](ARTWORK_REVIEW.md#assemble-the-private-artwork-review-apk)
-records how to rebuild the private review APK from the 365 verified local
-cutouts and the tracked Red-eyed Tree Frog candidate and plate. Daily rotation
-and release acceptance have their own tests below.
-
 ## First pass on a phone
 
-1. Install the debug APK (`com.orihon.app.debug`) on Android 8.0 or later.
-   With USB debugging enabled, run `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
-   An update keeps the previous preview's settings. Use a phone without the
-   preview installed for a first-run check. An older preview signed with a
-   different debug key cannot be updated in place. Use a fresh device if you
-   need to keep that preview's local data.
-2. Open Orihon and skip or complete setup. Start with Crane, then switch to
-   Morpho or Lotus under **Settings → Composition studies**.
-3. Open **Set as wallpaper**, cancel once, then apply the live wallpaper to Home.
-   Return to Home and watch the clock cross a minute. Apply **Lock screen · paper only**
-   and verify the system clock is the only clock on the lock screen.
-4. In airplane mode, change the clock layout, generate a share card, and reopen
-   Orihon after reboot. Record the model, Android build, launcher, app version,
-   expected and observed results, and any screenshot or log.
+1. Install the debug APK (`com.orihon.app.debug`) with
+   `adb install -r app/build/outputs/apk/debug/app-debug.apk`. Use a device with
+   no prior installation for first-run and reminder opt-in checks.
+2. Complete or skip setup. Check that Today, Year Book and Settings open and
+   that the clock preview and layout chooser are on the Settings tab. In
+   prelaunch builds, Today and Year Book show the waiting state.
+3. With approved scheduled artwork available, open **Set as wallpaper**,
+   cancel once, then apply **Live wallpaper** to Home. Verify the clock
+   advances. Open **Settings → Change wallpaper**, cancel, and verify the
+   existing live wallpaper. Apply **Lock screen · paper only** and confirm the
+   lock screen shows only the system clock.
+4. In airplane mode, change the clock layout, share a card and reopen Orihon
+   after reboot. Record the phone, operating system, launcher, app version
+   and observed behavior.
 
-The APK includes three English light-paper studies. Use them for wallpaper,
-clock, onboarding, accessibility and offline smoke tests. Full calendar
-rotation, a full Shuffle cycle and production Year Book coverage need a populated
-pack. Play checkout needs a storefront build.
+[Artwork review evidence](ARTWORK_REVIEW.md) describes the retired review build.
+Reference fixtures are available to instrumentation for local verification.
 
 ## Automated Android coverage
 
@@ -109,7 +93,7 @@ personal information from evidence before sharing it.
   that the selected layout persists.
 - Test Inline, Stacked, date-only and no-clock layouts, all faces, 60–140% size,
   extreme positions and budget values. Include landscape and unusually narrow
-  screens. Long localized dates and 12-hour period labels must fit.
+  screens. Check long localized dates and numerals in the 12-hour layout.
 - Enable TalkBack, 200% font size, large display size, dark mode, RTL pseudo-locale
   and reduced motion. Read labels in order; verify that controls remain reachable
   and that one action has one meaningful accessibility announcement.

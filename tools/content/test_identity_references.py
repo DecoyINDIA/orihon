@@ -14,7 +14,7 @@ class IdentityReferenceTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         ledger = json.loads((ROOT / LEDGER).read_text())
-        files = {str(LEDGER), ledger["canonical_catalogue"], ledger["reference_picker"]["file"]}
+        files = {str(LEDGER), ledger["canonical_catalogue"]}
         files |= {entry["file"] for entry in ledger["references"] + ledger["counts"]}
         for relative in files:
             target = self.root / relative
@@ -27,15 +27,12 @@ class IdentityReferenceTests(unittest.TestCase):
         self.assertIn(old, source)
         path.write_text(source.replace(old, new))
 
-    def test_current_copy_and_picker_resolve_to_the_canonical_catalogue(self):
+    def test_current_copy_resolves_to_the_canonical_catalogue(self):
         self.assertEqual([], validate_references(self.root))
 
-    def test_changed_subject_label_and_misbound_picker_are_rejected(self):
-        self.change("app/src/main/res/values/strings_ui.xml", ">Crane</string>", ">Swan</string>")
-        self.change("app/src/main/java/com/orihon/app/ui/SettingsScreen.kt", "listOf(1, 35, 189)", "listOf(35, 1, 189)")
-        errors = validate_references(self.root)
-        self.assertTrue(any("reference_crane_label" in error for error in errors))
-        self.assertTrue(any("picker resource order" in error for error in errors))
+    def test_changed_edition_count_is_rejected(self):
+        self.change("app/src/main/res/values/strings_ui.xml", "366 creatures", "365 creatures")
+        self.assertTrue(any("about_edition_count" in error for error in validate_references(self.root)))
 
     def test_listing_date_drift_is_rejected(self):
         self.change("docs/STORE_LISTING.md", "a fox in November", "a fox in June")

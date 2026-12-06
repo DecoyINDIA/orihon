@@ -10,8 +10,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.semantics.Role
 import androidx.compose.material3.*
@@ -32,10 +30,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import com.orihon.app.data.FoldContent
-import com.orihon.app.data.OrihonRepository
 import com.orihon.app.platform.openSubject
 import com.orihon.app.platform.WallpaperRenderer
 import com.orihon.app.platform.WallpaperScene
@@ -47,7 +43,7 @@ import java.time.ZonedDateTime
 @Composable
 fun Eyebrow(text: String, modifier: Modifier = Modifier) {
     Text(text.uppercase(), modifier, style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = .72f))
+        color = MutedInk)
 }
 
 @Composable
@@ -167,50 +163,12 @@ fun FoldThumbnail(entry: FoldContent?, modifier: Modifier = Modifier, accessible
 }
 
 @Composable
-fun SettingSection(title: String, content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Eyebrow(title)
-        content()
-        Spacer(Modifier.height(4.dp))
-        Box(Modifier.fillMaxWidth().height(2.dp).crease())
-    }
-}
-
-@Composable
-fun ChoiceRow(choices: List<String>, selected: Int, onSelect: (Int) -> Unit, enabled: Boolean = true, wrap: Boolean = true) {
-    val content: @Composable () -> Unit = {
-        choices.forEachIndexed { index, text ->
-            val active = index == selected
-            Box(Modifier.heightIn(min = 48.dp)
-                .paper(if (active) Washi else Leaf, PaperLevel.STOCK, grain = false)
-                .selectable(active, enabled = enabled, role = Role.RadioButton, onClick = { onSelect(index) })
-                .padding(horizontal = 13.dp, vertical = 10.dp), contentAlignment = Alignment.Center) {
-                Text(text, color = if (active) Kozo else if (enabled) Ink else Ink.copy(alpha = .65f), style = MaterialTheme.typography.labelLarge)
-            }
-        }
-    }
-    if (wrap) {
-        FlowRow(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)) { content() }
-    } else {
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)) { content() }
-    }
-}
-
-@Composable
-fun SwitchRow(title: String, detail: String? = null, checked: Boolean, onChange: (Boolean) -> Unit, enabled: Boolean = true) {
+fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
-        .toggleable(checked, enabled = enabled, role = Role.Switch, onValueChange = onChange)
+        .toggleable(checked, role = Role.Switch, onValueChange = onChange)
         .padding(vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge)
-            if (detail != null) Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        Box(Modifier.size(46.dp, 26.dp).paper(if (checked) Ink else Washi, PaperLevel.STOCK, grain = false)
-            .padding(3.dp), contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart) {
-            Box(Modifier.size(19.dp, 20.dp).paper(Leaf, folded = true, grain = false))
-        }
+        Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+        Switch(checked, onCheckedChange = null)
     }
 }

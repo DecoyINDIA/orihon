@@ -3,6 +3,17 @@
 Production release remains blocked by the
 [content, review and external acceptance requirements](RELEASE_GATES.md).
 
+## 6 December 2026 production interface
+
+- JDK 17 built the debug and instrumentation APKs. Android lint, 59 core JVM
+  tests, 24 app JVM tests, 31 content tests and eight localization tests passed.
+- The debug APK SHA-256 was
+  `f09c6280232a520468e1f2a7ff24505d05afc2905a45e35ddb7d8a1449e3c968`.
+  The normal app follows the calendar and shows the waiting state before the
+  first daily fold. Instrumentation explicitly opts into its reference assets.
+- A production bundle attempt stopped at the content and localization gates.
+  The candidate and reference assets supply no production evidence.
+
 ## 6 December 2026 clock and paper texture follow-up
 
 An isolated Android 16 emulator showed the corrected Rice Paper texture, the

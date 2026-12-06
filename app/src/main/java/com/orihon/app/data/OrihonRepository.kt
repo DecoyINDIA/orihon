@@ -222,10 +222,6 @@ class OrihonRepository(
     @Synchronized
     fun stagePage(forStatic: Boolean = false, forPicker: Boolean = false): Boolean = stage(null, forStatic, forPicker)
 
-    /** Existing live wallpaper: the next successful visible render confirms the staged request. */
-    @Synchronized
-    fun turnPage(): Boolean = stagePage().also { if (it) OrihonWallpaperService.refresh(context) }
-
     @Synchronized
     fun stageArchive(number: Int, forStatic: Boolean = false, forPicker: Boolean = false): Boolean = stage(number, forStatic, forPicker)
 

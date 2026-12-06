@@ -9,9 +9,7 @@ import android.os.Build
 import com.orihon.app.R
 
 data class WallpaperCapabilities(
-    val supportsWallpaper: Boolean,
     val canSetWallpaper: Boolean,
-    val lockDepthVerified: Boolean = false,
     val explanation: String,
 )
 
@@ -30,7 +28,7 @@ object WallpaperActions {
         val supported = manager.isWallpaperSupported
         val allowed = manager.isSetWallpaperAllowed
         return WallpaperCapabilities(
-            supported, allowed, false,
+            supported && allowed,
             when {
                 !supported -> context.getString(R.string.wallpaper_unsupported)
                 !allowed -> context.getString(R.string.wallpaper_restricted)

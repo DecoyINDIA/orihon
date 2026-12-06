@@ -2,16 +2,16 @@
   "schema_version": 1,
   "mode": "proposal_only",
   "source_sha256": {
-    "app/src/main/java/com/orihon/app/ui/ClockScreen.kt": "307644f8329971e3be83b376fd2b5856c846232ecaae70dfe45316923f2b6dfd",
-    "app/src/main/java/com/orihon/app/ui/Components.kt": "9657f63a60ba235f41841bef529ead581496b7fa4f5838302125f4101b21b671",
-    "app/src/main/java/com/orihon/app/ui/Onboarding.kt": "cd08f2f321ba719db47c879d71ac81e41ef37c4d1caf26fb2dc8514af2a5c9e8",
-    "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "1d24ba375bdb1a7be5a98b79852ee3febec9cc3589173cd1486b57213bdd493a",
+    "app/src/main/java/com/orihon/app/ui/ClockControls.kt": "ef79e3864dd247b485144776a870cb96ffea0c6e882a6ef9af7f809972523aa5",
+    "app/src/main/java/com/orihon/app/ui/Components.kt": "cda9da619c267f98e516e76bca9fbdd70ad584453187cbca9bd78f7dac1d014a",
+    "app/src/main/java/com/orihon/app/ui/Onboarding.kt": "c438812c04c18e7411cb08561da8f1680bbd50ed5765f44d0c9939c7b4b2a4c9",
+    "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "24d965e696bc6a5cd6df9520d80d350a202303cdea1bd89ff7e3f9fafb91137c",
     "app/src/main/java/com/orihon/app/ui/Paper.kt": "8028c41243f3ae97857e9143f67c14c468822e6043f9d865ae2c1d780b9987e1",
-    "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "54f74707e24ea211f81c314adbb613a6cb1b38e38a180d944e70bb615aac2704",
-    "app/src/main/java/com/orihon/app/ui/Theme.kt": "cba7284e20e5cf6f1bf4e2a4a8b4ac686af10d0d4dcb30130f92eff38bb8f004",
-    "app/src/main/java/com/orihon/app/ui/TodayScreen.kt": "3a2b3c12df22a8d8d17d4d2497a11edcf522de3f31e8c64b7713cdfaf314081a",
+    "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "e596cf20eebe930d7192c0929449b8244f775520554c15b30bb3e6c7cd60bc09",
+    "app/src/main/java/com/orihon/app/ui/Theme.kt": "094c7c97837662b348439105b545caf5b23a2797bd96288d43bc3c2a592aca45",
+    "app/src/main/java/com/orihon/app/ui/TodayScreen.kt": "8e33f0da585ef3a5611f6793393c49781b142b6ca157f2e2231f0fb463434d92",
     "app/src/main/java/com/orihon/app/ui/Welcome.kt": "f80784d094ee87c3a357ed608cc343d4e9fdd00a6b665e237782fc07174494ea",
-    "app/src/main/java/com/orihon/app/ui/YearBookScreen.kt": "8ea3e4f052b03b3ddc41ac3a7f049aa0fd6d367a924ff20a8008dd46996c791b"
+    "app/src/main/java/com/orihon/app/ui/YearBookScreen.kt": "9fbc61c7e4d2e79ceb978eab86c5d9e3e31eba694735506c9177b6ebbbe0abc7"
   },
   "notice": "Kotlin sources have not been changed. Review each call site's Compose/context API and translation meaning.",
   "entries": [
@@ -51,13 +51,6 @@
       "migrated": true
     },
     {
-      "key": "ui_a_page_for_your_phone_aafef6",
-      "source": "A page for your phone.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_a_year_folded_686d24",
       "source": "A year, folded.",
       "translatable": true,
@@ -67,20 +60,6 @@
     {
       "key": "ui_a_year_is_taking_shape_82a2b8",
       "source": "A year is taking shape.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_about_4efca0",
-      "source": "About",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_about_orihon_and_artwork_credits_6816d1",
-      "source": "About Orihon and artwork credits",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -107,13 +86,6 @@
       "migrated": true
     },
     {
-      "key": "ui_auto_moves_the_clock_up_reduces_its_b49b12",
-      "source": "Auto moves the clock up, reduces its size, then brings it forward if any numeral is too hidden.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_awaiting_29_february_c6ac33",
       "source": "Awaiting 29 February",
       "translatable": true,
@@ -126,19 +98,12 @@
       "translatable": true,
       "locations": [
         {
-          "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 113,
-          "start": 5506,
-          "end": 5524
+          "file": "app/src/main/java/com/orihon/app/ui/ClockControls.kt",
+          "line": 26,
+          "start": 1118,
+          "end": 1136
         }
       ]
-    },
-    {
-      "key": "ui_battery_saving_may_delay_reminders_turning_notification_d8e16f",
-      "source": "Battery saving may delay reminders. Turning notifications off keeps the wallpaper working.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
     },
     {
       "key": "ui_behind_the_paper_aa02a5",
@@ -150,13 +115,6 @@
     {
       "key": "ui_centre_45c193",
       "source": "Centre",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_clock_93ff92",
-      "source": "Clock",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -190,13 +148,6 @@
       "migrated": true
     },
     {
-      "key": "ui_couldn_t_save_this_page_cd6e6d",
-      "source": "Couldn't save this page",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_couldn_t_set_the_wallpaper_your_phone_f84fc9",
       "source": "Couldn't set the wallpaper. Your phone may need permission in Settings → Wallpaper.",
       "translatable": true,
@@ -210,18 +161,11 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/TodayScreen.kt",
-          "line": 63,
-          "start": 3104,
-          "end": 3112
+          "line": 60,
+          "start": 2962,
+          "end": 2970
         }
       ]
-    },
-    {
-      "key": "ui_date_and_numerals_03a350",
-      "source": "Date and numerals",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
     },
     {
       "key": "ui_date_only_3280b0",
@@ -237,9 +181,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/TodayScreen.kt",
-          "line": 185,
-          "start": 10653,
-          "end": 10666
+          "line": 179,
+          "start": 9936,
+          "end": 9949
         }
       ]
     },
@@ -256,19 +200,12 @@
       "translatable": true,
       "locations": [
         {
-          "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 112,
-          "start": 5465,
-          "end": 5471
+          "file": "app/src/main/java/com/orihon/app/ui/ClockControls.kt",
+          "line": 26,
+          "start": 1093,
+          "end": 1099
         }
       ]
-    },
-    {
-      "key": "ui_edition_dates_follow_your_phone_s_timezone_240b2c",
-      "source": "Edition dates follow your phone’s timezone.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
     },
     {
       "key": "ui_every_downloaded_fold_has_had_its_turn_b1107a",
@@ -285,29 +222,15 @@
       "migrated": true
     },
     {
-      "key": "ui_face_304afc",
-      "source": "Face",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_finishing_touches_93a32b",
-      "source": "Finishing touches",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_fraunces_light_84556b",
       "source": "Fraunces Light",
       "translatable": false,
       "locations": [
         {
-          "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 112,
-          "start": 5404,
-          "end": 5420
+          "file": "app/src/main/java/com/orihon/app/ui/ClockControls.kt",
+          "line": 26,
+          "start": 1032,
+          "end": 1048
         }
       ]
     },
@@ -317,10 +240,10 @@
       "translatable": false,
       "locations": [
         {
-          "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 112,
-          "start": 5422,
-          "end": 5437
+          "file": "app/src/main/java/com/orihon/app/ui/ClockControls.kt",
+          "line": 26,
+          "start": 1050,
+          "end": 1065
         }
       ]
     },
@@ -332,22 +255,15 @@
       "migrated": true
     },
     {
-      "key": "ui_home_screen_live_depth_clock_e460a9",
-      "source": "Home screen · live depth clock",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_ibm_plex_mono_a286d1",
       "source": "IBM Plex Mono",
       "translatable": true,
       "locations": [
         {
-          "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 113,
-          "start": 5489,
-          "end": 5504
+          "file": "app/src/main/java/com/orihon/app/ui/ClockControls.kt",
+          "line": 26,
+          "start": 1101,
+          "end": 1116
         }
       ]
     },
@@ -359,38 +275,17 @@
       "migrated": true
     },
     {
-      "key": "ui_ink_bone_7d17e6",
-      "source": "Ink / bone",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_inline_99ed40",
-      "source": "Inline",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_instrument_sans_medium_18e3c6",
       "source": "Instrument Sans Medium",
       "translatable": true,
       "locations": [
         {
-          "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 112,
-          "start": 5439,
-          "end": 5463
+          "file": "app/src/main/java/com/orihon/app/ui/ClockControls.kt",
+          "line": 26,
+          "start": 1067,
+          "end": 1091
         }
       ]
-    },
-    {
-      "key": "ui_layout_a51190",
-      "source": "Layout",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
     },
     {
       "key": "ui_left_58eb90",
@@ -435,22 +330,15 @@
       "migrated": true
     },
     {
-      "key": "ui_one_reminder_a_day_at_the_time_04c364",
-      "source": "One reminder a day, at the time you choose.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_orihon_2bfb11",
       "source": "orihon",
       "translatable": false,
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/TodayScreen.kt",
-          "line": 59,
-          "start": 2755,
-          "end": 2763
+          "line": 57,
+          "start": 2673,
+          "end": 2681
         }
       ]
     },
@@ -476,13 +364,6 @@
       "migrated": true
     },
     {
-      "key": "ui_otherwise_numerals_follow_your_language_037e02",
-      "source": "Otherwise numerals follow your language.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_page_order_9a3fae",
       "source": "Page order",
       "translatable": true,
@@ -495,19 +376,6 @@
       "translatable": true,
       "locations": [],
       "migrated": true
-    },
-    {
-      "key": "ui_powered_by_solver_c1685e",
-      "source": "powered by solver",
-      "translatable": false,
-      "locations": [
-        {
-          "file": "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt",
-          "line": 71,
-          "start": 5074,
-          "end": 5093
-        }
-      ]
     },
     {
       "key": "ui_preparing_your_page_4339de",
@@ -629,13 +497,6 @@
       "migrated": true
     },
     {
-      "key": "ui_size_and_position_69abeb",
-      "source": "Size and position",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_stacked_c2fed7",
       "source": "Stacked",
       "translatable": true,
@@ -650,22 +511,8 @@
       "migrated": true
     },
     {
-      "key": "ui_the_artwork_credit_is_being_prepared_d8fc6b",
-      "source": "The artwork credit is being prepared.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_the_date_changed_your_last_fold_stays_a14619",
       "source": "The date changed. Your last fold stays until the calendar catches up.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_the_field_note_for_this_page_is_0a4987",
-      "source": "The field note for this page is being prepared.",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -727,13 +574,6 @@
       "migrated": true
     },
     {
-      "key": "ui_wallpaper_settings_closed_you_can_set_the_48783e",
-      "source": "Wallpaper settings closed. You can set the page again anytime.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_where_the_clock_lives_8723bf",
       "source": "Where the clock lives.",
       "translatable": true,
@@ -762,27 +602,6 @@
       "migrated": true
     },
     {
-      "key": "ui_your_new_page_is_ready_on_the_d56246",
-      "source": "Your new page is ready on the home screen.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_your_pages_stay_here_9a53dd",
-      "source": "Your pages stay here.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_your_phone_s_wallpaper_picker_controls_where_41669d",
-      "source": "Your phone’s wallpaper picker controls where a live wallpaper is applied. Orihon hides its clock while your phone is locked.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_your_year_book_f3f4c6",
       "source": "Your Year Book.",
       "translatable": true,
@@ -806,26 +625,8 @@
     },
     {
       "type": "string",
-      "name": "ui_occlusion_percent",
-      "text": "Maximum covered per numeral · %1$d%%",
-      "translatable": true
-    },
-    {
-      "type": "string",
       "name": "ui_fit_clock_to_artwork",
       "text": "Fit clock to artwork",
-      "translatable": true
-    },
-    {
-      "type": "string",
-      "name": "ui_onboarding_progress",
-      "text": "%1$d of %2$d",
-      "translatable": true
-    },
-    {
-      "type": "string",
-      "name": "ui_reminder_time",
-      "text": "Reminder time · %1$s",
       "translatable": true
     },
     {
@@ -919,56 +720,32 @@
     {
       "type": "string",
       "name": "ui_subject_framing",
-      "translatable": false,
+      "translatable": true,
       "text": "Subject framing"
     },
     {
       "type": "string",
       "name": "ui_subject_vertical",
-      "translatable": false,
+      "translatable": true,
       "text": "Vertical position %1$+d%%"
     },
     {
       "type": "string",
       "name": "ui_subject_zoom",
-      "translatable": false,
+      "translatable": true,
       "text": "Subject zoom %1$d%%"
     },
     {
       "type": "string",
       "name": "ui_reset_framing",
-      "translatable": false,
+      "translatable": true,
       "text": "Reset framing"
-    },
-    {
-      "type": "string",
-      "name": "ui_framing_unavailable",
-      "translatable": false,
-      "text": "This fold has no separate subject layer for framing."
-    },
-    {
-      "type": "string",
-      "name": "ui_frame_subject",
-      "translatable": false,
-      "text": "Frame subject"
-    },
-    {
-      "type": "string",
-      "name": "ui_preview_short",
-      "translatable": false,
-      "text": "Preview"
     },
     {
       "type": "string",
       "name": "ui_preview_artwork",
       "translatable": true,
       "text": "Preview artwork"
-    },
-    {
-      "type": "string",
-      "name": "ui_skip_unfold",
-      "translatable": true,
-      "text": "Skip unfolding"
     },
     {
       "type": "string",
@@ -981,6 +758,144 @@
       "name": "ui_year_book_page_opened",
       "translatable": true,
       "text": "Opened"
+    },
+    {
+      "type": "string",
+      "name": "ui_wallpaper_clock",
+      "text": "Wallpaper clock",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_clock_layout",
+      "text": "Clock layout",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_single_line",
+      "text": "Single line",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_typeface",
+      "text": "Typeface",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_advanced_clock",
+      "text": "Advanced clock options",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_date_format",
+      "text": "Date format",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_time_format",
+      "text": "Time format",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_clock_alignment",
+      "text": "Alignment",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_ink_colour",
+      "text": "Ink",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_change_wallpaper",
+      "text": "Change wallpaper",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_customize_clock",
+      "text": "Customize clock",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_reminder_at",
+      "text": "Reminder time",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_about_orihon",
+      "text": "About Orihon",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_credits",
+      "text": "Credits",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_design_credit",
+      "text": "Product design with Codex",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_solver_credit",
+      "text": "powered by solver",
+      "translatable": false
+    },
+    {
+      "type": "string",
+      "name": "ui_expanded",
+      "text": "Expanded",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_collapsed",
+      "text": "Collapsed",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_link_unavailable",
+      "text": "Couldn’t open the link on this phone.",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_live_wallpaper",
+      "text": "Live wallpaper",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_live_wallpaper_destinations",
+      "text": "Your phone chooses where to place the wallpaper. Orihon shows the live clock on Home and paper on the lock screen.",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_wallpaper_page_save_failed",
+      "text": "Wallpaper set. Orihon couldn’t save the page.",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_month",
+      "text": "Month",
+      "translatable": true
     }
   ],
   "external_resources": [
