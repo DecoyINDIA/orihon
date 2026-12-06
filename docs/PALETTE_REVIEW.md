@@ -1,5 +1,12 @@
 # Rice Paper and Lilac Mist review
 
+The owner subsequently changed the Rice Paper base from `#F5F2E9` to
+`#F0EAD6`. Earlier captures and artwork exports document the prior base. The updated
+[Today capture](evidence/palette-review/rice-f0ead6.png) comes from the stock
+debug build on the isolated Android 16 emulator; its APK SHA-256 is
+`165846f237ad4db680c044596f5e1750feeb72d27ce5f021e5392bf6ec26a61d`.
+The debug build, app JVM tests and core tests passed after the update.
+
 This record describes the identity and palette update implemented in commit
 `0bb4777` on 6 December 2026. The owner requested that the existing interface
 and origami geometry be preserved, with an intended 90% Rice Paper and 10%
@@ -19,7 +26,7 @@ art was generated or approved by this change.
 
 | Role | Colour | Implementation |
 | --- | --- | --- |
-| Rice Paper | `#F5F2E9` | Principal light surface and wallpaper fallback. |
+| Rice Paper | `#F0EAD6` | Principal light surface and wallpaper fallback. |
 | Lilac Mist | `#D9C9E8` | Accent, control and text colour; also the other endpoint of the artwork treatment. |
 | Texture | Rice Paper and Lilac Mist | Compose paper surfaces use a deterministic, low-opacity 64 × 64 repeated fibre tile. Wallpaper backgrounds use the shared grain asset after colour mapping. |
 
@@ -33,7 +40,7 @@ vermilion. Existing saved values continue to work. The paper fibre treatment
 was strengthened after the owner observed that it was not visible.
 
 The palette is intentionally low contrast. The two specified endpoints have
-a WCAG relative-luminance contrast ratio of approximately **1.39:1**, below
+a WCAG relative-luminance contrast ratio of approximately **1.30:1**, below
 4.5:1 for normal text and 3:1 for large text. Translucent content and colour
 mapping can reduce contrast further. This is not an accessibility pass; see the
 [release gates](RELEASE_GATES.md).

@@ -434,7 +434,7 @@ class WallpaperRenderer(
     private data class LayerKey(val width: Int, val height: Int, val path: String?, val dark: Boolean, val anchor: SubjectAnchor)
     private data class ClockKey(val layer: LayerKey?, val config: ClockSettings, val hour: String, val minute: String)
     companion object {
-        const val KOZO = -0xA0D17 // #F5F2E9
+        const val KOZO = -0xF152A // #F0EAD6
         const val SUMI = -0x263618 // #D9C9E8
         const val INK = -0xD5D9DE // #2A2622
         const val BONE = -0x171E2C // #E8E1D4
@@ -443,9 +443,9 @@ class WallpaperRenderer(
 
         // Map source luminance into the two paper colours while preserving alpha and folds.
         val PAPER_MATRIX = floatArrayOf(
-            .02334f, .07853f, .00793f, 0f, 217f,
-            .03419f, .11500f, .01161f, 0f, 201f,
-            .00083f, .00280f, .00028f, 0f, 232f,
+            .01918f, .06451f, .00651f, 0f, 217f,
+            .02751f, .09256f, .00934f, 0f, 201f,
+            -.01501f, -.05048f, -.00510f, 0f, 232f,
             0f, 0f, 0f, 1f, 0f,
         )
 

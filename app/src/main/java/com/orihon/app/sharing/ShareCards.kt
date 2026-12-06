@@ -332,11 +332,11 @@ class ShareCards(context: Context) {
         const val WIDTH = 1080
         const val HEIGHT = 1350
         private const val PLAY_LINK = "https://play.google.com/store/apps/details?id=com.orihon.app"
-        private val KOZO = Color.rgb(245, 242, 233)
+        private val KOZO = Color.rgb(240, 234, 214)
         private val WASHI = Color.rgb(217, 201, 232)
         private val SUMI = Color.rgb(217, 201, 232)
         private val INK = Color.rgb(217, 201, 232)
-        private val BONE = Color.rgb(245, 242, 233)
+        private val BONE = Color.rgb(240, 234, 214)
         private val SHU = Color.rgb(217, 201, 232)
     }
 }

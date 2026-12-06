@@ -9,7 +9,8 @@ requirements remain open.
 
 [Scope, asset mapping, emulator captures, verification and open review work](PALETTE_REVIEW.md).
 The owner subsequently requested the original clock colours and a more visible
-Rice Paper texture; both were restored in the follow-up build.
+Rice Paper texture; both were restored in the follow-up build. The owner later
+changed the Rice Paper base from `#F5F2E9` to `#F0EAD6`.
 
 - Existing paper surfaces, creases, controls, wallpaper rendering and thumbnails
   use Rice Paper and Lilac Mist. The renderer maps existing artwork at draw time,

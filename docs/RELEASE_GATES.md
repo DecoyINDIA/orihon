@@ -15,7 +15,7 @@ rights, art direction and editorial gates still apply to every fold. The
 Home unlock failure on the Android 16 emulator. Repeat it on the reporting
 phone and OEM acceptance matrix before closing the device gate.
 
-The requested Rice Paper and Lilac Mist UI text treatment has about 1.4:1
+The requested Rice Paper and Lilac Mist UI text treatment has about 1.30:1
 contrast, below WCAG AA. It is an explicit review preference and an open
 production accessibility gate. The supplied logo and palette treatment also
 need review in launcher masks and on physical devices. The original ink clock

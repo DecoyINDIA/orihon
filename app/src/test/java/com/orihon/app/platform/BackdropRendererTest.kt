@@ -68,8 +68,8 @@ class BackdropRendererTest {
 
     private fun paperColour(source: Int): Int {
         val luminance = .2126 * Color.red(source) + .7152 * Color.green(source) + .0722 * Color.blue(source)
-        return Color.rgb((217 + 28 * luminance / 255).toInt(), (201 + 41 * luminance / 255).toInt(),
-            (232 + luminance / 255).toInt())
+        return Color.rgb((217 + 23 * luminance / 255).toInt(), (201 + 33 * luminance / 255).toInt(),
+            (232 - 18 * luminance / 255).toInt())
     }
 
     private fun plate(base: Int): ByteArray {

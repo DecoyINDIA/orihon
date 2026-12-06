@@ -35,7 +35,7 @@ private val fibreBrush by lazy {
     val random = Random(71)
     val pixels = IntArray(64 * 64) {
         val alpha = random.nextInt(0, 48) shl 24
-        alpha or if (random.nextBoolean()) 0x00F5F2E9 else 0x00D9C9E8
+        alpha or if (random.nextBoolean()) 0x00F0EAD6 else 0x00D9C9E8
     }
     val tile = Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888)
     tile.setPixels(pixels, 0, 64, 0, 0, 64, 64)

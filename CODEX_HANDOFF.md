@@ -8,7 +8,7 @@ Version 1.4 · 2 Dec 2026 (paid-download decision; original reviews in REVIEW_LO
 
 ## Rice Paper and Lilac Mist review amendment
 
-The owner requested a Rice Paper (`#F5F2E9`) and Lilac Mist (`#D9C9E8`)
+The owner requested a Rice Paper (`#F0EAD6`, updated from `#F5F2E9`) and Lilac Mist (`#D9C9E8`)
 interface and supplied the unicorn logo. This overrides the earlier UI colour
 and mark specifications for this review. Preserve the existing layouts and
 fold geometry. The supplied logo retains its own photographed paper shading;
@@ -19,7 +19,7 @@ The owner later requested the original clock colour be retained and the Rice
 Paper texture be made visible. Clock numerals retain their original ink and
 optional vermilion settings; the rest of the review interface keeps the
 two-colour treatment. The owner explicitly chose that treatment for UI text
-despite its low contrast. The two colours achieve approximately 1.4:1, below the handoff's
+despite its low contrast. The two colours achieve approximately 1.30:1, below the handoff's
 WCAG AA requirement. Accessibility acceptance remains open; see release gates.
 
 ## Standalone app amendment
