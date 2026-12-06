@@ -50,6 +50,14 @@ the API 26 minimum.
 - APK size: 319,073,395 bytes
 - APK SHA-256: `0f4436ab4319922cdbc886ae3d15bf34ef143428569ceac3cf3c2582e7671af5`
 
+The signed APK was published as [v0.1.1](https://github.com/DecoyINDIA/orihon/releases/tag/v0.1.1)
+from `6a7f310`. The public download matched the verified SHA-256. The [Xolver
+Install section](https://xolver.in/products/orihon/#install) showed 0.1.1 and
+the matching checksum in fresh desktop and emulated Android browser sessions.
+The [catalog refresh](https://github.com/DecoyINDIA/xolver.com/actions/runs/47673915156)
+also updated the deployed snapshot. Both sessions still showed the new APK
+with the GitHub API unavailable.
+
 ## Version 0.1.0 evidence
 
 The website build completed on 6 December 2026 with JDK 17. `apksigner`
