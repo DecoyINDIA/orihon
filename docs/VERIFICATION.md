@@ -13,10 +13,16 @@ Production release remains blocked by the
   are available, advances to an eligible fixture-backed fold, and checks that the
   sample label returns when the next fold is unavailable. The app smoke test covers
   clock layout persistence and Settings navigation.
-- Emulator captures under `build/settings-preview` show the sailboat overlapping
-  the clock, the Lilac Mist navigation facets and selected states, and the enabled
-  date switch. Settings was checked in portrait and landscape at 200% font size.
-  The sample is a Settings illustration with no Edition or Prelude entry.
+- Android 16 emulator captures show the sailboat overlapping the clock in
+  [stacked](evidence/settings-preview/settings.png) and
+  [single-line](evidence/settings-preview/inline.png) layouts. The
+  [layout picker](evidence/settings-preview/layout-choices.png) and
+  [advanced controls](evidence/settings-preview/advanced.png) show selected
+  states, navigation facets, switches and slider tracks in Lilac Mist.
+  Settings was also checked at 200% font size in
+  [portrait](evidence/settings-preview/large-text.png) and
+  [landscape](evidence/settings-preview/landscape.png). The sample is a Settings
+  illustration with no Edition or Prelude entry.
 - Debug assembly, Android lint, 59 core JVM tests, 24 app JVM tests and eight
   localization tooling tests passed. The **Sample artwork** label awaits translation
   into the seven additional launch languages.
