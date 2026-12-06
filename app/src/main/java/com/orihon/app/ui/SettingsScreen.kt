@@ -4,7 +4,8 @@ import android.app.TimePickerDialog
 import android.content.Intent
 import android.net.Uri
 import android.text.format.DateFormat
-import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -15,8 +16,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -30,6 +31,7 @@ import com.orihon.app.BuildConfig
 import com.orihon.app.R
 import com.orihon.app.data.OrihonRepository
 import com.orihon.app.platform.ReminderScheduler
+import com.orihon.app.platform.SubjectBounds
 import com.orihon.app.platform.WallpaperScene
 import com.orihon.app.platform.WallpaperSurface
 import com.orihon.core.RotationMode
@@ -54,16 +56,20 @@ internal fun SettingsScreen(
     val reminder = remember(reminderRevision) { reminders.settings() }
     val date = now.toLocalDate()
     val scene = remember(settings, revision, date) { repository.previewScene(now = now) }
+    val sample = scene.subjectAssetPath == null
     var clock by remember(settings.clock) { mutableStateOf(settings.clock) }
     var framing by remember(settings.framing) { mutableStateOf(settings.framing) }
     var about by rememberSaveable { mutableStateOf(false) }
     val scroll = rememberScrollState()
-    val previewScene = scene.copy(clock = clock, framing = framing)
+    val previewScene = (if (sample) scene.copy(
+        subjectAssetPath = "settings/paper_sailboat.webp",
+        subjectBounds = SubjectBounds(.035f, .035f, .965f, .965f),
+    ) else scene).copy(clock = clock, framing = framing)
 
     val controls: @Composable (Modifier) -> Unit = { modifier ->
         Column(modifier.verticalScroll(scroll).padding(horizontal = 24.dp, vertical = 12.dp)) {
             ClockControls(
-                clock = clock, scene = scene, framing = framing,
+                clock = clock, scene = previewScene, framing = framing,
                 changeClock = { if (repository.clock(it)) clock = it },
                 previewClock = { clock = it },
                 saveClock = { if (!repository.clock(clock)) clock = settings.clock },
@@ -112,7 +118,7 @@ internal fun SettingsScreen(
             Row(Modifier.widthIn(max = 900.dp).fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Column(Modifier.weight(.48f).fillMaxHeight().padding(24.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    SettingsTitle()
+                    SettingsTitle(sample)
                     ClockPreview(previewScene, now, Modifier.weight(1f).fillMaxWidth())
                 }
                 controls(Modifier.weight(1f).fillMaxHeight())
@@ -124,7 +130,7 @@ internal fun SettingsScreen(
                     .padding(horizontal = 24.dp, vertical = 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                     verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1.4f)) { SettingsTitle() }
+                    Column(Modifier.weight(1.4f)) { SettingsTitle(sample) }
                     ClockPreview(previewScene, now, Modifier.weight(1f).height(previewHeight))
                 }
                 controls(Modifier.weight(1f).fillMaxWidth())
@@ -135,10 +141,16 @@ internal fun SettingsScreen(
 }
 
 @Composable
-private fun SettingsTitle() {
-    Text(stringResource(R.string.ui_settings_74a883), Modifier.semantics { heading() },
-        style = MaterialTheme.typography.headlineLarge)
-    Text(stringResource(R.string.ui_wallpaper_clock), style = MaterialTheme.typography.bodyMedium, color = MutedInk)
+private fun SettingsTitle(sample: Boolean) {
+    Column {
+        Text(stringResource(R.string.ui_settings_74a883), Modifier.semantics { heading() },
+            style = MaterialTheme.typography.headlineLarge)
+        Text(stringResource(R.string.ui_wallpaper_clock), style = MaterialTheme.typography.bodyMedium, color = MutedInk)
+        if (sample) {
+            Text(stringResource(R.string.ui_sample_artwork), Modifier.padding(top = 4.dp),
+                style = MaterialTheme.typography.bodySmall, color = MutedInk)
+        }
+    }
 }
 
 @Composable
@@ -146,7 +158,8 @@ private fun ClockPreview(scene: WallpaperScene, now: ZonedDateTime, modifier: Mo
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
         val aspect = wallpaperAspect()
         val width = minOf(maxWidth, maxHeight * aspect)
-        PaperPreview(scene, now, Modifier.width(width).aspectRatio(aspect),
+        PaperPreview(scene, now, Modifier.width(width).aspectRatio(aspect)
+            .border(1.dp, Ink.copy(alpha = .2f)),
             surface = WallpaperSurface.HOME, accessible = false,
             renderWidth = 360, renderHeight = (360 / aspect).roundToInt())
     }
@@ -196,9 +209,11 @@ internal fun <T> SettingsChoice(title: String, choices: List<T>, selectedValue: 
         SettingsRow(title, label(selectedValue), expanded = expanded, onClick = { expanded = true })
         DropdownMenu(expanded, onDismissRequest = { expanded = false }) {
             choices.forEach { option ->
+                val isSelected = option == selectedValue
                 DropdownMenuItem(text = { Text(label(option)) }, onClick = { onChoose(option); expanded = false },
-                    leadingIcon = { RadioButton(selected = option == selectedValue, onClick = null) },
-                    modifier = Modifier.semantics { selected = option == selectedValue })
+                    leadingIcon = { RadioButton(selected = isSelected, onClick = null) },
+                    modifier = Modifier.background(if (isSelected) Washi else Kozo)
+                        .semantics { selected = isSelected })
             }
         }
     }

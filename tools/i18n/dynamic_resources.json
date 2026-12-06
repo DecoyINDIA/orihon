@@ -155,6 +155,12 @@
   },
   {
     "type": "string",
+    "name": "ui_sample_artwork",
+    "text": "Sample artwork",
+    "translatable": true
+  },
+  {
+    "type": "string",
     "name": "ui_clock_layout",
     "text": "Clock layout",
     "translatable": true

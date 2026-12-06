@@ -3,6 +3,24 @@
 Production release remains blocked by the
 [content, review and external acceptance requirements](RELEASE_GATES.md).
 
+## 6 December 2026 Settings preview and Lilac Mist
+
+- The debug APK is `build/settings-preview/orihon-settings-preview.apk`.
+  Its SHA-256 is `1855e3bff221e5f6631d06c6aa636c30cb9c29c8c5b312742f13f0fae2e88136`.
+  Android APK Signature Scheme v2 verification passed.
+- Two focused Android 16 instrumentation tests passed on that APK. The Settings
+  test starts before launch with **Sample artwork**, checks that framing controls
+  are available, advances to an eligible fixture-backed fold, and checks that the
+  sample label returns when the next fold is unavailable. The app smoke test covers
+  clock layout persistence and Settings navigation.
+- Emulator captures under `build/settings-preview` show the sailboat overlapping
+  the clock, the Lilac Mist navigation facets and selected states, and the enabled
+  date switch. Settings was checked in portrait and landscape at 200% font size.
+  The sample is a Settings illustration with no Edition or Prelude entry.
+- Debug assembly, Android lint, 59 core JVM tests, 24 app JVM tests and eight
+  localization tooling tests passed. The **Sample artwork** label awaits translation
+  into the seven additional launch languages.
+
 ## 6 December 2026 production interface
 
 - JDK 17 built the debug and instrumentation APKs. Android lint, 59 core JVM

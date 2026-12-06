@@ -25,7 +25,9 @@ text measures 6.17:1 and 4.77:1 on the same base colours. These token pairs
 exceed the 4.5:1 normal text threshold. Launcher masks, TalkBack and the
 physical-device accessibility matrix still need review. The
 [production interface verification](VERIFICATION.md#6-december-2026-production-interface)
-records the Android 16 tests and large-text captures.
+records the Android 16 tests and large-text captures. The [Settings preview
+verification](VERIFICATION.md#6-december-2026-settings-preview-and-lilac-mist)
+checks the Lilac Mist states and the fallback sailboat in Settings.
 
 On 6 December 2026, `:app:bundleRelease --continue` stopped at content and
 locale validation. The 90-day horizon from 1 January 2028 requires 178 distinct
@@ -40,7 +42,7 @@ which meets the [current Google Play requirement](https://support.google.com/goo
 | Launch content | Canonical 366-subject Edition; explicit shared 31-day Prelude schedule; production validator and install-time pack | Approved Prelude artwork plus the next 90 days for both hemispheres. The January 2028 window requires **178** distinct Edition subjects, not just Northern 001–090 |
 | Editorial | Eleven source-checked English notes; source ledger and identity checks | Complete and review every shipped note under 120 Unicode code points. The full Edition still has **355** missing notes |
 | Clock | Inline passed all 8,640 reference and 1,051,200 Edition candidate checks. Stacked reference depth and Inline fit at 09:11 and 23:59 are tested separately | Repeat with every actual production Edition and Prelude mask and retain a current asset/font/source-hashed production report; finish configuration and device checks |
-| Localization | Each of seven app-copy ledgers has **121 drafts and 43 entries awaiting translation**. Reviewed-only catalogue loader, 397-row source templates per language and actual-package release checks | Complete and review English and seven required translations, including the shipped catalogue. Package the reviewed resources and test their screens and RTL behavior |
+| Localization | Each of seven app-copy ledgers has **121 drafts and 44 entries awaiting translation**. Reviewed-only catalogue loader, 397-row source templates per language and actual-package release checks | Complete and review English and seven required translations, including the shipped catalogue. Package the reviewed resources and test their screens and RTL behavior |
 | Android devices | Earlier light builds passed Android 16 emulator instrumentation and a Home wallpaper picker smoke test. The former [artwork review APK](ARTWORK_REVIEW.md) advanced through candidate folds via Today and Home on the API 36 Pixel launcher emulator | Pixel, Samsung, OnePlus/OPPO, vivo and Xiaomi acceptance for home/lock destinations, reboot, time/zone changes, accessibility and manufacturer restrictions |
 | Battery and performance | Visible-only minute rendering, no continuous hidden loop; no physical measurement claimed | Identified mid-range device: repeated 24-hour static-wallpaper comparison, startup and frame measurements against the brief |
 | Paid Play download | [Publisher checklist and regional pricing](PLAY_PAID_DOWNLOAD.md). The app opens all installed features offline and has no in-app checkout | Future paid listing and merchant setup. Check regional buyer price and tax previews, Play payment before install, same-account reinstall, updates and refund handling on a chargeable release |

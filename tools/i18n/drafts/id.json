@@ -805,6 +805,14 @@
       "reviewed_on": null
     },
     {
+      "key": "ui_sample_artwork",
+      "source": "Sample artwork",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
       "key": "ui_clock_layout",
       "source": "Clock layout",
       "translation": null,

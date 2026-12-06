@@ -2,8 +2,8 @@
 
 The build currently presents English UI and catalogue text. All user-visible app,
 runtime, reminder and share-card strings use Android resources. Each of the
-seven additional launch languages has a 164-entry ledger. Each has 121 drafts,
-43 strings awaiting translation and zero native-reviewed entries. The APK
+seven additional launch languages has a 165-entry ledger. Each has 121 drafts,
+44 strings awaiting translation and zero native-reviewed entries. The APK
 currently includes English: `locales_config.xml` currently declares English only.
 
 The mandated launch languages are English, Hindi, Spanish, Brazilian Portuguese,

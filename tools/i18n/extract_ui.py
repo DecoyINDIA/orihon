@@ -16,7 +16,8 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parents[2]
 LOCALES = ("hi", "es", "pt-BR", "de", "fr", "ja", "id")
 NON_TRANSLATABLE = {"orihon", "Fraunces Light", "Fraunces Soft", "Fraunces Italic", "Instrument Sans", "ISO", "powered by solver"}
-INTERNAL = {"dark", "light", "Missing art", "EEEE d MMMM", "HH:mm", ". ", "Bird", "Animal", "Insect", "Flower"}
+INTERNAL = {"dark", "light", "Missing art", "EEEE d MMMM", "HH:mm", ". ", "Bird", "Animal", "Insect", "Flower",
+            "settings/paper_sailboat.webp"}
 
 
 def quoted_end(source: str, start: int) -> int:

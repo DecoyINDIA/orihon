@@ -9,6 +9,8 @@ import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -20,6 +22,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -266,10 +269,10 @@ private fun BottomTabs(selectedTab: Int, onSelect: (Int) -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.Top),
             ) {
-                Box(Modifier.size(44.dp, 28.dp)
-                    .paper(if (selected) Ink else Kozo, PaperLevel.STOCK, grain = false),
+                val indicator = if (selected) Modifier.background(Washi).border(1.dp, Ink) else Modifier
+                Box(Modifier.size(44.dp, 28.dp).then(indicator),
                     contentAlignment = Alignment.Center) {
-                    PaperIcon(icon, tint = if (selected) Kozo else ink)
+                    PaperIcon(icon, tint = Color.Unspecified)
                 }
                 Text(
                     title,

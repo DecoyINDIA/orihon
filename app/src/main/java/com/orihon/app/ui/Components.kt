@@ -169,6 +169,9 @@ fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit) {
         .padding(vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-        Switch(checked, onCheckedChange = null)
+        Switch(checked, onCheckedChange = null, colors = SwitchDefaults.colors(
+            checkedThumbColor = Ink, checkedTrackColor = Washi, checkedBorderColor = Ink,
+            uncheckedTrackColor = Kozo,
+        ))
     }
 }

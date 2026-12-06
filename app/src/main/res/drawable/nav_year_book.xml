@@ -2,10 +2,10 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#FF000000" android:fillType="evenOdd"
+    <path android:fillColor="@color/icon_ink" android:fillType="evenOdd"
         android:pathData="M2,5L7,4L12,7L17,4L22,5V19L17,18L12,21L7,18L2,19Z M7,4L12,7V21L7,18Z M17,4L22,5V19L17,18Z" />
-    <path android:fillColor="#9E000000" android:fillType="evenOdd"
+    <path android:fillColor="@color/icon_fold" android:strokeColor="@color/icon_ink" android:strokeWidth="0.7"
         android:pathData="M7,4L12,7V21L7,18Z" />
-    <path android:fillColor="#B5000000" android:fillType="evenOdd"
+    <path android:fillColor="@color/icon_fold" android:strokeColor="@color/icon_ink" android:strokeWidth="0.7"
         android:pathData="M17,4L22,5V19L17,18Z" />
 </vector>

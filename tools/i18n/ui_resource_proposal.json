@@ -2,12 +2,12 @@
   "schema_version": 1,
   "mode": "proposal_only",
   "source_sha256": {
-    "app/src/main/java/com/orihon/app/ui/ClockControls.kt": "ef79e3864dd247b485144776a870cb96ffea0c6e882a6ef9af7f809972523aa5",
-    "app/src/main/java/com/orihon/app/ui/Components.kt": "cda9da619c267f98e516e76bca9fbdd70ad584453187cbca9bd78f7dac1d014a",
+    "app/src/main/java/com/orihon/app/ui/ClockControls.kt": "079e853fa305107f225b724008ec8e14ea5ffebc983183dcbe3aa0ebb242f1ac",
+    "app/src/main/java/com/orihon/app/ui/Components.kt": "1744b479ea7ea0e2fcd80cdb97b28d866cbee0be3ad458d21f13b182b3f42890",
     "app/src/main/java/com/orihon/app/ui/Onboarding.kt": "c438812c04c18e7411cb08561da8f1680bbd50ed5765f44d0c9939c7b4b2a4c9",
-    "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "24d965e696bc6a5cd6df9520d80d350a202303cdea1bd89ff7e3f9fafb91137c",
+    "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "7e7b4f0c220eeabe9687444c8d735d3530a4bd9c2a2aba08feeb6e0de9a0efd4",
     "app/src/main/java/com/orihon/app/ui/Paper.kt": "8028c41243f3ae97857e9143f67c14c468822e6043f9d865ae2c1d780b9987e1",
-    "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "e596cf20eebe930d7192c0929449b8244f775520554c15b30bb3e6c7cd60bc09",
+    "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "eef96aa93976075c72c9b7d163c9ba87f28d931440d71e4de2c4646b2c078e70",
     "app/src/main/java/com/orihon/app/ui/Theme.kt": "094c7c97837662b348439105b545caf5b23a2797bd96288d43bc3c2a592aca45",
     "app/src/main/java/com/orihon/app/ui/TodayScreen.kt": "8e33f0da585ef3a5611f6793393c49781b142b6ca157f2e2231f0fb463434d92",
     "app/src/main/java/com/orihon/app/ui/Welcome.kt": "f80784d094ee87c3a357ed608cc343d4e9fdd00a6b665e237782fc07174494ea",
@@ -99,9 +99,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/ClockControls.kt",
-          "line": 26,
-          "start": 1118,
-          "end": 1136
+          "line": 27,
+          "start": 1167,
+          "end": 1185
         }
       ]
     },
@@ -201,9 +201,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/ClockControls.kt",
-          "line": 26,
-          "start": 1093,
-          "end": 1099
+          "line": 27,
+          "start": 1142,
+          "end": 1148
         }
       ]
     },
@@ -228,9 +228,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/ClockControls.kt",
-          "line": 26,
-          "start": 1032,
-          "end": 1048
+          "line": 27,
+          "start": 1081,
+          "end": 1097
         }
       ]
     },
@@ -241,9 +241,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/ClockControls.kt",
-          "line": 26,
-          "start": 1050,
-          "end": 1065
+          "line": 27,
+          "start": 1099,
+          "end": 1114
         }
       ]
     },
@@ -261,9 +261,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/ClockControls.kt",
-          "line": 26,
-          "start": 1101,
-          "end": 1116
+          "line": 27,
+          "start": 1150,
+          "end": 1165
         }
       ]
     },
@@ -281,9 +281,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/ClockControls.kt",
-          "line": 26,
-          "start": 1067,
-          "end": 1091
+          "line": 27,
+          "start": 1116,
+          "end": 1140
         }
       ]
     },
@@ -763,6 +763,12 @@
       "type": "string",
       "name": "ui_wallpaper_clock",
       "text": "Wallpaper clock",
+      "translatable": true
+    },
+    {
+      "type": "string",
+      "name": "ui_sample_artwork",
+      "text": "Sample artwork",
       "translatable": true
     },
     {

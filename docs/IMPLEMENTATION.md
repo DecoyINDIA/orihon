@@ -10,14 +10,17 @@ requirements remain open.
 - Today, Year Book and Settings are the three tabs. Settings keeps the wallpaper
   clock in view while layout, typeface, date and Almanac controls scroll.
   Advanced controls are contextual. Auto handles its occlusion budget without
-  a separate slider. Saved clock and framing values carry forward.
+  a separate slider. Saved clock and framing values carry forward. With no
+  available fold, Settings uses an original paper sailboat labeled **Sample
+  artwork**. Its asset lives outside the Edition and Prelude asset trees.
 - Today has one wallpaper application action while available art is ready and
   Orihon live wallpaper is not detected. Settings can reopen the Android picker
   after installation. The picker owns live destinations. Its draft stays
   separate from the current live selection until confirmation. A static apply
   reports an Android write failure separately from a local history write failure.
 - Reminders expose a time only when enabled. About combines credits, privacy
-  and support. Ink text and controls sit on Rice Paper and Lilac Mist.
+  and support. Navigation icon facets, the selected tab and option backgrounds,
+  enabled switches and active slider tracks use Lilac Mist with ink indicators.
 
 ## Artwork verification without review controls
 

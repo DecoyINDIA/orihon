@@ -16,8 +16,8 @@ wallpaper and thumbnail colours are mapped to the new paper palette at render
 time without altering source art or its approval status.
 
 The original clock colours and visible Rice Paper texture carry into the
-production interface. Rice Paper and Lilac Mist form the surfaces, with ink
-for text and controls. UI contrast and physical-device accessibility evidence
+production interface. Lilac Mist marks selected icons and controls against
+Rice Paper and ink. UI contrast and physical-device accessibility evidence
 are tracked in the release gates.
 
 ## Standalone app amendment
@@ -234,7 +234,7 @@ The depth clock uses light paper and defaults to Fraunces Light at 18% of the sc
 ### 6.1 Screens **[MUST]**
 1. **Today**: full-bleed fold with name, No., date and field note. Tap the artwork for a full wallpaper view. Share the fold or set it as wallpaper. Once the live wallpaper is detected, change its destination from Settings.
 2. **Year Book**: a calendar of opened and missed pages. The first daily fold opens the book. In the calendar, only the current day can show a thumbnail of its daily fold. Calendar tiles have no full-size preview or wallpaper action.
-3. **Settings**: a pinned wallpaper clock preview, layout, typeface and date, with advanced clock and framing options on demand. Page order, the optional daily reminder, wallpaper destinations and About live here. About includes privacy, support, fold credits, a product-design credit for Codex and “powered by solver”.
+3. **Settings**: a pinned wallpaper clock preview, layout, typeface and date, with advanced clock and framing options on demand. The preview shows the selected fold when available and a labeled sample sailboat when artwork is unavailable. The sailboat is a Settings illustration. Page order, the optional daily reminder, wallpaper destinations and About live here. About includes privacy, support, fold credits, a product-design credit for Codex and “powered by solver”.
 
 ### 6.2 Welcome and optional setup **[MUST]**
 

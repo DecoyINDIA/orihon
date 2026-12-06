@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -141,6 +142,8 @@ private fun PaperSlider(label: String, value: Float, onChange: (Float) -> Unit,
     Column(Modifier.fillMaxWidth()) {
         Text(label, style = MaterialTheme.typography.bodyMedium)
         Slider(state = slider, onValueChange = onChange,
+            colors = SliderDefaults.colors(activeTrackColor = Washi, activeTickColor = MutedInk,
+                inactiveTrackColor = Ink.copy(alpha = .16f)),
             onValueChangeFinished = onFinished, modifier = Modifier.semantics { contentDescription = label })
     }
 }
