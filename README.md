@@ -44,13 +44,14 @@ python -m unittest discover -s tools/i18n -p 'test_*.py'
 
 The debug APK follows the same calendar as the planned release. Instrumentation
 can explicitly use three light-paper composition fixtures. The candidate packs
-remain available for offline artwork checks and clock sweeps.
+remain available for offline artwork checks and clock sweeps. The
+[private artwork APK build](docs/ARTWORK_REVIEW.md#assemble-the-private-artwork-review-apk)
+packages all 366 light subjects and plates for daily use on a review device.
 
-Edition 2028 starts on 1 January 2028. The Prelude is scheduled for
-1–31 December 2027, with the same 31 pages in both hemispheres. Its local
-candidate exports still need separate approval. The real-date
-view shows the corresponding upcoming-content or update state while pages are
-unavailable.
+Today and the Year Book open on the local installation date. Almanac uses the
+current month and day and the installed catalogue. The Prelude is scheduled for
+1–31 December 2027, with the same 31 pages in both hemispheres when installed.
+Its local candidate exports still need separate approval.
 
 The home-screen live wallpaper defaults to a one-line Inline clock with Fraunces Light at 18% of the screen height and pauses when hidden. Static wallpaper is paper only. Lock-screen controls and
 support vary by phone; real OEM acceptance remains open.

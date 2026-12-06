@@ -193,8 +193,12 @@ object YearBook {
         today: LocalDate,
         hemisphere: Hemisphere,
         openedDates: Set<LocalDate>,
-    ): List<YearBookPage> = catalogue.folds.map { fold ->
+        startsOn: LocalDate = LocalDate.of(editionYear, 1, 1),
+    ): List<YearBookPage> = catalogue.folds.mapNotNull { fold ->
         val monthDay = fold.monthDay(hemisphere)
+        if (startsOn.year > editionYear || (startsOn.year == editionYear && monthDay < MonthDay.from(startsOn))) {
+            return@mapNotNull null
+        }
         val date = fold.dateIn(editionYear, hemisphere)
         val status = when {
             date == null -> YearBookStatus.AWAITING_LEAP_DAY

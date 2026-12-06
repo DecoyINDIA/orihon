@@ -5,13 +5,13 @@
     "app/src/main/java/com/orihon/app/ui/ClockControls.kt": "079e853fa305107f225b724008ec8e14ea5ffebc983183dcbe3aa0ebb242f1ac",
     "app/src/main/java/com/orihon/app/ui/Components.kt": "1744b479ea7ea0e2fcd80cdb97b28d866cbee0be3ad458d21f13b182b3f42890",
     "app/src/main/java/com/orihon/app/ui/Onboarding.kt": "c438812c04c18e7411cb08561da8f1680bbd50ed5765f44d0c9939c7b4b2a4c9",
-    "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "7e7b4f0c220eeabe9687444c8d735d3530a4bd9c2a2aba08feeb6e0de9a0efd4",
+    "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "f0e1748907d0a0641451827c90e48608976342d4850b88978882a9cdd05ed08b",
     "app/src/main/java/com/orihon/app/ui/Paper.kt": "8028c41243f3ae97857e9143f67c14c468822e6043f9d865ae2c1d780b9987e1",
     "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "eef96aa93976075c72c9b7d163c9ba87f28d931440d71e4de2c4646b2c078e70",
     "app/src/main/java/com/orihon/app/ui/Theme.kt": "094c7c97837662b348439105b545caf5b23a2797bd96288d43bc3c2a592aca45",
-    "app/src/main/java/com/orihon/app/ui/TodayScreen.kt": "8e33f0da585ef3a5611f6793393c49781b142b6ca157f2e2231f0fb463434d92",
+    "app/src/main/java/com/orihon/app/ui/TodayScreen.kt": "a8a899fa6018cfaea7cb631edd93b84b49955498d579fb1492dd567c1ca1d05b",
     "app/src/main/java/com/orihon/app/ui/Welcome.kt": "f80784d094ee87c3a357ed608cc343d4e9fdd00a6b665e237782fc07174494ea",
-    "app/src/main/java/com/orihon/app/ui/YearBookScreen.kt": "9fbc61c7e4d2e79ceb978eab86c5d9e3e31eba694735506c9177b6ebbbe0abc7"
+    "app/src/main/java/com/orihon/app/ui/YearBookScreen.kt": "c6e92209373d7631e439ff9876f5131b27fbe6c76a63523b1898874ce75d132a"
   },
   "notice": "Kotlin sources have not been changed. Review each call site's Compose/context API and translation meaning.",
   "entries": [
@@ -53,13 +53,6 @@
     {
       "key": "ui_a_year_folded_686d24",
       "source": "A year, folded.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_a_year_is_taking_shape_82a2b8",
-      "source": "A year is taking shape.",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -595,13 +588,6 @@
       "migrated": true
     },
     {
-      "key": "ui_your_last_downloaded_fold_stays_on_your_4ce968",
-      "source": "Your last downloaded fold stays on your phone until the next pages arrive.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_your_year_book_f3f4c6",
       "source": "Your Year Book.",
       "translatable": true,
@@ -633,18 +619,6 @@
       "type": "string",
       "name": "ui_fold_identity",
       "text": "%1$s · %2$s",
-      "translatable": true
-    },
-    {
-      "type": "string",
-      "name": "ui_edition",
-      "text": "Edition %1$d",
-      "translatable": true
-    },
-    {
-      "type": "string",
-      "name": "ui_edition_begins",
-      "text": "Edition %1$d begins on 1 January.",
       "translatable": true
     },
     {
@@ -746,12 +720,6 @@
       "name": "ui_preview_artwork",
       "translatable": true,
       "text": "Preview artwork"
-    },
-    {
-      "type": "string",
-      "name": "ui_year_book_waiting",
-      "translatable": true,
-      "text": "Your Year Book opens with the first daily fold."
     },
     {
       "type": "string",
@@ -1048,12 +1016,6 @@
       "name": "sharing_awaiting_update",
       "translatable": true,
       "text": "Awaiting an update"
-    },
-    {
-      "type": "string",
-      "name": "sharing_another_edition",
-      "translatable": true,
-      "text": "Another Edition"
     },
     {
       "type": "string",

@@ -17,9 +17,9 @@ pin 1 January, 29 February, and 31 December.
 `MonthDay.atYear` would otherwise silently turn it into 28 February. Tests cover
 2027–2030, 2100, and 2400 in both hemispheres.
 
-`YearBook.pages` never supplies a Fold for a future date, including when a future
-entry is present in history. Past dates are available to revisit. The app only
-renders wallpaper from installed artwork.
+`YearBook.pages` omits dates before the supplied book start and withholds future
+fold identities, including when a future entry is present in history. The app
+sets the start from the local installation date and renders installed artwork.
 A non-leap year retains one `AWAITING_LEAP_DAY` placeholder without borrowing
 28 February's artwork. Catalogue draft field notes remain explicitly named
 `draftFieldNote`; that field alone does not establish factual approval.
@@ -43,8 +43,9 @@ not depend on the Kotlin runtime's Random implementation.
 - Switching Editions must restore that Edition's saved state rather than create
   another deck. Persist the installation seed and never regenerate it at startup.
 
-The `DailyPageSelector` advances with the date and rolls the installed Edition
-into Shuffle after its calendar year. A future Edition is not available as an Almanac before its year.
+The `DailyPageSelector` uses today's month and day for the Almanac regardless
+of the Edition label. The Edition year still identifies the installed assets
+and saved Shuffle state.
 A missing expected fold is reported separately from the actual retained active
 fold, preventing a crane from being mislabeled as today's different species.
 Commit the active page and shuffle state atomically after the adapter successfully
@@ -129,7 +130,7 @@ OEM wallpaper picker was verified.
 
 The launch gift has exactly 31 global introductory pages, one per local date from
 1–31 December 2027. Both hemispheres share the same Prelude. Hemisphere-specific
-seasonal mapping starts on 1 January with Edition 2028. The initial mapping proposal
+seasonal mapping runs outside the installed Prelude. The initial mapping proposal
 uses the canonical Northern December numbers 336–366, so labels still resolve to
 the catalogue; it does not authorize reusing unapproved art.
 
@@ -137,8 +138,8 @@ Runtime reads `prelude-2027/manifest.json` from installed assets. It validates a
 31 dates, unique fold numbers, catalogue identities, schema, year, and shared
 hemisphere policy. It requires the manifest's approval and separately approved
 Prelude artwork under `prelude-2027/NNN/`, with metadata edition 2027. It never
-substitutes the Edition 2028 asset path. The present manifest is explicitly
-unapproved, so absent content is reported as waiting for an update.
+substitutes the Edition 2028 asset path for a Prelude page. Without approved
+Prelude assets the regular Almanac remains active.
 
 Prelude uses automatic daily rotation, the shared Almanac order and the user's
 clock settings. The live wallpaper transitions to Edition 2028 on 1 January

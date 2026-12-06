@@ -139,7 +139,7 @@ class ShareCards(context: Context) {
                         repository.contentFor(number, if (period == PreludeSchedule.YEAR) PreludeSchedule.END else date)
                     }?.takeIf { it.artAvailable }
                     val almanacEntry = page?.fold?.let { repository.contentFor(it.number, date) }
-                        ?.takeIf { it.artAvailable && page?.status != YearBookStatus.FUTURE }
+                        ?.takeIf { it.artAvailable }
                     // A lived Shuffle fold belongs to this date even when the
                     // Almanac mapped a different species. Do not substitute it.
                     val entry = if (date in lived) livedEntry else if (repository.effectiveMode(date) == RotationMode.ALMANAC) almanacEntry else null
@@ -163,7 +163,7 @@ class ShareCards(context: Context) {
                         foldedPlaceholder(canvas, x + 92f, y + 83f, colour)
                         val label = context.getString(when {
                             date in lived -> R.string.sharing_awaiting_update
-                            page == null -> R.string.sharing_another_edition
+                            page == null -> R.string.sharing_page_not_opened
                             page.status == YearBookStatus.MISSED && page.fold == null -> R.string.sharing_page_not_opened
                             repository.effectiveMode(date) == RotationMode.SHUFFLE -> R.string.sharing_page_not_opened
                             page.status == YearBookStatus.AWAITING_LEAP_DAY -> R.string.sharing_awaiting_leap_day
@@ -183,13 +183,14 @@ class ShareCards(context: Context) {
     }
 
     /** Actual opened dates form the annual print. Blank dates reveal no future species. */
-    fun year(repository: OrihonRepository, year: Int = repository.displayYear()): Intent {
-        require(year == repository.displayYear()) { "Select this period before sharing its Year Book." }
+    fun year(repository: OrihonRepository, year: Int = (repository.referenceDate() ?: LocalDate.now()).year): Intent {
         val today = repository.referenceDate() ?: LocalDate.now()
-        val prelude = year == PreludeSchedule.YEAR
-        val opened = repository.livedHistory(if (prelude) year else repository.settings.value.edition).keys
-            .filterTo(mutableSetOf()) { it.year == year && !it.isAfter(today) && (!prelude || PreludeSchedule.contains(it)) }
-        val total = if (prelude) 31 else YearBook.totalPages(year)
+        require(year == today.year) { "Select this period before sharing its Year Book." }
+        val prelude = repository.isPrelude(today)
+        val startsOn = repository.bookStart(today)
+        val opened = repository.livedHistory(repository.displayYear(today)).keys
+            .filterTo(mutableSetOf()) { it in startsOn..today }
+        val total = if (startsOn.year > year) 0 else YearBook.totalPages(year) - startsOn.dayOfYear + 1
         val colour = colours(repository.dark())
         val bitmap = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
         try {
@@ -210,7 +211,7 @@ class ShareCards(context: Context) {
                     val y = 535f + (day - 1) / 7 * 112f
                     val rectangle = RectF(x, y, x + 92f, y + 76f)
                     if (date in opened) canvas.drawRect(rectangle, fill)
-                    else if (!date.isAfter(today)) canvas.drawRect(rectangle, border)
+                    else if (date in startsOn..today) canvas.drawRect(rectangle, border)
                     block(canvas, day.toString(), x, y + 24f, 92, 34, sans, 25f, 21f,
                         if (date in opened) colour.background else colour.muted, Layout.Alignment.ALIGN_CENTER)
                 }
@@ -224,7 +225,7 @@ class ShareCards(context: Context) {
                     val y = 512f + (day - 1) * 19.6f
                     val rectangle = RectF(x, y, x + 19f, y + 13f)
                     if (date in opened) canvas.drawRect(rectangle, fill)
-                    else if (!date.isAfter(today)) canvas.drawRect(rectangle, border)
+                    else if (date in startsOn..today) canvas.drawRect(rectangle, border)
                     // Future dates remain blank. The month length itself is public calendar information.
                 }
             }

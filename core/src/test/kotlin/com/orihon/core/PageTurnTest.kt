@@ -23,17 +23,19 @@ class PageTurnTest {
         assertEquals(PageStatus.READY, select().status)
         assertEquals(2, select().active!!.foldNumber)
     }
-    @Test fun `past edition switches to shuffle at rollover`() {
-        val result = select(date = LocalDate.of(2029, 1, 1))
-        assertEquals(RotationMode.SHUFFLE, result.mode)
+    @Test fun `almanac wraps from December to January after the catalogue year`() {
+        assertEquals(366, select(date = LocalDate.of(2029, 12, 31)).active!!.foldNumber)
+        val result = select(date = LocalDate.of(2030, 1, 1))
+        assertEquals(RotationMode.ALMANAC, result.mode)
         assertEquals(2028, result.active!!.editionYear)
-        assertEquals(2029, result.shuffleState!!.cycleYear)
+        assertEquals(1, result.active.foldNumber)
     }
-    @Test fun `future edition cannot expose tomorrow`() {
-        val result = select(date = LocalDate.of(2027, 12, 31), activePage = null)
-        assertNull(result.active)
-        assertNull(result.expectedFoldNumber)
-        assertEquals(PageStatus.EDITION_NOT_STARTED, result.status)
+    @Test fun `midyear install can use the current date before the catalogue year`() {
+        val installDate = LocalDate.of(2026, 7, 8)
+        val result = select(date = installDate, activePage = null)
+        assertEquals(PageStatus.READY, result.status)
+        assertEquals(catalogue.foldOn(installDate, Hemisphere.NORTH).number, result.active!!.foldNumber)
+        assertEquals(installDate, result.active.selectedOn)
     }
     @Test fun `missing asset keeps actual old label separate from expected fold`() {
         val result = select(available = setOf(1))

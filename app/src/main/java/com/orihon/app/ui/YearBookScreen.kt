@@ -33,12 +33,9 @@ fun YearBookScreen(repository: OrihonRepository, now: ZonedDateTime, onWeekly: (
     val today = now.toLocalDate()
     val prelude = repository.isPrelude(today)
     val title = uiResources.getString(R.string.ui_your_year_book_f3f4c6)
-    if (!prelude && today.year < settings.edition) {
-        PageHeader(title, uiResources.getString(R.string.ui_year_book_waiting))
-        return
-    }
-
-    var month by rememberSaveable(prelude) { mutableIntStateOf(today.monthValue) }
+    val firstMonth = repository.bookStart(today).monthValue.coerceAtMost(today.monthValue)
+    var chosenMonth by rememberSaveable(prelude, today.year) { mutableIntStateOf(today.monthValue) }
+    val month = chosenMonth.coerceAtLeast(firstMonth)
     val revision by repository.revision.collectAsStateWithLifecycle()
     val pages = remember(settings, revision, month, today) {
         repository.yearBook(today).filter { it.monthDay.monthValue == month }
@@ -51,10 +48,9 @@ fun YearBookScreen(repository: OrihonRepository, now: ZonedDateTime, onWeekly: (
     val grid = key(prelude) { rememberLazyGridState() }
     val scope = rememberCoroutineScope()
     val tileWidth = if (LocalConfiguration.current.fontScale >= 1.5f) 134.dp else 112.dp
-    val displayYear = repository.displayYear(today)
-    val count = repository.openedDayCount(displayYear)
+    val count = repository.openedDayCount(today)
     val period = if (prelude) uiResources.getString(R.string.ui_prelude_title)
-        else uiResources.getString(R.string.ui_edition, displayYear)
+        else String.format(locale, "%d", today.year)
 
     Column(Modifier.fillMaxSize()) {
         PageHeader(title, uiResources.getQuantityString(R.plurals.ui_period_book_opened, count, period, count))
@@ -62,9 +58,9 @@ fun YearBookScreen(repository: OrihonRepository, now: ZonedDateTime, onWeekly: (
             Box(Modifier.padding(horizontal = 24.dp)) {
                 SettingsChoice(
                     uiResources.getString(R.string.ui_month),
-                    Month.entries, Month.of(month), { it.getDisplayName(TextStyle.FULL, locale) },
+                    Month.entries.drop(firstMonth - 1), Month.of(month), { it.getDisplayName(TextStyle.FULL, locale) },
                 ) {
-                    month = it.value
+                    chosenMonth = it.value
                     scope.launch { grid.scrollToItem(0) }
                 }
             }

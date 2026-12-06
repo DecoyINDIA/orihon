@@ -32,10 +32,7 @@ object DailyPageSelector {
         shuffleState: ShuffleState? = null,
     ): PageSelection {
         val currentActive = active?.takeIf { it.editionYear == editionYear && it.foldNumber in availableIds }
-        if (today.year < editionYear) {
-            return PageSelection(currentActive, null, RotationMode.ALMANAC, PageStatus.EDITION_NOT_STARTED, shuffleState)
-        }
-        val effectiveMode = if (today.year > editionYear) RotationMode.SHUFFLE else requestedMode
+        val effectiveMode = requestedMode
         if (effectiveMode == RotationMode.SHUFFLE) {
             val result = ShuffleEngine.advance(today, editionYear, availableIds, seed, shuffleState)
             val selection = when (result.status) {

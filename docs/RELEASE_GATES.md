@@ -7,10 +7,13 @@ production interface. Shipping the complete almanac requires the evidence below.
 CODEX_HANDOFF.md §14–15 and the original REVIEW_LOG.md. Current test results,
 artifact hashes and their limits are recorded in [Verification](VERIFICATION.md).
 
-The current app uses the real schedule. Runtime artwork review controls and
-the Home double-tap gesture were retired. Reference scenes can be enabled by
-instrumentation only. The evidence from earlier review builds remains a record
-of those builds.
+The Year Book starts on the local installation date. The private artwork APK
+packages the 366 candidate folds and follows the same daily schedule on Today,
+Year Book, Settings and wallpaper. Reference scenes are available to
+instrumentation in the standard debug APK. The
+[install-day APK check](VERIFICATION.md#6-december-2026-install-day-artwork-apk)
+verified a fresh offline July install and the next-day Home wallpaper turn on
+Android 16. Physical-device acceptance and production artwork approval remain open.
 
 The [Gallery Plate review](IMPLEMENTATION.md#gallery-plate-review) has a
 full Edition debug pack and a [new frog candidate](ARTWORK_REVIEW.md). It

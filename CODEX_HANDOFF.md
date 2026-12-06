@@ -28,9 +28,18 @@ pre-split records. Production art still requires documented approval.
 
 ## Artwork verification
 
-The app follows the calendar in both debug and release builds. Instrumentation
-can explicitly use the reference fixtures. Reference and candidate artwork stay
-outside the customer flow and still require the documented production approvals.
+The app follows the calendar in debug and release builds. The private artwork
+APK packages the full candidate set and uses the same daily flow. Instrumentation
+can explicitly use the reference fixtures in the standard debug build. Play
+packaging requires the documented production approvals.
+
+## Install-day amendment
+
+Open Today's fold and the Year Book from the local installation date, including
+midyear installations. Book dates before installation are omitted and a new
+calendar year starts a new book. The Edition year identifies the asset catalogue
+and its month/day mapping. The December Prelude takes precedence when its
+approved assets are installed. The same rules apply in the private artwork APK.
 
 ## 0. One-paragraph brief
 
@@ -233,7 +242,7 @@ The depth clock uses light paper and defaults to Fraunces Light at 18% of the sc
 
 ### 6.1 Screens **[MUST]**
 1. **Today**: full-bleed fold with name, No., date and field note. Tap the artwork for a full wallpaper view. Share the fold or set it as wallpaper. Once the live wallpaper is detected, change its destination from Settings.
-2. **Year Book**: a calendar of opened and missed pages. The first daily fold opens the book. In the calendar, only the current day can show a thumbnail of its daily fold. Calendar tiles have no full-size preview or wallpaper action.
+2. **Year Book**: a calendar of opened and missed pages beginning on the local installation date. In the calendar, only the current day can show a thumbnail of its daily fold. Calendar tiles have no full-size preview or wallpaper action.
 3. **Settings**: a pinned wallpaper clock preview, layout, typeface and date, with advanced clock and framing options on demand. The preview shows the selected fold when available and a labeled sample sailboat when artwork is unavailable. The sailboat is a Settings illustration. Page order, the optional daily reminder, wallpaper destinations and About live here. About includes privacy, support, fold credits, a product-design credit for Codex and “powered by solver”.
 
 ### 6.2 Welcome and optional setup **[MUST]**
@@ -257,8 +266,8 @@ The depth clock uses light paper and defaults to Fraunces Light at 18% of the sc
   Year Book and Shuffle. There is no Orihon account or online activation.
 - Later pages arrive in normal app updates as editorial production allows.
   The 31 global Prelude pages are part of the paid download when available.
-  Edition 2028 starts on 1 January 2028. The installed Edition remains usable
-  in Shuffle after its calendar year.
+  The installed Edition is available in Almanac and Shuffle from installation
+  and remains usable across calendar years.
 - **Price** [BLOCKER B6]. The proposals are ₹49 in India, US$0.99 in the US,
   €0.99 in euro markets and £0.39 in the UK. Use the
   [buyer-price worksheet and publisher checklist](docs/PLAY_PAID_DOWNLOAD.md).
@@ -328,7 +337,7 @@ No keyword-volume tool was available. Keywords below are chosen by intent and ne
 | T−90d | Play pre-registration; landing page with today's fold; social account posting the weekly spread | Hypothesis: 5,000 pre-regs. Founder sets the final target after 2 weeks of baseline data |
 | T−30d | Closed testing (Play requires testers for new personal developer accounts; check current rule) | Crash-free ≥ 99.5% |
 | 1 Dec 2027 | Launch with the December Prelude included | D1 set-as-wallpaper ≥ 60% |
-| 1 Jan 2028 | Edition 2028 starts. Press angle: "a page-a-day calendar for your phone" | Measure listing-to-purchase conversion once the paid listing is available |
+| 1 Jan 2028 | First new Year Book after the planned Prelude. Press angle: "a page-a-day calendar for your phone" | Measure listing-to-purchase conversion once the paid listing is available |
 | 29 Feb 2028 | **Leap Fold tentpole**: the frog appears for one day. Share card + PR | Spike in shares/installs on the day |
 | Oct 2028 – Jan 2029 | Year Book "2028, folded" share cards | Measure sharing after the first Edition |
 

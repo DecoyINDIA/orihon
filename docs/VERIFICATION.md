@@ -3,6 +3,30 @@
 Production release remains blocked by the
 [content, review and external acceptance requirements](RELEASE_GATES.md).
 
+## 6 December 2026 install-day artwork APK
+
+- The private APK is `build/install-day/orihon-install-day-artwork-review.apk`.
+  Its SHA-256 is
+  `e8258df88c960aaf479c195689a1f48b6957256c5f4530e45ba4a8992a53837f`.
+  APK Signature Scheme v2 verification passed. A ZIP comparison verified each
+  of the 366 light subjects, 366 paper plates and 366 metadata files against
+  the audited candidate pack, including the replacement Leap Fold. The previous
+  Settings preview APK held three reference subjects and zero plates.
+- The standard debug build passed 59 core JVM tests, 24 app JVM tests, Android
+  lint and 23 Android 16 instrumentation tests. The focused regressions cover a
+  midyear opening, omission of preinstall dates, persistence of opened history
+  and current-day artwork in the Year Book. All 31 content tooling tests and
+  eight localization tooling tests passed. Release content preflight still
+  rejected the unapproved pack.
+- On an Android 16 emulator with airplane mode on and Wi-Fi off, a fresh
+  install of the exact review APK on simulated 15 July 2026 showed Edelweiss
+  (No. 197) in Today, Settings and the first Year Book tile. The book showed one
+  opened page and began on July 15. Android's picker applied the live wallpaper
+  to Home. Changing the emulator date to July 16 while Home was visible changed
+  the wallpaper to Green Shield Bug (No. 198). On returning to Orihon, Today and
+  the book agreed and the book showed two opened pages. Captures and test logs
+  are under `build/install-day`. Physical-device acceptance remains open.
+
 ## 6 December 2026 Settings preview and Lilac Mist
 
 - The debug APK is `build/settings-preview/orihon-settings-preview.apk`.

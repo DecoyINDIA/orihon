@@ -99,7 +99,7 @@ fun OrihonApp(repository: OrihonRepository) {
                     val cards = ShareCards(context)
                     when (kind) {
                         1 -> cards.weekly(repository, date)
-                        2 -> cards.year(repository, repository.displayYear(date))
+                        2 -> cards.year(repository, date.year)
                         else -> cards.fold(repository, requireNotNull(repository.todayContent(date)), date)
                     }
                 }

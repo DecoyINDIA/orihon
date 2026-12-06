@@ -5,6 +5,16 @@ Each completed task is validated, committed, and pushed separately. All work is
 traceable to [the canonical handoff](../CODEX_HANDOFF.md). Unverified external
 requirements remain open.
 
+## Install-day Year Book
+
+- Today and wallpaper resolve the phone's current month and day in the shared
+  almanac. The catalogue year is used for asset paths and saved data.
+- Android's first installation timestamp sets the first local book date, which
+  is saved across app updates and changes of time zone. Earlier dates are
+  omitted from the Year Book. January starts the next calendar-year view.
+- Approved Prelude content retains its December 2027 window. Without an
+  installed Prelude, the daily almanac runs through that month.
+
 ## Production interface
 
 - Today, Year Book and Settings are the three tabs. Settings keeps the wallpaper
@@ -26,10 +36,11 @@ requirements remain open.
 
 - Today and Year Book follow the daily schedule in the normal app. Earlier
   debug selections cannot override Today, sharing or the live wallpaper.
-- Android Studio previews, the review-artwork Gradle property, Next wallpaper
-  and the Home double-tap action have been retired. The reference assets
-  remain in the debug APK for instrumentation that explicitly requests them.
-  Candidate clock sweeps still use the separate validation input.
+- The [artwork review build](ARTWORK_REVIEW.md#assemble-the-private-artwork-review-apk)
+  stages the full candidate pack through a debug-only Gradle property. It uses the
+  same daily flow as the app. The standard debug APK bundles reference assets
+  for instrumentation that explicitly requests them. Candidate clock sweeps
+  still use the separate validation input.
 
 ## Rice Paper and Lilac Mist review
 

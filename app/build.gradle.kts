@@ -6,9 +6,28 @@ plugins {
 val validateProductionArt = providers.gradleProperty("orihon.validateProductionArt")
     .map { it.toBooleanStrict() }.orElse(false)
 val candidateArtDir = providers.gradleProperty("orihon.candidateArtDir")
+val artworkReviewDir = providers.gradleProperty("orihon.artworkReviewDir").orNull?.let { rootProject.file(it) }
 val candidateClockFolds = providers.gradleProperty("orihon.candidateClockFolds").orElse("")
 require(!validateProductionArt.get() || !candidateArtDir.isPresent) {
     "The candidate clock sweep and production clock sweep require separate runs."
+}
+require(artworkReviewDir == null || !validateProductionArt.get()) {
+    "Artwork review and production validation require separate builds."
+}
+
+val prepareArtworkReview = artworkReviewDir?.let { directory ->
+    val files = (1..366).flatMap { number ->
+        val fold = directory.resolve("folds/2028/${number.toString().padStart(3, '0')}")
+        listOf("subject_light.webp", "backdrop_light.webp", "meta.json").map { fold.resolve(it) }
+    }
+    val missing = files.firstOrNull { !it.isFile || it.length() == 0L }
+    require(missing == null) { "Artwork review requires all 366 subjects, paper plates and metadata. Missing: $missing" }
+    tasks.register<Sync>("prepareArtworkReview") {
+        from(directory) {
+            include("folds/2028/*/subject_light.webp", "folds/2028/*/backdrop_light.webp", "folds/2028/*/meta.json")
+        }
+        into(layout.buildDirectory.dir("generated/artworkReviewAssets"))
+    }
 }
 val encryptArt = providers.gradleProperty("orihon.encryptArt").map { it.toBooleanStrict() }.orElse(false)
 val artKey = if (encryptArt.get()) providers.environmentVariable("ORIHON_ART_KEY").orNull else null
@@ -49,10 +68,12 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
-            versionNameSuffix = "-debug"
+            versionNameSuffix = if (artworkReviewDir == null) "-debug" else "-artwork-review"
+            buildConfigField("boolean", "ARTWORK_REVIEW", (artworkReviewDir != null).toString())
         }
         release {
             signingConfig = signingConfigs.findByName("publisher")
+            buildConfigField("boolean", "ARTWORK_REVIEW", "false")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -62,6 +83,7 @@ android {
         getByName("debug").assets.directories.add(
             when {
                 validateProductionArt.get() -> rootProject.file("content/production")
+                artworkReviewDir != null -> layout.buildDirectory.dir("generated/artworkReviewAssets").get().asFile
                 else -> rootProject.file("content/reference")
             }.path)
         getByName("main").assets.directories.add(layout.buildDirectory.dir("generated/catalogueAssets").get().asFile.path)
@@ -107,6 +129,9 @@ val prepareCatalogue = tasks.register<Copy>("prepareCatalogue") {
     into(layout.buildDirectory.dir("generated/catalogueAssets"))
 }
 tasks.named("preBuild").configure { dependsOn(prepareCatalogue) }
+if (prepareArtworkReview != null) {
+    tasks.matching { it.name == "mergeDebugAssets" }.configureEach { dependsOn(prepareArtworkReview) }
+}
 
 // Production packaging cannot accidentally contain the design reference or incomplete calendar.
 val verifyReleaseContent = tasks.register<Exec>("verifyReleaseContent") {

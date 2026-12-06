@@ -12,7 +12,6 @@
     <string name="sharing_source_caption">%1$s\nField note source: %2$s</string>
     <string name="sharing_week_heading">Week %1$d · %2$s</string>
     <string name="sharing_awaiting_update">Awaiting an update</string>
-    <string name="sharing_another_edition">Another Edition</string>
     <string name="sharing_page_not_opened">Page not opened</string>
     <string name="sharing_awaiting_leap_day">Awaiting 29 February</string>
     <string name="sharing_reference_week_footer">Composition study · unavailable pages stay blank</string>

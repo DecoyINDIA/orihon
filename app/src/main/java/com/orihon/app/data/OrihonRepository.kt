@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
 import org.json.JSONObject
 import java.security.SecureRandom
+import java.time.Instant
 import java.time.LocalDate
 import java.time.MonthDay
 import java.time.ZoneId
@@ -54,7 +55,7 @@ class OrihonRepository(
     installedFoldIds: Set<Int>? = null,
     allowReferenceFixtures: Boolean = false,
 ) {
-    internal val usesReferenceFixtures = BuildConfig.DEBUG && allowReferenceFixtures
+    internal val usesReferenceFixtures = BuildConfig.DEBUG && !BuildConfig.ARTWORK_REVIEW && allowReferenceFixtures
     private val prefs = context.getSharedPreferences("orihon_state_v1", Context.MODE_PRIVATE)
     private val editionContent: Map<Int, FoldContent>
     private val preludeContent: Map<Int, FoldContent>
@@ -70,6 +71,7 @@ class OrihonRepository(
     private val mutableRevision = MutableStateFlow(0L)
     val revision = mutableRevision.asStateFlow()
     private val installationSeed: Long
+    private val installedOn: LocalDate = readInstallationDate()
     private var frameDraft: FrameDraft? = null
 
     init {
@@ -98,7 +100,7 @@ class OrihonRepository(
             }
             val source = item.optString("field_note_source")
             val note = item.optString("field_note").takeIf { source.startsWith("https://") }.orEmpty()
-            FoldContent(fold, note, source, assetPresent && (usesReferenceFixtures || approved),
+            FoldContent(fold, note, source, assetPresent && (usesReferenceFixtures || BuildConfig.ARTWORK_REVIEW || approved),
                 metadata?.optString("art_status") ?: "missing",
                 anchor("clock", SubjectAnchor()), anchor("quiet", SubjectAnchor(y = .42f)),
                 metadata?.optString("designer").orEmpty(), backdropVariants = backdropVariants(metadata),
@@ -121,9 +123,9 @@ class OrihonRepository(
         if (!prefs.contains("shuffle_seed")) commitSafely(prefs.edit().putLong("shuffle_seed", installationSeed))
     }
 
-    fun isPrelude(date: LocalDate = LocalDate.now()): Boolean = !isReference() && PreludeSchedule.contains(date)
+    fun isPrelude(date: LocalDate = LocalDate.now()): Boolean =
+        !isReference() && preludeAvailableIds.isNotEmpty() && PreludeSchedule.contains(date)
     fun displayYear(date: LocalDate = LocalDate.now()): Int = if (isPrelude(date)) PreludeSchedule.YEAR else settings.value.edition
-    fun displayPeriodLabel(date: LocalDate = LocalDate.now()): String = if (isPrelude(date)) "Prelude 2027" else "Edition ${settings.value.edition}"
     fun contentFor(number: Int, date: LocalDate = LocalDate.now()): FoldContent? = contentForEdition(displayYear(date))[number]
     private fun contentForEdition(year: Int): Map<Int, FoldContent> =
         localizedCatalogue.content(if (year == PreludeSchedule.YEAR) PreludeSchedule.YEAR else 2028)
@@ -132,11 +134,8 @@ class OrihonRepository(
     fun referenceDate(): LocalDate? = settings.value.referenceNumber?.takeIf { isReference() }
         ?.let { catalogue.fold(it).dateIn(2028, settings.value.hemisphere) }
 
-    fun effectiveMode(today: LocalDate = LocalDate.now()): RotationMode = when {
-        isPrelude(today) -> RotationMode.ALMANAC
-        today.year > settings.value.edition -> RotationMode.SHUFFLE
-        else -> settings.value.rotation
-    }
+    fun effectiveMode(today: LocalDate = LocalDate.now()): RotationMode =
+        if (isPrelude(today)) RotationMode.ALMANAC else settings.value.rotation
 
     @Synchronized
     fun todayContent(today: LocalDate = LocalDate.now()): FoldContent? {
@@ -241,8 +240,8 @@ class OrihonRepository(
             val year = displayYear(today)
             val fold = contentFor(archiveNumber, today)?.takeIf { it.artAvailable }?.fold ?: return false
             val date = if (year == PreludeSchedule.YEAR) preludeSchedule?.dateOf(archiveNumber)
-                else fold.dateIn(year, settings.value.hemisphere)
-            if (date == null || date.isAfter(today)) return false
+                else fold.dateIn(today.year, settings.value.hemisphere)
+            if (date == null || date < bookStart(today) || date > today) return false
             result = PageSelection(ActivePage(year, archiveNumber, today), archiveNumber,
                 effectiveMode(today), PageStatus.READY)
         } else {
@@ -335,7 +334,7 @@ class OrihonRepository(
     @Synchronized
     fun recordOpened(date: LocalDate = LocalDate.now(), number: Int? = todayContent(date)?.fold?.number,
                      mode: RotationMode = effectiveMode(date)) {
-        if (isReference() || number == null || number !in availableForEdition(displayYear(date)) || date.isAfter(LocalDate.now()) || date.year < displayYear(date)) return
+        if (isReference() || number == null || number !in availableForEdition(displayYear(date)) || date.isAfter(LocalDate.now())) return
         val editor = prefs.edit()
         if (appendHistory(editor, date, number, mode, replaceDay = false, editionYear = displayYear(date))) {
             if (commitSafely(editor)) mutableRevision.value++
@@ -347,12 +346,23 @@ class OrihonRepository(
 
     /** Actual local dates -> actual subjects, including Shuffle. Future dates stay inaccessible. */
     fun livedHistory(editionYear: Int = displayYear()): Map<LocalDate, Int> = readHistory(editionYear).filterKeys { !it.isAfter(LocalDate.now()) }
-    fun openedDayCount(year: Int = displayYear()): Int = livedHistory(if (year == PreludeSchedule.YEAR) year else settings.value.edition).keys.count { it.year == year }
+    fun openedDayCount(today: LocalDate): Int =
+        livedHistory(displayYear(today)).keys.count { it in bookStart(today)..today }
+
+    fun bookStart(today: LocalDate): LocalDate = when {
+        isReference() -> LocalDate.of(settings.value.edition, 1, 1)
+        isPrelude(today) -> maxOf(PreludeSchedule.START, installedOn)
+        else -> maxOf(today.withDayOfYear(1), installedOn)
+    }
 
     fun yearBook(today: LocalDate = LocalDate.now()): List<YearBookPage> = if (isPrelude(today)) {
         preludeSchedule?.pages(catalogue, today, openedDates(PreludeSchedule.YEAR)).orEmpty()
-    } else YearBook.pages(catalogue, settings.value.edition,
-        if (isReference()) referenceDate() ?: today else today, settings.value.hemisphere, openedDates(settings.value.edition))
+            .filter { requireNotNull(it.date) >= bookStart(today) }
+    } else {
+        val date = referenceDate() ?: today
+        val opened = openedDates(settings.value.edition) + livedHistory(settings.value.edition).keys
+        YearBook.pages(catalogue, date.year, date, settings.value.hemisphere, opened, bookStart(date))
+    }
 
     fun completeOnboarding() = update { copy(onboarded = true) }
     fun hemisphere(value: Hemisphere) = update { copy(hemisphere = value) }
@@ -434,6 +444,7 @@ class OrihonRepository(
     /** Mutates one editor only, so active/deck/history/archive pin have one durable transaction. */
     private fun appendHistory(editor: SharedPreferences.Editor, date: LocalDate, number: Int, mode: RotationMode,
                               replaceDay: Boolean, editionYear: Int = displayYear(date)): Boolean {
+        if (date < installedOn) return false
         var changed = false
         val history = readHistory(editionYear).toMutableMap()
         if (date !in history || (replaceDay && history[date] != number)) {
@@ -447,7 +458,7 @@ class OrihonRepository(
         val lived = prefs.getStringSet(livedKey, emptySet()).orEmpty()
         if (number.toString() !in lived) { editor.putStringSet(livedKey, lived + number.toString()); changed = true }
         val matchesCalendar = if (editionYear == PreludeSchedule.YEAR) preludeSchedule?.foldOn(date) == number
-            else date.year == editionYear && catalogue.foldOn(date, settings.value.hemisphere).number == number
+            else catalogue.foldOn(date, settings.value.hemisphere).number == number
         if (mode == RotationMode.ALMANAC && matchesCalendar) {
             val key = openedKey(editionYear)
             val dates = prefs.getStringSet(key, emptySet()).orEmpty()
@@ -458,6 +469,20 @@ class OrihonRepository(
 
     private fun openedKey(editionYear: Int): String = if (editionYear == PreludeSchedule.YEAR) "opened_2027_SHARED"
         else "opened_${editionYear}_${settings.value.hemisphere}"
+
+    @Suppress("DEPRECATION")
+    private fun readInstallationDate(): LocalDate {
+        prefs.getString("installed_on", null)?.let { saved ->
+            runCatching { LocalDate.parse(saved) }.getOrNull()?.let { return it }
+        }
+        val today = LocalDate.now()
+        val firstInstall = context.packageManager.getPackageInfo(context.packageName, 0).firstInstallTime
+        val date = if (firstInstall > 0) {
+            minOf(today, Instant.ofEpochMilli(firstInstall).atZone(ZoneId.systemDefault()).toLocalDate())
+        } else today
+        commitSafely(prefs.edit().putString("installed_on", date.toString()))
+        return date
+    }
 
     private fun loadPrelude(): Pair<PreludeSchedule?, Map<Int, FoldContent>> = runCatching {
         val manifest = JSONObject(context.assets.open("prelude-2027/manifest.json").bufferedReader().use { it.readText() })

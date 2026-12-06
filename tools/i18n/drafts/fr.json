@@ -53,14 +53,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_a_year_is_taking_shape_82a2b8",
-      "source": "A year is taking shape.",
-      "translation": "Une année prend forme.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_allow_orihon_notifications_in_your_phone_s_535881",
       "source": "Allow Orihon notifications in your phone’s settings to receive a reminder.",
       "translation": "Autorisez les notifications d’Orihon dans les réglages de votre téléphone pour recevoir un rappel.",
@@ -581,14 +573,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_your_last_downloaded_fold_stays_on_your_4ce968",
-      "source": "Your last downloaded fold stays on your phone until the next pages arrive.",
-      "translation": "Votre dernier pliage téléchargé reste sur votre téléphone jusqu’à l’arrivée des prochaines pages.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_your_year_book_f3f4c6",
       "source": "Your Year Book.",
       "translation": "Votre Livre de l’année.",
@@ -624,22 +608,6 @@
       "key": "ui_fold_identity",
       "source": "%1$s · %2$s",
       "translation": "%1$s · %2$s",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_edition",
-      "source": "Edition %1$d",
-      "translation": "Édition %1$d",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_edition_begins",
-      "source": "Edition %1$d begins on 1 January.",
-      "translation": "L’Édition %1$d commence le 1er janvier.",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -775,14 +743,6 @@
     {
       "key": "ui_preview_artwork",
       "source": "Preview artwork",
-      "translation": null,
-      "status": "missing",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_year_book_waiting",
-      "source": "Your Year Book opens with the first daily fold.",
       "translation": null,
       "status": "missing",
       "native_reviewer": null,
@@ -1160,14 +1120,6 @@
       "key": "sharing_awaiting_update",
       "source": "Awaiting an update",
       "translation": "En attente d’une mise à jour",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "sharing_another_edition",
-      "source": "Another Edition",
-      "translation": "Une autre Édition",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null

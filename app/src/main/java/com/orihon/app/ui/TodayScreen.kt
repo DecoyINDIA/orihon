@@ -58,9 +58,10 @@ fun TodayScreen(
                     val locale = LocalConfiguration.current.locales[0]
                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
                         Eyebrow(localDate.format(DateTimeFormatter.ofPattern("d MMMM", locale)))
-                        Text(if (repository.isPrelude(localDate)) stringResource(R.string.ui_prelude_title)
-                            else stringResource(R.string.ui_edition, settings.edition),
-                            style = MaterialTheme.typography.bodySmall, color = MutedInk)
+                        if (repository.isPrelude(localDate)) {
+                            Text(stringResource(R.string.ui_prelude_title),
+                                style = MaterialTheme.typography.bodySmall, color = MutedInk)
+                        }
                     }
                 }
             }
@@ -101,15 +102,9 @@ fun TodayScreen(
                         }
                     }
                 } else {
-                    val upcoming = now.year < settings.edition && !repository.isPrelude(localDate)
-                    Column(Modifier.widthIn(max = 520.dp).fillMaxWidth().padding(horizontal = 24.dp, vertical = 28.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text(stringResource(if (upcoming) R.string.ui_a_year_is_taking_shape_82a2b8 else R.string.ui_a_new_page_is_waiting_in_an_d2e714),
-                            style = MaterialTheme.typography.headlineMedium)
-                        Text(if (upcoming) stringResource(R.string.ui_edition_begins, settings.edition)
-                            else stringResource(R.string.ui_your_last_downloaded_fold_stays_on_your_4ce968),
-                            style = MaterialTheme.typography.bodyMedium)
-                    }
+                    Text(stringResource(R.string.ui_a_new_page_is_waiting_in_an_d2e714),
+                        modifier = Modifier.widthIn(max = 520.dp).fillMaxWidth().padding(horizontal = 24.dp, vertical = 28.dp),
+                        style = MaterialTheme.typography.headlineMedium)
                 }
             }
             if (entry != null) item {

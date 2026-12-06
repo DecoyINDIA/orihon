@@ -13,6 +13,7 @@ import com.orihon.core.ClockLayout
 import com.orihon.core.ClockSettings
 import com.orihon.core.Hemisphere
 import com.orihon.core.RotationMode
+import java.time.LocalDate
 import java.time.ZonedDateTime
 import java.util.UUID
 import org.junit.After
@@ -172,6 +173,20 @@ class RepositoryTransactionTest {
         val scene = recreated.wallpaperScene(second, WallpaperSurface.HOME)
         assertTrue(scene.foldNo in recreated.availableIds)
         assertEquals(ClockFace.DOTO, scene.clock.face)
+    }
+
+    @Test fun midyearBookResumesFromInstallDateWithHistory() {
+        val installed = LocalDate.of(2026, 2, 4)
+        assertTrue(prefs.edit().putString("installed_on", installed.toString()).commit())
+        val app = OrihonRepository(context, allowReferenceFixtures = true)
+        app.reference(null)
+        app.hemisphere(Hemisphere.NORTH)
+        app.recordOpened(installed.minusDays(1), 1, RotationMode.SHUFFLE)
+        app.recordOpened(installed)
+        val reopened = OrihonRepository(context, allowReferenceFixtures = true)
+        assertEquals(mapOf(installed to 35), reopened.livedHistory())
+        assertEquals(installed, reopened.yearBook(installed.plusDays(1)).first().date)
+        assertEquals(1, reopened.openedDayCount(installed.plusDays(1)))
     }
 
     @Test fun defaultLayoutIsInlineAndAnExplicitStackedChoiceSurvivesRecreation() {

@@ -9,6 +9,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.orihon.app.R
 import com.orihon.app.data.OrihonRepository
+import com.orihon.core.Hemisphere
 import java.time.ZonedDateTime
 import java.util.UUID
 import org.junit.Rule
@@ -19,29 +20,29 @@ import org.junit.runner.RunWith
 class YearBookTest {
     @get:Rule val compose = createComposeRule()
 
-    @Test fun onlyTheCurrentDailyFoldShowsArt() {
+    @Test fun opensMidyearAndOnlyTheCurrentDailyFoldShowsArt() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val prefsName = "year_book_ui_${UUID.randomUUID()}"
         val isolated = object : ContextWrapper(context) {
             override fun getSharedPreferences(name: String, mode: Int) = context.getSharedPreferences(prefsName, mode)
         }
-        val repository = OrihonRepository(isolated, installedFoldIds = setOf(1, 35), allowReferenceFixtures = true)
-        val date = mutableStateOf(ZonedDateTime.parse("2026-12-05T10:00:00+05:30"))
-        val waiting = context.getString(R.string.ui_year_book_waiting)
-        val crane = repository.catalogue.fold(1).name
+        val date = mutableStateOf(ZonedDateTime.parse("2026-02-04T10:00:00+05:30"))
+        check(context.getSharedPreferences(prefsName, Context.MODE_PRIVATE).edit()
+            .putString("installed_on", date.value.toLocalDate().toString()).commit())
+        val repository = OrihonRepository(isolated, installedFoldIds = setOf(35), allowReferenceFixtures = true)
+        repository.hemisphere(Hemisphere.NORTH)
+        val fold = repository.catalogue.fold(35).name
 
         try {
             compose.setContent { OrihonTheme { YearBookScreen(repository, date.value, {}, {}) } }
-            compose.onNodeWithText(waiting).assertIsDisplayed()
-
-            compose.runOnIdle { date.value = ZonedDateTime.parse("2028-01-01T10:00:00+05:30") }
-            compose.onNodeWithContentDescription(crane, substring = true).assertIsDisplayed()
-            compose.onNode(hasText("01")).assertHasNoClickAction()
+            compose.onNodeWithContentDescription(fold, substring = true).assertIsDisplayed()
+            compose.onNodeWithText("03").assertDoesNotExist()
+            compose.onNode(hasText("04")).assertHasNoClickAction()
 
             compose.runOnIdle { date.value = date.value.plusDays(1) }
             compose.onNodeWithText(context.getString(R.string.ui_a_missed_page_c6bb6c)).assertIsDisplayed()
-            compose.onNodeWithContentDescription(crane, substring = true).assertDoesNotExist()
-            compose.onNode(hasText("01")).assertHasNoClickAction()
+            compose.onNodeWithContentDescription(fold, substring = true).assertDoesNotExist()
+            compose.onNode(hasText("04")).assertHasNoClickAction()
             compose.onAllNodesWithText(context.getString(R.string.ui_unopened_971826)).onFirst().assertIsDisplayed()
         } finally {
             context.deleteSharedPreferences(prefsName)

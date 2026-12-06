@@ -7,7 +7,6 @@
     <string name="ui_a_missed_page_c6bb6c" formatted="false">A missed page</string>
     <string name="ui_a_new_page_is_waiting_in_an_d2e714" formatted="false">A new page is waiting in an update.</string>
     <string name="ui_a_year_folded_686d24" formatted="false">A year, folded.</string>
-    <string name="ui_a_year_is_taking_shape_82a2b8" formatted="false">A year is taking shape.</string>
     <string name="ui_allow_orihon_notifications_in_your_phone_s_535881" formatted="false">Allow Orihon notifications in your phone’s settings to receive a reminder.</string>
     <string name="ui_almanac_63556c" formatted="false">Almanac</string>
     <string name="ui_auto_028624" formatted="false">Auto</string>
@@ -76,14 +75,11 @@
     <string name="ui_where_the_clock_lives_8723bf" formatted="false">Where the clock lives.</string>
     <string name="ui_year_book_806c08" formatted="false">Year Book</string>
     <string name="ui_your_almanac_fcd8c3" formatted="false">Your almanac</string>
-    <string name="ui_your_last_downloaded_fold_stays_on_your_4ce968" formatted="false">Your last downloaded fold stays on your phone until the next pages arrive.</string>
     <string name="ui_your_year_book_f3f4c6" formatted="false">Your Year Book.</string>
     <string name="ui_size_percent">Size · %1$d%%</string>
     <string name="ui_vertical_percent">Vertical position · %1$d%%</string>
     <string name="ui_fit_clock_to_artwork">Fit clock to artwork</string>
     <string name="ui_fold_identity">%1$s · %2$s</string>
-    <string name="ui_edition">Edition %1$d</string>
-    <string name="ui_edition_begins">Edition %1$d begins on 1 January.</string>
     <string name="ui_family_bird">Bird</string>
     <string name="ui_family_animal">Animal</string>
     <string name="ui_family_insect">Insect</string>
@@ -106,7 +102,6 @@
     <string name="ui_subject_zoom">Subject zoom %1$d%%</string>
     <string name="ui_reset_framing">Reset framing</string>
     <string name="ui_preview_artwork">Preview artwork</string>
-    <string name="ui_year_book_waiting">Your Year Book opens with the first daily fold.</string>
     <string name="ui_year_book_page_opened">Opened</string>
     <string name="ui_wallpaper_clock">Wallpaper clock</string>
     <string name="ui_sample_artwork">Sample artwork</string>

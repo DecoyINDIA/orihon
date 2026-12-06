@@ -22,7 +22,7 @@ app update, Orihon keeps the last available page and tells you an update is
 needed. Core wallpaper use stays offline once the required content is installed.
 
 The planned Prelude runs from 1–31 December 2027 with the same 31 introductory pages
-for both hemispheres. Seasonal hemisphere mapping starts on 1 January 2028.
+for both hemispheres when installed. The regular almanac uses your seasonal calendar.
 
 ## Reinstall Orihon
 
@@ -34,9 +34,9 @@ your bundled wallpaper features offline. [Google Play reinstall help](https://su
 
 ## Year Book, Shuffle and deletion
 
-The Year Book opens with the first daily fold. It records the dates you opened,
-and the current day's tile can show artwork. Shuffle remembers lived folds locally
-and starts a fresh order at the next calendar year.
+Your Year Book starts on the day you installed Orihon. It records the dates you
+opened, and the current day's tile can show artwork. A new book opens in January.
+Shuffle remembers lived folds locally and starts a fresh order each calendar year.
 
 Orihon selects your seasonal calendar from your phone's time zone on first use
 and retains that selection when you travel or update the app.

@@ -86,7 +86,17 @@ along with a new clock sweep over the approved images and final framing.
 
 ## Assemble the private artwork review APK
 
-The APK and its controls were retired. The private review findings above
-apply to the pack assembled for that review. Use the [cutout workflow](CONTENT.md#study-cutout-contract)
-and candidate clock validation to check further artwork. Install approved
-packs for [device acceptance](DEVICE_TESTS.md).
+Use the complete light cutout pack. The locally audited pack is under
+`build/artwork-audit/assembly-check` and contains the replacement Leap Fold.
+The [cutout workflow](CONTENT.md#study-cutout-contract) describes the source
+and staging process.
+
+```sh
+./gradlew :app:assembleDebug -Porihon.artworkReviewDir=build/artwork-audit/assembly-check
+```
+
+The build requires all 366 light subjects, plates and metadata. It writes
+`app/build/outputs/apk/debug/app-debug.apk` with the `-artwork-review`
+version suffix. Today, the Year Book, Settings and wallpaper use the daily
+calendar. The APK is for private review of candidate artwork.
+Use approved packs for [device acceptance](DEVICE_TESTS.md).

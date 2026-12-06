@@ -25,18 +25,6 @@
   },
   {
     "type": "string",
-    "name": "ui_edition",
-    "text": "Edition %1$d",
-    "translatable": true
-  },
-  {
-    "type": "string",
-    "name": "ui_edition_begins",
-    "text": "Edition %1$d begins on 1 January.",
-    "translatable": true
-  },
-  {
-    "type": "string",
     "name": "ui_family_bird",
     "text": "Bird",
     "translatable": true
@@ -134,12 +122,6 @@
     "name": "ui_preview_artwork",
     "translatable": true,
     "text": "Preview artwork"
-  },
-  {
-    "type": "string",
-    "name": "ui_year_book_waiting",
-    "translatable": true,
-    "text": "Your Year Book opens with the first daily fold."
   },
   {
     "type": "string",
