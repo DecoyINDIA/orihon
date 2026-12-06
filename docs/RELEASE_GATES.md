@@ -23,7 +23,9 @@ phone and OEM acceptance matrix before closing the device gate.
 Ink text measures 12.47:1 on Rice Paper and 9.63:1 on Lilac Mist. Secondary
 text measures 6.17:1 and 4.77:1 on the same base colours. These token pairs
 exceed the 4.5:1 normal text threshold. Launcher masks, TalkBack and the
-physical-device accessibility matrix still need review.
+physical-device accessibility matrix still need review. The
+[production interface verification](VERIFICATION.md#6-december-2026-production-interface)
+records the Android 16 tests and large-text captures.
 
 On 6 December 2026, `:app:bundleRelease --continue` stopped at content and
 locale validation. The 90-day horizon from 1 January 2028 requires 178 distinct

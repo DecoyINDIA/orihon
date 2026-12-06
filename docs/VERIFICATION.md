@@ -11,6 +11,14 @@ Production release remains blocked by the
   `f09c6280232a520468e1f2a7ff24505d05afc2905a45e35ddb7d8a1449e3c968`.
   The normal app follows the calendar and shows the waiting state before the
   first daily fold. Instrumentation explicitly opts into its reference assets.
+- All 21 instrumentation tests passed on Android 16 using the same source with
+  an isolated application ID to preserve existing test installs. The main run
+  recorded 19 passes before an emulator timeout. The focused run passed both
+  remaining tests for large-text welcome and daily Year Book artwork.
+- Inspected Today and combined Settings on the emulator. The combined screen
+  also rendered at 375 dp portrait and 760 dp landscape with 200% font size and
+  system animations disabled. The captures use the real prelaunch calendar and
+  are retained locally under `build/product-ui`.
 - A production bundle attempt stopped at the content and localization gates.
   The candidate and reference assets supply no production evidence.
 
