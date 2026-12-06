@@ -28,6 +28,28 @@ check its manifest, assets and SHA-256. Use `Orihon-{version}-android-universal-
 on the matching GitHub release tag. Xolver discovers the asset in `DecoyINDIA/orihon`.
 The website workflow is separate from Gradle's Google Play `release` build.
 
+## Version 0.1.1 evidence
+
+The renderer now uses the authored fold and study plate colours. Rice Paper
+is the light fallback, and the wallpaper uses neutral grain and shadows.
+On an offline Android 16 emulator, updating 0.1.0 in place preserved the
+installation date, the Year Book entry and the existing Home live wallpaper
+assignment. The same December 6 fold, Torch Ginger, showed red petals and
+green leaves on Home, Today, Settings, in the Year Book thumbnail and in the
+weekly share chooser preview. Before and after captures are retained locally
+in `build/artwork-colour-check/`.
+
+The 24 app JVM tests and 59 core JVM tests passed. The app tests include
+native graphics checks for two distinct subject colours, the original study
+plate colours under neutral grain, and 4,320 reference clock frames. Android
+lint completed with zero errors. All 1,098 candidate art files matched the
+0.1.0 APK and the staged pack by SHA-256. `apksigner` verified the v2 signature
+against the original website certificate. The APK retains all four ABIs and
+the API 26 minimum.
+
+- APK size: 319,073,395 bytes
+- APK SHA-256: `0f4436ab4319922cdbc886ae3d15bf34ef143428569ceac3cf3c2582e7671af5`
+
 ## Version 0.1.0 evidence
 
 The website build completed on 6 December 2026 with JDK 17. `apksigner`

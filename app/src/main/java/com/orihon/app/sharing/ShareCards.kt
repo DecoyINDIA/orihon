@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.ColorMatrixColorFilter
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -156,7 +155,7 @@ class ShareCards(context: Context) {
                             clock = noClock(), clockAnchor = SubjectAnchor(.5f, .015f, .65f), name = "", fieldNote = "",
                         )
                         val art = renderer.renderBitmap(cellWidth, 204, scene, now)
-                        try { canvas.drawBitmap(art, x, y + 33f, Paint(Paint.FILTER_BITMAP_FLAG).apply { colorFilter = ColorMatrixColorFilter(WallpaperRenderer.PAPER_MATRIX) }) } finally { art.recycle() }
+                        try { canvas.drawBitmap(art, x, y + 33f, null) } finally { art.recycle() }
                         block(canvas, context.getString(R.string.sharing_fold_identity, entry.fold.id, entry.displayName), x + 6f, y + 241f, cellWidth - 12, 62,
                             sans, 23f, 18f, colour.ink, Layout.Alignment.ALIGN_CENTER)
                     } else {

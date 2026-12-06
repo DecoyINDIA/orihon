@@ -49,14 +49,14 @@ The owner subsequently requested the original clock colours and a more visible
 Rice Paper texture; both were restored in the follow-up build. The owner later
 changed the Rice Paper base from `#F5F2E9` to `#F0EAD6`.
 
-- Existing paper surfaces, creases, controls, wallpaper rendering and thumbnails
-  use Rice Paper and Lilac Mist. The renderer maps existing artwork at draw time,
-  retaining its shapes, masks and source files. This is a review treatment, not
-  approval of any candidate artwork.
+- Rice Paper and Lilac Mist define the app surfaces and controls. Wallpaper,
+  previews, thumbnails and shares use the original cutout and study plate
+  colours. The wallpaper uses neutral grain and shadows, with Rice Paper as
+  the light fallback when a study plate is unavailable.
 - The supplied unicorn image is used for the launcher, welcome and shared-card
   branding; a derived monochrome mask is used where Android requires one.
-- The requested pair does not meet text contrast requirements. Production
-  accessibility acceptance and physical-device review remain open.
+- The production interface uses ink for text on both paper colours. Physical-device
+  accessibility acceptance remains open.
 
 ## Year Book and Settings review
 

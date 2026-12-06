@@ -12,6 +12,12 @@ with a separate application ID and local signing key. The publisher requested
 direct posting without a preview stage or new device testing. The website APK
 does not satisfy the production or Play release gates below.
 
+The [0.1.1 artwork colour check](WEBSITE_DOWNLOAD.md#version-011-evidence)
+verified the signed in-place update on Android 16. Torch Ginger shows its
+authored red and green on Home, Today, the Settings preview, the Year Book
+thumbnail and the weekly share preview. Artwork approval and physical-device
+acceptance remain open.
+
 The Year Book starts on the local installation date. The private artwork APK
 packages the 366 candidate folds and follows the same daily schedule on Today,
 Year Book, Settings and wallpaper. Reference scenes are available to

@@ -11,9 +11,11 @@ Version 1.5 · 6 Dec 2026 (production interface; original reviews in REVIEW_LOG.
 The owner requested a Rice Paper (`#F0EAD6`, updated from `#F5F2E9`) and Lilac Mist (`#D9C9E8`)
 interface and supplied the unicorn logo. This overrides the earlier UI colour
 and mark specifications for this review. Preserve the existing layouts and
-fold geometry. The supplied logo retains its own photographed paper shading;
-wallpaper and thumbnail colours are mapped to the new paper palette at render
-time without altering source art or its approval status.
+fold geometry. The supplied logo retains its own photographed paper shading.
+Lilac Mist is a UI accent. Folds and study backdrops retain their authored
+colours in wallpapers, previews, thumbnails and shares. Wallpaper grain and
+shadows are neutral, and Rice Paper is the light fallback when no study plate
+is available.
 
 The original clock colours and visible Rice Paper texture carry into the
 production interface. Lilac Mist marks selected icons and controls against

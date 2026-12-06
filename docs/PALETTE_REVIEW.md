@@ -1,5 +1,8 @@
 # Rice Paper and Lilac Mist review
 
+This is the historical palette review. Version 0.1.1 removed the artwork
+recolouring described below. [Current artwork rendering](IMPLEMENTATION.md#rice-paper-and-lilac-mist-review)
+
 The owner subsequently changed the Rice Paper base from `#F5F2E9` to
 `#F0EAD6`. Earlier captures and artwork exports document the prior base. The updated
 [Today capture](evidence/palette-review/rice-f0ead6.png) comes from the stock

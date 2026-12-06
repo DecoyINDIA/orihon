@@ -75,8 +75,8 @@ android {
         applicationId = "com.orihon.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
         buildConfigField("String", "PAPER_VARIANT", "\"light\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "ART_KEY", "\"${artKey.orEmpty()}\"")

@@ -235,10 +235,15 @@ class WallpaperRendererTest {
     }
 
     @Test fun behindSubjectMasksClockAndTwelveHourWallpaperHasNoPeriodLabel() {
+        val red = Color.rgb(168, 67, 47)
+        val green = Color.rgb(78, 124, 107)
         val bytes = ByteArrayOutputStream().use { output ->
             val subject = Bitmap.createBitmap(100, 40, Bitmap.Config.ARGB_8888)
             try {
-                subject.eraseColor(Color.WHITE)
+                Canvas(subject).apply {
+                    drawColor(red)
+                    drawRect(50f, 0f, 100f, 40f, android.graphics.Paint().apply { color = green })
+                }
                 subject.compress(Bitmap.CompressFormat.PNG, 100, output)
                 output.toByteArray()
             } finally { subject.recycle() }
@@ -259,8 +264,11 @@ class WallpaperRendererTest {
                 val overlap = requireNotNull(renderer.lastDepthSolution)
                 assertTrue(overlap.maxOcclusion > clock.occlusionBudget)
                 val front = draw(clock.copy(depth = ClockDepth.IN_FRONT))
-                for (y in 320 until 464) for (x in 0 until 360) assertEquals(WallpaperRenderer.KOZO, behind.getPixel(x, y))
-                assertTrue((320 until 464).any { y -> (0 until 360).any { x -> front.getPixel(x, y) != WallpaperRenderer.KOZO } })
+                for (y in 320 until 464) {
+                    for (x in 0 until 178) assertEquals(red, behind.getPixel(x, y))
+                    for (x in 182 until 360) assertEquals(green, behind.getPixel(x, y))
+                }
+                assertTrue((320 until 464).any { y -> (0 until 360).any { x -> front.getPixel(x, y) == WallpaperRenderer.INK } })
                 assertTrue(behind.sameAs(draw(clock, hoursLater = 12)))
                 draw(clock.copy(fitBehind = true))
                 val fitted = requireNotNull(renderer.lastDepthSolution)
