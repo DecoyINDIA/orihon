@@ -2,7 +2,7 @@
 
 **A year, folded.**
 
-Orihon is the standalone light-paper Android almanac, with a live clock behind the paper. The app uses Kozo and Ink.
+Orihon is the standalone light-paper Android almanac, with a live clock behind the paper. The current review uses Rice Paper and Lilac Mist.
 Kotlin · Jetpack Compose · offline core · no account · no advertising.
 
 ## Current build
@@ -19,6 +19,7 @@ field notes have recorded primary sources. Each of
 seven additional language ledgers has 179 drafts, six missing translations
 and zero native approvals. The preview packages English only.
 
+- [Rice Paper and Lilac Mist review](docs/PALETTE_REVIEW.md)
 - [Verification and evidence](docs/VERIFICATION.md)
 - [Preview screen renders](docs/SCREENSHOTS.md)
 - [Pre-split candidate contact sheet](content/cutout-review/paired-sample.jpg) and [fold-by-fold triage](docs/evidence/cutout-triage.md)

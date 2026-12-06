@@ -1,0 +1,106 @@
+# Rice Paper and Lilac Mist review
+
+This record describes the identity and palette update implemented in commit
+`0bb4777` on 6 December 2026. The owner requested that the existing interface
+and origami geometry be preserved, with an intended 90% Rice Paper and 10%
+Lilac Mist composition, a subtle washi texture, and the supplied unicorn image
+used as the logo. When asked about legibility, the owner explicitly chose the
+two specified colours for text and controls as well.
+
+This is an engineering review treatment. The 90/10 visual balance has not been
+measured across screens or the artwork collection. Shading, antialiasing,
+translucency and the supplied image produce intermediate pixel colours; the
+supplied image itself retains its original photographic shading. No new fold
+art was generated or approved by this change.
+
+## Palette and surfaces
+
+| Role | Colour | Implementation |
+| --- | --- | --- |
+| Rice Paper | `#F5F2E9` | Principal light surface and wallpaper fallback. |
+| Lilac Mist | `#D9C9E8` | Accent, control and text colour; also the other endpoint of the artwork treatment. |
+| Texture | Rice Paper and Lilac Mist | Compose paper surfaces use a deterministic, low-opacity 64 × 64 repeated fibre tile. Study plates use the existing shared grain asset before colour mapping. |
+
+The existing [theme](../app/src/main/java/com/orihon/app/ui/Theme.kt) retains
+legacy token names, but their values now point to the review colours. The
+[paper components](../app/src/main/java/com/orihon/app/ui/Paper.kt) retain the
+existing edges, shadows and folded corners. Fraunces and Instrument Sans, page
+layouts and the existing navigation geometry remain in place. The old numeral
+colour picker was removed because its two previous options no longer produce
+separate visible colours. Saved colour values are still read; existing `AUTO`
+and `SHU` values both render in Lilac Mist.
+
+The palette is intentionally low contrast. The two specified endpoints have
+a WCAG relative-luminance contrast ratio of approximately **1.39:1**, below
+4.5:1 for normal text and 3:1 for large text. Translucent content and colour
+mapping can reduce contrast further. This is not an accessibility pass; see the
+[release gates](RELEASE_GATES.md).
+
+## Artwork rendering
+
+[WallpaperRenderer](../app/src/main/java/com/orihon/app/platform/WallpaperRenderer.kt)
+uses a colour matrix when drawing the cached plate and subject layers. It maps
+source luminance toward the two palette endpoints while preserving alpha, the
+source silhouette and placement. The same renderer supplies the wallpaper,
+app preview and static export. The [thumbnail](../app/src/main/java/com/orihon/app/ui/Components.kt)
+and weekly [share card](../app/src/main/java/com/orihon/app/sharing/ShareCards.kt)
+use the same matrix. Source cutouts, plates, metadata and masks are not
+rewritten, and calendar, Shuffle and entitlement rules are unchanged.
+
+The `PAPER_MATRIX` is a runtime display treatment, not a new source-art
+collection. Existing backdrop-analysis metadata and prior clock contrast reports
+were calculated under the former palette and do not establish legibility under
+this treatment. Existing candidate artwork and provenance remain subject to
+their original approval and rights gates. Check subject recognition, folds,
+shadows and clock overlap on actual screens before accepting the treatment.
+
+## Logo and exports
+
+The uploaded image was converted to the bundled 512 × 512
+[`orihon_logo.png`](../app/src/main/res/drawable-nodpi/orihon_logo.png), with
+near-black outer pixels replaced by Rice Paper. Its SHA-256 is
+`0277eb55110d5c8056b583360da8d30aa3333b479807df54a49e635b319c72cb`.
+The image is used in the welcome screen, shared-card header and adaptive launcher
+foreground. A derived alpha image supplies the Android monochrome launcher layer
+and notification small icon. Android launchers choose their own masks and may
+display the monochrome derivative differently; those outputs need device review.
+
+The current Play listing package contains an updated
+[512 × 512 icon](../release/google-play/en-IN/icon.png) and
+[1024 × 500 feature graphic](../release/google-play/en-IN/feature-graphic.png).
+The feature graphic was visually inspected locally. The older screenshots,
+reference artwork, brand source files and previously recorded evidence are
+historical material, not updated production captures. Logo rights and final
+store acceptance remain open.
+
+## Verification and limits
+
+- `:app:assembleDebug` succeeded using JDK 17. The stock debug APK uses the
+  three reference compositions, not the full artwork review pack.
+- `:app:testDebugUnitTest` passed 23 tests; `:core:test` passed 59 tests.
+  Renderer assertions were updated for the new palette while retaining the
+  cropping, caching and clock-overlap checks. These are automated checks,
+  not visual approval of the full collection.
+- The first Gradle attempt used Java 21 and failed on the project's Java/Kotlin
+  target mismatch; rerunning with JDK 17 succeeded.
+- The stock APK installed on an emulator, but the Android system process became
+  unresponsive during the attempted screen capture. No app-screen visual
+  acceptance, real-device review or new instrumentation result was obtained.
+- The locally built `app/build/outputs/apk/debug/app-debug.apk` had SHA-256
+  `3cd30f616d445720fdf9f006485d7894d7f05f1d26322b238f753c775fa2512b`
+  at this check. Build artifacts are local and can be replaced by later builds.
+
+## Remaining review
+
+1. Resolve the text and control contrast gate with the owner before production;
+   test any approved treatment for accessibility rather than assuming it passes.
+2. Review Welcome, Today, Year Book, Clock, Settings, share cards, Home and Lock
+   wallpaper, and the system picker on physical devices. Include large text,
+   screen readers, launcher icon masks and the monochrome notification icon.
+3. Inspect representative folds and the full intended collection for recognition,
+   shading, grain and the intended colour balance. Repeat clock legibility and
+   overlap checks against the actual approved assets and final palette.
+4. Review the uploaded logo's rights and the store exports; replace historical
+   screenshots with honest captures of an approved build before submission.
+5. Close the independent art, provenance, localization, device, performance,
+   commercial and publisher gates listed in [Release gates](RELEASE_GATES.md).

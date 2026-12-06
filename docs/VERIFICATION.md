@@ -3,6 +3,17 @@
 Production release remains blocked by the
 [content, review and external acceptance requirements](RELEASE_GATES.md).
 
+## 6 December 2026 palette and logo review
+
+At commit `0bb4777`, the stock debug APK assembled with JDK 17; 23 app and
+59 core JVM tests passed. The first attempt using JDK 21 failed on mismatched
+Java and Kotlin targets. The supplied-logo store feature graphic was inspected
+locally. An emulator installation succeeded, but its Android system process
+became unresponsive before an app-screen review could be completed. No new
+physical-device result or instrumentation pass is claimed. Exact scope,
+artifact checksum and the unresolved 1.39:1 contrast are recorded in the
+[palette review](PALETTE_REVIEW.md#verification-and-limits).
+
 ## 5 December 2026 current wallpaper and Settings APK
 
 `build/device-testing/orihon-0.1.0-artwork-review-5.apk` is `com.orihon.app.debug`

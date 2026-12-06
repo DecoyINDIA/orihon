@@ -7,6 +7,8 @@ requirements remain open.
 
 ## Rice Paper and Lilac Mist review
 
+[Scope, asset mapping, verification and open review work](PALETTE_REVIEW.md).
+
 - Existing paper surfaces, creases, controls, wallpaper rendering and thumbnails
   use Rice Paper and Lilac Mist. The renderer maps existing artwork at draw time,
   retaining its shapes, masks and source files. This is a review treatment, not

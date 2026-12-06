@@ -142,6 +142,11 @@ Every schema-version 1 study cutout has the following files.
   `release_approved: false`. Leave approval empty and generator terms,
   designer and rights pending wherever evidence is missing.
 
+The cutout metadata and contrast measurements described above use the original
+palette and remain historical source-art records. The current runtime applies
+the [Rice Paper and Lilac Mist review treatment](PALETTE_REVIEW.md#artwork-rendering);
+the earlier contrast measurements do not verify the new rendered result.
+
 The renderer cover-fits the selected plate and adds one shared grain texture.
 Without a plate it uses flat kozo or sumi. The selected subject's alpha drives
 the runtime shadow and clock depth. Existing reference and Blender folds retain

@@ -1,6 +1,6 @@
 # Orihon redesign notes
 
-Audit base `99619d5`. This is the light app, `com.orihon.app`. Jetpack Compose and Material 3, compile SDK 37.1, target 36, minimum 26. One activity owns four saved tabs and modal state. Android owns wallpaper, share, notification permission and reminder-time dialogs.
+Historical redesign record for audit base `99619d5`. Its palette and launcher descriptions predate the [Rice Paper and Lilac Mist review](docs/PALETTE_REVIEW.md). This is the light app, `com.orihon.app`. Jetpack Compose and Material 3, compile SDK 37.1, target 36, minimum 26. One activity owns four saved tabs and modal state. Android owns wallpaper, share, notification permission and reminder-time dialogs.
 
 | Route | Before |
 | --- | --- |
