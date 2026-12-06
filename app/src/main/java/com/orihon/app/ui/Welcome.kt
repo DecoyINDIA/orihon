@@ -1,6 +1,5 @@
 package com.orihon.app.ui
 
-import com.orihon.app.BuildConfig
 import com.orihon.app.R
 
 import androidx.compose.foundation.Image
@@ -45,10 +44,6 @@ fun Welcome(repository: OrihonRepository, now: ZonedDateTime, onStart: () -> Uni
                             now, Modifier.fillMaxWidth().height(height), animateLastCrease = true,
                             renderHeight = (720 * height.value / maxWidth.value).toInt().coerceAtLeast(1))
                     }
-                }
-                if (repository.isReference() && !BuildConfig.ARTWORK_REVIEW) {
-                    Text(stringResource(R.string.ui_this_preview_contains_three_composition_studies_final_d51202),
-                        style = MaterialTheme.typography.bodySmall)
                 }
             }
             Column(Modifier.fillMaxWidth().padding(vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

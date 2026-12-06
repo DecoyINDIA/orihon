@@ -53,14 +53,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_a_page_to_come_984dad",
-      "source": "A page to come",
-      "translation": "Una página por venir",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_a_year_folded_686d24",
       "source": "A year, folded.",
       "translation": "Un año, plegado.",
@@ -125,18 +117,18 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_automatic_d461a4",
-      "source": "Automatic",
-      "translation": "Automático",
+      "key": "ui_awaiting_29_february_c6ac33",
+      "source": "Awaiting 29 February",
+      "translation": "A la espera del 29 de febrero",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
     },
     {
-      "key": "ui_awaiting_29_february_c6ac33",
-      "source": "Awaiting 29 February",
-      "translation": "A la espera del 29 de febrero",
-      "status": "draft",
+      "key": "ui_barlow_condensed_dd339e",
+      "source": "Barlow Condensed",
+      "translation": null,
+      "status": "missing",
       "native_reviewer": null,
       "reviewed_on": null
     },
@@ -189,30 +181,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_composition_studies_0dea44",
-      "source": "Composition studies",
-      "translation": "Estudios de composición",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_composition_study_not_final_artwork_c9a42a",
-      "source": "COMPOSITION STUDY · NOT FINAL ARTWORK",
-      "translation": "ESTUDIO DE COMPOSICIÓN · ILUSTRACIÓN NO DEFINITIVA",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_continue_31fbef",
-      "source": "Continue",
-      "translation": "Continuar",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_couldn_t_open_wallpaper_settings_on_this_173df4",
       "source": "Couldn't open wallpaper settings on this phone.",
       "translation": "No se pudieron abrir los ajustes del fondo de pantalla en este teléfono.",
@@ -245,10 +213,10 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_crane_cf5445",
-      "source": "Crane",
-      "translation": "Grulla",
-      "status": "draft",
+      "key": "ui_d_mmmm_3df3b4",
+      "source": "d MMMM",
+      "translation": null,
+      "status": "missing",
       "native_reviewer": null,
       "reviewed_on": null
     },
@@ -269,10 +237,26 @@
       "reviewed_on": null
     },
     {
+      "key": "ui_deprecation_c668df",
+      "source": "DEPRECATION",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
       "key": "ui_depth_f1dbc3",
       "source": "Depth",
       "translation": "Profundidad",
       "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_doto_7e5379",
+      "source": "Doto",
+      "translation": null,
+      "status": "missing",
       "native_reviewer": null,
       "reviewed_on": null
     },
@@ -317,41 +301,9 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_fold_label_d3e3e2",
-      "source": "Fold label",
-      "translation": "Etiqueta de la figura",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_help_and_support_3e3825",
       "source": "Help and support",
       "translation": "Ayuda y asistencia",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_hemisphere_b787dd",
-      "source": "Hemisphere",
-      "translation": "Hemisferio",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_hide_ac20a5",
-      "source": "Hide",
-      "translation": "Ocultar",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_home_screen_labels_stay_clear_of_your_1ee05a",
-      "source": "Home-screen labels stay clear of your dock. Lock-screen paper leaves the system clock room to breathe.",
-      "translation": "Las etiquetas de la pantalla de inicio no invaden la barra de aplicaciones. En la pantalla de bloqueo, el papel deja espacio para el reloj del sistema.",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -361,6 +313,14 @@
       "source": "Home screen · live depth clock",
       "translation": "Pantalla de inicio · reloj con profundidad en tiempo real",
       "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_ibm_plex_mono_a286d1",
+      "source": "IBM Plex Mono",
+      "translation": null,
+      "status": "missing",
       "native_reviewer": null,
       "reviewed_on": null
     },
@@ -385,6 +345,14 @@
       "source": "Inline",
       "translation": "En una línea",
       "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_instrument_sans_medium_18e3c6",
+      "source": "Instrument Sans Medium",
+      "translation": null,
+      "status": "missing",
       "native_reviewer": null,
       "reviewed_on": null
     },
@@ -421,30 +389,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_lotus_a1fa80",
-      "source": "Lotus",
-      "translation": "Loto",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_make_room_for_paper_56123f",
-      "source": "Make room for paper.",
-      "translation": "Hazle sitio al papel.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_morpho_18d4f4",
-      "source": "Morpho",
-      "translation": "Morpho",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_new_pages_are_needed_your_last_downloaded_9f541a",
       "source": "New pages are needed. Your last downloaded fold stays on your wallpaper.",
       "translation": "Hacen falta páginas nuevas. La última figura descargada se mantiene como fondo de pantalla.",
@@ -461,22 +405,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_north_43f853",
-      "source": "North",
-      "translation": "Norte",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_northern_hemisphere_f42f97",
-      "source": "Northern hemisphere",
-      "translation": "Hemisferio norte",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_numeral_colour_0b4120",
       "source": "Numeral colour",
       "translation": "Color de las cifras",
@@ -485,25 +413,9 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_one_fold_one_day_685bae",
-      "source": "One fold, one day.",
-      "translation": "Una figura, cada día.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_one_reminder_a_day_at_the_time_04c364",
       "source": "One reminder a day, at the time you choose.",
       "translation": "Un recordatorio al día, a la hora que elijas.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_open_your_year_book_029e25",
-      "source": "Open your Year Book",
-      "translation": "Abrir tu Anuario",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -613,14 +525,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_set_this_fold_as_wallpaper_0023b1",
-      "source": "Set this fold as wallpaper",
-      "translation": "Usar esta figura como fondo de pantalla",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_set_today_s_fold_1490be",
       "source": "Set today's fold",
       "translation": "Establecer la figura de hoy",
@@ -677,14 +581,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_show_0df6f1",
-      "source": "Show",
-      "translation": "Mostrar",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_show_the_date_92b307",
       "source": "Show the date",
       "translation": "Mostrar la fecha",
@@ -717,41 +613,9 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_so_the_flowers_bloom_in_your_season_b6d9f0",
-      "source": "So the flowers bloom in your season.",
-      "translation": "Para que las flores florezcan en tu estación.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_south_0dd2da",
-      "source": "South",
-      "translation": "Sur",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_southern_hemisphere_123ced",
-      "source": "Southern hemisphere",
-      "translation": "Hemisferio sur",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_stacked_c2fed7",
       "source": "Stacked",
       "translation": "En dos líneas",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_suggested_from_your_timezone_orihon_never_requests_2cca95",
-      "source": "Suggested from your timezone. Orihon never requests your location.",
-      "translation": "Sugerido a partir de tu zona horaria. Orihon nunca solicita tu ubicación.",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -789,65 +653,9 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_the_first_pages_b74d1b",
-      "source": "The first pages.",
-      "translation": "Las primeras páginas.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_the_pages_you_lived_with_tomorrow_stays_a0aa63",
-      "source": "The pages you lived with. Tomorrow stays folded.",
-      "translation": "Las páginas que te han acompañado. La de mañana sigue plegada.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_the_same_fold_on_the_same_day_8091d4",
-      "source": "The same fold, on the same day, for your half of the world.",
-      "translation": "La misma figura, el mismo día, para tu mitad del mundo.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_the_time_behind_paper_582ada",
-      "source": "The time, behind paper.",
-      "translation": "La hora, detrás del papel.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_this_edition_has_ended_your_last_fold_93a63d",
       "source": "This Edition has ended. Your last fold stays.",
       "translation": "Esta edición ha terminado. Se mantiene la última figura.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_this_page_is_waiting_for_its_field_16a7eb",
-      "source": "This page is waiting for its field note.",
-      "translation": "Esta página está esperando su nota de campo.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_this_preview_contains_three_composition_studies_final_d51202",
-      "source": "This preview contains three composition studies. Final artwork is still in preparation.",
-      "translation": "Esta vista previa contiene tres estudios de composición. Las ilustraciones definitivas aún están en preparación.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_three_supplied_layout_studies_art_approval_and_4f1ab1",
-      "source": "Three supplied layout studies. Art approval and the full daily collection are still in progress.",
-      "translation": "Tres estudios de diseño incluidos. La aprobación de las ilustraciones y la colección diaria completa siguen en curso.",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -901,14 +709,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_use_today_s_real_date_312223",
-      "source": "Use today's real date",
-      "translation": "Usar la fecha real de hoy",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_vermilion_88f4d8",
       "source": "Vermilion",
       "translation": "Bermellón",
@@ -928,14 +728,6 @@
       "key": "ui_where_the_clock_lives_8723bf",
       "source": "Where the clock lives.",
       "translation": "Dónde vive el reloj.",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_which_half_of_the_world_are_you_4b7bb6",
-      "source": "Which half of the world are you in?",
-      "translation": "¿En qué mitad del mundo estás?",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -1175,6 +967,22 @@
     {
       "key": "ui_skip_unfold",
       "source": "Skip unfolding",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_year_book_waiting",
+      "source": "Your Year Book opens with the first daily fold.",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_year_book_page_opened",
+      "source": "Opened",
       "translation": null,
       "status": "missing",
       "native_reviewer": null,
@@ -1521,22 +1329,6 @@
       "source": "%1$s – %2$s",
       "translation": "%1$s – %2$s",
       "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_year_book_waiting",
-      "source": "Your Year Book opens with the first daily fold.",
-      "translation": null,
-      "status": "missing",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_year_book_page_opened",
-      "source": "Opened",
-      "translation": null,
-      "status": "missing",
       "native_reviewer": null,
       "reviewed_on": null
     }

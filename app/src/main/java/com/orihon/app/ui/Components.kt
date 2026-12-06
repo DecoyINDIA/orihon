@@ -29,7 +29,6 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
@@ -69,15 +68,11 @@ fun PaperPreview(
     renderWidth: Int = 720, renderHeight: Int = 1120, onUnfolded: () -> Unit = {},
 ) {
     val context = LocalContext.current
-    val inspecting = LocalInspectionMode.current
     val minute = if (scene.clock.layout == com.orihon.core.ClockLayout.NONE) 0 else now.toEpochSecond() / 60
-    val inspectionBitmap = if (inspecting) remember(scene, minute, surface, renderWidth, renderHeight) {
-        WallpaperRenderer(context).use { it.renderBitmap(renderWidth, renderHeight, scene, now, surface) }
-    } else null
     val frame by rememberUpdatedState(Triple(scene, minute, surface))
     val time by rememberUpdatedState(now)
     val bitmap by produceState<Bitmap?>(null, context, scene.subjectAssetPath, renderWidth, renderHeight) {
-        if (!inspecting) WallpaperRenderer(context).use { renderer ->
+        WallpaperRenderer(context).use { renderer ->
             snapshotFlow { frame }.collect { (currentScene, _, currentSurface) ->
                 val currentTime = time
                 value = withContext(Dispatchers.Default) {
@@ -89,8 +84,8 @@ fun PaperPreview(
     val description = listOf(scene.name, scene.fieldNote).filter { it.isNotBlank() }.joinToString(". ")
     val semantics = if (accessible) Modifier.semantics { contentDescription = description } else Modifier
     Box(modifier.background(if (scene.dark) Sumi else Kozo).then(semantics)) {
-        (inspectionBitmap ?: bitmap)?.let {
-            key(scene.subjectAssetPath) { UnfoldImage(it, animateLastCrease && !inspecting, onUnfolded) }
+        bitmap?.let {
+            key(scene.subjectAssetPath) { UnfoldImage(it, animateLastCrease, onUnfolded) }
         }
     }
 }
@@ -151,13 +146,9 @@ private val thumbnailDecoder = Dispatchers.IO.limitedParallelism(2)
 @Composable
 fun FoldThumbnail(entry: FoldContent?, modifier: Modifier = Modifier, accessible: Boolean = true) {
     val context = LocalContext.current
-    val inspecting = LocalInspectionMode.current
     val path = entry?.takeIf { it.artAvailable }?.assetPath()
-    val inspectionBitmap = if (inspecting) remember(path) { path?.let {
-        openSubject(context.assets.open(it), BuildConfig.ART_KEY).use { input -> BitmapFactory.decodeStream(input, null, BitmapFactory.Options().apply { inSampleSize = 4 }) }
-    } } else null
     val bitmap by produceState<Bitmap?>(path?.let(thumbnails::get), path) {
-        if (!inspecting) value = path?.let { asset ->
+        value = path?.let { asset ->
             withContext(thumbnailDecoder) {
                 thumbnails[asset] ?: runCatching {
                     openSubject(context.assets.open(asset), BuildConfig.ART_KEY).use { input ->
@@ -170,7 +161,7 @@ fun FoldThumbnail(entry: FoldContent?, modifier: Modifier = Modifier, accessible
     Box(modifier.clearAndSetSemantics {
         if (accessible && entry != null) contentDescription = entry.accessibilityLabel()
     }) {
-        (inspectionBitmap ?: bitmap)?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit,
+        bitmap?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit,
             colorFilter = ColorFilter.colorMatrix(ColorMatrix(WallpaperRenderer.PAPER_MATRIX))) }
     }
 }

@@ -50,12 +50,6 @@ fun SettingsScreen(repository: OrihonRepository, reminders: ReminderScheduler, r
                 }
                 Text(uiResources.getString(R.string.ui_battery_saving_may_delay_reminders_turning_notification_d8e16f), style = MaterialTheme.typography.bodySmall)
             }
-            if (BuildConfig.REFERENCE_CONTENT && !BuildConfig.ARTWORK_REVIEW) SettingSection(uiResources.getString(R.string.ui_composition_studies_0dea44)) {
-                Text(uiResources.getString(R.string.ui_three_supplied_layout_studies_art_approval_and_4f1ab1), style = MaterialTheme.typography.bodySmall)
-                ChoiceRow(listOf(uiResources.getString(R.string.ui_crane_cf5445), uiResources.getString(R.string.ui_morpho_18d4f4), uiResources.getString(R.string.ui_lotus_a1fa80)), listOf(1, 35, 189).indexOf(settings.referenceNumber),
-                    { repository.reference(listOf(1, 35, 189)[it]) })
-                TextButton(onClick = { repository.reference(null) }) { Text(uiResources.getString(R.string.ui_use_today_s_real_date_312223)) }
-            }
             SettingSection(uiResources.getString(R.string.ui_about_4efca0)) {
                 TextButton(onClick = { about = true }) { Text(uiResources.getString(R.string.ui_about_orihon_and_artwork_credits_6816d1)) }
                 TextButton(onClick = { privacy = true }) { Text(uiResources.getString(R.string.ui_privacy_and_local_data_492ba6)) }

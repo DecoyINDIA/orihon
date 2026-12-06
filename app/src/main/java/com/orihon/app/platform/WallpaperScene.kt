@@ -52,5 +52,4 @@ data class WallpaperScene(
 interface WallpaperSceneSource {
     fun sceneForWallpaper(now: ZonedDateTime, surface: WallpaperSurface): WallpaperScene
     fun onWallpaperScenePresented(scene: WallpaperScene) {}
-    fun nextArtwork()
 }

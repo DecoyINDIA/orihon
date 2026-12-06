@@ -24,7 +24,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.orihon.app.BuildConfig
 import com.orihon.app.R
 import com.orihon.app.data.OrihonRepository
 import com.orihon.app.platform.WallpaperScene
@@ -68,11 +67,6 @@ fun TodayScreen(
                         }
                     }
                 }
-            }
-            if (repository.isReference() && !BuildConfig.ARTWORK_REVIEW) item {
-                Text(stringResource(R.string.ui_composition_study_not_final_artwork_c9a42a),
-                    Modifier.fillMaxWidth().paper(Washi, PaperLevel.STOCK).padding(horizontal = 20.dp, vertical = 8.dp),
-                    style = MaterialTheme.typography.bodySmall, color = Kozo)
             }
             val notice = when (status) {
                 PageStatus.SHUFFLE_EXHAUSTED -> R.string.ui_every_downloaded_fold_has_had_its_turn_b1107a
@@ -137,13 +131,6 @@ fun TodayScreen(
                         PaperAction(onShare, Modifier.fillMaxWidth(), enabled = !busy, style = PaperActionStyle.LINK) {
                             PaperIcon(R.drawable.paper_share)
                             Text(stringResource(if (busy) R.string.ui_preparing_your_page_4339de else R.string.ui_share_this_fold_cbce7c))
-                        }
-                    }
-                    if (BuildConfig.ARTWORK_REVIEW) {
-                        Text(stringResource(R.string.artwork_review_hint), Modifier.padding(8.dp), style = MaterialTheme.typography.bodySmall)
-                        PaperAction({ repository.nextArtwork() }, Modifier.fillMaxWidth(), enabled = !busy, style = PaperActionStyle.LEAF) {
-                            PaperIcon(R.drawable.nav_today)
-                            Text(stringResource(R.string.artwork_review_next))
                         }
                     }
                 }

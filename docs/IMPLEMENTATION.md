@@ -5,6 +5,15 @@ Each completed task is validated, committed, and pushed separately. All work is
 traceable to [the canonical handoff](../CODEX_HANDOFF.md). Unverified external
 requirements remain open.
 
+## Artwork verification without review controls
+
+- Today and Year Book follow the daily schedule in the normal app. Earlier
+  debug selections cannot override Today, sharing or the live wallpaper.
+- Android Studio previews, the review-artwork Gradle property, Next wallpaper
+  and the Home double-tap action have been retired. The reference assets
+  remain in the debug APK for instrumentation that explicitly requests them.
+  Candidate clock sweeps still use the separate validation input.
+
 ## Rice Paper and Lilac Mist review
 
 [Scope, asset mapping, emulator captures, verification and open review work](PALETTE_REVIEW.md).
@@ -225,7 +234,7 @@ artifacts and test scope are recorded in [Verification](VERIFICATION.md).
 - Default to home-screen clock depth. Lock depth is unavailable until the OEM
   behavior and system-clock configuration are verified on a real device.
 
-The stock debug build's Settings section is **Composition studies**, with **Crane**,
+The former stock debug build's Settings section was **Composition studies**, with **Crane**,
 **Morpho** and **Lotus** choices. **Use today's real date** returns the app view
 to the calendar. Reference selections use the selected subject's catalogue date
 and leave genuine opened Year Book history untouched.

@@ -36,21 +36,6 @@ fun YearBookScreen(repository: OrihonRepository, now: ZonedDateTime, onWeekly: (
     val today = now.toLocalDate()
     val prelude = repository.isPrelude(today)
     val title = uiResources.getString(R.string.ui_your_year_book_f3f4c6)
-    if (repository.isReference()) {
-        val scene = remember(settings, today, locale) { repository.previewScene(now = now) }
-        val ratio = wallpaperAspect()
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-            PageHeader(title, scene.name)
-            key(scene.subjectAssetPath) {
-                PaperPreview(scene, now,
-                    Modifier.padding(start = 24.dp, end = 24.dp, bottom = 16.dp)
-                        .widthIn(max = 180.dp).fillMaxWidth().aspectRatio(ratio),
-                    surface = WallpaperSurface.HOME, accessible = false,
-                    renderWidth = 540, renderHeight = (540 / ratio).toInt())
-            }
-        }
-        return
-    }
     if (!prelude && today.year < settings.edition) {
         PageHeader(title, uiResources.getString(R.string.ui_year_book_waiting))
         return

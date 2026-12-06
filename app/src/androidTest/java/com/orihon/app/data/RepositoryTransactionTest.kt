@@ -5,7 +5,6 @@ import android.content.ContextWrapper
 import android.content.SharedPreferences
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.orihon.app.BuildConfig
 import com.orihon.app.platform.WallpaperSurface
 import com.orihon.app.platform.SubjectFraming
 import com.orihon.core.ClockDateFormat
@@ -18,7 +17,6 @@ import java.time.ZonedDateTime
 import java.util.UUID
 import org.junit.After
 import org.junit.Assert.*
-import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -32,28 +30,22 @@ class RepositoryTransactionTest {
 
     @Before fun setUp() {
         context = IsolatedContext(InstrumentationRegistry.getInstrumentation().targetContext)
-        repository = OrihonRepository(context)
+        repository = OrihonRepository(context, allowReferenceFixtures = true)
         assertTrue("Debug build must contain the labelled reference crane", 1 in repository.availableIds)
         repository.reference(1)
     }
 
     @After fun tearDown() { context.cleanup() }
 
-    @Test fun artworkReviewCyclesThroughInstalledFoldsAndPersistsThePreview() {
-        assumeTrue(BuildConfig.ARTWORK_REVIEW)
-        val review = OrihonRepository(context, installedFoldIds = setOf(1, 59, 60, 61, 366))
-        // Older packs omit the leap fold. The full review pack visits it between 059 and 061.
-        for (expected in listOf(59, 60, 61, 366, 1).filter { it != 60 || it in review.availableIds }) {
-            review.nextArtwork()
-            assertEquals(expected, review.todayContent()!!.fold.number)
-            assertEquals(expected, review.wallpaperScene(ZonedDateTime.now(), WallpaperSurface.HOME).foldNo)
-            assertTrue(review.livedHistory().isEmpty())
-        }
-        review.nextArtwork()
-        val recreated = OrihonRepository(context)
-        assertEquals(59, recreated.todayContent()!!.fold.number)
-        assertFalse(prefs.contains("active"))
-        assertFalse(prefs.contains("pending_page"))
+    @Test fun normalAppIgnoresReferenceArtworkAndSavedReviewSelection() {
+        assertTrue(repository.stagePage())
+        assertTrue(repository.confirmPending(requireLiveWallpaper = false))
+        assertEquals(1, prefs.getInt("reference_active", 0))
+        val app = OrihonRepository(context)
+        assertNull(app.settings.value.referenceNumber)
+        assertTrue(app.availableIds.isEmpty())
+        assertFalse(app.todayContent()?.artAvailable == true)
+        assertNull(app.wallpaperScene(ZonedDateTime.now(), WallpaperSurface.HOME).subjectAssetPath)
     }
 
     @Test fun openingTodayAndRenderingPreviewDoesNotApplyOrConsume() {
@@ -81,7 +73,7 @@ class RepositoryTransactionTest {
 
     @Test fun stagedPageSurvivesRecreationWithoutBeingApplied() {
         assertTrue(repository.stagePage())
-        val recreated = OrihonRepository(context)
+        val recreated = OrihonRepository(context, allowReferenceFixtures = true)
         assertEquals(1, recreated.pendingScene().foldNo)
         assertEquals(0, prefs.getInt("reference_active", 0))
         assertTrue(recreated.confirmPending(requireLiveWallpaper = false))
@@ -93,7 +85,7 @@ class RepositoryTransactionTest {
         assertTrue(repository.stagePage(forPicker = true))
         val framing = SubjectFraming(.09f, 1.15f)
         assertTrue(repository.framing(framing))
-        val recreated = OrihonRepository(context)
+        val recreated = OrihonRepository(context, allowReferenceFixtures = true)
         val now = ZonedDateTime.now()
         val preview = recreated.wallpaperScene(now, WallpaperSurface.PREVIEW)
         val live = recreated.wallpaperScene(now, WallpaperSurface.HOME)
@@ -105,12 +97,12 @@ class RepositoryTransactionTest {
         assertTrue(prefs.contains("pending_page"))
         assertEquals(0, prefs.getInt("reference_active", 0))
         assertTrue(recreated.framing(SubjectFraming()))
-        assertEquals(SubjectFraming(), OrihonRepository(context).previewScene().framing)
+        assertEquals(SubjectFraming(), OrihonRepository(context, allowReferenceFixtures = true).previewScene().framing)
     }
 
     @Test fun removedIsoDateRestoresLongWithoutResettingOtherClockChoices() {
         assertTrue(prefs.edit().putString("settings", """{"clock":{"dateFormat":"ISO","layout":"STACKED","showDate":false,"face":"BARLOW_CONDENSED"}}""").commit())
-        val restored = OrihonRepository(context).settings.value.clock
+        val restored = OrihonRepository(context, allowReferenceFixtures = true).settings.value.clock
         assertEquals(ClockDateFormat.LONG, restored.dateFormat)
         assertEquals(ClockLayout.STACKED, restored.layout)
         assertEquals(ClockFace.BARLOW_CONDENSED, restored.face)
@@ -119,7 +111,7 @@ class RepositoryTransactionTest {
 
     @Test fun removedItalicClockFaceMigratesToDoto() {
         assertTrue(prefs.edit().putString("settings", """{"clock":{"face":"FRAUNCES_ITALIC"}}""").commit())
-        assertEquals(ClockFace.DOTO, OrihonRepository(context).settings.value.clock.face)
+        assertEquals(ClockFace.DOTO, OrihonRepository(context, allowReferenceFixtures = true).settings.value.clock.face)
     }
 
     @Test fun onlyMatchingPresentationTokenCommits() {
@@ -150,11 +142,10 @@ class RepositoryTransactionTest {
         context.rejectNextCommit = true
         repository.reference(35)
         assertEquals(1, repository.settings.value.referenceNumber)
-        assertEquals(1, OrihonRepository(context).settings.value.referenceNumber)
+        assertEquals(1, OrihonRepository(context, allowReferenceFixtures = true).settings.value.referenceNumber)
     }
 
     @Test fun lockOnlyStaticSelectionDoesNotChangeExistingLivePage() {
-        assumeTrue(!BuildConfig.ARTWORK_REVIEW) // The art browser deliberately overrides the applied reference.
         assertTrue(repository.stagePage())
         assertTrue(repository.confirmPending(requireLiveWallpaper = false))
         repository.reference(35)
@@ -175,7 +166,7 @@ class RepositoryTransactionTest {
         assertEquals(1, repository.wallpaperScene(first, WallpaperSurface.HOME).foldNo)
         assertEquals(35, repository.wallpaperScene(second, WallpaperSurface.HOME).foldNo)
         repository.rotation(RotationMode.SHUFFLE)
-        val recreated = OrihonRepository(context)
+        val recreated = OrihonRepository(context, allowReferenceFixtures = true)
         assertEquals(RotationMode.SHUFFLE, recreated.effectiveMode(second.toLocalDate()))
         val scene = recreated.wallpaperScene(second, WallpaperSurface.HOME)
         assertTrue(scene.foldNo in recreated.availableIds)
@@ -185,14 +176,14 @@ class RepositoryTransactionTest {
     @Test fun defaultLayoutIsInlineAndAnExplicitStackedChoiceSurvivesRecreation() {
         assertEquals(ClockLayout.INLINE, repository.previewScene().clock.layout)
         assertTrue(prefs.edit().putString("settings", """{"clock":{}}""").commit())
-        val restored = OrihonRepository(context)
+        val restored = OrihonRepository(context, allowReferenceFixtures = true)
         assertEquals(ClockLayout.INLINE, restored.previewScene().clock.layout)
 
         restored.clock(restored.settings.value.clock.copy(layout = ClockLayout.STACKED))
-        assertEquals(ClockLayout.STACKED, OrihonRepository(context).previewScene().clock.layout)
+        assertEquals(ClockLayout.STACKED, OrihonRepository(context, allowReferenceFixtures = true).previewScene().clock.layout)
 
         restored.clock(ClockSettings())
-        assertEquals(ClockLayout.INLINE, OrihonRepository(context).previewScene().clock.layout)
+        assertEquals(ClockLayout.INLINE, OrihonRepository(context, allowReferenceFixtures = true).previewScene().clock.layout)
     }
 
     private class IsolatedContext(base: Context) : ContextWrapper(base) {

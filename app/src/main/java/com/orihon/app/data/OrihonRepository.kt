@@ -49,7 +49,12 @@ data class AppSettings(
 )
 
 /** Selection is proposed first. Only a confirmed apply/present commits the active page and deck. */
-class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>? = null) {
+class OrihonRepository(
+    private val context: Context,
+    installedFoldIds: Set<Int>? = null,
+    allowReferenceFixtures: Boolean = false,
+) {
+    internal val usesReferenceFixtures = BuildConfig.DEBUG && allowReferenceFixtures
     private val prefs = context.getSharedPreferences("orihon_state_v1", Context.MODE_PRIVATE)
     private val editionContent: Map<Int, FoldContent>
     private val preludeContent: Map<Int, FoldContent>
@@ -93,7 +98,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
             }
             val source = item.optString("field_note_source")
             val note = item.optString("field_note").takeIf { source.startsWith("https://") }.orEmpty()
-            FoldContent(fold, note, source, assetPresent && (BuildConfig.REFERENCE_CONTENT || approved),
+            FoldContent(fold, note, source, assetPresent && (usesReferenceFixtures || approved),
                 metadata?.optString("art_status") ?: "missing",
                 anchor("clock", SubjectAnchor()), anchor("quiet", SubjectAnchor(y = .42f)),
                 metadata?.optString("designer").orEmpty(), backdropVariants = backdropVariants(metadata),
@@ -123,7 +128,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
     private fun contentForEdition(year: Int): Map<Int, FoldContent> =
         localizedCatalogue.content(if (year == PreludeSchedule.YEAR) PreludeSchedule.YEAR else 2028)
     private fun availableForEdition(year: Int): Set<Int> = if (year == PreludeSchedule.YEAR) preludeAvailableIds else editionAvailableIds
-    fun isReference() = BuildConfig.REFERENCE_CONTENT && settings.value.referenceNumber != null
+    fun isReference() = usesReferenceFixtures && settings.value.referenceNumber != null
     fun referenceDate(): LocalDate? = settings.value.referenceNumber?.takeIf { isReference() }
         ?.let { catalogue.fold(it).dateIn(2028, settings.value.hemisphere) }
 
@@ -184,8 +189,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
         val pending = validPending(today)
         if (surface == WallpaperSurface.PREVIEW) return if (pending != null) sceneForPending(pending, now) else previewScene(now = now)
         if (pending?.presentOnLive == true) return sceneForPending(pending, now)
-        if (BuildConfig.ARTWORK_REVIEW) return previewScene(now = now)
-        val referenceActive = prefs.getInt("reference_active", 0).takeIf { BuildConfig.REFERENCE_CONTENT && it in editionAvailableIds }
+        val referenceActive = prefs.getInt("reference_active", 0).takeIf { usesReferenceFixtures && it in editionAvailableIds }
         if (referenceActive != null) return scene(referenceActive, now, settings.value.clock, editionYear = settings.value.edition)
         val result = selection(today)
         val key = contextKey(today) + ":" + prefs.getString("active", "") + ":" + prefs.getString("shuffle_${settings.value.edition}", "")
@@ -360,16 +364,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
     fun clock(value: ClockSettings) = update { copy(clock = value.normalized()) }
     fun framing(value: SubjectFraming) = update(preservePending = true) { copy(framing = value.normalized()) }
     fun reference(number: Int?) {
-        if (BuildConfig.REFERENCE_CONTENT && (number == null || number in editionAvailableIds)) update { copy(referenceNumber = number) }
-    }
-
-    fun nextArtwork() {
-        if (!BuildConfig.ARTWORK_REVIEW) return
-        update {
-            val current = referenceNumber ?: 0
-            val next = editionAvailableIds.filter { it > current }.minOrNull() ?: editionAvailableIds.minOrNull()
-            copy(referenceNumber = next)
-        }
+        if (usesReferenceFixtures && (number == null || number in editionAvailableIds)) update { copy(referenceNumber = number) }
     }
 
     @Synchronized
@@ -521,7 +516,7 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
     private fun validPending(today: LocalDate): PendingPage? = runCatching {
         val p = decodePending(JSONObject(prefs.getString("pending_page", null) ?: return null))
         p.takeIf { it.date == today && it.context == settingsKey() &&
-            (it.referenceNumber == null || (BuildConfig.REFERENCE_CONTENT && it.referenceNumber in editionAvailableIds)) }
+            (it.referenceNumber == null || (usesReferenceFixtures && it.referenceNumber in editionAvailableIds)) }
     }.getOrNull()
 
     private fun encodeActive(active: ActivePage) = JSONObject().put("edition", active.editionYear).put("fold", active.foldNumber).put("date", active.selectedOn.toString())
@@ -571,17 +566,15 @@ class OrihonRepository(private val context: Context, installedFoldIds: Set<Int>?
         runCatching { enumValueOf<T>(optString(key)) }.getOrDefault(fallback)
 
     private fun readSettings(): AppSettings {
-        val defaults = AppSettings(Hemisphere.suggested(ZoneId.systemDefault()),
-            referenceNumber = if (BuildConfig.REFERENCE_CONTENT) editionAvailableIds.minOrNull() else null)
+        val defaults = AppSettings(Hemisphere.suggested(ZoneId.systemDefault()))
         return runCatching {
             val o = JSONObject(prefs.getString("settings", null) ?: return defaults)
             val c = o.optJSONObject("clock") ?: JSONObject()
             val f = o.optJSONObject("framing") ?: JSONObject()
             defaults.copy(hemisphere = o.enum("hemisphere", defaults.hemisphere),
                 rotation = o.enum("rotation", defaults.rotation), onboarded = o.optBoolean("onboarded"),
-                referenceNumber = if (BuildConfig.REFERENCE_CONTENT) {
+                referenceNumber = if (usesReferenceFixtures) {
                     o.optInt("reference", 0).takeIf { it in editionAvailableIds }
-                        ?: defaults.referenceNumber.takeIf { BuildConfig.ARTWORK_REVIEW }
                 } else null,
                 framing = SubjectFraming(f.optDouble("verticalOffset", 0.0).toFloat(), f.optDouble("zoom", 1.0).toFloat()).normalized(),
                 clock = ClockSettings(layout = c.enum("layout", defaults.clock.layout),

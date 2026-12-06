@@ -6,7 +6,6 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.orihon.app.BuildConfig
 import com.orihon.app.data.OrihonRepository
 import java.time.LocalDate
 import org.junit.Assert.*
@@ -23,11 +22,11 @@ class ShareCardsTest {
         context = InstrumentationRegistry.getInstrumentation().targetContext
         context.getSharedPreferences("orihon_state_v1", Context.MODE_PRIVATE).edit().clear().commit()
         context.getSharedPreferences("orihon_verified_receipts_v1", Context.MODE_PRIVATE).edit().clear().commit()
-        repository = OrihonRepository(context)
+        repository = OrihonRepository(context, allowReferenceFixtures = true)
     }
 
     @Test fun shareIsReadablePngWithNarrowReadGrantAndNoPreviewStoreLink() {
-        assertTrue(BuildConfig.REFERENCE_CONTENT)
+        assertTrue(repository.usesReferenceFixtures)
         val entry = requireNotNull(repository.content[1])
         repository.reference(1)
         val intent = ShareCards(context).fold(repository, entry, requireNotNull(repository.referenceDate()))

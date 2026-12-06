@@ -3,14 +3,15 @@
   "mode": "proposal_only",
   "source_sha256": {
     "app/src/main/java/com/orihon/app/ui/ClockScreen.kt": "307644f8329971e3be83b376fd2b5856c846232ecaae70dfe45316923f2b6dfd",
-    "app/src/main/java/com/orihon/app/ui/Components.kt": "4b5190b6c69147dc37a2b0bb5c570ca8ac0a04a6858cb974d1cd87e152d3f626",
+    "app/src/main/java/com/orihon/app/ui/Components.kt": "9657f63a60ba235f41841bef529ead581496b7fa4f5838302125f4101b21b671",
     "app/src/main/java/com/orihon/app/ui/Onboarding.kt": "cd08f2f321ba719db47c879d71ac81e41ef37c4d1caf26fb2dc8514af2a5c9e8",
-    "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "72dedd4509168039987d4fb08e27da2492cf7a24e985adde3ecf9de569578c97",
-    "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "4b9f9884e2f4b08ca7945d7d03118f5f0b623bd5b17d104b6b8b3caba5ae0e59",
-    "app/src/main/java/com/orihon/app/ui/Theme.kt": "7f6fb60800f90ed94dedad0b4bbaf32dda6dc0af5962d3d531fd3df3a7c5c55e",
-    "app/src/main/java/com/orihon/app/ui/TodayScreen.kt": "1c9cbc049b30461b9a9b4dd0919a58b1194eed0b030d638a525b3a5b4e1d538d",
-    "app/src/main/java/com/orihon/app/ui/Welcome.kt": "e50ccf267af975dc224435ff0387a5fb05a57c187578adb1c3937c719119fbd2",
-    "app/src/main/java/com/orihon/app/ui/YearBookScreen.kt": "d46f5349a933bfb3aa1b8f4d2e62ceaeaead17097ab8f480a9f6efac8c740b74"
+    "app/src/main/java/com/orihon/app/ui/OrihonApp.kt": "1d24ba375bdb1a7be5a98b79852ee3febec9cc3589173cd1486b57213bdd493a",
+    "app/src/main/java/com/orihon/app/ui/Paper.kt": "8028c41243f3ae97857e9143f67c14c468822e6043f9d865ae2c1d780b9987e1",
+    "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt": "54f74707e24ea211f81c314adbb613a6cb1b38e38a180d944e70bb615aac2704",
+    "app/src/main/java/com/orihon/app/ui/Theme.kt": "cba7284e20e5cf6f1bf4e2a4a8b4ac686af10d0d4dcb30130f92eff38bb8f004",
+    "app/src/main/java/com/orihon/app/ui/TodayScreen.kt": "3a2b3c12df22a8d8d17d4d2497a11edcf522de3f31e8c64b7713cdfaf314081a",
+    "app/src/main/java/com/orihon/app/ui/Welcome.kt": "f80784d094ee87c3a357ed608cc343d4e9fdd00a6b665e237782fc07174494ea",
+    "app/src/main/java/com/orihon/app/ui/YearBookScreen.kt": "8ea3e4f052b03b3ddc41ac3a7f049aa0fd6d367a924ff20a8008dd46996c791b"
   },
   "notice": "Kotlin sources have not been changed. Review each call site's Compose/context API and translation meaning.",
   "entries": [
@@ -52,13 +53,6 @@
     {
       "key": "ui_a_page_for_your_phone_aafef6",
       "source": "A page for your phone.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_a_page_to_come_984dad",
-      "source": "A page to come",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -120,18 +114,24 @@
       "migrated": true
     },
     {
-      "key": "ui_automatic_d461a4",
-      "source": "Automatic",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_awaiting_29_february_c6ac33",
       "source": "Awaiting 29 February",
       "translatable": true,
       "locations": [],
       "migrated": true
+    },
+    {
+      "key": "ui_barlow_condensed_dd339e",
+      "source": "Barlow Condensed",
+      "translatable": true,
+      "locations": [
+        {
+          "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
+          "line": 113,
+          "start": 5506,
+          "end": 5524
+        }
+      ]
     },
     {
       "key": "ui_battery_saving_may_delay_reminders_turning_notification_d8e16f",
@@ -176,27 +176,6 @@
       "migrated": true
     },
     {
-      "key": "ui_composition_studies_0dea44",
-      "source": "Composition studies",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_composition_study_not_final_artwork_c9a42a",
-      "source": "COMPOSITION STUDY · NOT FINAL ARTWORK",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_continue_31fbef",
-      "source": "Continue",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_couldn_t_open_wallpaper_settings_on_this_173df4",
       "source": "Couldn't open wallpaper settings on this phone.",
       "translatable": true,
@@ -225,11 +204,17 @@
       "migrated": true
     },
     {
-      "key": "ui_crane_cf5445",
-      "source": "Crane",
+      "key": "ui_d_mmmm_3df3b4",
+      "source": "d MMMM",
       "translatable": true,
-      "locations": [],
-      "migrated": true
+      "locations": [
+        {
+          "file": "app/src/main/java/com/orihon/app/ui/TodayScreen.kt",
+          "line": 63,
+          "start": 3104,
+          "end": 3112
+        }
+      ]
     },
     {
       "key": "ui_date_and_numerals_03a350",
@@ -246,11 +231,37 @@
       "migrated": true
     },
     {
+      "key": "ui_deprecation_c668df",
+      "source": "DEPRECATION",
+      "translatable": true,
+      "locations": [
+        {
+          "file": "app/src/main/java/com/orihon/app/ui/TodayScreen.kt",
+          "line": 185,
+          "start": 10653,
+          "end": 10666
+        }
+      ]
+    },
+    {
       "key": "ui_depth_f1dbc3",
       "source": "Depth",
       "translatable": true,
       "locations": [],
       "migrated": true
+    },
+    {
+      "key": "ui_doto_7e5379",
+      "source": "Doto",
+      "translatable": true,
+      "locations": [
+        {
+          "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
+          "line": 112,
+          "start": 5465,
+          "end": 5471
+        }
+      ]
     },
     {
       "key": "ui_edition_dates_follow_your_phone_s_timezone_240b2c",
@@ -288,35 +299,15 @@
       "migrated": true
     },
     {
-      "key": "ui_fold_label_d3e3e2",
-      "source": "Fold label",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_fraunces_italic_36c6ae",
-      "source": "Fraunces Italic",
-      "translatable": false,
-      "locations": [
-        {
-          "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 45,
-          "start": 2180,
-          "end": 2197
-        }
-      ]
-    },
-    {
       "key": "ui_fraunces_light_84556b",
       "source": "Fraunces Light",
       "translatable": false,
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 45,
-          "start": 2126,
-          "end": 2142
+          "line": 112,
+          "start": 5404,
+          "end": 5420
         }
       ]
     },
@@ -327,9 +318,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 45,
-          "start": 2144,
-          "end": 2159
+          "line": 112,
+          "start": 5422,
+          "end": 5437
         }
       ]
     },
@@ -341,32 +332,24 @@
       "migrated": true
     },
     {
-      "key": "ui_hemisphere_b787dd",
-      "source": "Hemisphere",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_hide_ac20a5",
-      "source": "Hide",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_home_screen_labels_stay_clear_of_your_1ee05a",
-      "source": "Home-screen labels stay clear of your dock. Lock-screen paper leaves the system clock room to breathe.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_home_screen_live_depth_clock_e460a9",
       "source": "Home screen · live depth clock",
       "translatable": true,
       "locations": [],
       "migrated": true
+    },
+    {
+      "key": "ui_ibm_plex_mono_a286d1",
+      "source": "IBM Plex Mono",
+      "translatable": true,
+      "locations": [
+        {
+          "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
+          "line": 113,
+          "start": 5489,
+          "end": 5504
+        }
+      ]
     },
     {
       "key": "ui_in_front_8a5b9b",
@@ -390,15 +373,15 @@
       "migrated": true
     },
     {
-      "key": "ui_instrument_sans_52e1d3",
-      "source": "Instrument Sans",
-      "translatable": false,
+      "key": "ui_instrument_sans_medium_18e3c6",
+      "source": "Instrument Sans Medium",
+      "translatable": true,
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/ClockScreen.kt",
-          "line": 45,
-          "start": 2161,
-          "end": 2178
+          "line": 112,
+          "start": 5439,
+          "end": 5463
         }
       ]
     },
@@ -431,27 +414,6 @@
       "migrated": true
     },
     {
-      "key": "ui_lotus_a1fa80",
-      "source": "Lotus",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_make_room_for_paper_56123f",
-      "source": "Make room for paper.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_morpho_18d4f4",
-      "source": "Morpho",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_new_pages_are_needed_your_last_downloaded_9f541a",
       "source": "New pages are needed. Your last downloaded fold stays on your wallpaper.",
       "translatable": true,
@@ -466,29 +428,8 @@
       "migrated": true
     },
     {
-      "key": "ui_north_43f853",
-      "source": "North",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_northern_hemisphere_f42f97",
-      "source": "Northern hemisphere",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_numeral_colour_0b4120",
       "source": "Numeral colour",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_one_fold_one_day_685bae",
-      "source": "One fold, one day.",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -501,22 +442,15 @@
       "migrated": true
     },
     {
-      "key": "ui_open_your_year_book_029e25",
-      "source": "Open your Year Book",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_orihon_2bfb11",
       "source": "orihon",
       "translatable": false,
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/TodayScreen.kt",
-          "line": 40,
-          "start": 1878,
-          "end": 1886
+          "line": 59,
+          "start": 2755,
+          "end": 2763
         }
       ]
     },
@@ -569,9 +503,9 @@
       "locations": [
         {
           "file": "app/src/main/java/com/orihon/app/ui/SettingsScreen.kt",
-          "line": 68,
-          "start": 5238,
-          "end": 5257
+          "line": 71,
+          "start": 5074,
+          "end": 5093
         }
       ]
     },
@@ -620,13 +554,6 @@
     {
       "key": "ui_set_as_wallpaper_299fde",
       "source": "Set as wallpaper",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_set_this_fold_as_wallpaper_0023b1",
-      "source": "Set this fold as wallpaper",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -681,13 +608,6 @@
       "migrated": true
     },
     {
-      "key": "ui_show_0df6f1",
-      "source": "Show",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_show_the_date_92b307",
       "source": "Show the date",
       "translatable": true,
@@ -716,36 +636,8 @@
       "migrated": true
     },
     {
-      "key": "ui_so_the_flowers_bloom_in_your_season_b6d9f0",
-      "source": "So the flowers bloom in your season.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_south_0dd2da",
-      "source": "South",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_southern_hemisphere_123ced",
-      "source": "Southern hemisphere",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_stacked_c2fed7",
       "source": "Stacked",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_suggested_from_your_timezone_orihon_never_requests_2cca95",
-      "source": "Suggested from your timezone. Orihon never requests your location.",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -779,57 +671,8 @@
       "migrated": true
     },
     {
-      "key": "ui_the_first_pages_b74d1b",
-      "source": "The first pages.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_the_pages_you_lived_with_tomorrow_stays_a0aa63",
-      "source": "The pages you lived with. Tomorrow stays folded.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_the_same_fold_on_the_same_day_8091d4",
-      "source": "The same fold, on the same day, for your half of the world.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_the_time_behind_paper_582ada",
-      "source": "The time, behind paper.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_this_edition_has_ended_your_last_fold_93a63d",
       "source": "This Edition has ended. Your last fold stays.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_this_page_is_waiting_for_its_field_16a7eb",
-      "source": "This page is waiting for its field note.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_this_preview_contains_three_composition_studies_final_d51202",
-      "source": "This preview contains three composition studies. Final artwork is still in preparation.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_three_supplied_layout_studies_art_approval_and_4f1ab1",
-      "source": "Three supplied layout studies. Art approval and the full daily collection are still in progress.",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -877,13 +720,6 @@
       "migrated": true
     },
     {
-      "key": "ui_use_today_s_real_date_312223",
-      "source": "Use today's real date",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
       "key": "ui_vermilion_88f4d8",
       "source": "Vermilion",
       "translatable": true,
@@ -900,13 +736,6 @@
     {
       "key": "ui_where_the_clock_lives_8723bf",
       "source": "Where the clock lives.",
-      "translatable": true,
-      "locations": [],
-      "migrated": true
-    },
-    {
-      "key": "ui_which_half_of_the_world_are_you_4b7bb6",
-      "source": "Which half of the world are you in?",
       "translatable": true,
       "locations": [],
       "migrated": true
@@ -1155,24 +984,6 @@
     }
   ],
   "external_resources": [
-    {
-      "type": "string",
-      "name": "artwork_review_title",
-      "translatable": false,
-      "text": "Artwork review"
-    },
-    {
-      "type": "string",
-      "name": "artwork_review_next",
-      "translatable": false,
-      "text": "Next wallpaper"
-    },
-    {
-      "type": "string",
-      "name": "artwork_review_hint",
-      "translatable": false,
-      "text": "Double-tap an empty spot on your home screen to advance the live wallpaper."
-    },
     {
       "type": "string",
       "name": "app_name",

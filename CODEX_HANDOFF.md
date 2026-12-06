@@ -28,13 +28,11 @@ This checkout defines Orihon, the light-paper build. The split plan controls
 app identity, paper artwork and verification. Older paired-art examples are
 pre-split records. Production art still requires documented approval.
 
-## Artwork review build
+## Artwork verification
 
-For phone review, use the debug build that packages the light artwork cutouts
-and their paper plates. **Today → Next wallpaper** and a double-tap on empty
-Home space cycle through the available folds in catalogue order. The controls
-are scoped to artwork review. Keep generated APKs in the local build tree.
-[Phone test checklist](docs/DEVICE_TESTS.md#artwork-review-on-a-phone)
+The app follows the calendar in both debug and release builds. Instrumentation
+can explicitly use the reference fixtures. Reference and candidate artwork stay
+outside the customer flow and still require the documented production approvals.
 
 ## 0. One-paragraph brief
 
@@ -237,7 +235,7 @@ The depth clock uses light paper and defaults to Fraunces Light at 18% of the sc
 
 ### 6.1 Screens **[MUST]**
 1. **Today**: full-bleed fold with clock preview. Name, No., date, field note. Actions: Set as wallpaper · Share card · Year Book.
-2. **Year Book**: a calendar of opened and missed pages. The first daily fold opens the book. Artwork review shows one fitted preview of the current wallpaper without opening or advancing the calendar. In the calendar, only the current day can show a thumbnail of its daily fold. Calendar tiles have no full-size preview or wallpaper action.
+2. **Year Book**: a calendar of opened and missed pages. The first daily fold opens the book. In the calendar, only the current day can show a thumbnail of its daily fold. Calendar tiles have no full-size preview or wallpaper action.
 3. **Clock**: a pinned live wallpaper preview and an independently scrolling panel for the §5.3 controls.
 4. **Settings**: Almanac / Shuffle, notification (one daily "Today's fold" at a chosen time, off by default), about/credits (designer credits per fold).
 

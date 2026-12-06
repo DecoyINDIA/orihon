@@ -7,6 +7,11 @@ shipping the complete almanac requires the evidence below. The canonical basis i
 CODEX_HANDOFF.md §14–15 and the original REVIEW_LOG.md. Current test results,
 artifact hashes and their limits are recorded in [Verification](VERIFICATION.md).
 
+The current app uses the real schedule. Runtime artwork review controls and
+the Home double-tap gesture were retired. Reference scenes can be enabled by
+instrumentation only. The evidence from earlier review builds remains a record
+of those builds.
+
 The [Gallery Plate review](IMPLEMENTATION.md#gallery-plate-review) has a
 full Edition debug pack and a [new frog candidate](ARTWORK_REVIEW.md). It
 supersedes the procedural stand-in for private review. The production source,

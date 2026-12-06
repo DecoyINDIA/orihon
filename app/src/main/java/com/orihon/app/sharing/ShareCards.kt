@@ -97,8 +97,8 @@ class ShareCards(context: Context) {
             }
             val period = if (prelude) context.getString(R.string.sharing_prelude_footer, PreludeSchedule.YEAR)
                 else context.getString(R.string.sharing_year_footer)
-            footer(canvas, colour, if (BuildConfig.REFERENCE_CONTENT) context.getString(R.string.sharing_reference_fold_footer) else period)
-            val text = if (BuildConfig.REFERENCE_CONTENT) {
+            footer(canvas, colour, if (repository.usesReferenceFixtures) context.getString(R.string.sharing_reference_fold_footer) else period)
+            val text = if (repository.usesReferenceFixtures) {
                 context.getString(R.string.sharing_reference_fold_caption, entry.displayName, entry.fold.id, formatDate(date))
             } else {
                 val introduction = context.getString(if (date == today) R.string.sharing_today_introduction else R.string.sharing_archive_introduction)
@@ -175,8 +175,8 @@ class ShareCards(context: Context) {
                     }
                 }
             }
-            footer(canvas, colour, context.getString(if (BuildConfig.REFERENCE_CONTENT) R.string.sharing_reference_week_footer else R.string.sharing_week_footer))
-            val text = if (BuildConfig.REFERENCE_CONTENT) {
+            footer(canvas, colour, context.getString(if (repository.usesReferenceFixtures) R.string.sharing_reference_week_footer else R.string.sharing_week_footer))
+            val text = if (repository.usesReferenceFixtures) {
                 context.getString(R.string.sharing_reference_week_caption, rangeDate(start, end))
             } else context.getString(R.string.sharing_week_caption, rangeDate(start, end), PLAY_LINK)
             return export(bitmap, "week-${end}", text)
@@ -231,9 +231,9 @@ class ShareCards(context: Context) {
             }
             block(canvas, context.getString(R.string.sharing_year_legend), 72f, 1165f, 936, 65,
                 sans, 27f, 22f, colour.muted, Layout.Alignment.ALIGN_CENTER)
-            footer(canvas, colour, context.getString(if (BuildConfig.REFERENCE_CONTENT) R.string.sharing_reference_year_footer
+            footer(canvas, colour, context.getString(if (repository.usesReferenceFixtures) R.string.sharing_reference_year_footer
                 else if (prelude) R.string.sharing_prelude_year_footer else R.string.sharing_year_footer))
-            val text = if (BuildConfig.REFERENCE_CONTENT) {
+            val text = if (repository.usesReferenceFixtures) {
                 context.getString(R.string.sharing_reference_year_caption, year, total, opened.size)
             } else if (prelude) context.getString(R.string.sharing_prelude_year_caption, year, total, opened.size, PLAY_LINK)
             else context.getString(R.string.sharing_year_caption, year, total, opened.size, PLAY_LINK)

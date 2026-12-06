@@ -6,27 +6,10 @@ plugins {
 val validateProductionArt = providers.gradleProperty("orihon.validateProductionArt")
     .map { it.toBooleanStrict() }.orElse(false)
 val candidateArtDir = providers.gradleProperty("orihon.candidateArtDir")
-val artworkReviewDir = providers.gradleProperty("orihon.artworkReviewDir").orNull?.let { rootProject.file(it) }
 val candidateClockFolds = providers.gradleProperty("orihon.candidateClockFolds").orElse("")
 require(!validateProductionArt.get() || !candidateArtDir.isPresent) {
     "The candidate clock sweep and production clock sweep require separate runs."
 }
-require(artworkReviewDir == null || !validateProductionArt.get()) {
-    "Artwork review and production validation require separate builds."
-}
-
-val prepareArtworkReview = artworkReviewDir?.let { directory ->
-    require(directory.resolve("folds/2028/001/backdrop_light.webp").isFile) {
-        "Artwork review needs the light study cutouts and backdrops."
-    }
-    tasks.register<Sync>("prepareArtworkReview") {
-        from(directory) {
-            include("folds/2028/*/subject_light.webp", "folds/2028/*/backdrop_light.webp", "folds/2028/*/meta.json")
-        }
-        into(layout.buildDirectory.dir("generated/artworkReviewAssets"))
-    }
-}
-
 val encryptArt = providers.gradleProperty("orihon.encryptArt").map { it.toBooleanStrict() }.orElse(false)
 val artKey = if (encryptArt.get()) providers.environmentVariable("ORIHON_ART_KEY").orNull else null
 require(!encryptArt.get() || (artKey != null && artKey.matches(Regex("[0-9a-fA-F]{64}")))) {
@@ -66,23 +49,18 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
-            versionNameSuffix = if (artworkReviewDir == null) "-preview" else "-artwork-review-5"
-            buildConfigField("boolean", "REFERENCE_CONTENT", "true")
-            buildConfigField("boolean", "ARTWORK_REVIEW", (artworkReviewDir != null).toString())
+            versionNameSuffix = "-debug"
         }
         release {
             signingConfig = signingConfigs.findByName("publisher")
             isMinifyEnabled = true
             isShrinkResources = true
-            buildConfigField("boolean", "REFERENCE_CONTENT", "false")
-            buildConfigField("boolean", "ARTWORK_REVIEW", "false")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
     sourceSets {
         getByName("debug").assets.directories.add(
             when {
-                artworkReviewDir != null -> layout.buildDirectory.dir("generated/artworkReviewAssets").get().asFile
                 validateProductionArt.get() -> rootProject.file("content/production")
                 else -> rootProject.file("content/reference")
             }.path)
@@ -96,9 +74,6 @@ android {
     lint { abortOnError = true; checkReleaseBuilds = true }
     testOptions { unitTests.isIncludeAndroidResources = true }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
-}
-if (prepareArtworkReview != null) {
-    tasks.matching { it.name == "mergeDebugAssets" }.configureEach { dependsOn(prepareArtworkReview) }
 }
 
 tasks.withType<Test>().configureEach {
@@ -168,8 +143,6 @@ dependencies {
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.animation:animation")
     implementation("androidx.compose.material3:material3")
-    implementation("androidx.compose.ui:ui-tooling-preview")
-    debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.18.1")

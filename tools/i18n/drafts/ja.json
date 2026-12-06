@@ -53,14 +53,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_a_page_to_come_984dad",
-      "source": "A page to come",
-      "translation": "これからのページ",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_a_year_folded_686d24",
       "source": "A year, folded.",
       "translation": "折り重なる、一年。",
@@ -125,18 +117,18 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_automatic_d461a4",
-      "source": "Automatic",
-      "translation": "自動",
+      "key": "ui_awaiting_29_february_c6ac33",
+      "source": "Awaiting 29 February",
+      "translation": "2月29日を待っています",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
     },
     {
-      "key": "ui_awaiting_29_february_c6ac33",
-      "source": "Awaiting 29 February",
-      "translation": "2月29日を待っています",
-      "status": "draft",
+      "key": "ui_barlow_condensed_dd339e",
+      "source": "Barlow Condensed",
+      "translation": null,
+      "status": "missing",
       "native_reviewer": null,
       "reviewed_on": null
     },
@@ -189,30 +181,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_composition_studies_0dea44",
-      "source": "Composition studies",
-      "translation": "構成の検討用作品",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_composition_study_not_final_artwork_c9a42a",
-      "source": "COMPOSITION STUDY · NOT FINAL ARTWORK",
-      "translation": "構成検討用 · 完成作品ではありません",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_continue_31fbef",
-      "source": "Continue",
-      "translation": "続ける",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_couldn_t_open_wallpaper_settings_on_this_173df4",
       "source": "Couldn't open wallpaper settings on this phone.",
       "translation": "この端末では壁紙の設定を開けませんでした。",
@@ -245,10 +213,10 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_crane_cf5445",
-      "source": "Crane",
-      "translation": "ツル",
-      "status": "draft",
+      "key": "ui_d_mmmm_3df3b4",
+      "source": "d MMMM",
+      "translation": null,
+      "status": "missing",
       "native_reviewer": null,
       "reviewed_on": null
     },
@@ -269,10 +237,26 @@
       "reviewed_on": null
     },
     {
+      "key": "ui_deprecation_c668df",
+      "source": "DEPRECATION",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
       "key": "ui_depth_f1dbc3",
       "source": "Depth",
       "translation": "奥行き",
       "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_doto_7e5379",
+      "source": "Doto",
+      "translation": null,
+      "status": "missing",
       "native_reviewer": null,
       "reviewed_on": null
     },
@@ -317,41 +301,9 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_fold_label_d3e3e2",
-      "source": "Fold label",
-      "translation": "折り紙のラベル",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_help_and_support_3e3825",
       "source": "Help and support",
       "translation": "ヘルプとサポート",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_hemisphere_b787dd",
-      "source": "Hemisphere",
-      "translation": "半球",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_hide_ac20a5",
-      "source": "Hide",
-      "translation": "非表示",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_home_screen_labels_stay_clear_of_your_1ee05a",
-      "source": "Home-screen labels stay clear of your dock. Lock-screen paper leaves the system clock room to breathe.",
-      "translation": "ホーム画面のラベルはドックに重なりません。ロック画面の紙は、システム時計のための余白を残します。",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -361,6 +313,14 @@
       "source": "Home screen · live depth clock",
       "translation": "ホーム画面 · 奥行きのあるライブ時計",
       "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_ibm_plex_mono_a286d1",
+      "source": "IBM Plex Mono",
+      "translation": null,
+      "status": "missing",
       "native_reviewer": null,
       "reviewed_on": null
     },
@@ -385,6 +345,14 @@
       "source": "Inline",
       "translation": "横並び",
       "status": "draft",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_instrument_sans_medium_18e3c6",
+      "source": "Instrument Sans Medium",
+      "translation": null,
+      "status": "missing",
       "native_reviewer": null,
       "reviewed_on": null
     },
@@ -421,30 +389,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_lotus_a1fa80",
-      "source": "Lotus",
-      "translation": "ハス",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_make_room_for_paper_56123f",
-      "source": "Make room for paper.",
-      "translation": "紙のための余白を。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_morpho_18d4f4",
-      "source": "Morpho",
-      "translation": "モルフォ",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_new_pages_are_needed_your_last_downloaded_9f541a",
       "source": "New pages are needed. Your last downloaded fold stays on your wallpaper.",
       "translation": "新しいページが必要です。最後にダウンロードした折り紙が壁紙に残ります。",
@@ -461,22 +405,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_north_43f853",
-      "source": "North",
-      "translation": "北",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_northern_hemisphere_f42f97",
-      "source": "Northern hemisphere",
-      "translation": "北半球",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_numeral_colour_0b4120",
       "source": "Numeral colour",
       "translation": "数字の色",
@@ -485,25 +413,9 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_one_fold_one_day_685bae",
-      "source": "One fold, one day.",
-      "translation": "一日、ひと折り。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_one_reminder_a_day_at_the_time_04c364",
       "source": "One reminder a day, at the time you choose.",
       "translation": "お好きな時刻に、一日一度のリマインダー。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_open_your_year_book_029e25",
-      "source": "Open your Year Book",
-      "translation": "一年の本を開く",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -613,14 +525,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_set_this_fold_as_wallpaper_0023b1",
-      "source": "Set this fold as wallpaper",
-      "translation": "この折り紙を壁紙に設定",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_set_today_s_fold_1490be",
       "source": "Set today's fold",
       "translation": "今日の折り紙を設定",
@@ -677,14 +581,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_show_0df6f1",
-      "source": "Show",
-      "translation": "表示",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_show_the_date_92b307",
       "source": "Show the date",
       "translation": "日付を表示",
@@ -717,41 +613,9 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_so_the_flowers_bloom_in_your_season_b6d9f0",
-      "source": "So the flowers bloom in your season.",
-      "translation": "あなたの季節に、花が咲くように。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_south_0dd2da",
-      "source": "South",
-      "translation": "南",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_southern_hemisphere_123ced",
-      "source": "Southern hemisphere",
-      "translation": "南半球",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_stacked_c2fed7",
       "source": "Stacked",
       "translation": "縦並び",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_suggested_from_your_timezone_orihon_never_requests_2cca95",
-      "source": "Suggested from your timezone. Orihon never requests your location.",
-      "translation": "タイムゾーンをもとにした提案です。Orihonは位置情報を求めません。",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -789,65 +653,9 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_the_first_pages_b74d1b",
-      "source": "The first pages.",
-      "translation": "はじめのページ。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_the_pages_you_lived_with_tomorrow_stays_a0aa63",
-      "source": "The pages you lived with. Tomorrow stays folded.",
-      "translation": "ともに過ごしたページ。明日は、まだ折りたたまれたまま。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_the_same_fold_on_the_same_day_8091d4",
-      "source": "The same fold, on the same day, for your half of the world.",
-      "translation": "同じ半球の人と、同じ日に、同じ折り紙を。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_the_time_behind_paper_582ada",
-      "source": "The time, behind paper.",
-      "translation": "紙の後ろに、時を。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_this_edition_has_ended_your_last_fold_93a63d",
       "source": "This Edition has ended. Your last fold stays.",
       "translation": "この版は終了しました。最後の折り紙がそのまま残ります。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_this_page_is_waiting_for_its_field_16a7eb",
-      "source": "This page is waiting for its field note.",
-      "translation": "このページの解説はまだ届いていません。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_this_preview_contains_three_composition_studies_final_d51202",
-      "source": "This preview contains three composition studies. Final artwork is still in preparation.",
-      "translation": "このプレビューには、構成検討用の作品が3点あります。完成作品はまだ準備中です。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_three_supplied_layout_studies_art_approval_and_4f1ab1",
-      "source": "Three supplied layout studies. Art approval and the full daily collection are still in progress.",
-      "translation": "提供された3点のレイアウト検討用作品です。作品の承認と毎日のコレクション全体の準備は、まだ進行中です。",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -901,14 +709,6 @@
       "reviewed_on": null
     },
     {
-      "key": "ui_use_today_s_real_date_312223",
-      "source": "Use today's real date",
-      "translation": "実際の今日の日付を使う",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
       "key": "ui_vermilion_88f4d8",
       "source": "Vermilion",
       "translation": "朱色",
@@ -928,14 +728,6 @@
       "key": "ui_where_the_clock_lives_8723bf",
       "source": "Where the clock lives.",
       "translation": "時計の居場所。",
-      "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_which_half_of_the_world_are_you_4b7bb6",
-      "source": "Which half of the world are you in?",
-      "translation": "どちらの半球にいますか？",
       "status": "draft",
       "native_reviewer": null,
       "reviewed_on": null
@@ -1175,6 +967,22 @@
     {
       "key": "ui_skip_unfold",
       "source": "Skip unfolding",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_year_book_waiting",
+      "source": "Your Year Book opens with the first daily fold.",
+      "translation": null,
+      "status": "missing",
+      "native_reviewer": null,
+      "reviewed_on": null
+    },
+    {
+      "key": "ui_year_book_page_opened",
+      "source": "Opened",
       "translation": null,
       "status": "missing",
       "native_reviewer": null,
@@ -1521,22 +1329,6 @@
       "source": "%1$s – %2$s",
       "translation": "%1$s – %2$s",
       "status": "draft",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_year_book_waiting",
-      "source": "Your Year Book opens with the first daily fold.",
-      "translation": null,
-      "status": "missing",
-      "native_reviewer": null,
-      "reviewed_on": null
-    },
-    {
-      "key": "ui_year_book_page_opened",
-      "source": "Opened",
-      "translation": null,
-      "status": "missing",
       "native_reviewer": null,
       "reviewed_on": null
     }
