@@ -62,7 +62,7 @@ class ReminderScheduler(private val context: Context) {
             .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         val tap = PendingIntent.getActivity(context, 11, launch, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val notification = NotificationCompat.Builder(context, CHANNEL)
-            .setSmallIcon(R.drawable.ic_fold_monochrome)
+            .setSmallIcon(R.drawable.orihon_logo_mono)
             .setContentTitle(context.getString(R.string.notification_title))
             .setContentText(context.getString(R.string.notification_body))
             .setContentIntent(tap).setAutoCancel(true).setOnlyAlertOnce(true)

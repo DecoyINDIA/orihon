@@ -3,6 +3,7 @@ package com.orihon.app.ui
 import com.orihon.app.BuildConfig
 import com.orihon.app.R
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -12,6 +13,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.orihon.app.data.OrihonRepository
 import com.orihon.core.ClockLayout
@@ -33,7 +35,7 @@ fun Welcome(repository: OrihonRepository, now: ZonedDateTime, onStart: () -> Uni
         Column(Modifier.fillMaxWidth().heightIn(max = maximumHeight).padding(horizontal = 24.dp)) {
             Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                PaperIcon(R.drawable.nav_today)
+                Image(painterResource(R.drawable.orihon_logo), contentDescription = null, modifier = Modifier.size(56.dp))
                 Text(stringResource(R.string.ui_a_year_folded_686d24), style = MaterialTheme.typography.headlineLarge)
                 Text(stringResource(R.string.ui_welcome_intro))
                 if (!scene.contentMissing) {

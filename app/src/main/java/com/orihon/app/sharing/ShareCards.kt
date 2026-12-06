@@ -4,6 +4,8 @@ import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -155,7 +157,7 @@ class ShareCards(context: Context) {
                             clock = noClock(), clockAnchor = SubjectAnchor(.5f, .015f, .65f), name = "", fieldNote = "",
                         )
                         val art = renderer.renderBitmap(cellWidth, 204, scene, now)
-                        try { canvas.drawBitmap(art, x, y + 33f, null) } finally { art.recycle() }
+                        try { canvas.drawBitmap(art, x, y + 33f, Paint(Paint.FILTER_BITMAP_FLAG).apply { colorFilter = ColorMatrixColorFilter(WallpaperRenderer.PAPER_MATRIX) }) } finally { art.recycle() }
                         block(canvas, context.getString(R.string.sharing_fold_identity, entry.fold.id, entry.displayName), x + 6f, y + 241f, cellWidth - 12, 62,
                             sans, 23f, 18f, colour.ink, Layout.Alignment.ALIGN_CENTER)
                     } else {
@@ -242,7 +244,10 @@ class ShareCards(context: Context) {
     private fun noClock() = ClockSettings(layout = ClockLayout.NONE, showDate = false, label = FoldLabel.HIDE)
 
     private fun header(canvas: Canvas, colours: Colours) {
-        block(canvas, context.getString(R.string.sharing_wordmark), 72f, 55f, 500, 83, display, 66f, 52f, colours.ink)
+        val logo = BitmapFactory.decodeResource(context.resources, R.drawable.orihon_logo)
+        canvas.drawBitmap(logo, null, RectF(72f, 48f, 152f, 128f), Paint(Paint.FILTER_BITMAP_FLAG))
+        logo.recycle()
+        block(canvas, context.getString(R.string.sharing_wordmark), 170f, 55f, 402, 83, display, 66f, 52f, colours.ink)
         val marker = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = SHU }
         canvas.drawRect(74f, 140f, 110f, 143f, marker)
     }
@@ -321,18 +326,17 @@ class ShareCards(context: Context) {
     }
 
     private data class Colours(val background: Int, val ink: Int, val surface: Int, val muted: Int)
-    private fun colours(dark: Boolean) = if (dark) Colours(SUMI, BONE, Color.rgb(59, 54, 47), Color.rgb(186, 178, 165))
-        else Colours(KOZO, INK, WASHI, Color.rgb(101, 94, 83))
+    private fun colours(dark: Boolean) = Colours(KOZO, INK, WASHI, INK)
 
     companion object {
         const val WIDTH = 1080
         const val HEIGHT = 1350
         private const val PLAY_LINK = "https://play.google.com/store/apps/details?id=com.orihon.app"
-        private val KOZO = Color.rgb(242, 237, 228)
-        private val WASHI = Color.rgb(217, 210, 197)
-        private val SUMI = Color.rgb(22, 19, 15)
-        private val INK = Color.rgb(42, 38, 34)
-        private val BONE = Color.rgb(232, 225, 212)
-        private val SHU = Color.rgb(200, 68, 47)
+        private val KOZO = Color.rgb(245, 242, 233)
+        private val WASHI = Color.rgb(217, 201, 232)
+        private val SUMI = Color.rgb(217, 201, 232)
+        private val INK = Color.rgb(217, 201, 232)
+        private val BONE = Color.rgb(245, 242, 233)
+        private val SHU = Color.rgb(217, 201, 232)
     }
 }

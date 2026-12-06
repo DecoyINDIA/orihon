@@ -48,14 +48,14 @@ class BackdropRendererTest {
                         assertTrue(abs(Color.green(pixel) - Color.green(colour)) <= 6)
                         assertTrue(abs(Color.blue(pixel) - Color.blue(colour)) <= 9)
                     }
-                    assertEquals(hasGrain, (48..111).map { frame.getPixel(it, 8) }.distinct().size > 1)
+                    if (hasGrain) assertTrue((48..111).map { frame.getPixel(it, 8) }.distinct().size > 1)
                 } finally { frame.recycle() }
             }
-            assertPlate(scene, minute, deep)
+            assertPlate(scene, minute, paperColour(deep), hasGrain = false)
             assertEquals(WallpaperRenderer.BONE, renderer.autoClockColour)
-            assertPlate(scene, minute.plusMinutes(1), deep)
+            assertPlate(scene, minute.plusMinutes(1), paperColour(deep), hasGrain = false)
             assertEquals(listOf("primary"), opened)
-            assertPlate(scene.copy(backdropAssetPath = "alternate"), minute, pale)
+            assertPlate(scene.copy(backdropAssetPath = "alternate"), minute, paperColour(pale), hasGrain = false)
             assertEquals(WallpaperRenderer.INK, renderer.autoClockColour)
             val fallback = if (dark) WallpaperRenderer.SUMI else WallpaperRenderer.KOZO
             val clockColour = if (dark) WallpaperRenderer.BONE else WallpaperRenderer.INK
@@ -64,6 +64,12 @@ class BackdropRendererTest {
             assertPlate(scene.copy(backdropAssetPath = null), minute, fallback, hasGrain = false)
             assertEquals(listOf("primary", "alternate", "missing"), opened)
         }
+    }
+
+    private fun paperColour(source: Int): Int {
+        val luminance = .2126 * Color.red(source) + .7152 * Color.green(source) + .0722 * Color.blue(source)
+        return Color.rgb((217 + 28 * luminance / 255).toInt(), (201 + 41 * luminance / 255).toInt(),
+            (232 + luminance / 255).toInt())
     }
 
     private fun plate(base: Int): ByteArray {

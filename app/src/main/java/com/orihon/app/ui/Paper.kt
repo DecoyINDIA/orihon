@@ -22,9 +22,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlin.random.Random
 
-internal val Leaf = Color(0xFFFAF6EE)
-internal val CutEdge = Color(0xFFB6A995)
-internal val Contact = Color(0xFF6E6050)
+internal val Leaf = Kozo
+internal val CutEdge = Washi
+internal val Contact = Washi
 internal val FoldEase = CubicBezierEasing(.22f, .66f, .28f, 1f)
 internal const val UnfoldMillis = 720
 internal const val PaperFadeMillis = 140
@@ -35,7 +35,7 @@ private val fibreBrush by lazy {
     val random = Random(71)
     val pixels = IntArray(64 * 64) {
         val alpha = random.nextInt(0, 8) shl 24
-        alpha or if (random.nextBoolean()) 0x00FFFFFF else 0x00453726
+        alpha or if (random.nextBoolean()) 0x00F5F2E9 else 0x00D9C9E8
     }
     val tile = Bitmap.createBitmap(pixels, 64, 64, Bitmap.Config.ARGB_8888)
     ShaderBrush(ImageShader(tile.asImageBitmap(), TileMode.Repeated, TileMode.Repeated))
@@ -88,7 +88,7 @@ internal fun Modifier.paper(
             drawRect(tone)
             if (grain) drawRect(fibreBrush)
             if (edge > 0f) {
-                drawLine(Color.White.copy(alpha = .55f), Offset.Zero, Offset(w - corner, 0f), 1.dp.toPx())
+                drawLine(Kozo.copy(alpha = .55f), Offset.Zero, Offset(w - corner, 0f), 1.dp.toPx())
                 drawLine(Contact.copy(alpha = .24f), Offset(w, corner), Offset(w, h), 1.dp.toPx())
             }
         }
@@ -106,11 +106,11 @@ internal fun Modifier.crease(vertical: Boolean = false, strength: Float = 1f): M
     val width = 1.dp.toPx()
     onDrawBehind {
         if (vertical) {
-            drawLine(Color.White.copy(alpha = .6f * strength), Offset(width / 2, 0f), Offset(width / 2, size.height), width)
+            drawLine(Kozo.copy(alpha = .6f * strength), Offset(width / 2, 0f), Offset(width / 2, size.height), width)
             drawLine(Contact.copy(alpha = .36f * strength), Offset(width * 1.5f, 0f), Offset(width * 1.5f, size.height), width)
         } else {
             drawLine(Contact.copy(alpha = .36f * strength), Offset(0f, width / 2), Offset(size.width, width / 2), width)
-            drawLine(Color.White.copy(alpha = .6f * strength), Offset(0f, width * 1.5f), Offset(size.width, width * 1.5f), width)
+            drawLine(Kozo.copy(alpha = .6f * strength), Offset(0f, width * 1.5f), Offset(size.width, width * 1.5f), width)
         }
     }
 }

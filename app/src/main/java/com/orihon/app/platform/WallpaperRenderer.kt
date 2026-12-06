@@ -7,6 +7,7 @@ import android.graphics.BitmapShader
 import android.graphics.BlurMaskFilter
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
@@ -55,6 +56,9 @@ class WallpaperRenderer(
     private val openAsset: (String) -> InputStream = { context.assets.open(it) },
 ) : AutoCloseable {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+    private val paperPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
+        colorFilter = ColorMatrixColorFilter(PAPER_MATRIX)
+    }
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         typeface = context.resources.getFont(R.font.instrument_sans)
     }
@@ -124,7 +128,7 @@ class WallpaperRenderer(
         ensureBackground(BackgroundKey(width, height, scene.backdropAssetPath, scene.dark))
         ensureLayers(key, source)
         val studyBackdrop = background
-        if (studyBackdrop != null) canvas.drawBitmap(studyBackdrop, 0f, 0f, null)
+        if (studyBackdrop != null) canvas.drawBitmap(studyBackdrop, 0f, 0f, paperPaint)
         else canvas.drawColor(if (scene.dark) SUMI else KOZO)
         var config = scene.clock.normalized()
         val localTime = now.toLocalDateTime()
@@ -145,7 +149,7 @@ class WallpaperRenderer(
         }
         lastDepthSolution = solution
         if (hasClock && solution?.placement?.inFront == false) drawClock(canvas, config, text, solution.placement)
-        art?.let { canvas.drawBitmap(it, 0f, 0f, null) }
+        art?.let { canvas.drawBitmap(it, 0f, 0f, paperPaint) }
         if (hasClock && solution?.placement?.inFront == true) drawClock(canvas, config, text, solution.placement)
         if (hasClock && solution != null) drawDate(canvas, config, text, solution.placement)
         val showLabel = surface != WallpaperSurface.HOME && config.label != FoldLabel.HIDE
@@ -445,11 +449,19 @@ class WallpaperRenderer(
     private data class LayerKey(val width: Int, val height: Int, val path: String?, val dark: Boolean, val anchor: SubjectAnchor)
     private data class ClockKey(val layer: LayerKey?, val config: ClockSettings, val hour: String, val minute: String)
     companion object {
-        const val KOZO = -0xD121C // #F2EDE4
-        const val SUMI = -0xE9ECF1 // #16130F
-        const val INK = -0xD5D9DE // #2A2622
-        const val BONE = -0x171E2C // #E8E1D4
-        const val SHU = -0x37BBD1 // #C8442F
+        const val KOZO = -0xA0D17 // #F5F2E9
+        const val SUMI = -0x263618 // #D9C9E8
+        const val INK = -0x263618 // #D9C9E8
+        const val BONE = -0x263618 // #D9C9E8
+        const val SHU = -0x263618 // #D9C9E8
+
+        // Map source luminance into the two paper colours while preserving alpha and folds.
+        val PAPER_MATRIX = floatArrayOf(
+            .02334f, .07853f, .00793f, 0f, 217f,
+            .03419f, .11500f, .01161f, 0f, 201f,
+            .00083f, .00280f, .00028f, 0f, 232f,
+            0f, 0f, 0f, 1f, 0f,
+        )
 
         private val linear = DoubleArray(256) {
             val srgb = it / 255.0

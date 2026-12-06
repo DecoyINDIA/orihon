@@ -225,12 +225,12 @@ private fun BottomTabs(selectedTab: Int, onSelect: (Int) -> Unit) {
     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).selectableGroup()) {
         tabs.forEachIndexed { index, (label, icon) ->
             val selected = selectedTab == index
-            val color = if (selected) ink else ink.copy(alpha = .72f)
+            val color = if (selected) Kozo else ink
             val title = resources.getString(label)
             val singleWord = title.none(Char::isWhitespace)
             Column(
                 modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 56.dp)
-                    .paper(if (selected) Leaf else Washi, PaperLevel.STOCK, grain = false)
+                    .paper(if (selected) Washi else Leaf, PaperLevel.STOCK, grain = false)
                     .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(index) })
                     .padding(horizontal = 2.dp, vertical = 6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,

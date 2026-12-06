@@ -21,6 +21,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.TransformOrigin
@@ -168,7 +170,8 @@ fun FoldThumbnail(entry: FoldContent?, modifier: Modifier = Modifier, accessible
     Box(modifier.clearAndSetSemantics {
         if (accessible && entry != null) contentDescription = entry.accessibilityLabel()
     }) {
-        (inspectionBitmap ?: bitmap)?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
+        (inspectionBitmap ?: bitmap)?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit,
+            colorFilter = ColorFilter.colorMatrix(ColorMatrix(WallpaperRenderer.PAPER_MATRIX))) }
     }
 }
 
@@ -191,7 +194,7 @@ fun ChoiceRow(choices: List<String>, selected: Int, onSelect: (Int) -> Unit, ena
                 .paper(if (active) Washi else Leaf, PaperLevel.STOCK, grain = false)
                 .selectable(active, enabled = enabled, role = Role.RadioButton, onClick = { onSelect(index) })
                 .padding(horizontal = 13.dp, vertical = 10.dp), contentAlignment = Alignment.Center) {
-                Text(text, color = if (enabled) Ink else Ink.copy(alpha = .65f), style = MaterialTheme.typography.labelLarge)
+                Text(text, color = if (active) Kozo else if (enabled) Ink else Ink.copy(alpha = .65f), style = MaterialTheme.typography.labelLarge)
             }
         }
     }

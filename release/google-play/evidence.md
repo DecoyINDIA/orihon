@@ -29,7 +29,7 @@ evidence and paid storefront verification remain open.
 | “Orihon” and “A year, folded.” | Canonical brand brief and actual preview text. | [ ] Publisher confirms the name for release, resolves the open naming/clearance gate and checks the displayed app identity. |
 | “Origami Wallpapers”, “Set a folded-paper wallpaper” and “your Android home screen” | Preview has folded-paper composition studies and a wallpaper action. | [ ] On the signed Play build, inspect a packaged set of rights-cleared, approved origami wallpapers. Apply approved art through the normal app-to-launcher flow on supported phones using the [device workbook](../../docs/DEVICE_TESTS.md). |
 | Creases, texture and soft shadows | The preview renderer displays paper facets and shadows. | [ ] Review these visual details on the signed build's actual artwork and home screen. This copy makes no claim about the physical fabrication or foldability of a design. |
-| Icon and feature graphic | Icon re-exported from the canonical first-fold brand asset in [handoff §2.5](../../CODEX_HANDOFF.md#25-marks-must). It retains the folded sheet and sumi field. The feature graphic uses the app’s bundled Fraunces Light and Instrument Sans, repo palette and a decorative concertina based on the wordmark brief. | [ ] Confirm brand permission and visual consistency with the signed build. The graphic is a brand illustration of folded pages. It contains no wallpaper subjects or interface. |
+| Icon and feature graphic | The supplied unicorn image is used for the icon and feature graphic, with Rice Paper and Lilac Mist branding. | [ ] Review the supplied mark, rights, low text contrast and consistency with the signed build before submission. |
 
 ## Future copy and its proof
 

@@ -9,12 +9,12 @@ import androidx.compose.ui.unit.sp
 import com.orihon.app.BuildConfig
 import com.orihon.app.R
 
-val Kozo = Color(0xFFF2EDE4)
-val Washi = Color(0xFFD9D2C5)
-val Sumi = Color(0xFF16130F)
-val Ink = Color(0xFF2A2622)
-val Bone = Color(0xFFE8E1D4)
-val Shu = Color(0xFFC8442F)
+val Kozo = Color(0xFFF5F2E9)
+val Washi = Color(0xFFD9C9E8)
+val Sumi = Color(0xFFD9C9E8)
+val Ink = Color(0xFFD9C9E8)
+val Bone = Color(0xFFF5F2E9)
+val Shu = Color(0xFFD9C9E8)
 val DisplayFont = FontFamily(Font(R.font.fraunces_light_italic, FontWeight.Light, FontStyle.Italic), Font(R.font.fraunces_light, FontWeight.Light))
 val LabelFont = FontFamily(Font(R.font.instrument_sans, FontWeight.Normal), Font(R.font.instrument_medium, FontWeight.Medium))
 

@@ -5,6 +5,17 @@ Each completed task is validated, committed, and pushed separately. All work is
 traceable to [the canonical handoff](../CODEX_HANDOFF.md). Unverified external
 requirements remain open.
 
+## Rice Paper and Lilac Mist review
+
+- Existing paper surfaces, creases, controls, wallpaper rendering and thumbnails
+  use Rice Paper and Lilac Mist. The renderer maps existing artwork at draw time,
+  retaining its shapes, masks and source files. This is a review treatment, not
+  approval of any candidate artwork.
+- The supplied unicorn image is used for the launcher, welcome and shared-card
+  branding; a derived monochrome mask is used where Android requires one.
+- The requested pair does not meet text contrast requirements. Production
+  accessibility acceptance and physical-device review remain open.
+
 ## Year Book and Settings review
 
 - Year Book shows the selected artwork as a single fitted wallpaper preview

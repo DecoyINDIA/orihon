@@ -11,11 +11,11 @@ pending. [Current evidence](evidence.md#current-engineering-evidence)
 | App name | [title.txt](en-IN/title.txt) | 26 / 30 |
 | Short description | [short-description.txt](en-IN/short-description.txt) | 54 / 80 |
 | Full description | [full-description.txt](en-IN/full-description.txt) | 276 / 4,000 |
-| App icon | [icon.png](en-IN/icon.png) | 512 × 512, 32-bit sRGB PNG |
+| App icon | [icon.png](en-IN/icon.png) | 512 × 512, RGB PNG |
 | Feature graphic | [feature-graphic.png](en-IN/feature-graphic.png) | 1,024 × 500, 24-bit sRGB PNG |
 | Phone screenshots | [Shot list and exact captions](screenshots.md) | Production captures pending |
 
-Copy counts include spaces, punctuation and paragraph breaks, excluding the final newline. The tagline is **A year, folded.** The lowercase wordmark is used in the graphic. Suggested feature graphic alt text is “Orihon wordmark with the line ‘A year, folded.’ beside a cream concertina of paper.”
+Copy counts include spaces, punctuation and paragraph breaks, excluding the final newline. The tagline is **A year, folded.** The lowercase wordmark is used in the graphic. Suggested feature graphic alt text is “Origami unicorn logo beside the Orihon wordmark and the line ‘A year, folded.’”
 
 Choose **App → Personalization**. In **Manage tags**, look for **Wallpaper** first. Add **Live wallpaper** if offered and the supported home live-wallpaper flow is confirmed in the signed build. Use the exact available labels and leave unused slots empty. The public guidance confirms the category fit and a five-tag limit. Console availability for the proposed tags has yet to be checked. [Google Play categories and tags](https://support.google.com/googleplay/android-developer/answer/9859673)
 
